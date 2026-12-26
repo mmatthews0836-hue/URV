@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build output
+build/
+dist/
+dev/build/
+dev/URV builds/
+dev/Archive/
+
+# Test data and reference documents (kept outside the repository in OneDrive)
+dev/Reference materials/
+Mock submissions/
+URV_Mocks/
+
+# Tool folders
+.freebuff/
+.vscode/
+
+# Temporary and local files
+~$*
+~*.tmp
+*.tmp
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,22 @@
+I read through it statically and ran a quick structural scan (Python AST; full lint wasn't installed here), so this is code analysis, not a run of the app. Nothing alarming — no network calls, no `eval`/`exec`, no shell commands, no `time.sleep` busy-waiting. But there are a few genuinely unnecessary bits, plus a handful of things that are unusual but look deliberate.
+
+**Actually unnecessary**
+
+- **Four methods that are never called anywhere**: `_open_user_link_record` (line 8183, ~40 lines of application-loading logic), `_find_contained_tree_item` (8473, a one-line wrapper), `_get_selected_document` (12384, also a one-line wrapper), and `find_icsr_source` (2890, just forwards to `find_icsr_match`). The first is the real waste; the other three are leftover aliases.
+- **Two unused imports**: `Any` from `typing` (line 19) and `LOCAL_NOTES_NOTICE` from `user_notes_editor` (line 58).
+- **Duplicated strings and setup**: the "This record is hidden. Use Manage Hidden Records to restore it." message is spelled out four separate times, same for "This content area is disabled in Display.", and `QSettings("eCTD Viewer", "eCTD Viewer")` is constructed in three places instead of one helper. Small, but it's the kind of thing that drifts.
+- **A formatting artifact** around line 1378: six blank lines separating two worker functions, with `extract_fda_1571_xfa_fields` parked in the middle of the worker-process code rather than with the other helpers.
+- **A 371-line `__init__`** (line 4556) and 253 methods on `EctdWindow`, plus a 292-line `_show_selection`. Not wrong, just monolithic — that class could be split without changing behavior.
+
+**Unusual, but probably intentional**
+
+- **Two `if __name__ == "__main__"` blocks in one file** (line 167 and line 12912). The file is both the GUI and the dispatcher for seven helper modes (`--search-worker`, `--health-worker`, `--pdf-comparison-worker`, …). It works, but it's surprising.
+- **A `QLabel` class that shadows Qt's own** (line 193) purely to force plain text everywhere. That's a clever guard against submission content being rendered as HTML, but it's a global side effect from a local definition.
+- **Blocking `waitForFinished(1000)` on the UI thread** when closing a health dialog and the main window — up to a one-second freeze. Minor, and it's a shutdown path.
+- **The hardcoded Windows-2000 look** (Tahoma 8, `#d4d0c8`, the whole ~50-line stylesheet inlined at line 4622 and copied to child windows at 5856). Deliberate for the audience, but the stylesheet also sets `font-size: 9pt` while the window font is set to 8 — those two disagree.
+- **`_validate_runtime_resources` imports a private `_context_labels`** from another module (line 12806), so a rename there silently breaks startup.
+- **"Leafy", an experimental "Regulatory Assistant"** with observation frequency, hide-for-session, and notices. Unusual for a read-only viewer, and it's the only feature with that kind of ambient behavior.
+- **`self._text_cache` holds the full text of every document opened** and is only cleared when the window closes — a slow memory creep on big submissions.
+- **The version string "URV Alpha 0.1.0"** appears only inside the startup dialog, so it will drift from whatever the real version is.
+
+If you want, I can clean up the truly dead items (the four unused methods and two imports) — that's a small, safe change.

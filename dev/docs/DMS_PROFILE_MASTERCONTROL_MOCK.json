@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "mastercontrol-local-mock",
+  "source_system": "mastercontrol",
+  "repository_id": "alphapharma",
+  "connection": {
+    "base_url": "http://127.0.0.1:8094/alphapharma/restapi/v1",
+    "api_version": "v1",
+    "timeouts": {
+      "connect_seconds": 5,
+      "read_seconds": 20,
+      "total_seconds": 60
+    },
+    "limits": {
+      "response_bytes": 1048576,
+      "download_bytes": 536870912,
+      "pages": 100,
+      "records": 10000,
+      "workflow_requests": 30
+    },
+    "request_headers": {
+      "Accept": "application/json"
+    }
+  },
+  "authentication": {
+    "mode": "api_key",
+    "credential_slot": "mastercontrol.api_key",
+    "send_as": {
+      "name": "Authorization",
+      "prefix": "Bearer "
+    },
+    "validate_with": "operations.validate",
+    "renewal": "reauthenticate_once_on_expiration"
+  },
+  "capabilities": {
+    "discovery": true,
+    "metadata_search": true,
+    "full_text_search": false,
+    "result_kind": "document",
+    "pagination": true,
+    "version_history": true,
+    "document_download": true,
+    "exact_version_retrieval": false,
+    "filters": [
+      "status",
+      "type",
+      "department"
+    ]
+  },
+  "operations": {
+    "validate": {
+      "request": {
+        "role": "validate",
+        "method": "GET",
+        "path": "/info"
+      },
+      "success": {
+        "pointer": "/tenant",
+        "equals": "alphapharma"
+      }
+    },
+    "search": {
+      "request": {
+        "role": "search",
+        "method": "POST",
+        "path": "/document/search",
+        "encoding": "json",
+        "body": {
+          "text": {
+            "$ref": "query.text"
+          },
+          "status": {
+            "$ref": "query.filters.status"
+          },
+          "type": {
+            "$ref": "query.filters.type"
+          },
+          "department": {
+            "$ref": "query.filters.department"
+          },
+          "page": {
+            "$ref": "page.index"
+          },
+          "size": {
+            "$ref": "page.size"
+          }
+        }
+      },
+      "query_builder": {
+        "kind": "field_parameters",
+        "fields": {
+          "status": "status",
+          "type": "type",
+          "department": "department"
+        },
+        "text_fields": [
+          "title",
+          "documentNumber",
+          "type",
+          "department",
+          "owner"
+        ],
+        "filter_fields": [
+          "status",
+          "type",
+          "department"
+        ],
+        "text_operator": "contains",
+        "join": "AND"
+      },
+      "response": {
+        "items_pointer": "/items",
+        "total_pointer": "/total"
+      },
+      "pagination": {
+        "mode": "page",
+        "start": 0,
+        "page_size_default": 25,
+        "page_size_max": 200,
+        "page_parameter": "page",
+        "page_size_parameter": "size",
+        "end_condition": "total_reached"
+      }
+    },
+    "metadata": {
+      "document": {
+        "kind": "request",
+        "request": {
+          "role": "metadata",
+          "method": "GET",
+          "path": "/document/{document_id}",
+          "path_parameters": {
+            "document_id": {
+              "$ref": "identity.document_id"
+            }
+          }
+        },
+        "root_pointer": ""
+      },
+      "version": {
+        "kind": "request",
+        "request": {
+          "role": "metadata",
+          "method": "GET",
+          "path": "/document/{document_id}/{version_id}",
+          "path_parameters": {
+            "document_id": {
+              "$ref": "identity.document_id"
+            },
+            "version_id": {
+              "$ref": "identity.version_id"
+            }
+          }
+        },
+        "root_pointer": ""
+      }
+    },
+    "history": {
+      "kind": "request",
+      "request": {
+        "role": "history",
+        "method": "GET",
+        "path": "/document/{document_id}/revisions",
+        "path_parameters": {
+          "document_id": {
+            "$ref": "identity.document_id"
+          }
+        }
+      },
+      "items_pointer": "/revisions",
+      "document_id_source": {
+        "response_pointer": "/infocardId"
+      },
+      "version_id_source": {
+        "item_pointer": "/revision"
+      }
+    },
+    "download": {
+      "document": {
+        "supported": true,
+        "request": {
+          "role": "download",
+          "method": "GET",
+          "path": "/document/{document_id}/mainFile",
+          "path_parameters": {
+            "document_id": {
+              "$ref": "identity.document_id"
+            }
+          }
+        },
+        "prepare": "metadata.document",
+        "identity_checks": [
+          {
+            "source": {
+              "header": "X-Mock-Server"
+            },
+            "equals": "mastercontrol"
+          },
+          {
+            "source": {
+              "header": "X-Mock-Document"
+            },
+            "equals": {
+              "pointer": "/documentNumber"
+            }
+          }
+        ],
+        "version_verified": false,
+        "version_evidence": []
+      },
+      "version": {
+        "supported": false,
+        "reason": "The mock has revision metadata endpoints, but its file endpoints always return the current revision."
+      },
+      "content_type": [
+        "application/pdf"
+      ],
+      "maximum_bytes": 536870912
+    }
+  },
+  "metadata": {
+    "preserve_original": true,
+    "document_id": {
+      "from": "/infocardId",
+      "type": "string",
+      "state": "source"
+    },
+    "version_id": {
+      "from": "/revision",
+      "type": "string",
+      "state": "source"
+    },
+    "fields": {
+      "document_number": {
+        "from": "/documentNumber",
+        "type": "string",
+        "state": "source"
+      },
+      "title": {
+        "from": "/title",
+        "type": "string",
+        "state": "source"
+      },
+      "document_type": {
+        "from": "/type",
+        "type": "string",
+        "state": "source"
+      },
+      "department": {
+        "from": "/department",
+        "type": "string",
+        "state": "source"
+      },
+      "owner": {
+        "from": "/owner",
+        "type": "string",
+        "state": "source"
+      },
+      "status": {
+        "from": "/status",
+        "type": "string",
+        "state": "source"
+      },
+      "revision": {
+        "from": "/revision",
+        "type": "string",
+        "state": "source"
+      },
+      "effective_date": {
+        "from": "/effectiveDate",
+        "type": "date",
+        "state": "source",
+        "date_role": "effective_date",
+        "date_confidence": "unknown",
+        "date_context": "Source lifecycle date. Do not interpret as a regulatory submission date."
+      },
+      "version_date": {
+        "from": "/versionDate",
+        "type": "date",
+        "state": "source",
+        "date_role": "source_date",
+        "date_confidence": "unknown",
+        "date_context": "Source revision date; retain the exact source field and original value."
+      },
+      "upload_date": {
+        "from": "/uploadDate",
+        "type": "date",
+        "state": "source",
+        "date_role": "source_date",
+        "date_confidence": "unknown",
+        "date_context": "Source upload date, not a submission date."
+      },
+      "expiry_date": {
+        "from": "/expiryDate",
+        "type": "date",
+        "state": "source",
+        "date_role": "expiration_date",
+        "date_confidence": "unknown",
+        "date_context": "Source expiry date."
+      }
+    }
+  },
+  "errors": {
+    "mappings": [
+      {
+        "http_status": 401,
+        "to": "authentication"
+      },
+      {
+        "http_status": 403,
+        "to": "permission_denied"
+      },
+      {
+        "http_status": 404,
+        "to": "not_found"
+      },
+      {
+        "http_status": 405,
+        "to": "unsupported"
+      },
+      {
+        "http_status": 429,
+        "to": "network"
+      },
+      {
+        "http_status": 409,
+        "body_code_pointer": "/errorCode",
+        "body_code": "DOCUMENT_CHECKED_OUT",
+        "to": "locked"
+      }
+    ],
+    "fallback": "invalid_response"
+  }
+}

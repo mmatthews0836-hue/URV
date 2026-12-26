@@ -1,0 +1,13 @@
+1. Reviewer-first, not XML-first
+2. Show regulatory meaning, not technical metadata
+3. Favor navigation speed over visual complexity
+4. Preserve all metadata, but only expose meaningful metadata by default
+5. Every feature must make submission review easier
+6. Never alter source submission content or metadata
+7. Users should always know where a document belongs in the application
+8. Common review tasks should require minimal navigation
+9. Reviewers must be able to understand what changed and when
+
+When we get to the intelligence operations
+10. Explain submissions, don't just display them
+

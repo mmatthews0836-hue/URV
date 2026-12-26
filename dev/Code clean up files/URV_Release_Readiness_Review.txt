@@ -1,0 +1,279 @@
+URV RELEASE READINESS REVIEW
+============================
+
+VERDICT
+
+Not ready for external distribution. A current-source build passed static
+package checks, but frozen-executable workflows have not been tested on a
+clean Windows machine. One windowed-worker failure was reproduced; startup
+recovery and deployment diagnostics also need attention.
+
+Evidence and limits
+
+- Built a temporary executable from current source using the installed Python
+  environment. Static inspection confirmed key viewer modules, Qt PDF
+  components, the icon, and eCTD v4 configuration were present. It passed the
+  existing static verifier. This was not the isolated locked release build,
+  and the executable was not run.
+- 87 selected source-side tests passed. They do not establish
+  frozen-executable readiness.
+- Pylance environment/import checks timed out; the editor-selected interpreter
+  was not verified.
+- This is a targeted release review, not a claim of exhaustive line-by-line
+  inspection.
+
+
+FINDINGS
+========
+
+1. HIGH - Product Relevance Review fails in windowed execution
+
+Location: worker_stdio.py:45, configure_windowed_stdio;
+          product_relevance_ui.py:97, start_scan.
+
+Failure: The worker flag is absent from the windowed IPC allowlist. A pythonw
+simulation of the runtime hook exited with code 1 and no output, while the
+source-interpreter worker completed successfully. The dialog reports a generic
+worker failure. A newly frozen binary has not yet been executed to confirm it
+there.
+
+Likelihood: High when the feature is used in the windowed build.
+Fix: Add the flag to the shared worker list.
+Test: Add a pythonw regression and an end-to-end frozen scan.
+
+
+2. HIGH - No verified distributable candidate
+
+Location: packaging\build_release.py:69, build;
+          docs\RELEASE_BUILD.md:157.
+
+Failure: The existing archived executable predates current features; static
+inspection found several current modules and the eCTD v4 configuration absent.
+The temporary current-source build was not an approved locked, signed,
+runtime-tested release. One-file extraction and organization application-control
+policy can also block execution. A historical unsigned candidate was blocked,
+but that does not prove the current build will encounter the same block.
+
+Likelihood: High if an old or unsigned candidate is distributed.
+Fix: Produce a fresh locked build, sign and timestamp it, verify post-signing
+hashes, and approve it against target policies.
+Test: Install and exercise that exact signed artifact on clean, policy-managed
+Windows machines.
+
+
+3. MEDIUM - Static verification misses feature dependencies and configuration
+
+Location: packaging\build_release.py:19, verify_executable;
+          ectd_v4.py:29, _context_labels.
+
+Failure: The verifier checks important Qt resources but does not explicitly
+require the eCTD v4 JSON or current feature modules. A future packaging
+regression could pass verification yet fail only when a feature opens. These
+items were present in the temporary current-source build.
+
+Likelihood: Medium for future releases.
+Fix: Verify required runtime resources and feature-module inventory; supplement
+static checks with frozen smoke tests.
+Test: Remove each required item from a test bundle and assert verification
+fails; load eCTD v4 from the actual executable.
+
+
+4. MEDIUM - Invalid saved setting can prevent startup without a useful error
+
+Location: desktop_app.py:4139, EctdWindow.__init__;
+          desktop_app.py:11683, main.
+
+Failure: Startup validates some settings, but not
+display/show_ectd_technical_files before constructing the window. An invalid
+saved value raised an uncaught ValueError in a focused offscreen reproduction.
+Windowed traceback display is disabled, so diagnosis may be difficult.
+
+Likelihood: Low on a clean profile; medium with corrupted or migrated settings.
+Fix: Handle configuration errors around window construction and provide a
+recovery/reset path without silently discarding data.
+Test: Start the frozen application with malformed settings and verify an
+actionable dialog and recovery.
+
+
+5. MEDIUM - Restricted Windows environments can break worker features
+
+Location: worker_security.py:9, restrict_worker;
+          desktop_app.py:181, _limit_worker_lifetime.
+
+Failure: Search, summaries, comparison and relevance use child processes with
+Windows Job Object limits and a 120-second wall limit. Job assignment can fail
+under incompatible policy; legitimate large workloads or slow machines can hit
+limits. Some paths report only an unexpected worker exit.
+
+Likelihood: Environment- and workload-dependent; medium until tested.
+Fix: Report worker startup, policy and timeout failures distinctly; validate
+limits against representative workloads.
+Test: Exercise workers under managed policy and with slow storage and large
+legitimate files.
+
+
+6. MEDIUM - Network and extended-length paths are rejected
+
+Location: file_security.py:11, local_path.
+
+Failure: UNC paths and \\?\ device-prefixed paths are intentionally rejected. A
+focused probe confirmed both failures. This is a documented product restriction,
+but it can surprise organizations whose submissions live on shared drives. It
+does not prove that every ordinary path over 260 characters fails.
+
+Likelihood: High for users relying on UNC shares; otherwise low.
+Fix: Explicitly define supported deployment/storage scenarios; if network
+support is required, design and validate it rather than weakening checks
+casually.
+Test: Test local paths above 260 characters, mapped drives, UNC paths and policy
+settings with the frozen build.
+
+
+7. MEDIUM - Display changes can appear frozen on slower machines
+
+Location: desktop_app.py:4638, _reset_display_search;
+          desktop_app.py:923, SearchTask.
+
+Failure: A display change waits synchronously for the global thread pool. An
+active extraction or viewer task can therefore delay the UI until it finishes,
+especially with slow storage or large files.
+
+Likelihood: Medium for large workloads; duration is unmeasured.
+Fix: Avoid blocking the UI on global pool completion; cancel or discard stale
+results asynchronously.
+Test: In the frozen build, change Display settings during a deliberately slow
+document load and confirm the UI remains responsive.
+
+
+8. MEDIUM - Temporary-directory and output permissions affect features
+
+Location: file_security.py:62, atomic_export and private_temporary_directory;
+          desktop_app.py:11119, _start_summary_refresh.
+
+Failure: Summary work requires writable %LOCALAPPDATA%\URV\Temporary; exports
+require creation and replacement permissions in the destination directory.
+One-file startup also needs an allowed extraction location. Errors are
+generally reported, but crashes can leave temporary residue.
+
+Likelihood: Medium in locked-down or redirected profiles.
+Fix: Document prerequisites and give actionable permission errors; validate
+cleanup and supported temporary-directory policies.
+Test: Run with missing/unwritable local application data, denied output
+permissions, low disk space and interrupted export.
+
+
+9. LOW - Some settings failures and logs are hard to diagnose
+
+Location: desktop_app.py:11716, main;
+          desktop_app.py:7228, _save_window_state;
+          privacy_logging.py:19, configure_logging.
+
+Failure: Some settings writes, including window state and startup search
+preference, do not check sync status. Windowed logging can go to a null stream,
+making failures difficult to investigate. Workspace saving itself does check
+status and warns.
+
+Likelihood: Low to medium in restricted profiles.
+Fix: Report failed preference writes and provide an opt-in, privacy-preserving
+diagnostic mechanism.
+Test: Deny settings writes and verify users receive a useful message without
+exposing record contents.
+
+
+10. LOW - Release documentation is inconsistent with current source
+
+Location: docs\RELEASE_BUILD.md:41.
+
+Failure: The guide says no runtime configuration files are required, although
+eCTD v4 reads a bundled JSON file. It also describes an older candidate without
+XPT preview; current source includes a pure-Python XPT viewer. This can lead to
+incorrect packaging or acceptance decisions.
+
+Likelihood: Medium for release operators.
+Fix: Update the resource inventory and clearly distinguish historical
+candidates from current capabilities.
+Test: Check documented required resources and feature claims against each
+release inventory.
+
+
+FEATURE-BY-FEATURE RELEASE COVERAGE
+===================================
+
+PDF
+  Qt PDF bindings were present statically. Open, navigate, search and compare
+  representative PDFs in the signed executable. XFA forms remain a documented
+  limitation.
+
+Excel
+  openpyxl was present statically; open XLSX files and export a report on a
+  clean machine.
+
+SPL/XML and eCTD v4
+  Modules and v4 JSON were present statically; open real samples from a
+  non-project working directory.
+
+XPT/SAS
+  Current XPT viewer module was present; test supported XPORT samples. Do not
+  assume full SAS dataset support.
+
+Search and reports
+  Source tests exist; test worker IPC, all scopes, exports, limits and failure
+  messages in the executable.
+
+Combined PDF
+  Source-side pythonw tests exist; test frozen worker IPC, output, cancellation
+  and permissions.
+
+Record linking
+  Source regression tests exist; test project creation, restart, navigation and
+  unavailable targets in the executable.
+
+Refresh
+  Source regression tests exist; test changed and unavailable sources and
+  preservation of hidden records after restart.
+
+Leafy
+  Source tests exist; test enablement, settings persistence and navigation in
+  the executable.
+
+eSTAR
+  Test detection and PDF attachments. Current documented limitations include
+  XFA form rendering and non-PDF attachments.
+
+
+BEFORE RELEASE
+==============
+
+Most likely clean-machine failures:
+
+1. Unsigned or policy-blocked executable/native DLLs.
+2. Missing or inaccessible extraction directories.
+3. Broken windowed worker IPC.
+4. Unavailable source paths or permissions.
+5. Missing external file associations for externally opened formats.
+
+Manual acceptance:
+
+Test on clean Windows without Python, from a non-project working directory.
+Exercise the signed executable under organizational policy, all viewers and
+workers, restart/persistence, inaccessible folders, long paths, cancellation,
+exports and temporary cleanup.
+
+Dedicated regression priorities:
+
+- Product-relevance windowed IPC.
+- Frozen worker round trips.
+- Malformed settings startup.
+- Required-resource verification.
+- Long-path and permission handling.
+- Slow-task cancellation.
+- Refresh/restart with hidden records.
+
+Five likely causes of "EXE launches but feature X does not work":
+
+1. Product-relevance worker IPC omission.
+2. Child process blocked, limited or timed out.
+3. Wrong or outdated executable distributed.
+4. Source, output or temporary directory unavailable or disallowed.
+5. A feature-specific bundled dependency/resource regression not caught by
+   static verification.

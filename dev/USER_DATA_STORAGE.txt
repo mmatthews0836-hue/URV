@@ -1,0 +1,543 @@
+URV USER NOTES DATA STORAGE
+
+EXPORT METADATA TO JSON
+
+Select one or more records in the Navigator and use the context-menu action
+Export Metadata to JSON. Choose a destination and any combination of fields.
+Records are exported in their displayed Navigator order. Missing metadata is
+null. Parsed Text uses existing in-memory search text only; URV does not parse
+source files for this export, and unavailable text is null. The export can
+contain sensitive record metadata and notes. It is saved outside protected
+source content and does not change source records.
+
+LICENSE TIER (PHASE 1)
+
+Tools > License Tier (Testing) selects Free or Professional, stored locally in
+QSettings under license\tier. Free is the default. This is a testing switch,
+not activation or license verification. Free permits one eCTD folder per
+product and prevents adding non-eCTD folder collections or creating, editing,
+re-anchoring, and deleting user links. Existing folders and links remain
+available for review after switching tiers. Individually linked files are
+unchanged. Professional enables these restricted workflows.
+
+USER DATA REPORT
+
+Reports > User Data Report shows user-created or modified products,
+applications, records, and links, with summary counts, plus migrated preferences
+and record overrides. CSV and XLSX exports contain the same sections.
+Notes are indicated by presence only; document
+contents and caches are not included. Counts include record and sequence notes
+and statuses; hidden count covers explicitly hidden items, not descendants
+hidden by their parent. Product aliases are user-defined relevance aliases.
+Only the currently configured link project is included. Missing stored UUIDs
+and record titles are shown as Unavailable rather than invented. Legacy
+settings are included only where restore authority permits fallback. Data is
+read without migration or changes to source records; concurrent edits can
+change the underlying values while the report is being generated.
+Other legacy configuration, linked folders and relevance dismissals are not
+included. The report is not a backup.
+
+PRODUCT ORDER
+
+The Navigator product context menu provides Move Product Up and Move Product
+Down. The ordered product UUIDs are saved immediately in the optional
+product_order array at the top level of products.json. UUIDs not in the array
+appear after ordered products in their existing relative order. Creating or
+loading a product adds its UUID to the end; explicitly removing a product
+removes its UUID without changing other product data. Unloaded or unavailable
+products are not automatically removed from the order. The order is included
+in user-store snapshots and restore transactions with products.json.
+
+CREATED APPLICATIONS AND LINKED CONTENT
+
+File > New Application stores the selected existing local folder, initial
+Product ID and optional description under workspace\applications in QSettings.
+Linked folders and individually linked files are stored under
+non_ectd_folders\<application-hash>\folders and \files respectively. These
+are references, not copies; URV creates no source folders or documents. The
+Submission Planning folder is identified by its role in the same folder list.
+Resolved application folder and file paths also determine existing metadata
+identities, so moving them requires reconfiguration and does not migrate notes
+or status automatically. Missing locations remain registered and are reported.
+
+PRODUCT ID
+
+Product ID is a local, editable application-level identifier. Edit it using
+Edit Application Regulatory Information; source files are never modified.
+Initial values and user overrides are stored under
+application_summary\<application-hash>\product_id and
+application_summary\<application-hash>\overrides\product_id in QSettings.
+Existing saved Product Name values are used when available. Otherwise URV
+looks for a "Product Name:" line in the first indexed submission's first
+cover letter (PDF, text, or DOCX; the first five PDF pages). If none is
+identified, the detected application number or "Unknown Product" is used.
+The detected Application Number remains separate regulatory metadata.
+
+HIDDEN RECORDS
+
+Use Hide Record in the navigator context menu or Record Details to remove a
+record from view. Tools > Manage Hidden Records restores selected records or
+all records. Hidden parents also hide their descendants; restoring a parent
+does not restore children hidden separately. A hidden study is hidden only in
+Study View; independently displayed documents remain visible.
+
+Hidden identities and dates are stored in records.json and mirrored in QSettings
+under hidden_records/items, separately for each application. Refreshing or
+reopening does not restore them.
+Hiding never changes source files, and hidden records remain indexed.
+Reports exclude hidden records and indicate reduced scope where applicable.
+Sequence comparisons also exclude the matching path in the other sequence.
+Study inventory omits studies with hidden STF revisions, unresolved references
+and some findings when records are hidden. Summary suggestions sourced from
+hidden records are suppressed until those records are restored. Open
+comparison tabs close when hidden-record settings change.
+
+STATUS
+
+Record Details' editable Status is also local URV user metadata.
+Record and sequence status values are stored in records.json and mirrored beside
+User Notes under the existing QSettings keys. No source regulatory file is changed. Without a saved value,
+planning-folder records display Planned and other records display Completed.
+Clearing a status restores the applicable default. Legacy
+planned activity records and status values remain untouched in local settings
+but are no longer displayed or created.
+
+STORAGE
+
+URV creates a separate user data store at %LOCALAPPDATA%\URV on Windows
+(~/Library/Application Support/URV on macOS and ~/.local/share/URV on
+other platforms). An existing macOS ~/.local/share/URV store is kept in
+place. An empty new directory or one containing only the worker Temporary
+directory is not treated as a store. If both macOS stores exist, URV refuses
+to select one; back up both
+and resolve the conflict before restarting. No data is moved automatically.
+Native QSettings remains in the existing eCTD Viewer organization/application
+domain. Windows registry settings are not automatically transferred to macOS.
+It contains manifest.json with a
+schema version, UTC creation time and store UUID, settings.json, notes.json,
+records.json, products.json, applications.json, identity_registry.json and
+restore_state.json.
+Session registration also creates sessions.json.
+Files are created only when missing; JSON writes use a
+same-directory temporary file and atomic replacement. Invalid or unreadable
+JSON is logged and left untouched; loading settings returns an empty fallback,
+and individual setting updates are refused until the file is repaired. An
+explicit save can replace it. The startup log uses the environment-variable
+form of the location rather than exposing the user profile path.
+
+Phase 2 creates navigator, display, search, view and window sections in
+settings.json. It migrates navigator column order, visibility and widths;
+Display panel expansion; search scope; UI zoom; window geometry and versioned
+dock state; viewer dock state; and viewer bookmarks-panel width. Qt byte arrays
+are encoded as base64. Existing values are copied only when first read and
+only when valid. Values in the user store take precedence; if absent or
+unreadable, URV uses QSettings. Preference changes are written to both stores;
+QSettings keys and existing source data remain unchanged by migration.
+Invalid JSON is left intact; invalid individual preferences fall back to
+QSettings and are logged.
+Unsupported or invalid manifest versions disable the bridge rather than
+overwriting an unknown store. Temporary workspace recovery does not use or
+change the persistent preference store. Explicit Reset Settings also clears
+these Phase 2 preferences in a supported, readable store, but not unrelated
+user-store data.
+
+UserDataManager.diagnostics() returns schema_version, manifest_status,
+settings_status and migrated_settings (the number of distinct QSettings keys
+successfully copied, not the number of preference writes). The migration
+markers are kept in settings.json under _migration.
+
+Phase 3 migrates product, record and sequence notes, record and sequence
+statuses, and hidden records. notes.json contains products, records and
+sequences maps. records.json contains statuses (records and sequences maps)
+and hidden_records (an items array when saved). Existing path-derived hashes
+and sequence numbers remain the active keys for review data.
+The user store is primary, with QSettings fallback for missing entries and
+dual writes to the original QSettings keys. Empty notes and cleared overrides
+remain distinct: null notes are cleared tombstones; an empty string is an
+explicit empty override. Empty statuses restore the normal default.
+Missing source records never cause review data to be deleted.
+
+Migration copies legacy values without deleting them. Invalid JSON or invalid
+structures are logged and preserved, and QSettings remains the fallback;
+writes continue to QSettings while the affected user-store file is invalid.
+Unreadable files and failed writes are reported instead of overwriting data.
+Concurrent file updates are locked, and conflicting hidden-record lists are
+rejected rather than overwritten. Experimental snapshot fingerprints include
+the review files. Temporary recovery workspaces do not use the review store.
+Reset Settings retains review data in a valid store, and refuses to reset if
+legacy review data cannot be preserved there.
+
+Diagnostics additionally returns notes_status, records_status, migrated_notes,
+migrated_records and migrated_hidden_records. These counts are distinct legacy
+notes, record/sequence status entries and hidden-record identities copied into
+the store, respectively; writes do not increase them. Migration markers are
+kept in the respective JSON files under _migration.
+
+Record notes and statuses, user link databases, workspace
+registrations and source bindings remain outside the Phase 5 migration.
+
+STABLE IDENTITY FOUNDATION
+
+Phase 4 adds identity_registry.json:
+
+    {
+      "products": {
+        "<uuid>": {"uuid": "<uuid>", "created_utc": "...", "source_keys": ["..."]}
+      },
+      "applications": {},
+      "records": {}
+    }
+
+IdentityRegistry.get_or_create_product_id, get_or_create_application_id and
+get_or_create_record_id accept a nonempty, case-sensitive source key and return a persisted
+UUID. The corresponding lookup methods return the UUID or None if absent;
+unreadable, corrupt or duplicate registries raise IdentityRegistryError.
+register_alias(kind, uuid, source_key) adds an explicit alias, rejecting
+conflicts. Kinds are products, applications and records. UUIDs are generated
+randomly once; subsequent lookup is repeatable because the mapping is saved.
+Updates are locked and atomically replaced. Duplicate UUIDs, duplicate source
+keys within a type, duplicate JSON members and malformed entries are rejected
+without replacing the registry. Failures are logged without source keys.
+
+Discovery records path-hash evidence for scanned products and applications,
+indexed document paths, sequence identifiers scoped to an application path,
+and path-addressable non-eCTD records encountered in the navigator. Paths are
+not written to the registry in these automatic keys. Products and applications
+use path-sha256:<path-hash>; document records use
+record-path-sha256:<application-hash>:<record-hash>; sequences use
+sequence:<application-hash>:<sequence-number>. Hashes use the existing resolved,
+case-folded path hashing convention. Unresolved documents
+without usable paths and records not yet discovered are not assigned IDs.
+Snapshot restoration also registers its existing discovered records.
+
+The registry remains separate from application matching. Phase 5 uses product
+and application UUIDs for the overlays described below; record notes, statuses,
+hidden records and links continue using their existing identities.
+Existing identity associations are not inferred when a source moves: an
+authorized future workflow must verify the association and register a new
+alias before lookup by the new key. Moving a source without that alias can
+create a different UUID. Preserve the registry itself during upgrades and
+future migrations; if it is deleted or lost, a newly created registry cannot
+recover its former UUIDs. No backup/export is implemented in this phase.
+
+UserDataManager.diagnostics() additionally reports identity_status,
+product_uuid_count, application_uuid_count, record_uuid_count and
+duplicate_identity_checks. Counts are unavailable (None) when the registry
+cannot be parsed. Temporary recovery workspaces do not use the registry.
+
+PRODUCT AND APPLICATION OVERLAYS
+
+Phase 5 adds products.json and applications.json. Their products and
+applications objects are keyed by identity-registry UUID, never by path hash:
+
+    products.json: {"products": {"<product-uuid>": {
+      "name": "...", "product_name": "...", "product_id": "...",
+      "type": "...", "notes": "...", "aliases": []}}}
+    applications.json: {"applications": {"<application-uuid>": {
+      "display_name": "...", "display_application_id": "...",
+      "sponsor": "...", "country": "...", "indication": "...",
+      "status": "...", "notes": "..."}}}
+
+Fields are added as discovered, not all at once. Product name and the
+separately editable summary product_name are retained separately because
+the existing application treats them differently. Product IDs explicitly
+entered in registrations or overrides migrate; the cached ID of an ordinary
+scanned application is not promoted, because it may be a derived suggestion.
+Aliases are copied from product relevance settings, but dismissed findings
+remain in QSettings. Product notes read products.json first, then notes.json,
+then QSettings; clearing a note is represented by null. Saving product notes
+updates all three stores. Application overrides and registered display names
+are read from applications.json first, with QSettings fallback and dual writes
+for supported edits. Existing application ID validation is unchanged.
+Detected application numbers remain source values and are shown separately.
+Application-root record notes are not reclassified or migrated; the notes field
+in applications.json is reserved for a future distinct application-notes UI.
+Application-style fields saved on product-only objects remain in QSettings
+unless application restore authority is enabled and applications.json has the
+product-only snapshot marker. With both, those fields use the UUID-backed
+applications store and dual-write to QSettings. Older authoritative stores
+without that marker retain their original legacy behavior.
+
+Entity files are locked and atomically replaced. Invalid or duplicate-member
+JSON is preserved and logged; reads fall back and writes continue to QSettings.
+Unreadable files and failed writes are reported. Snapshot fingerprints include
+both entity files. Migration occurs as data is encountered, without deleting
+QSettings. Diagnostics adds products_status, applications_status,
+migrated_products and migrated_applications (distinct UUIDs with migrated
+legacy fields). These files and the identity registry must be retained together
+during upgrades; moving a source still requires a verified registry alias.
+
+RESTORE AUTHORITY POLICY
+
+Phase 6A establishes an internal policy only; no backup or restore is implemented.
+restore_state.json is created only when absent and initially contains:
+
+    {"restore_authority": false, "restored_categories": [],
+     "restore_timestamp": null, "restore_version": null}
+
+UserDataManager.restore_authority provides is_restore_authoritative(),
+enable_restore_authority(categories), disable_restore_authority(),
+is_category_authoritative(category), get_restore_state() and
+diagnostic_summary(). Enabling atomically records the selected categories,
+UTC timestamp and policy version 1. Supported categories are settings, notes,
+records, products and applications. Enabling replaces the category list;
+disabling resets the policy. UserDataManager.diagnostics() also reports the
+policy state and restore_state_status.
+
+With authority disabled, existing store-first reads and QSettings fallback and
+migration continue unchanged. For an authoritative category, absent or invalid
+values do not fall back or migrate from QSettings. Product notes may still use
+the separate notes.json user-store copy, but never QSettings when product or
+notes authority applies. Out-of-scope workspace registrations, associations,
+dismissed relevance findings and links remain in QSettings. Explicit edits
+still write both stores. If an authoritative
+store or its required identity registry is unavailable or invalid, edits that
+cannot be saved to that store are rejected rather than appearing to succeed
+only in QSettings. The damaged file is not replaced.
+
+Malformed, unsupported, missing after initialization or unreadable policy
+state is logged and fails closed: all managed categories suppress legacy
+fallback until the policy is repaired. An absent policy file on initial store
+startup is created with authority disabled for backward compatibility.
+Snapshot fingerprints include the policy file. Temporary recovery workspaces
+remain separate and use their temporary settings. If the store location cannot
+be determined at startup, URV reports the error and stops rather than assuming
+that legacy fallback is permitted. Restore transactions and session
+coordination are described below.
+
+SESSION COORDINATION
+
+Phase 6B creates sessions.json on the first successful session registration:
+
+    {"version": 1, "active_sessions": [
+      {"session_id": "<uuid>", "started_utc": "...", "pid": 1234,
+       "host": "...", "process_token": "..."}
+    ], "maintenance_lock": null}
+
+When held, maintenance_lock contains operation (backup, restore or migration),
+owner_session_id and acquired_utc. UserDataManager.session_manager provides
+create_session(), release_session(), list_sessions(),
+acquire_maintenance_lock(operation), release_maintenance_lock(),
+is_maintenance_active(), diagnostics() and diagnostic_summary().
+Coordination failures raise SessionManagerError; startup logs registration
+failures and stops to avoid an untracked writer. The main startup
+path registers a UUID and releases it after GUI and temporary-file cleanup,
+including on ordinary startup errors.
+
+Updates are serialized across local processes using a short-lived QLockFile
+and atomic JSON replacement. Only a registered, verifiable owner can acquire
+or release the persistent maintenance lock. Contention fails explicitly.
+A session holding the lock cannot be released until its owner releases the
+lock. Existing sessions and ordinary application use are not blocked by a
+maintenance lock.
+
+Session liveness requires a matching host, PID and operating-system process
+birth identity, so a reused PID does not validate an old lease. Windows uses
+process creation time; Linux uses boot ID and process start time. If identity
+cannot be checked, including on unsupported platforms or due to permissions,
+the session is reported stale; stale means unverified, not necessarily dead.
+Neither stale sessions nor abandoned maintenance locks are automatically
+removed. Invalid, duplicate-member, unsupported or unreadable session files
+are preserved, and maintenance status is unknown rather than unlocked.
+UserDataManager.diagnostics()["session_manager"] reports store status, active
+and stale counts, current session UUID, maintenance operation, lock owner and
+the last local coordination error. Counts are unavailable when the file
+cannot be read.
+
+The maintenance lock alone does not stop ordinary writes or quiesce the current
+instance. Maintenance workflows must not replace or remove the session store:
+an already registered manager detects its disappearance, but a new manager
+cannot distinguish external deletion from first initialization.
+
+JOURNALED RESTORE INFRASTRUCTURE
+
+Phase 6C adds RestoreTransaction.execute(replacements), where replacements is
+a mapping from supported JSON filenames to UTF-8 bytes. No archive selection,
+backup, merge or restore UI is provided. The supported files are manifest.json,
+settings.json, notes.json, records.json, products.json, applications.json,
+identity_registry.json and restore_state.json. Managed-category replacements
+must include an enabled restore_state.json covering those categories, so
+QSettings cannot resurrect values omitted by the restore.
+
+The operation requires a registered session and exclusive coordination; it
+refuses other live or unverifiable sessions. New coordinated sessions wait for
+the transaction guard. The caller must also quiesce its own application
+threads and must not invoke this API while older or uncoordinated URV versions
+or other tools can write the store. A maintenance lock alone does not provide
+that guarantee. After a successful commit, the caller must restart URV before
+resuming use so in-memory models and settings cannot overwrite restored data.
+
+During the operation .restore-transaction contains journal.json, before/ and
+staged/. The versioned journal records a UUID, owner session, UTC start time,
+affected filenames, original existence and SHA-256 checksums. Its states are
+preparing, prepared, committing, committed, rollback_required and
+rollback_complete. Original bytes and staged replacements are synced before
+commit; staged JSON, supported schemas, and before/staged hashes are checked.
+File replacements and journal changes use same-directory atomic replacement.
+On Windows replacement requests write-through; on POSIX containing directories
+are synced. Storage hardware and filesystem durability guarantees still apply.
+
+UserDataManager checks for recovery before creating or reading user data and
+before registering the startup session. Prepared, committing and
+rollback_required transactions roll back from intact before images; rollback
+is repeatable after another interruption. Preparing has not modified live data:
+it can be rolled back even if staging was interrupted, but only when every
+live file still matches the recorded original. Committed or rollback_complete
+transactions are cleaned without replaying them. A matching restore maintenance
+lock is released only after its owner is verified dead. Stale session records
+are retained.
+
+Corrupt journals, missing or damaged required images, unknown owners, and
+unverifiable other sessions stop recovery and preserve transaction evidence.
+Startup stops rather than opening a possibly partial store. If no journal
+exists, startup continues; orphaned artifacts are reported and retained.
+After a transaction failure that reports recovery required, its caller must
+stop using the store and restart for recovery. UserDataManager.diagnostics()
+reports restore_transaction state, recovery status, rollback count and last
+rollback time. Rollback history is recorded idempotently in
+restore_transaction_status.json. Removing or replacing transaction or session
+files externally can defeat these safeguards. Power-loss behavior depends on
+the filesystem and hardware; tests simulate process interruption, not an
+actual power failure.
+
+BACKUP SNAPSHOT AND RESTORE READINESS
+
+backup_snapshot.materialize_snapshot(manager, settings) returns the eight
+registered restore files as UTF-8 bytes, with in-scope legacy settings copied
+into an in-memory snapshot. It does not write the live JSON files or QSettings.
+It preserves existing store values and tombstones, honors category authority,
+and allocates missing entity UUIDs only in the copied identity registry.
+Unreadable or unsupported input, invalid legacy data, and conflicting Qt
+window layouts or orphan override precedence that cannot be resolved safely
+fail explicitly.
+This function alone does not coordinate writers.
+
+restore_readiness.capture_session() captures the GUI session before shutdown.
+A fresh, dedicated process can call quiescent_session() with that identity:
+it waits for the GUI process to exit, registers its own session, rejects other
+live or unverifiable sessions, and provides snapshot() and restore() methods.
+snapshot() holds the coordination guard and backup maintenance lock;
+restore() uses RestoreTransaction, which reacquires the guard and checks
+exclusivity. A successful restore requires the worker to exit before URV is
+restarted. This is an internal API, not an installed worker, backup archive,
+safety backup, archive validator, UI or restart workflow. Direct calls to
+RestoreTransaction still require their caller to quiesce writers.
+
+The worker must use a fresh QSettings object for the same persistent profile,
+not start GUI or background work, and must not run while older URV versions or
+other unregistered tools can write. The process and thread checks cannot prove
+the absence of arbitrary native threads or external writers. Future Phase 6D
+must enforce these conditions, handle worker failures, validate archive and
+destination safety, create a durable safety backup and restart only after the
+worker exits. The detailed scope, writer inventory and remaining limitations
+are in USER_DATA_RESTORE_READINESS.md.
+
+LINK ENDPOINT IDENTITIES
+
+Phase 7 retains the existing user-selected urv-links.sqlite3 project. It adds
+an optional link_endpoint_identities table, keyed by the existing link UUID:
+
+    link_id, source_legacy_id, target_legacy_id,
+    source_record_uuid, target_record_uuid
+
+The existing record_links rows, legacy record/document IDs, anchor JSON,
+relationship, label and timestamps remain unchanged during migration. The
+additive table leaves SQLite user_version 1 or 2 unchanged, so existing
+versions can still read and edit the original link rows. When an older version
+changes an endpoint, its new legacy ID is checked before a stored endpoint
+UUID is reused. Deleting a link also deletes its endpoint identity row.
+
+On project load, path-record IDs resolve to the existing registry's
+record-path-sha256 key; a hashed link-record alias is also registered.
+Metadata, planned and standalone endpoints retain their legacy identity
+through a hashed link-record alias. Numeric sequence-folder endpoints wait for
+an existing sequence UUID from discovery, rather than inventing a competing
+identity. Missing files and links are retained. Alias conflicts and unavailable
+registries are logged; legacy lookup remains available, and stored UUIDs are
+never replaced merely because the registry is missing or changed.
+
+LinkManager.links() accepts a record UUID or legacy record ID, resolving UUIDs
+and registered aliases before legacy matching. This identifies relationships
+only: original locators, anchor selection, source version checks and navigation
+are not changed or automatically re-anchored. A verified alias does not update
+a missing old locator; an existing re-anchor workflow is still needed.
+
+LinkManager.diagnostics() returns total_links, links_with_uuid_endpoints,
+links_using_fallback_identifiers and unresolved_links. Counts are per link and
+may overlap. The fallback count includes missing, unavailable or conflicting
+registry identities; unresolved counts links with a missing or inaccessible
+document/application locator, even when a UUID exists. This check cannot prove that a metadata-only
+leaf exists within an available application or that an exact anchor is valid.
+The link project and identity registry must be retained together. A future
+backup must account for the separately located SQLite project; no link backup,
+automatic matching of moved records or re-anchoring is implemented here.
+
+URV mirrors User Notes as local Windows Registry values through Qt QSettings:
+
+    HKEY_CURRENT_USER\Software\eCTD Viewer\eCTD Viewer
+
+The notes are not stored in submission XML, a database, or SQLite. They are
+stored as settings text, without application-level encryption. The default
+Registry location was verified without reading note contents.
+
+A separate demo launcher uses an INI profile instead:
+
+    %LOCALAPPDATA%\URV\DemoProfiles\<id>\settings.ini
+
+Historical demo launcher: the earlier demo distribution included
+URV_DEMO_SUBMISSION\support\launch_demo.py.
+
+RECORD IDENTIFIERS
+
+Within the settings root, user_notes is a value under one of these paths:
+
+    correspondence\applications\<application-hash>\events\<record-hash>
+    correspondence\applications\<application-hash>\sequences\<sequence-number>
+
+RegulatoryMetadataStore computes each hash as SHA-256 of the resolved,
+case-folded path. Record notes use the file or folder path; sequence notes use
+the application hash plus sequence number, not an XML leaf ID or content hash.
+Moving an application or record changes its association.
+
+Source: correspondence.py:123
+
+DATA FLOW
+
+1. Create/edit: The Regulatory Summary's right-click Edit Notes opens
+   UserNotesDialog. Sequence and Non-eCTD tree items also offer
+   RegulatorySummaryEditDialog.
+   Sources: desktop_app.py:495, desktop_app.py:518
+
+2. Save/clear: EctdWindow._save_user_notes calls RegulatoryMetadataStore.
+   save_user_notes, which writes the user store and synchronizes QSettings; clearing through
+   this path removes the value. The summary editor uses
+   save_sequence_overrides or save_overrides.
+   Sources: desktop_app.py:7921, correspondence.py:166
+
+3. Load: get_user_notes reads the user store first and falls back to QSettings. Sequence overrides and
+   CorrespondenceService._apply_overrides populate the in-memory
+   RegulatorySummaryRecord/LifecycleEvent model.
+   Sources: correspondence.py:142, correspondence.py:615
+
+4. Display/use: EctdWindow._add_user_notes displays notes in Regulatory
+   Summary. The report collector snapshots them into ReportRecord; enabled
+   notes appear in the report and its exports. Search also incorporates
+   sequence and Non-eCTD event notes.
+   Sources: desktop_app.py:7852, desktop_app.py:4631, reports.py:12
+
+CAVEATS
+
+The broader summary editor strips leading/trailing whitespace; the dedicated
+notes editor preserves it. The report lists eCTD sequences and Non-eCTD
+records, not individual eCTD document notes. Optional exports and clipboard
+copies can create additional copies.
+
+In Edit Record Details, Show Original Values displays extracted values without
+changing the current edits or saved overrides. Reset Editable Fields is a
+separate action and changes the edit draft.
+
+PERSISTENCE
+
+The user store and QSettings are synchronized on save. On subsequent sessions,
+URV reconstructs the same application and record keys and reads the user-store
+value first.

@@ -1,0 +1,307 @@
+# URV Windows release build
+
+## Outputs and prerequisites
+
+- Application: [`dist/URV.exe`](../dist/URV.exe), a **single-file Windows GUI executable** (`console=False`), with an embedded multi-resolution URV icon.
+- Build inputs: [`urv.spec`](../urv.spec), [`build_release.bat`](../build_release.bat), and the SHA-256-locked [`requirements-build-win.lock`](../requirements-build-win.lock).
+- Windows version metadata: [`packaging/version_info.txt`](../packaging/version_info.txt), currently Alpha 0.2 (Windows file version 0.2.0.0).
+- Build machine: Windows x64, CPython **3.15 x64** on `PATH` (tested with 3.15.2), internet access to obtain the pinned wheels or an approved package mirror/cache.
+- End users do not need Python, Qt, or a separately installed application DLL folder.
+
+The BAT entry point creates a short-lived isolated virtual environment, verifies all dependency hashes, runs `pip check`, and invokes PyInstaller. It does not activate or modify the developer's environment, request elevation, disable Windows protections, or execute the newly built application.
+
+The Windows runtime lock pins the `mtdxpdf` wheel used for optional DOCX
+rendering. The PyInstaller spec explicitly includes `docx_renderer`, `dxpdf`,
+its path helper and native module, and collects the renderer's license files. The release
+verifier requires the renderer modules and `dxpdf\_native.pyd` in the
+executable; a missing renderer therefore fails the build rather than reaching
+end users. Users do not install it separately. If the renderer is unavailable
+at runtime, URV still starts and DOCX files use the text preview with a warning.
+
+For source development, install the pinned runtime dependencies into the
+interpreter selected in VS Code, for example
+`python -m pip install -r requirements.txt`. This is a developer setup step,
+not an end-user requirement; the release build uses its own locked environment.
+
+From the project directory:
+
+```bat
+build_release.bat
+```
+
+By default, an unsigned artifact is built but the command exits unsuccessfully with an explicit **release-blocked** message. To intentionally produce an evaluation candidate:
+
+```bat
+build_release.bat --allow-unsigned-candidate
+```
+
+Existing `dist\URV.exe` or `build\release` metadata is never silently overwritten. Archive the previous output or select a different output root:
+
+```bat
+build_release.bat --output-root "C:\URV-builds\candidate-001" --allow-unsigned-candidate
+```
+
+That produces `C:\URV-builds\candidate-001\dist\URV.exe`. The existing PowerShell helper delegates to the same BAT/Python pipeline and retains its `-OutputRoot` and `-AllowUnsignedCandidate` options; it is still subject to local script policy.
+
+## Application resources
+
+| Resource | Bundling and use |
+| --- | --- |
+| `assets\urv.ico` | Required. Original document/check icon, 16/20/24/32/48/64/128/256-pixel images. Embedded in the Windows executable and included as data for the application's window/taskbar icon. |
+| `assets\urv.svg` | Editable original vector for the icon. Included with designated application assets. Regenerate the ICO using `python packaging\generate_icon.py` after editing it. |
+| `assets\`, `templates\`, `config\` | Only these designated resource directories are scanned. The spec bundles supported image, font, Qt UI/style/translation/resource, document/template and configuration formats while preserving relative directories. Hidden files, test directories/fixtures, and Python/development files are not included. Extend the explicit extension allowlist when adding a new required format. |
+| Templates | **None currently required by runtime code.** There is no existing template directory; the spec supports it without bundling development/reference documents. |
+| `config\ectd_v4_contexts.json` | Required eCTD v4 context labels, loaded at runtime and checked at startup and by the executable verifier. |
+| User configuration | Feature flags, Display selections, notes, preferences and overrides use QSettings/Windows registry. No user settings, repository paths, secrets or annotations are copied into the executable. |
+| Dependency license texts | Metadata-declared license files and recognized license/notice files from the pinned runtime distributions are embedded under `licenses\<package>\` with their installed relative paths preserved. The build fails for missing declared or selected files and duplicate license destinations. The executable verifier checks the openpyxl, et-xmlfile and olefile license paths from the current lock; update those paths when changing these locked versions. Wheel contents and embedded notices alone do not establish redistribution compliance; review the actual terms and provide any additional required recipient-accessible notices and materials. |
+| `ThirdPartyLicenses\` | Placeholder source folder referenced by Help > Third-Party Software. The current build does not bundle it or copy it alongside the executable; its eventual distribution is deferred. |
+
+Use `Path(__file__).resolve().parent / "assets"` (or the equivalent designated directory) for read-only bundled resources, **not the current working directory**. PyInstaller sets the entry script's `__file__` inside its extraction directory. Never save preferences or notes next to bundled resources.
+
+All required current application assets are bundled; no files from `Mock submissions`, `Mock_Correspondence`, `Archive`, `Reference materials` (all kept outside the repository in OneDrive), tests, session logs, or repository documents are recursively copied. No root-wide `collect_all` is used.
+
+## Startup progress
+
+The splash uses real startup milestones, not timed progress. The percentages
+indicate stages rather than an estimate of elapsed or remaining time:
+
+| Progress | Activity starting |
+| --- | --- |
+| 0% | Splash shown after Qt and application modules have loaded |
+| 10% | Validate the icon and eCTD v4 configuration |
+| 20% | Load and validate settings |
+| 25% | Show the existing startup confirmation |
+| 30% | Initialize window settings and services |
+| 40% | Scan the configured application library |
+| 55% | Build navigation, search and document viewers |
+| 70% | Prepare menus and workspace controls |
+| 85% | Restore workspace products and selection |
+| 95% | Show the main window |
+| 100% | Main window shown; close the splash |
+
+Recovery can return progress to 20% while settings are repaired. Window layout
+restoration is scheduled after the main window is shown, as before. Library
+scanning and workspace restoration use worker-based loading dialogs; workspace
+navigation is constructed in UI-thread batches. Some linked-content inspection
+and navigation finalization remain synchronous and can still delay the UI.
+The splash cannot cover PyInstaller extraction or imports that occur before the
+Qt application exists.
+
+## Required Qt/PySide runtime
+
+PyInstaller's pinned official PySide6 hooks collect transitive DLLs, plugins, and runtime path setup for the imported Qt modules. Preserve their internal layout; do not flatten DLLs or guess a replacement `qt.conf`.
+
+| Component | Purpose / release treatment |
+| --- | --- |
+| `QtCore.pyd`, `QtGui.pyd`, `QtWidgets.pyd`, `QtPdf.pyd`, `QtPdfWidgets.pyd` | Required Python bindings for the shell, documents, PDF rendering, search and bookmarks. |
+| `Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Pdf.dll`, `Qt6PdfWidgets.dll` | Required native Qt libraries. |
+| `Qt6Network.dll` | **Keep:** Qt PDF imports it. Its presence does not indicate application telemetry. |
+| `pyside6.abi3.dll`, Shiboken bindings/native library | Required by the PySide wrappers. |
+| `plugins\platforms\qwindows.dll` | **Required** Windows platform/input/windowing plugin. |
+| `plugins\imageformats\qico.dll` | Required for the bundled ICO when used through Qt at runtime. |
+| `Qt6Svg.dll`, `plugins\iconengines\qsvgicon.dll`, `plugins\imageformats\qsvg.dll` | SVG/icon support collected by Qt hooks; preserve with shipped SVG assets. |
+| `plugins\styles\qmodernwindowsstyle.dll` | Native Windows style support collected by the Widgets hook. |
+| `plugins\imageformats\qjpeg.dll`, `qgif.dll`, `qtiff.dll`, `qwebp.dll`, `qpdf.dll`, `qicns.dll`, `qtga.dll`, `qwbmp.dll` | Hook-selected image decoders. Kept for Qt compatibility; not a claim that URV has a separate preview page for each format. |
+| `plugins\tls\qschannelbackend.dll`, `qcertonlybackend.dll`, `qopensslbackend.dll`; `plugins\networkinformation\qnetworklistmanager.dll` | Hook-selected QtNetwork backends/dependencies. Do not remove required transitive DLLs blindly. |
+| `plugins\platforms\qminimal.dll`, `qoffscreen.dll`, `qdirect2d.dll`; `plugins\generic\qtuiotouchplugin.dll` | Additional platform/input compatibility collected by the official hooks. `qwindows.dll` is the production Windows requirement; optional plugins are retained rather than manually stripping native dependencies without packaged testing. |
+| Qt `translations\*.qm` | Hook-selected Qt UI translations; distinct from any future URV translations. |
+| `opengl32sw.dll`, MSVC runtime DLLs | Graphics fallback and native-runtime dependencies selected by binary analysis. |
+
+This is a **PySide6-only** build, not a PyQt build. PyQt5/PyQt6/PySide2, QtTest, QML, Quick, WebEngine, VirtualKeyboard and their helper processes are excluded. The optional virtual-keyboard plugin and its QML/Quick DLL dependencies are also removed when Qt hooks discover them in a shared environment. Essentials + PDF replaces the large PySide6 umbrella/Addons dependency in the locked build.
+
+The development configuration uses pinned `pypdfium2==5.16.0` for PDF search and selected AcroForm text-field reads. The wrapper is Apache-2.0/BSD-3-Clause; PDFium is BSD-3-Clause and the wheel declares additional bundled-component notices, including CC-BY-4.0. The runtime includes `pypdfium2_raw\pdfium.dll` on Windows or `pypdfium2_raw\libpdfium.dylib` on macOS. Both specs collect the wheel's declared license files under `licenses\pypdfium2\`; the Windows release verifier requires the PDFium binary and a license-notice payload. This dependency inventory is not legal advice; review the collected notices and redistribution terms for each release.
+
+Other necessary native components include CPython's runtime/stdlib extensions and PDFium. ReadStat, NumPy and Narwhals are excluded from new builds. Application tests, dependency test suites, pytest, unittest, IPython, pip, setuptools and PyInstaller are not shipped.
+
+The D8 removal changes are development-only and have not been validated as a release build.
+
+The exact machine-readable resource/native/module list is generated at **`build\release\bundled-resources.json`**. `components.json` records installed runtime **and build** package versions; it is a build-environment inventory, not a list claiming every build package is shipped and not a standardized SBOM.
+
+For the Alpha 0.2 pre-build configuration review, see
+[Packaging Inventory](ALPHA_0_2_PACKAGING_INVENTORY.md). That review is not a
+substitute for the inventory generated from the actual executable build.
+
+## No-console worker compatibility
+
+The spec uses the **windowed bootloader**, not a console hidden after launch. Windows reports PE subsystem 2.
+Unhandled Python startup errors use PyInstaller's windowed error dialog rather
+than being silently suppressed. Failures before Python or Qt initializes may
+still require Windows event logs or administrator support.
+
+Search uses JSON over QProcess pipes. Windowed Python normally sets `sys.stdin`, `sys.stdout` and `sys.stderr` to `None`, which would break search if only `console=False` were changed. The custom runtime hook runs before application imports:
+
+- In worker modes, it duplicates only valid inherited Windows pipe handles and restores UTF-8 Python streams.
+- Missing worker pipes cause a failed exit, not discarded results.
+- In the main GUI, absent output streams go to the OS null device, not a console or a file inside source data.
+- Health and summary retain their private application-data request/result files and existing resource limits.
+
+Source and `pythonw.exe` tests cover search, health, summary, PDF comparison,
+combined PDF, and product relevance workers. The release smoke command below
+also checks PDF content search through the PDFium search worker, combined PDF,
+and product relevance IPC in the executable being tested. It does not replace
+native Windows acceptance.
+
+## Size, extraction and integrity
+
+- One-file compression, a minimal dependency environment, module exclusions and a resource allowlist keep the artifact smaller. **UPX is disabled** to avoid native-library compatibility and antivirus problems.
+- Do not remove required QtNetwork, graphics fallback or Shiboken binaries merely because their names appear unrelated to the UI. NumPy is not required by the current build.
+- A one-file executable **extracts its bundled runtime to a temporary `_MEI*` directory** while running. This is not a diskless application. Do not set a shared fixed `runtime_tmpdir`; do not run elevated. OS policy must allow its signed executable and extracted native code.
+- The bootloader normally cleans extracted files at exit, but crashes can leave residue. The extraction location must not be a source repository. Use OS read-only source permissions and an approved per-user temporary-directory policy.
+- Notes/settings remain in QSettings; derived worker JSON remains under `%LOCALAPPDATA%\URV\Temporary`. Neither is stored in the extraction folder.
+
+The build statically verifies the PE GUI subsystem, icon resources, eCTD v4
+configuration, core Qt/PDF binaries, Windows platform plugin, and
+the required viewer, search, report, linking, relevance and smoke-test modules.
+It also checks for unwanted Qt/development payloads. Static presence is not a
+runtime test. The build emits:
+
+```text
+build\release\
+    bundled-resources.json
+    components.json
+    URV.exe.sha256
+    signature-status.txt
+```
+
+The checksum describes the candidate at build time. **Signing changes the bytes: regenerate the checksum after signing.** No new application build should overwrite an already signed artifact.
+
+## Recommended release folder structure
+
+Developer/build tree:
+
+```text
+URV-project\
+    desktop_app.py
+    worker_stdio.py
+    urv.spec
+    build_release.bat
+    build_release.ps1
+    requirements.txt
+    requirements-win.lock
+    requirements-build-win.lock
+    assets\
+        urv.svg
+        urv.ico
+    templates\                 optional, only actual runtime templates
+    config\
+        ectd_v4_contexts.json  required eCTD v4 labels
+    packaging\
+        build_release.py
+        generate_icon.py
+        rthook_worker_stdio.py
+    docs\
+        RELEASE_BUILD.md
+    build\
+        pyinstaller\           intermediate analysis/build files, do not distribute
+        release\               inventories, signature status and candidate hash
+    dist\
+        URV.exe
+```
+
+Recommended distribution archive after approval (extra documents are informational, not runtime dependencies):
+
+```text
+URV-<approved-version>-win-x64\
+    URV.exe                    signed and timestamped; only application executable
+    README.txt                 installation/support, supported OS, known limitations
+    THIRD-PARTY-NOTICES\        approved licenses/notices and any required source offers
+    release-manifest\
+        bundled-resources.json
+        components.json
+        URV.exe.sha256          recomputed after signing
+        signature-status.txt   regenerated after signing
+```
+
+Do not distribute the virtual environment, build tools, intermediates, tests, sample submissions, user registry data or temporary review records.
+
+## Release gates and current validation
+
+The configuration is production-oriented; **an unsigned build is not production approval**.
+
+On 2026-11-26, a temporary current-source build from the installed environment
+passed static verification and all 14 synthetic frozen smoke checks using Qt
+offscreen on the development machine. It was removed, was not built by the
+isolated hash-locked release pipeline, and was not a signed release candidate.
+Native UI, clean-machine and managed-policy acceptance remain outstanding.
+Separate targeted test runs passed, but search followed by PDF comparison
+exposed two selection-dependent failures; a security-boundary test also
+imports a missing symbol. Resolve these test-suite issues before release.
+
+1. Review runtime licensing/redistribution terms for the exact wheels supplied.
+2. Scan exact Python/native component versions and the final artifact with approved security tools.
+3. Sign and timestamp `URV.exe` using an authorized trusted code-signing certificate.
+4. Verify Authenticode using `Get-AuthenticodeSignature -LiteralPath ".\dist\URV.exe"`; require `Valid`. Record the post-signing SHA-256 using `Get-FileHash`.
+5. Run the automated smoke checks and complete the manual checklist below on an approved clean Windows machine without Python, from a non-project working directory.
+6. Publish only the approved signed archive and its final inventory/checksum.
+
+Historical Alpha candidates do not necessarily contain current features and must
+not be substituted for a new build. An earlier unsigned candidate was blocked
+by Smart App Control while loading a ReadStat component. Current source uses a
+pure-Python, bounded XPORT viewer and excludes ReadStat; this does not establish
+trust or acceptance of any newly built executable or its native dependencies.
+
+## Automated release smoke test
+
+The executable has an isolated `--release-smoke` mode. It creates synthetic
+documents, temporary QSettings and a link project in a private temporary
+directory, then writes a JSON report to the supplied **new absolute path**.
+Ensure the OS temporary directory is writable and outside source repositories.
+Choose an existing, writable output directory outside all source repositories.
+The output file must not already exist. The process exits 0 only when every
+check passes; an exit failure without a report can indicate that the executable
+could not start or that the report directory is unavailable.
+
+For example, from PowerShell on the approved test machine:
+
+```powershell
+$exe = 'C:\URV-candidate\URV.exe'
+$report = 'C:\URV-smoke\result.json'
+$process = Start-Process -FilePath $exe -ArgumentList @('--release-smoke', ('"' + $report + '"')) -WorkingDirectory 'C:\URV-smoke' -Wait -PassThru
+if (Test-Path -LiteralPath $report) { Get-Content -LiteralPath $report }
+if ($process.ExitCode -ne 0) { throw "URV smoke test failed: $($process.ExitCode)" }
+```
+
+The checks cover application window construction, PDF, DOCX-to-PDF, Excel, XML, SPL and
+XPT viewers, search worker, XLSX report export, combined PDF worker, SQLite
+record links, model refresh, product relevance worker, Leafy and eCTD v4
+records. The runner uses synthetic examples; it does not exercise every UI
+gesture, the normal startup notice, real submission formats, or all edge cases.
+Inspect every check in the report, not only the exit code.
+
+For a source-side regression run:
+
+```bat
+python -m unittest test_release_build
+```
+
+## Release validation checklist
+
+- [ ] Build from the current revision in the isolated locked environment; retain
+  the inventory, verify the artifact, sign and timestamp it, and record its
+  final signature and post-signing hash.
+- [ ] Run the executable smoke test above from a non-project directory on a
+  clean Windows machine with neither Python nor mtdxpdf installed, and retain
+  its report. Confirm `docx_viewing` passes; this requires the rendered PDF
+  viewer and expected text, not the fallback.
+- [ ] Launch normally; check the startup notice, icon, window layout and exit.
+- [ ] Open representative PDF, XLSX, XML, SPL and supported XPT records; check
+  navigation and viewer errors. Test eSTAR PDF attachments and document the
+  XFA/non-PDF attachment limitations.
+- [ ] Open a representative DOCX in the installed or extracted release; confirm
+  it appears in the PDF viewer without a rendering-failure warning.
+- [ ] Load eCTD v3 and v4 submissions and mixed product sources; refresh after a
+  source change. Restart and confirm products, metadata and hidden records
+  persist.
+- [ ] Search all scopes; compare PDFs; create and inspect CSV, XLSX and PDF
+  reports and a combined PDF outside source roots.
+- [ ] Create and follow a record link after restart; exercise Product Relevance
+  Review and Leafy.
+- [ ] Exercise malformed settings in a disposable Windows user profile: verify
+  Exit preserves settings, Continue with Defaults uses a temporary workspace,
+  and Reset Settings only acts after explicit selection.
+- [ ] Test unavailable source folders, unwritable output and temporary
+  locations, application-control policy, long local paths and expected network
+  path restrictions. Confirm errors are actionable.
+- [ ] Check cancellation, worker timeout behavior, source-file integrity and
+  cleanup after normal and interrupted runs. Complete license and approved
+  component/security scans for the exact signed artifact.

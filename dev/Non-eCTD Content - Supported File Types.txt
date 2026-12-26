@@ -1,0 +1,125 @@
+URV: NON-eCTD CONTENT FILE TYPES
+
+This list describes the current source-code version of URV. Add Non-eCTD
+Content associates one folder with an application. Files of any extension,
+including files without an extension, are listed in the Navigator along with
+their nested folder structure. Empty folders are also shown.
+
+Listing a file does not mean that URV can preview or search its contents.
+For an existing file, Open in Default Application asks Windows to open it using
+the associated application. This requires a working Windows file association.
+Unsupported file types show this button below the preview message. It is
+disabled when the source is missing or is contained within another file. URV
+asks for confirmation because external applications can modify the original.
+
+FILE TYPES WITH IN-APP PREVIEW AND APPLICATION-WIDE TEXT SEARCH
+
+.pdf  - Portable Document Format.
+        Previewed in the PDF viewer; searchable when the PDF contains
+        extractable text. Scanned images are not automatically OCR'd. Some
+        PDFs, such as XFA forms, must be opened in an external application.
+        Password-protected or damaged PDFs may not be readable.
+
+.docx - Microsoft Word Open XML document.
+        Previewed as a PDF using the bundled mtdxpdf renderer, without Word
+        or a separate office installation. Conversion is read-only and cached
+        in memory for the current session. If the renderer is unavailable or
+        rendering fails, URV displays extracted text and a warning.
+        Application-wide search uses extracted
+        paragraph text. Files exceeding 64 MiB cannot be previewed this way.
+        This renderer is a beta and has not been validated against every Word
+        document: pagination, fonts and other formatting may differ. WMF/SVG
+        images may be omitted and hidden text may be displayed. Verify critical
+        content against an authoritative rendering.
+
+.eml, .msg - Email message.
+        Preview and search include available message headers and body text.
+        Attachments are listed beneath the email in the Navigator, and their
+        names are shown in the email preview and searchable.
+        Select an attachment to preview supported formats in URV without
+        extracting it to disk. Nested EML files and by-value MSG files can
+        be expanded. Embedded MSG objects cannot yet be opened or expanded.
+        MSG messages containing only compressed RTF body text do not
+        currently have a body preview.
+        Current-document search is available for PDF and text previews.
+        Some linked metadata and document references in contained records may
+        not be available. Contained records cannot currently be opened in an
+        external application.
+
+The following are previewed and searched as UTF-8 text. Their original
+application formatting or interactive behavior is not reproduced:
+
+.txt  - Plain text
+.xml  - XML document
+.csv  - Comma-separated values
+.json - JSON data
+.html - HTML document
+.htm  - HTML document
+.xsl  - XSL stylesheet
+.xsd  - XML schema
+.dtd  - Document type definition
+.log  - Log file
+.md   - Markdown text
+
+Text files that cannot be decoded as UTF-8 may not be previewed or searched.
+HTML and Markdown are shown as source text rather than rendered pages.
+
+SAS TRANSPORT FILES
+
+.xpt  - SAS XPORT V5/V8 has a pure-Python read-only table and Dataset Summary:
+        dataset name, Define-XML description/type/labels when matched, file
+        size, record/variable counts, metadata status and related records.
+        Ambiguous padding counts show a range; possible rows are marked.
+        Text encoding is explicitly Windows-1252; numeric values remain raw
+        SAS numbers. No source writes or ReadStat dependency are used.
+        Statistics/profiling and binary content search are not available.
+        External opening still requires confirmation.
+
+ZIP ARCHIVES AND IMAGES
+
+.zip  - ZIP archives can be expanded in the Navigator without extracting
+        their entries to disk. Folders and file names are searchable, and
+        results navigate to the contained record. Contained ZIPs and emails
+        can also be expanded. Archive entries do not create chronology events.
+        Entry content is read only when needed; nested archives are subject to
+        size and nesting limits. Encrypted, unsafe, damaged, or oversized
+        entries may not be accessible. ZIP contents are searched by name, not
+        by their document text. Archive and entry contents are never modified.
+
+.png, .jpg, .jpeg, .gif, .bmp, .tif, .tiff, .webp, .ico, .svg
+      - Image preview is read-only and depends on installed Qt image plugins.
+        Images exceeding 20 million pixels cannot be previewed; animated
+        images show their first frame.
+
+SPREADSHEETS
+
+.xlsx, .xlsm - Read-only workbook preview. Application-wide search does not
+        currently search spreadsheet cell contents.
+
+OTHER FILE TYPES
+
+All other files can still be listed and opened in their default application,
+but their contents are not previewed or included in application-wide text
+search for non-eCTD content. Examples include:
+
+.doc        - Older Microsoft Word document
+.xls        - Older Microsoft Excel workbook
+.pptx, .ppt - Microsoft PowerPoint presentation
+.rtf        - Rich Text Format
+.7z         - Compressed archive
+.mp3, .mp4  - Audio and video
+
+These are examples, not a restriction on which file extensions can be listed.
+Other archive formats are listed as files and are not expanded. Contained
+entries identify their parent record; viewing does not modify the source.
+
+NOTES
+
+File read and metadata-extraction failures are reported. Files that cannot be
+searched are reported in the application-wide search summary. Folder links
+that would create a cycle are shown but not followed and are reported.
+Inaccessible folders and other file-system errors may prevent their contents
+from being listed. Scanning large folders may temporarily make the interface
+unresponsive while the Navigator refreshes.
+
+The packaged executable must be rebuilt separately to include source changes.

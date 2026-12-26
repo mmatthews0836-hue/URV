@@ -1,0 +1,547 @@
+import importlib.util
+import io
+import json
+import os
+from email.message import Message
+from importlib.metadata import PackagePath
+from pathlib import Path
+import struct
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from worker_stdio import configure_windowed_stdio
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+def run_spec_with_distributions(root, distributions):
+    (root / "assets").mkdir(exist_ok=True)
+    (root / "assets" / "urv.ico").touch()
+    (root / "docs").mkdir(exist_ok=True)
+    for filename in (
+        "DMS_PROFILE_SCHEMA_1.0.json",
+        "DMS_PROFILE_MASTERCONTROL_MOCK.json",
+        "DMS_PROFILE_VAULT_MOCK.json",
+        "DMS_PROFILE_ZENQMS_MOCK.json",
+    ):
+        (root / "docs" / filename).write_text("fixture", encoding="utf-8")
+    captured = {}
+
+    def analysis(scripts, **kwargs):
+        captured.update(kwargs)
+        return SimpleNamespace(
+            pure=[], binaries=[], datas=[], scripts=scripts,
+        )
+
+    empty = SimpleNamespace(files=[], metadata=Message())
+    environment = dict(
+        SPECPATH=str(root), Analysis=analysis, PYZ=lambda value: value,
+        EXE=lambda *args, **kwargs: None,
+    )
+    config = SimpleNamespace(CONF={"workpath": str(root)})
+    with patch.dict(sys.modules, {"PyInstaller.config": config}), \
+         patch("importlib.metadata.distribution", side_effect=lambda name: distributions.get(name, empty)):
+        exec(compile((ROOT / "urv.spec").read_text(), "urv.spec", "exec"), environment)
+    return captured["datas"]
+
+
+class ReleaseBuildTests(unittest.TestCase):
+    def test_windows_version_resource_matches_release_metadata(self):
+        from PyInstaller.utils.win32.versioninfo import load_version_info_from_text_file
+
+        info = load_version_info_from_text_file(str(ROOT / "packaging" / "version_info.txt"))
+        self.assertEqual((info.ffi.fileVersionMS, info.ffi.fileVersionLS), (3, 0))
+        self.assertEqual((info.ffi.productVersionMS, info.ffi.productVersionLS), (3, 0))
+        values = {entry.name: entry.val for entry in info.kids[0].kids[0].kids}
+        self.assertEqual({name: values[name] for name in (
+            "CompanyName", "ProductName", "FileDescription", "ProductVersion",
+            "FileVersion", "LegalCopyright",
+        )}, {
+            "CompanyName": "Michael Matthews",
+            "ProductName": "Universal Regulatory Viewer",
+            "FileDescription": "Universal Regulatory Viewer (URV)",
+            "ProductVersion": "0.3",
+            "FileVersion": "0.3",
+            "LegalCopyright": "Copyright © 2026 Michael Matthews",
+        })
+
+    def test_windowed_spec_is_onefile_and_bundles_only_designated_resources(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            for folder in ("assets", "config", "config/nested", "templates", "docs", "assets/tests"):
+                (root / folder).mkdir(parents=True, exist_ok=True)
+            for resource in (
+                "assets/urv.ico", "assets/urv.svg", "config/defaults.json", "config/nested/example.json",
+                "templates/report.html", "docs/private.txt", "assets/tests/test.txt",
+                "docs/DMS_PROFILE_SCHEMA_1.0.json",
+                "docs/DMS_PROFILE_MASTERCONTROL_MOCK.json",
+                "docs/DMS_PROFILE_VAULT_MOCK.json",
+                "docs/DMS_PROFILE_ZENQMS_MOCK.json",
+                "config/.env", "assets/test_fixture.txt", "config/development.py",
+            ):
+                (root / resource).write_text("fixture", encoding="utf-8")
+            (root / "test_release_build.py").touch()
+            captured = {}
+
+            def analysis(scripts, **kwargs):
+                captured.update(kwargs)
+                return SimpleNamespace(
+                    pure=[], binaries=[
+                        ("PySide6/Qt6Core.dll", "library", "BINARY"),
+                        ("PySide6/Qt6Qml.dll", "library", "BINARY"),
+                        ("PySide6/plugins/platforminputcontexts/qtvirtualkeyboardplugin.dll", "plugin", "BINARY"),
+                    ],
+                    datas=[(str(Path(dest) / Path(src).name), src, "DATA")
+                           for src, dest in kwargs["datas"]],
+                    scripts=scripts,
+                )
+
+            def executable(*args, **kwargs):
+                captured["exe"] = kwargs
+                captured["exe_args"] = args
+
+            environment = dict(
+                SPECPATH=str(root), Analysis=analysis, PYZ=lambda value: value, EXE=executable,
+            )
+            config = SimpleNamespace(CONF={"workpath": str(root)})
+            with patch.dict(sys.modules, {"PyInstaller.config": config}), \
+                 patch("importlib.metadata.distribution", return_value=SimpleNamespace(files=[], metadata=Message())):
+                exec(compile((ROOT / "urv.spec").read_text(), "urv.spec", "exec"), environment)
+            self.assertFalse(captured["exe"]["console"])
+            self.assertFalse(captured["exe"]["disable_windowed_traceback"])
+            self.assertFalse(captured["exe"]["upx"])
+            self.assertNotIn("exclude_binaries", captured["exe"])
+            self.assertNotIn("COLLECT", environment)
+            self.assertTrue(captured["exe_args"][2])
+            self.assertEqual(
+                captured["exe_args"][2], [("PySide6/Qt6Core.dll", "library", "BINARY")]
+            )
+            self.assertTrue(captured["exe_args"][3])
+            self.assertEqual(Path(captured["exe"]["icon"]), root / "assets" / "urv.ico")
+            self.assertEqual(
+                Path(captured["exe"]["version"]), root / "packaging" / "version_info.txt"
+            )
+            self.assertEqual(
+                {str(Path(source).relative_to(root)) for source, _ in captured["datas"]},
+                {str(Path(item)) for item in (
+                    "assets/urv.ico", "assets/urv.svg", "config/defaults.json",
+                    "config/nested/example.json", "templates/report.html",
+                    "docs/DMS_PROFILE_SCHEMA_1.0.json",
+                    "docs/DMS_PROFILE_MASTERCONTROL_MOCK.json",
+                    "docs/DMS_PROFILE_VAULT_MOCK.json",
+                    "docs/DMS_PROFILE_ZENQMS_MOCK.json",
+                )},
+            )
+            self.assertIn("test_release_build", captured["excludes"])
+            self.assertIn("PySide6.QtWebEngineCore", captured["excludes"])
+            self.assertIn("pyreadstat", captured["excludes"])
+            self.assertIn("numpy", captured["excludes"])
+            self.assertIn("narwhals", captured["excludes"])
+            self.assertIn("worker_stdio", captured["hiddenimports"])
+            self.assertEqual(len(captured["runtime_hooks"]), 1)
+            self.assertTrue((root / "bundled-resources.json").is_file())
+
+    def test_license_collection_preserves_spelling_metadata_and_distinct_paths(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            site = root / "site"
+            paths = [
+                "example-1.dist-info/LICENCE",
+                "example-1.dist-info/LICENCE.rst",
+                "example-1.dist-info/LICENCE.txt",
+                "example-1.dist-info/AUTHORS.txt",
+                "example-1.dist-info/licenses/DECLARED.md",
+                "example/licences/terms.md",
+                "example-1.dist-info/LICENSE.txt",
+                "example/LICENSE.txt",
+                "example/ignored.txt",
+            ]
+            for path in paths:
+                file = site.joinpath(*PackagePath(path).parts)
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(path, encoding="utf-8")
+            metadata = Message()
+            metadata.add_header("License-File", "AUTHORS.txt")
+            metadata.add_header("License-File", "DECLARED.md")
+            installed = SimpleNamespace(
+                files=[PackagePath(path) for path in paths], metadata=metadata,
+                locate_file=lambda path: site.joinpath(*path.parts),
+            )
+            datas = run_spec_with_distributions(root, {"olefile": installed})
+            selected = {
+                str(Path(destination) / Path(source).name): Path(source).read_text(encoding="utf-8")
+                for source, destination in datas
+                if Path(destination).parts[0] == "licenses"
+            }
+            expected = {
+                str(Path("licenses") / "olefile" / Path(path)): path
+                for path in paths[:-1]
+            }
+            self.assertEqual(selected, expected)
+
+    def test_spec_collects_required_locked_license_files(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        required = {name for name in builder.REQUIRED_RESOURCES if name.startswith("licenses/")}
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            site = root / "site"
+            distributions = {}
+            for package in ("openpyxl", "et-xmlfile", "olefile"):
+                paths = [PackagePath(item.removeprefix("licenses/" + package + "/"))
+                         for item in sorted(required) if item.startswith("licenses/" + package + "/")]
+                self.assertTrue(paths)
+                metadata = Message()
+                for path in paths:
+                    file = site.joinpath(*path.parts)
+                    file.parent.mkdir(parents=True, exist_ok=True)
+                    file.write_text("fixture", encoding="utf-8")
+                    if path.name.casefold() == "authors.txt":
+                        metadata.add_header("License-File", path.name)
+                distributions[package] = SimpleNamespace(
+                    files=paths, metadata=metadata,
+                    locate_file=lambda path: site.joinpath(*path.parts),
+                )
+            datas = run_spec_with_distributions(root, distributions)
+            selected = {
+                (Path(destination) / Path(source).name).as_posix().casefold()
+                for source, destination in datas
+            }
+            self.assertTrue(required.issubset(selected), required - selected)
+
+    def test_license_collection_fails_on_missing_or_duplicate_files(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            site = root / "site"
+            site.mkdir()
+            metadata = Message()
+            installed = SimpleNamespace(
+                files=None, metadata=metadata,
+                locate_file=lambda path: site.joinpath(*path.parts),
+            )
+            with self.assertRaisesRegex(SystemExit, "Missing installed file inventory"):
+                run_spec_with_distributions(root, {"olefile": installed})
+            installed.files = []
+            metadata.add_header("License-File", "AUTHORS.txt")
+            with self.assertRaisesRegex(SystemExit, "Missing declared license files"):
+                run_spec_with_distributions(root, {"olefile": installed})
+            del metadata["License-File"]
+            path = PackagePath("olefile-0.47.dist-info/LICENSE.txt")
+            installed.files = [path]
+            with self.assertRaisesRegex(SystemExit, "Missing license file"):
+                run_spec_with_distributions(root, {"olefile": installed})
+            file = site.joinpath(*path.parts)
+            file.parent.mkdir()
+            file.write_text("license", encoding="utf-8")
+            installed.files = [path, path]
+            with self.assertRaisesRegex(SystemExit, "Duplicate license destination"):
+                run_spec_with_distributions(root, {"olefile": installed})
+            installed.files = [PackagePath("../LICENSE.txt")]
+            with self.assertRaisesRegex(SystemExit, "Unsafe license path"):
+                run_spec_with_distributions(root, {"olefile": installed})
+
+    def test_icon_has_small_and_high_dpi_images(self):
+        data = (ROOT / "assets" / "urv.ico").read_bytes()
+        reserved, kind, count = struct.unpack_from("<HHH", data)
+        self.assertEqual((reserved, kind), (0, 1))
+        sizes = []
+        for index in range(count):
+            width, height, _, _, planes, bits, length, offset = struct.unpack_from(
+                "<BBBBHHII", data, 6 + 16 * index,
+            )
+            self.assertEqual(width, height)
+            self.assertEqual((planes, bits), (1, 32))
+            self.assertTrue(data[offset:offset + length].startswith(b"\x89PNG\r\n\x1a\n"))
+            sizes.append(width or 256)
+        self.assertEqual(sizes, [16, 20, 24, 32, 48, 64, 128, 256])
+
+    def test_gui_without_streams_does_not_create_console_or_log_files(self):
+        with patch.object(sys, "argv", ["URV.exe"]), \
+             patch.object(sys, "stdout", None), patch.object(sys, "stderr", None):
+            configure_windowed_stdio()
+            try:
+                self.assertIsNotNone(sys.stdout)
+                self.assertIsNotNone(sys.stderr)
+                self.assertEqual(sys.stdout.name, os.devnull)
+                self.assertEqual(sys.stderr.name, os.devnull)
+            finally:
+                sys.stdout.close()
+                sys.stderr.close()
+
+    def test_existing_streams_are_preserved(self):
+        source, output, error = io.StringIO(), io.StringIO(), io.StringIO()
+        with patch.object(sys, "argv", ["URV.exe", "--search-worker"]), \
+             patch.object(sys, "stdin", source), patch.object(sys, "stdout", output), \
+             patch.object(sys, "stderr", error):
+            configure_windowed_stdio()
+            self.assertIs(sys.stdin, source)
+            self.assertIs(sys.stdout, output)
+            self.assertIs(sys.stderr, error)
+
+    @unittest.skipUnless(os.name == "nt", "Windows inherited handles")
+    def test_product_relevance_frozen_worker_restores_all_pipes(self):
+        streams = [io.StringIO(), io.StringIO(), io.StringIO()]
+        with patch.object(sys, "argv", ["URV.exe", "--product-relevance-worker"]), \
+             patch.object(sys, "frozen", True, create=True), \
+             patch.object(sys, "stdin", None), patch.object(sys, "stdout", None), \
+             patch.object(sys, "stderr", None), \
+             patch("worker_stdio._inherited_pipe", side_effect=streams) as inherited:
+            configure_windowed_stdio()
+            self.assertIs(sys.stdin, streams[0])
+            self.assertIs(sys.stdout, streams[1])
+            self.assertIs(sys.stderr, streams[2])
+            self.assertEqual(inherited.call_count, 3)
+
+    @unittest.skipUnless(os.name == "nt", "Windows inherited handles")
+    def test_pdf_inspection_frozen_worker_restores_all_pipes(self):
+        streams = [io.StringIO(), io.StringIO(), io.StringIO()]
+        with patch.object(sys, "argv", ["URV.exe", "--indexed-pdf-inspection-worker"]), \
+             patch.object(sys, "frozen", True, create=True), \
+             patch.object(sys, "stdin", None), patch.object(sys, "stdout", None), \
+             patch.object(sys, "stderr", None), \
+             patch("worker_stdio._inherited_pipe", side_effect=streams) as inherited:
+            configure_windowed_stdio()
+            self.assertIs(sys.stdin, streams[0])
+            self.assertIs(sys.stdout, streams[1])
+            self.assertIs(sys.stderr, streams[2])
+            self.assertEqual(inherited.call_count, 3)
+
+    def test_product_relevance_worker_runs_with_source_interpreter(self):
+        request = {"records": [], "names": ["Product"], "numbers": []}
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "desktop_app.py"), "--product-relevance-worker"],
+            cwd=ROOT, input=json.dumps(request), capture_output=True,
+            text=True, encoding="utf-8", timeout=30, check=True,
+        )
+        self.assertEqual(json.loads(result.stdout), {"type": "complete"})
+
+    def test_release_smoke_runs_requested_checks_from_another_working_directory(self):
+        from release_smoke import CHECKS
+        with tempfile.TemporaryDirectory() as name:
+            output = Path(name) / "report.json"
+            environment = dict(os.environ, QT_QPA_PLATFORM="offscreen")
+            result = subprocess.run(
+                [sys.executable, "-B", str(ROOT / "desktop_app.py"), "--release-smoke", str(output)],
+                cwd=name, capture_output=True, text=True, encoding="utf-8", env=environment, timeout=150,
+            )
+            self.assertTrue(output.is_file(), result.stderr)
+            report = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(result.returncode, 0, json.dumps(report, indent=2))
+            self.assertTrue(report["passed"], report)
+            self.assertEqual(set(report["checks"]), set(CHECKS))
+            self.assertTrue(all(value["status"] == "pass" for value in report["checks"].values()))
+
+    def test_release_smoke_does_not_overwrite_reports_and_records_setup_failures(self):
+        import release_smoke
+        with tempfile.TemporaryDirectory() as name:
+            existing = Path(name) / "existing.json"
+            existing.write_text("keep", encoding="utf-8")
+            with patch.object(release_smoke, "run_smoke") as smoke:
+                with self.assertRaises(FileExistsError):
+                    release_smoke.main(str(existing))
+                smoke.assert_not_called()
+            self.assertEqual(existing.read_text(encoding="utf-8"), "keep")
+            output = Path(name) / "failed.json"
+            with patch.object(release_smoke, "run_smoke", side_effect=OSError("temp unavailable")):
+                self.assertEqual(release_smoke.main(str(output)), 1)
+            self.assertIn("temp unavailable", json.loads(output.read_text(encoding="utf-8"))["error"])
+
+    @unittest.skipUnless(os.name == "nt", "Windows inherited handles")
+    def test_worker_missing_pipes_fails_instead_of_discarding_results(self):
+        with patch.object(sys, "argv", ["URV.exe", "--search-worker"]), \
+             patch.object(sys, "stdout", None), \
+             patch("worker_stdio._inherited_pipe", side_effect=OSError("Missing IPC pipe")):
+            with self.assertRaisesRegex(OSError, "Missing IPC"):
+                configure_windowed_stdio()
+
+    @unittest.skipUnless(os.name == "nt", "Windows inherited handles")
+    def test_worker_restores_real_pipes_without_a_console(self):
+        code = (
+            "import sys; sys.argv=['URV.exe','--search-worker']; "
+            "sys.stdin=sys.stdout=sys.stderr=None; "
+            "from worker_stdio import configure_windowed_stdio; configure_windowed_stdio(); "
+            "print(sys.stdin.read(),flush=True); "
+            "print('private-event-location-only',file=sys.stderr,flush=True)"
+        )
+        result = subprocess.run(
+            [sys.executable, "-B", "-c", code], cwd=ROOT, input="Caf\u00e9",
+            capture_output=True, text=True, encoding="utf-8", timeout=15, check=True,
+        )
+        self.assertEqual(result.stdout, "Caf\u00e9\n")
+        self.assertEqual(result.stderr, "private-event-location-only\n")
+
+    @unittest.skipUnless(os.name == "nt", "Windows windowed Python")
+    def test_pythonw_uses_worker_pipes_without_attaching_a_console(self):
+        pythonw = Path(sys.executable).with_name("pythonw.exe")
+        self.assertTrue(pythonw.is_file())
+        code = (
+            "import ctypes,json,sys; sys.argv=['URV.exe','--search-worker']; "
+            "from worker_stdio import configure_windowed_stdio; configure_windowed_stdio(); "
+            "print(json.dumps({'input':sys.stdin.read(),"
+            "'console':bool(ctypes.windll.kernel32.GetConsoleWindow())}),flush=True)"
+        )
+        result = subprocess.run(
+            [str(pythonw), "-B", "-c", code], cwd=ROOT, input="worker payload",
+            capture_output=True, text=True, encoding="utf-8", timeout=15, check=True,
+        )
+        self.assertEqual(json.loads(result.stdout), {"input": "worker payload", "console": False})
+
+    @unittest.skipUnless(os.name == "nt", "Windows windowed Python")
+    def test_application_workers_run_with_windowed_python(self):
+        from application_summary import build_request
+        from submission_model import DocumentNode, NodeMetadata, SubmissionModel, SubmissionSequence
+
+        pythonw = Path(sys.executable).with_name("pythonw.exe")
+        code = (
+            "import runpy,sys; "
+            "sys.argv=['desktop_app.py']+sys.argv[1:]; "
+            "from worker_stdio import configure_windowed_stdio; configure_windowed_stdio(); "
+            "runpy.run_path('desktop_app.py',run_name='__main__')"
+        )
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            sequence = root / "repository" / "0000"
+            sequence.mkdir(parents=True)
+            source = sequence / "document.txt"
+            source.write_text("needle content", encoding="utf-8")
+            model = SubmissionModel(sequence.parent, "Smoke", "Smoke", [
+                SubmissionSequence("0000", sequence, [
+                    DocumentNode("Document", source, True, None, NodeMetadata()),
+                ]),
+            ])
+            request = {
+                "generation": 1, "mode": "Current Application", "query": "needle",
+                "correspondence": [], "candidates": [{
+                    "application_title": "Smoke", "application_path": str(sequence.parent),
+                    "sequence_number": "0000", "sequence_title": "Sequence 0000",
+                    "document_title": "Document", "document_path": str(source),
+                }],
+            }
+            result = subprocess.run(
+                [str(pythonw), "-B", "-c", code, "--search-worker"],
+                cwd=ROOT, input=json.dumps(request), capture_output=True,
+                text=True, encoding="utf-8", timeout=30, check=True,
+            )
+            messages = [json.loads(line) for line in result.stdout.splitlines()]
+            self.assertTrue(any(message["type"] == "hits" and message["hits"] for message in messages))
+            self.assertEqual(messages[-1], {"type": "completed", "errors": []})
+            result = subprocess.run(
+                [str(pythonw), "-B", "-c", code, "--product-relevance-worker"],
+                cwd=ROOT, input=json.dumps({"records": [], "names": ["Product"], "numbers": []}),
+                capture_output=True, text=True, encoding="utf-8", timeout=30, check=True,
+            )
+            self.assertEqual(json.loads(result.stdout), {"type": "complete"})
+            for flag, payload in (
+                ("--summary-worker", build_request(model, None)),
+            ):
+                with self.subTest(worker=flag):
+                    request_path, result_path = root / "request.json", root / "result.json"
+                    request_path.write_text(json.dumps(payload), encoding="utf-8")
+                    subprocess.run(
+                        [str(pythonw), "-B", "-c", code, flag, str(request_path), str(result_path)],
+                        cwd=ROOT, input="", capture_output=True, text=True,
+                        encoding="utf-8", timeout=30, check=True,
+                    )
+                    self.assertTrue(json.loads(result_path.read_text(encoding="utf-8")))
+                    result_path.unlink()
+            self.assertEqual(source.read_text(encoding="utf-8"), "needle content")
+            self.assertEqual(list(sequence.iterdir()), [source])
+
+    def test_signature_check_handles_spaces_and_fails_on_empty_status(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        target = ROOT / "dist" / "URV.exe"
+        with patch.object(builder.subprocess, "check_output", return_value="NotSigned\r\n") as check:
+            self.assertEqual(builder.signature_status(target), "NotSigned")
+            self.assertEqual(check.call_args.kwargs["env"]["URV_SIGNED_CANDIDATE"], str(target))
+            self.assertNotIn(str(target), check.call_args.args[0])
+        with patch.object(builder.subprocess, "check_output", return_value=""):
+            with self.assertRaisesRegex(ValueError, "no status"):
+                builder.signature_status(target)
+
+    def test_executable_verifier_rejects_readstat_in_python_archive(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        executable = SimpleNamespace(
+            OPTIONAL_HEADER=SimpleNamespace(Subsystem=2),
+            DIRECTORY_ENTRY_RESOURCE=SimpleNamespace(
+                entries=[SimpleNamespace(id=3), SimpleNamespace(id=14)]
+            ),
+        )
+        archive = SimpleNamespace(
+            toc={},
+            open_embedded_archive=lambda name: SimpleNamespace(toc={"pyreadstat.pyreadstat": ()}),
+        )
+        with patch("pefile.PE") as pe, \
+             patch("PyInstaller.archive.readers.CArchiveReader", return_value=archive):
+            pe.return_value.__enter__.return_value = executable
+            with self.assertRaisesRegex(ValueError, "ReadStat module"):
+                builder.verify_executable(ROOT / "candidate.exe")
+
+    def test_executable_verifier_requires_feature_modules_and_resources(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        executable = SimpleNamespace(
+            OPTIONAL_HEADER=SimpleNamespace(Subsystem=2),
+            DIRECTORY_ENTRY_RESOURCE=SimpleNamespace(
+                entries=[SimpleNamespace(id=3), SimpleNamespace(id=14)]
+            ),
+        )
+        archive = SimpleNamespace(
+            toc={
+                **{name: () for name in builder.REQUIRED_RESOURCES},
+                "licenses/pypdfium2/LICENSE": (),
+            },
+            open_embedded_archive=lambda name: SimpleNamespace(toc=modules),
+        )
+        modules = {name: () for name in builder.REQUIRED_MODULES}
+        with patch("pefile.PE") as pe, \
+             patch("PyInstaller.archive.readers.CArchiveReader", return_value=archive):
+            pe.return_value.__enter__.return_value = executable
+            builder.verify_executable(ROOT / "candidate.exe")
+            for name in builder.REQUIRED_RESOURCES:
+                with self.subTest(resource=name):
+                    del archive.toc[name]
+                    with self.assertRaisesRegex(ValueError, "Required bundled resource is missing"):
+                        builder.verify_executable(ROOT / "candidate.exe")
+                    archive.toc[name] = ()
+            del archive.toc["licenses/pypdfium2/LICENSE"]
+            with self.assertRaisesRegex(ValueError, "PDFium third-party license notices"):
+                builder.verify_executable(ROOT / "candidate.exe")
+            archive.toc["licenses/pypdfium2/LICENSE"] = ()
+            for name in builder.REQUIRED_MODULES:
+                with self.subTest(module=name):
+                    del modules[name]
+                    with self.assertRaisesRegex(ValueError, "Required bundled module is missing"):
+                        builder.verify_executable(ROOT / "candidate.exe")
+                    modules[name] = ()
+
+    def test_build_helper_refuses_existing_executable(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "dist").mkdir()
+            existing = root / "dist" / "URV.exe"
+            existing.write_bytes(b"existing release")
+            with patch.object(builder.os, "name", "nt"), \
+                 patch.object(builder.sys, "version_info", (3, 15)), \
+                 patch.object(builder.struct, "calcsize", return_value=8):
+                with self.assertRaises(FileExistsError):
+                    builder.build(root, True)
+            self.assertEqual(existing.read_bytes(), b"existing release")
+            self.assertFalse((root / "build").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
