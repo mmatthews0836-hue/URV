@@ -1380,6 +1380,72 @@ class IndexedPdfInspectionRequest:
     error: str = ""
 
 
+def inspect_indexed_pdf_entries(entries: list, progress: Optional[Callable[[int], None]] = None) -> list:
+    """Inspect indexed PDF paths for eSTAR metadata without modifying sources."""
+    if not isinstance(entries, list):
+        raise ValueError("Invalid indexed PDF inspection request.")
+    results = []
+    for index, entry in enumerate(entries, 1):
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            raise ValueError("Invalid indexed PDF inspection entry.")
+        try:
+            path = local_path(Path(entry["path"]))
+        except (OSError, ValueError) as error:
+            results.append({"status": "error", "error": str(error)})
+            if progress is not None:
+                progress(index)
+            continue
+        try:
+            stat = path.stat()
+            if not path.is_file():
+                raise FileNotFoundError(str(path))
+        except FileNotFoundError:
+            results.append({"status": "missing"})
+            if progress is not None:
+                progress(index)
+            continue
+        except OSError as error:
+            results.append({"status": "error", "error": str(error)})
+            if progress is not None:
+                progress(index)
+            continue
+        stamp = (stat.st_mtime_ns, stat.st_size)
+        detected: Optional[bool] = None
+        cached = entry.get("cached")
+        if (isinstance(cached, (list, tuple)) and len(cached) == 2
+                and isinstance(cached[1], bool)
+                and isinstance(cached[0], (list, tuple)) and len(cached[0]) == 2
+                and all(isinstance(value, int) and not isinstance(value, bool)
+                        for value in cached[0])
+                and tuple(cached[0]) == stamp):
+            detected = cached[1]
+        if detected is None:
+            try:
+                detected = inspect_estar(path) is not None
+            except (OSError, ValueError, RuntimeError) as error:
+                results.append({"status": "error", "error": str(error)})
+                if progress is not None:
+                    progress(index)
+                continue
+        results.append({"status": "checked", "stamp": [stamp[0], stamp[1]],
+                        "detected": bool(detected)})
+        if progress is not None:
+            progress(index)
+    return results
+
+
+def _indexed_pdf_inspection_worker() -> int:
+    try:
+        entries = json.loads(sys.stdin.buffer.read(MAX_TEXT_BYTES + 1))
+        def progress(processed: int) -> None:
+            print(json.dumps({"processed": processed}), flush=True)
+        results = inspect_indexed_pdf_entries(entries, progress)
+        print(json.dumps({"results": results}, ensure_ascii=True), flush=True)
+        return 0
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError, json.JSONDecodeError) as error:
+        print(json.dumps({"error": str(error)}, ensure_ascii=True), flush=True)
+        return 1
+
 
 
 class SubmissionParseDialog(QDialog):
@@ -5400,6 +5466,98 @@ class DocumentViewerPane(QWidget):
         self.remote_document_requested.emit(
             target_path, destination_page, source_path
         )
+
+    @staticmethod
+    def _remote_destination_page(
+        source_path: Path, target_path: Path, source_page: int,
+        page_position: QPointF,
+    ) -> int:
+        """Return the zero-based remote GoToR destination page for a clicked link."""
+        from pypdf import PdfReader
+
+        def action_value(annotation, key: str):
+            value = annotation.get(key)
+            return value.get_object() if hasattr(value, "get_object") else value
+
+        def file_spec_name(value) -> str:
+            value = value.get_object() if hasattr(value, "get_object") else value
+            if hasattr(value, "get"):
+                value = value.get("/UF", value.get("/F", value))
+                value = value.get_object() if hasattr(value, "get_object") else value
+            return str(value or "")
+
+        try:
+            with local_path(source_path).open("rb") as stream:
+                reader = PdfReader(stream, strict=False)
+                if source_page < 0 or source_page >= len(reader.pages):
+                    raise ValueError("Source page is outside the source PDF.")
+                page = reader.pages[source_page]
+                try:
+                    height = float(page.mediabox.height)
+                except (TypeError, ValueError, AttributeError):
+                    height = 0.0
+                annotations = action_value(page, "/Annots") or []
+                candidates = []
+                for annotation in annotations:
+                    annotation = annotation.get_object() if hasattr(annotation, "get_object") else annotation
+                    if not hasattr(annotation, "get"):
+                        continue
+                    if str(annotation.get("/Subtype", "")).lstrip("/") != "Link":
+                        continue
+                    action = action_value(annotation, "/A")
+                    if not hasattr(action, "get"):
+                        continue
+                    if str(action.get("/S", "")).lstrip("/") != "GoToR":
+                        continue
+                    file_spec = action.get("/F", action.get("/UF", ""))
+                    filename = file_spec_name(file_spec).replace("\\", "/").rsplit("/", 1)[-1]
+                    if filename and filename.casefold() != target_path.name.casefold():
+                        continue
+                    destination = action.get("/D", annotation.get("/Dest"))
+                    rect = annotation.get("/Rect")
+                    contains = False
+                    if rect is not None:
+                        try:
+                            x1, y1, x2, y2 = (float(rect[index]) for index in range(4))
+                            x, y = page_position.x(), page_position.y()
+                            if height:
+                                y = height - y
+                            contains = (min(x1, x2) <= x <= max(x1, x2)
+                                        and min(y1, y2) <= y <= max(y1, y2))
+                        except (IndexError, TypeError, ValueError):
+                            contains = False
+                    candidates.append((contains, destination))
+                if not candidates:
+                    raise ValueError("No matching remote PDF link was found on the source page.")
+                chosen = next((destination for contains, destination in candidates if contains),
+                              candidates[0][1])
+                if chosen is None:
+                    return 0
+                chosen = chosen.get_object() if hasattr(chosen, "get_object") else chosen
+                if not isinstance(chosen, (list, tuple)):
+                    raise ValueError("Remote named or non-array PDF destinations are not supported.")
+                if not chosen:
+                    raise ValueError("The remote PDF destination is empty.")
+                first = chosen[0]
+                first = first.get_object() if hasattr(first, "get_object") else first
+                if isinstance(first, bool) or not isinstance(first, (int, float)):
+                    raise ValueError("The remote PDF destination page is not numeric.")
+                destination_page = int(first)
+                if destination_page < 0:
+                    raise ValueError("The remote PDF destination page is negative.")
+        except ValueError:
+            raise
+        except (OSError, RuntimeError, KeyError, TypeError) as error:
+            raise ValueError("Unable to read the source PDF remote link: {}".format(error)) from error
+        if target_path.is_file():
+            structure = inspect_pdf_structure(target_path)
+            if destination_page >= structure.page_count:
+                raise ValueError(
+                    "Destination page {} is outside the target document ({} pages).".format(
+                        destination_page + 1, structure.page_count
+                    )
+                )
+        return destination_page
 
     @staticmethod
     def _resolve_remote_target_path(source_path: Path, url_text: str) -> Path:
@@ -13902,6 +14060,17 @@ class EctdWindow(QMainWindow):
         self._finish_product_tree(state)
 
 
+    def _add_indexed_estar_events(
+        self, application: SubmissionModel, parent: QTreeWidgetItem,
+    ) -> None:
+        for step in self._add_indexed_estar_events_steps(application, parent):
+            if isinstance(step, IndexedPdfInspectionRequest):
+                entries = [{"path": str(path), "cached": cached} for path, cached in step.paths]
+                try:
+                    step.results = inspect_indexed_pdf_entries(entries)
+                except (OSError, ValueError, TypeError, RuntimeError) as error:
+                    step.error = str(error)
+
     def _add_indexed_estar_event(
         self, application: SubmissionModel, parent: QTreeWidgetItem,
         service: CorrespondenceService, path: Path, sequence: SubmissionSequence,
@@ -14011,6 +14180,8 @@ class EctdWindow(QMainWindow):
         sequence_roots = [local_path(sequence.folder_path) for sequence in application.sequences]
         roots = sequence_roots + ([local_path(application.folder_path)] if include_application_root else [])
         for root in roots:
+            if not root.is_dir():
+                continue
             paths = []
             def onerror(error: OSError) -> None:
                 errors.append("{}: {}".format(root, error))
@@ -18130,7 +18301,10 @@ def _run_gui(
         QMessageBox.StandardButton.Ok,
     )
     startup_notice.setStyleSheet("QLabel#qt_msgbox_label { min-width: 380px; }")
+    startup_notice.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
     notice_started = time.perf_counter()
+    startup_notice.raise_()
+    startup_notice.activateWindow()
     startup_notice.exec()
     startup_started += time.perf_counter() - notice_started
     roots = list(args.library_roots)

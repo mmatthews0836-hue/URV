@@ -7,9 +7,12 @@ from pathlib import Path
 
 from PySide6.QtCore import QSettings
 
+import pypdfium2 as pdfium
+
 from application_identifiers import structured_application_ids
 from correspondence import RegulatoryMetadataStore
-from non_ectd_content import extract_non_pdf_text
+from input_limits import MAX_FILE_BYTES, MAX_PDF_PAGES, MAX_TEXT_BYTES, checked_file
+from non_ectd_content import EXTRACTABLE_SUFFIXES, extract_non_pdf_text
 from submission_model import DocumentNode, SectionNode, SubmissionModel, SubmissionSequence
 from user_entity_data import EntityDataBridge
 
@@ -33,6 +36,56 @@ def cover_letter(sequence: SubmissionSequence) -> DocumentNode | None:
     return find(sequence.nodes)
 
 
+
+_PRODUCT_NAME = re.compile(
+    r"(?im)^[ \t]*product[ \t]+name[ \t]*:[ \t]*([^\r\n]{1,160})\r?$"
+)
+_PLACEHOLDER_NAMES = {"n/a", "na", "none", "not available", "not provided", "unknown", "unknown product"}
+
+
+def _cover_text(path: Path) -> str:
+    target = checked_file(Path(path), MAX_FILE_BYTES)
+    if target.suffix.casefold() == ".pdf":
+        with pdfium.PdfDocument(str(target)) as document:
+            if len(document) > MAX_PDF_PAGES:
+                raise ValueError("PDF exceeds the safe page-count limit.")
+            parts: list[str] = []
+            total = 0
+            for index in range(len(document)):
+                page = document[index]
+                try:
+                    text_page = page.get_textpage()
+                    try:
+                        text = text_page.get_text_range()[:MAX_TEXT_BYTES + 1 - total]
+                    finally:
+                        text_page.close()
+                finally:
+                    page.close()
+                parts.append(text)
+                total += len(text)
+                if total >= MAX_TEXT_BYTES:
+                    break
+            return "\n".join(parts)[:MAX_TEXT_BYTES]
+    if target.suffix.casefold() not in EXTRACTABLE_SUFFIXES:
+        raise ValueError("Unsupported cover letter file type.")
+    return extract_non_pdf_text(target)[:MAX_TEXT_BYTES]
+
+
+def detected_product_name(application: SubmissionModel) -> str:
+    """Read a product name from the first available cover letter, if explicit."""
+    node = None
+    for sequence in application.sequences:
+        node = cover_letter(sequence)
+        if node is not None:
+            break
+    if node is None or node.document_path is None:
+        return ""
+    text = _cover_text(node.document_path)
+    for match in _PRODUCT_NAME.finditer(text):
+        value = " ".join(match.group(1).split())
+        if value and value.casefold() not in _PLACEHOLDER_NAMES:
+            return value
+    return ""
 
 
 def application_number(application: SubmissionModel) -> str:

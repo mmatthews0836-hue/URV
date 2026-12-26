@@ -4,12 +4,16 @@ from dataclasses import dataclass
 from html import escape
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Iterable
 
+import pypdfium2 as pdfium
 
 from document_comparison import TextChange, TextSection, changed_lines, compare_sections, normalize_text
 from file_security import atomic_export, local_path
+from input_limits import MAX_FILE_BYTES, MAX_PDF_PAGES, checked_file
+from pdf_search import _PDFIUM_LOCK
 
 MAX_EXTRACTED_BYTES = 4 * 1024 * 1024
 MAX_SECTIONS = 10000
@@ -34,6 +38,47 @@ class PdfComparison:
     warnings: tuple[str, ...]
 
 
+
+
+def extract_pdf(path: Path) -> PdfText:
+    """Extract bounded page paragraphs for read-only comparison."""
+    target = checked_file(Path(path), MAX_FILE_BYTES)
+    sections: list[TextSection] = []
+    empty_pages: list[int] = []
+    total = 0
+    with _PDFIUM_LOCK:
+        with pdfium.PdfDocument(str(target)) as document:
+            pages = len(document)
+            if pages > MAX_PDF_PAGES:
+                raise ValueError("PDF exceeds the safe page-count limit.")
+            for index in range(pages):
+                page = document[index]
+                try:
+                    text_page = page.get_textpage()
+                    try:
+                        text = text_page.get_text_range()
+                    finally:
+                        text_page.close()
+                finally:
+                    page.close()
+                total += len(text)
+                if total > MAX_EXTRACTED_BYTES:
+                    raise ValueError("PDF text exceeds the safe comparison size limit.")
+                normalized_text = text.replace("\r\n", "\n").replace("\r", "\n")
+                paragraphs = re.split(r"\n[ \t]*\n+", normalized_text)
+                found = False
+                for paragraph in paragraphs:
+                    normalized = normalize_text(paragraph)
+                    if not normalized:
+                        continue
+                    found = True
+                    lines = tuple(line.strip() for line in paragraph.splitlines() if line.strip())
+                    sections.append(TextSection(normalized, index + 1, None, lines))
+                    if len(sections) > MAX_SECTIONS:
+                        raise ValueError("PDF contains too many text sections to compare safely.")
+                if not found:
+                    empty_pages.append(index + 1)
+    return PdfText(pages, sections, tuple(empty_pages))
 
 
 def compare_pdfs(older: Path, newer: Path) -> PdfComparison:

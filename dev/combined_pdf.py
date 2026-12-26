@@ -46,6 +46,9 @@ class PackageOptions:
     include_toc: bool = False
 
 
+def create_combined_pdf(records, options, progress: Optional[Callable[[int, int], None]] = None):
+    """Combined-PDF generation is not restored in this build."""
+    raise ValueError("Combined-PDF generation is temporarily unavailable.")
 
 
 def _xml_preview(path: Path) -> str:

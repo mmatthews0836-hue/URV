@@ -1,6 +1,7 @@
 """Export an already generated Regulatory Submissions Report."""
 
 import csv
+import ctypes
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -8,6 +9,9 @@ import re
 import textwrap
 from typing import Iterable, Iterator
 import unicodedata
+
+import pypdfium2 as pdfium
+import pypdfium2.raw as pdfium_raw
 
 from openpyxl import Workbook
 from openpyxl.cell import WriteOnlyCell
@@ -18,6 +22,7 @@ from openpyxl.styles.numbers import NumberFormat
 from openpyxl.utils import get_column_letter
 
 from date_display import MONTHS, format_display_date
+from pdf_search import _PDFIUM_LOCK
 from reports import Report
 from file_security import atomic_export
 from spreadsheet_safety import spreadsheet_safe_text
@@ -109,6 +114,70 @@ def _write_xlsx(report: Report, path: Path) -> None:
 
 
 
+def _pdf_lines(report: Report) -> list[str]:
+    lines = [report.title, "", "Applications: {}".format(", ".join(report.applications)),
+             "Report Date: {}".format(format_display_date(report.generated_date))]
+    if report.notice:
+        lines.extend(("", report.notice))
+    if report.warnings:
+        lines.append("")
+        lines.extend("Warning: {}".format(warning) for warning in report.warnings)
+    lines.extend(("", " | ".join(("Product ID", *report.columns))))
+    for row in report.rows:
+        values = (row.application_name, *row.values)
+        if len(values) != len(report.columns) + 1:
+            raise ValueError("A report row does not match the report columns.")
+        text = " | ".join(" ".join(str(value).splitlines()) for value in values)
+        lines.append(text.replace("\n", " "))
+    return lines
+
+
+def _write_pdf(report: Report, path: Path) -> None:
+    """Write a simple text report with PDFium using standard Helvetica."""
+    width, height = 595.0, 842.0
+    margin, font_size, line_height = 36.0, 8.0, 10.5
+    characters = 128
+    wrapped: list[str] = []
+    for line in _pdf_lines(report):
+        cleaned = "".join(character for character in line.replace("\t", " ")
+                          if character >= " " or character == "\n")
+        if not cleaned:
+            wrapped.append("")
+            continue
+        wrapped.extend(textwrap.wrap(cleaned, width=characters, replace_whitespace=False,
+                                     drop_whitespace=False, break_long_words=True) or [""])
+    max_lines = max(1, int((height - margin * 2) // line_height))
+    with _PDFIUM_LOCK:
+        with pdfium.PdfDocument.new() as document:
+            for start in range(0, max(1, len(wrapped)), max_lines):
+                page = document.new_page(width, height)
+                try:
+                    for position, line in enumerate(wrapped[start:start + max_lines]):
+                        if not line:
+                            continue
+                        obj = pdfium_raw.FPDFPageObj_NewTextObj(
+                            document.raw, b"Helvetica", font_size
+                        )
+                        if not obj:
+                            raise ValueError("Unable to create PDF text object.")
+                        encoded = ctypes.create_string_buffer(
+                            line.encode("utf-16-le", errors="replace") + b"\0\0"
+                        )
+                        if not pdfium_raw.FPDFText_SetText(
+                            obj, ctypes.cast(encoded, ctypes.POINTER(ctypes.c_ushort))
+                        ):
+                            pdfium_raw.FPDFPageObj_Destroy(obj)
+                            raise ValueError("Unable to set PDF text.")
+                        y = height - margin - font_size - position * line_height
+                        pdfium_raw.FPDFPageObj_Transform(obj, 1, 0, 0, 1, margin, y)
+                        if not pdfium_raw.FPDFPage_InsertObject(page.raw, obj):
+                            pdfium_raw.FPDFPageObj_Destroy(obj)
+                            raise ValueError("Unable to insert PDF text.")
+                    if not pdfium_raw.FPDFPage_GenerateContent(page.raw):
+                        raise ValueError("Unable to generate PDF page.")
+                finally:
+                    page.close()
+            document.save(str(path))
 
 
 def export_report(

@@ -13,15 +13,19 @@ import re
 from typing import Dict, List, Optional, Tuple
 import zipfile
 
+import pypdfium2 as pdfium
+
 from PySide6.QtCore import QSettings
 from non_ectd_content import EXTRACTABLE_SUFFIXES, extract_non_pdf_text, record_format, walk_content
 from container_records import ContainedRecord
 from email_records import read_email
-from icsr_reader import is_icsr, parse_icsr
+from icsr_reader import is_icsr, parse_icsr, read_xml_source
 from spl_reader import is_spl, parse_spl
 import xml.etree.ElementTree as ET
-from input_limits import MAX_TEXT_BYTES, checked_file, fromstring_xml
+from input_limits import MAX_FILE_BYTES, MAX_PDF_PAGES, MAX_TEXT_BYTES, checked_file, fromstring_xml
 from estar import EStarInfo, inspect_estar
+from file_security import local_path
+from pdf_search import _PDFIUM_LOCK, inspect_pdf_structure
 from date_evidence import DateEvidence, assess_date
 from application_identifiers import (
     ApplicationIdConfidence, ApplicationIdEvidence, identify_application_ids, normalize_application_ids,
@@ -1028,6 +1032,323 @@ class CorrespondenceService(RegulatoryMetadataStore):
             elif field_name == "description":
                 event.description = value
 
+
+    @staticmethod
+    def _pdf_text_content(path: Path) -> str:
+        """Extract bounded page text from a PDF for metadata and classification."""
+        checked_file(path, MAX_FILE_BYTES)
+        with _PDFIUM_LOCK:
+            with pdfium.PdfDocument(str(path)) as document:
+                if len(document) > MAX_PDF_PAGES:
+                    raise ValueError("PDF exceeds the safe page-count limit.")
+                parts: List[str] = []
+                total = 0
+                for index in range(len(document)):
+                    page = document[index]
+                    try:
+                        text_page = page.get_textpage()
+                        try:
+                            text = text_page.get_text_range()[:MAX_TEXT_BYTES + 1 - total]
+                        finally:
+                            text_page.close()
+                    finally:
+                        page.close()
+                    parts.append(text)
+                    total += len(text)
+                    if total >= MAX_TEXT_BYTES:
+                        break
+                return "\n".join(parts)[:MAX_TEXT_BYTES]
+
+    @staticmethod
+    def _office_metadata(path: Path) -> Dict[str, str]:
+        """Read bounded Word core properties, returning PDF-style metadata keys."""
+        values: Dict[str, str] = {}
+        try:
+            with zipfile.ZipFile(path) as archive:
+                if "docProps/core.xml" not in archive.namelist():
+                    return values
+                info = archive.getinfo("docProps/core.xml")
+                if info.file_size > MAX_TEXT_BYTES:
+                    return values
+                root = fromstring_xml(archive.read(info))
+        except (OSError, ValueError, KeyError, zipfile.BadZipFile, ET.ParseError):
+            return values
+        fields: Dict[str, str] = {}
+        for element in root.iter():
+            name = element.tag.rsplit("}", 1)[-1]
+            text = (element.text or "").strip()
+            if text:
+                fields[name] = text
+        if fields.get("title"):
+            values["title"] = fields["title"]
+        if fields.get("creator"):
+            values["author"] = fields["creator"]
+        for source_name, target_name in (("created", "creationDate"), ("modified", "modDate")):
+            match = re.match(r"(\d{4})-(\d{2})-(\d{2})", fields.get(source_name, ""))
+            if match:
+                values[target_name] = "D:{}{}{}".format(*match.groups())
+        return values
+
+    @staticmethod
+    def _sections_lookup(case, section_title: str, field_name: str) -> str:
+        for title, rows in case.sections:
+            if title != section_title:
+                continue
+            for name, value in rows:
+                if name == field_name:
+                    return value
+        return ""
+
+    @classmethod
+    def _read_source_event(cls, path: Path, *, metadata_only: bool = False) -> LifecycleEvent:
+        """Read bounded metadata for one file source without changing the source."""
+        del metadata_only
+        target = local_path(Path(path))
+        if not target.is_file():
+            raise FileNotFoundError("The source file is not available.")
+        suffix = target.suffix.casefold()
+        limit = MAX_FILE_BYTES if suffix in {".pdf", ".xlsx", ".xlsm"} else MAX_TEXT_BYTES
+        target = checked_file(target, limit)
+        filename = target.name
+        content = ""
+        metadata: Dict[str, str] = {}
+        author = ""
+        title = ""
+        description = ""
+        event_type = ""
+        source_type = "Non-eCTD"
+        estar: Optional[EStarInfo] = None
+        format_override: Optional[str] = None
+        children: tuple = ()
+        extraction_error = ""
+        application_sources: List[Tuple[str, str, ApplicationIdConfidence]] = []
+        complete = True
+        event_date: Optional[date] = None
+        date_source = "unavailable"
+        date_location = ""
+        date_context = ""
+        try:
+            if suffix == ".pdf":
+                try:
+                    structure = inspect_pdf_structure(target)
+                    metadata = {
+                        "creationDate": structure.metadata.creation_date or "",
+                        "modDate": structure.metadata.modification_date or "",
+                        "author": structure.metadata.author or "",
+                        "title": structure.metadata.title or "",
+                    }
+                    title = metadata["title"].strip()
+                    author = metadata["author"].strip()
+                except (OSError, ValueError, RuntimeError) as error:
+                    extraction_error = str(error)
+                try:
+                    estar = inspect_estar(target)
+                except (OSError, ValueError, RuntimeError) as error:
+                    if not extraction_error:
+                        extraction_error = str(error)
+                if estar is not None:
+                    source_type = "Other"
+                    event_type = "eSTAR Submission"
+                    title = title or estar.title
+                    if estar.application_id_texts:
+                        application_sources.append(("eSTAR", "\n".join(estar.application_id_texts),
+                                                    ApplicationIdConfidence.HIGH))
+                try:
+                    content = cls._pdf_text_content(target)
+                except (OSError, ValueError, RuntimeError) as error:
+                    if not extraction_error:
+                        extraction_error = str(error)
+                    complete = False
+                if content:
+                    application_sources.append(("Document text", content, ApplicationIdConfidence.LOW))
+                elif metadata.get("author") or metadata.get("title"):
+                    application_sources.append((
+                        "PDF metadata", "{} {}".format(metadata.get("author", ""), metadata.get("title", "")),
+                        ApplicationIdConfidence.MEDIUM,
+                    ))
+            elif suffix == ".docx":
+                metadata = cls._office_metadata(target)
+                title = metadata.get("title", "").strip()
+                author = metadata.get("author", "").strip()
+                content = extract_non_pdf_text(target)
+                try:
+                    with zipfile.ZipFile(target) as archive:
+                        headers = _word_headers(archive)
+                    if headers:
+                        content = headers + "\n" + content
+                except (OSError, ValueError, KeyError, zipfile.BadZipFile, ET.ParseError):
+                    pass
+                content = content[:MAX_TEXT_BYTES]
+                application_sources.append(("Document text", content, ApplicationIdConfidence.LOW))
+            elif suffix in {".eml", ".msg"}:
+                email = read_email(target)
+                author = email.sender.strip()
+                title = email.subject.strip()
+                description = email.subject.strip()
+                children = email.children
+                content = email.preview()[:MAX_TEXT_BYTES]
+                if email.date:
+                    try:
+                        event_date = parsedate_to_datetime(email.date).date()
+                        date_source = "email_date"
+                        date_location = "Date header"
+                        date_context = email.date
+                    except (ValueError, TypeError, IndexError, OverflowError):
+                        event_date = None
+                if email.application_headers:
+                    application_sources.append(("Email headers", "\n".join(email.application_headers),
+                                                ApplicationIdConfidence.MEDIUM))
+                application_sources.append(("Document text", content, ApplicationIdConfidence.LOW))
+                event_type = cls._classify_event(filename, content)
+                source_type = "Non-eCTD"
+            elif suffix in EXTRACTABLE_SUFFIXES:
+                if suffix == ".xml":
+                    try:
+                        if is_spl(target):
+                            document = parse_spl(target, include_images=False)
+                            fields = dict(document.fields)
+                            format_override = "SPL Document"
+                            event_type = "Structured Product Labeling"
+                            source_type = "Non-eCTD"
+                            field_title = fields.get("Document Title", "").strip()
+                            title = "" if field_title in {"", "Not Available"} else field_title
+                            labeler = fields.get("Labeler", "").strip()
+                            author = "" if labeler in {"", "Not Available"} else labeler
+                            effective = fields.get("Effective Date", "").strip()
+                            if effective:
+                                try:
+                                    event_date = date.fromisoformat(effective)
+                                    date_source = "spl_effective_date"
+                                    date_location = "SPL Effective Date"
+                                    date_context = effective
+                                except ValueError:
+                                    pass
+                            content = extract_non_pdf_text(target)[:MAX_TEXT_BYTES]
+                            fields_text = "\n".join("{}: {}".format(k, v) for k, v in document.fields)
+                            application_sources.append(("SPL metadata", fields_text,
+                                                        ApplicationIdConfidence.HIGH))
+                        elif is_icsr(target):
+                            cases = parse_icsr(target)
+                            content = read_xml_source(target)[:MAX_TEXT_BYTES]
+                            if cases:
+                                case = cases[0]
+                                source_type = "ICSR"
+                                event_type = "Safety Report"
+                                title = cls._sections_lookup(case, "Case Information", "Case ID")
+                                author = cls._sections_lookup(case, "Reporter Information", "Name")
+                                recent = cls._sections_lookup(
+                                    case, "Case Information", "Most Recent Information Date")
+                                receipt = cls._sections_lookup(case, "Case Information", "Receipt Date")
+                                for value, candidate_source in (
+                                    (recent, "icsr_most_recent_information"),
+                                    (receipt, "icsr_receipt_date"),
+                                ):
+                                    if not value:
+                                        continue
+                                    try:
+                                        event_date = date.fromisoformat(value[:10])
+                                        date_source = candidate_source
+                                        date_location = ("Most Recent Information Date" if candidate_source
+                                                         == "icsr_most_recent_information" else "Receipt Date")
+                                        date_context = value
+                                        break
+                                    except ValueError:
+                                        continue
+                            application_sources.append(("ICSR XML", content,
+                                                        ApplicationIdConfidence.MEDIUM))
+                        else:
+                            content = extract_non_pdf_text(target)[:MAX_TEXT_BYTES]
+                            application_sources.append(("Document text", content,
+                                                        ApplicationIdConfidence.LOW))
+                    except (OSError, ValueError, RuntimeError, ET.ParseError) as error:
+                        extraction_error = str(error)
+                        complete = False
+                else:
+                    content = extract_non_pdf_text(target)[:MAX_TEXT_BYTES]
+                    application_sources.append(("Document text", content, ApplicationIdConfidence.LOW))
+            else:
+                source_type = "Other"
+                complete = False
+        except (OSError, ValueError, RuntimeError, ET.ParseError) as error:
+            if not extraction_error:
+                extraction_error = str(error)
+            complete = False
+
+        if not event_type:
+            event_type = cls._classify_event(filename, content)
+        if source_type == "Non-eCTD" and event_type not in {"General Correspondence", "Structured Product Labeling"}:
+            if event_type == "Safety Report":
+                source_type = "ICSR"
+            else:
+                source_type = "Correspondence"
+        if estar is not None:
+            source_type = "Other"
+        if not title:
+            title = cls._title_from_filename(target)
+        if not event_date:
+            content_date, snippet = cls._date_from_content_evidence(content)
+            if content_date is not None and date_source != "spl_effective_date":
+                event_date = content_date
+                date_source = "content"
+                date_location = "Document text"
+                date_context = snippet
+        if not event_date and source_type not in {"ICSR", "eCTD"}:
+            metadata_date = cls._date_from_metadata(metadata)
+            if metadata_date is not None:
+                event_date = metadata_date
+                date_source = "pdf_metadata" if suffix == ".pdf" else "document_metadata"
+                date_location = "PDF metadata" if suffix == ".pdf" else "Office document metadata"
+                date_context = metadata.get("creationDate") or metadata.get("modDate") or ""
+        if not event_date and suffix not in {".eml", ".msg"} and not event_type == "Safety Report":
+            filename_match = _FILENAME_DATE.match(filename)
+            if filename_match:
+                try:
+                    event_date = date.fromisoformat(filename_match.group(1))
+                    date_source = "filename"
+                    date_location = "Filename"
+                    date_context = filename
+                except ValueError:
+                    pass
+        if not event_date:
+            try:
+                record_date = datetime.fromtimestamp(target.stat().st_mtime).date()
+                event_date = record_date
+                date_source = "file_modified"
+                date_location = "Filesystem metadata"
+                date_context = "File modification time"
+            except OSError:
+                event_date = None
+        evidence = identify_application_ids(application_sources, complete=complete)
+        original_values = {
+            "date": event_date.isoformat() if event_date else None,
+            "date_source": date_source,
+            "event_type": event_type,
+            "event_title": title,
+            "source_type": source_type,
+            "associated_sequence": None,
+            "user_notes": None,
+            "author": author or None,
+            "description": description or None,
+            "application_id": evidence.identifier or None,
+        }
+        return LifecycleEvent(
+            event_date=event_date,
+            event_type=event_type,
+            event_title=title,
+            source_document=target.absolute(),
+            source_type=source_type,
+            author=author or None,
+            description=description or None,
+            original_extracted_values=original_values,
+            date_source=date_source,
+            extraction_error=extraction_error,
+            format_override=format_override,
+            estar=estar,
+            children=children,
+            date_location=date_location,
+            date_context=date_context,
+            application_id_evidence=evidence,
+        )
 
     @classmethod
     def _extract_date(

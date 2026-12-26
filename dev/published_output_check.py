@@ -11,11 +11,16 @@ from typing import Callable
 import xml.etree.ElementTree as ET
 
 
+import pypdfium2 as pdfium
+from pypdf import PdfReader
+
 from application_identifiers import normalize_application_type
 from ectd_index import Leaf, Section, _fda_date, _local_name, parse_index_tree
 from file_security import local_path, relative_reference
 from form_extractors.xfa_extractor import _packet_xml, is_xfa
-from input_limits import InputLimitError, MAX_TEXT_BYTES, fromstring_xml, parse_xml
+from input_limits import InputLimitError, MAX_FILE_BYTES, MAX_PDF_PAGES, MAX_TEXT_BYTES, checked_file, fromstring_xml, parse_xml
+from pdf_search import _PDFIUM_LOCK, inspect_pdf_structure
+from pdf_structural_data import PdfStructuralData
 
 
 logger = logging.getLogger(__name__)
@@ -132,6 +137,205 @@ def _signature_representation(value: str) -> bool:
     }
 
 
+
+_SIGNATURE_LABEL = re.compile(r"sign|signed|signature", re.I)
+_SIGNATURE_TEXT = re.compile(
+    r"(?im)^[ \t]*(?:signed(?:[ \t]+by)?|signature)[ \t]*:[ \t]*([^\r\n]{2,160})\r?$"
+)
+_XFA_SIGNATURE_FIELD = re.compile(r"^(?:db_)?sig(?:nature)?(?:_|$)|sign|signed", re.I)
+_XFA_PLACEHOLDER_FIELDS = {"db_form_name", "db_form_version"}
+
+
+def _pdf_page_text(path: Path, cancel: Event) -> str:
+    parts: list[str] = []
+    total = 0
+    with _PDFIUM_LOCK:
+        with pdfium.PdfDocument(str(path)) as document:
+            if len(document) > MAX_PDF_PAGES:
+                raise ValueError("PDF exceeds the safe page-count limit.")
+            for index in range(len(document)):
+                _cancelled(cancel)
+                page = document[index]
+                try:
+                    text_page = page.get_textpage()
+                    try:
+                        text = text_page.get_text_range()[:MAX_TEXT_BYTES + 1 - total]
+                    finally:
+                        text_page.close()
+                finally:
+                    page.close()
+                parts.append(text)
+                total += len(text)
+                if total >= MAX_TEXT_BYTES:
+                    break
+    return "\n".join(parts)[:MAX_TEXT_BYTES]
+
+
+def _xfa_fields_and_text(path: Path) -> tuple[dict[str, str], str, set[str]]:
+    fields: dict[str, str] = {}
+    texts: list[str] = []
+    forms: set[str] = set()
+    try:
+        with PdfStructuralData(path) as document:
+            datasets = _packet_xml(document, "datasets")
+    except (OSError, ValueError, RuntimeError):
+        return fields, "", forms
+    if not datasets:
+        return fields, "", forms
+    try:
+        root = fromstring_xml(datasets)
+    except (ET.ParseError, ValueError):
+        return fields, "", forms
+    for element in root.iter():
+        name = _local_name(element.tag)
+        value = "".join(element.itertext()).strip() if len(element) == 0 else ""
+        if name and value:
+            fields[name] = value
+            texts.append(name + " " + value)
+        for key, attribute_value in element.attrib.items():
+            attribute = _local_name(key)
+            if attribute and attribute_value:
+                fields[attribute] = attribute_value
+                texts.append(attribute + " " + attribute_value)
+        if name.casefold() in _XFA_PLACEHOLDER_FIELDS and value:
+            match = re.search(r"(?i)\b(1571|356h|3938)\b", value)
+            if match:
+                forms.add(match.group(1).lower())
+    text = "\n".join(texts)[:MAX_TEXT_BYTES]
+    forms.update(match.group(1).lower() for match in _FORM.finditer(text))
+    if {"db_ind_id", "db_sponsor_name"} <= set(fields):
+        forms.add("1571")
+    return fields, text, forms
+
+
+def _pdf_fields(reader: PdfReader) -> list[tuple[str, str, str]]:
+    """Return (field type, name, value) for form fields, without modifying them."""
+    result: list[tuple[str, str, str]] = []
+    try:
+        root = reader.trailer["/Root"]
+        acroform = root.get("/AcroForm") if root is not None else None
+        if acroform is None:
+            return result
+        acroform = acroform.get_object()
+        fields = acroform.get("/Fields") if hasattr(acroform, "get") else None
+        if fields is None:
+            return result
+
+        def visit(field, inherited_type: str, prefix: str) -> None:
+            try:
+                field = field.get_object()
+            except (AttributeError, ValueError):
+                return
+            if not hasattr(field, "get"):
+                return
+            field_type = str(field.get("/FT", inherited_type) or inherited_type)
+            name = str(field.get("/T", "") or "")
+            full_name = (prefix + "." + name) if prefix and name else (prefix or name)
+            value = field.get("/V")
+            if value is not None:
+                value = value.get_object() if hasattr(value, "get_object") else value
+            kids = field.get("/Kids")
+            if kids is not None:
+                for kid in kids:
+                    visit(kid, field_type, full_name)
+            if field_type and not kids:
+                result.append((field_type.lstrip("/"), full_name, "" if value is None else str(value)))
+
+        for field in fields:
+            visit(field, "", "")
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return result
+    return result
+
+
+def inspect_signature_and_forms(path: Path, cancel: Event) -> tuple[SignatureEvidence, set[str]]:
+    """Read form identifiers and conservative signature evidence without changing the PDF."""
+    _cancelled(cancel)
+    target = checked_file(Path(path), MAX_FILE_BYTES)
+    structure = inspect_pdf_structure(target)
+    if not structure.readable or structure.encrypted:
+        return SignatureEvidence(
+            "Unable to Determine",
+            "The PDF is encrypted or unreadable; signature status could not be inspected.",
+        ), set()
+    title = (structure.metadata.title or "").strip()
+    forms: set[str] = {match.group(1).lower() for match in _FORM.finditer(title)}
+    fields: dict[str, str] = {}
+    xfa_text = ""
+    if is_xfa(target):
+        fields, xfa_text, xfa_forms = _xfa_fields_and_text(target)
+        forms.update(xfa_forms)
+        forms.update(match.group(1).lower() for match in _FORM.finditer(fields.get("db_form_name", "")))
+    text = _pdf_page_text(target, cancel)
+    _cancelled(cancel)
+    forms.update(match.group(1).lower() for match in _FORM.finditer(title + "\n" + text + "\n" + xfa_text))
+
+    evidence: list[str] = []
+    signed = False
+    digital_unsigned = False
+    digital_fields: list[str] = []
+    try:
+        with target.open("rb") as stream:
+            reader = PdfReader(stream, strict=False)
+            if reader.is_encrypted:
+                return SignatureEvidence(
+                    "Unable to Determine",
+                    "The PDF is encrypted; signature status could not be inspected.",
+                ), forms
+            form_fields = _pdf_fields(reader)
+            for field_type, name, value in form_fields:
+                _cancelled(cancel)
+                if field_type.casefold() == "sig":
+                    digital_fields.append(name or "(unnamed signature field)")
+                    if value.strip():
+                        signed = True
+                        evidence.append("PDF signature field {!r} contains signature data.".format(name))
+                    else:
+                        digital_unsigned = True
+                elif _SIGNATURE_LABEL.search(name) and _signature_representation(value):
+                    signed = True
+                    evidence.append("Populated signature-labelled PDF form field {!r}.".format(name))
+            for key, value in fields.items():
+                if _SIGNATURE_LABEL.search(key) and _signature_representation(value or ""):
+                    signed = True
+                    evidence.append("Populated signature-labelled XFA field {!r}.".format(key))
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
+        logger.warning("Unable to read PDF signature fields: %s", error)
+
+    for match in _TYPED_SIGNATURE.finditer(text + "\n" + xfa_text):
+        if _signature_representation(match.group(1)):
+            signed = True
+            evidence.append("Explicit electronic or typed signature indication in document text.")
+            break
+    else:
+        for match in _SIGNATURE_TEXT.finditer(text + "\n" + xfa_text):
+            if _signature_representation(match.group(1)):
+                signed = True
+                evidence.append("Explicit electronic or typed signature indication in document text.")
+                break
+
+    forms = {form for form in forms if form in {"1571", "356h", "3938"}}
+    if signed:
+        return SignatureEvidence(
+            "Apparently Signed",
+            "Signature evidence was found. This is not cryptographic, certificate-trust, or regulatory signature validation.",
+            tuple(dict.fromkeys(evidence)),
+        ), forms
+    if digital_fields and digital_unsigned:
+        return SignatureEvidence(
+            "Unsigned",
+            "PDF digital-signature field(s) have no signature value. This does not establish absence of wet-ink or image signatures.",
+            tuple("Empty digital-signature field {!r}.".format(name) for name in digital_fields),
+        ), forms
+    if not text.strip() and not fields:
+        return SignatureEvidence(
+            "Unable to Determine",
+            "The PDF has no extractable text or recognizable signature fields; OCR was not performed.",
+        ), forms
+    return SignatureEvidence(
+        "Unable to Determine",
+        "No recognizable signature evidence was found; manual review is required.",
+    ), forms
 
 
 def _extract_metadata(root: ET.Element, source: Path) -> list[MetadataValue]:

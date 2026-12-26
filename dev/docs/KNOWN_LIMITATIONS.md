@@ -1,6 +1,6 @@
 # Known Limitations
 
-- **Development migration blocker:** the current source cannot import `desktop_app` because the combined-PDF generator was removed and has not been restored. Combined-PDF generation is unavailable. Several other removed PDF-related implementations still have callers, including correspondence reading, indexed eSTAR integration, PDF comparison, report PDF export, product identification and relevance, and published-output signature inspection. The feature descriptions below describe the earlier baseline, not a validated state of this development version.
+- **Combined-PDF generation:** the generator was removed with the PDF backend migration and is not restored. Combined-PDF generation remains unavailable. The restored PDF comparison, report PDF export, correspondence reading, indexed eSTAR integration, product identification and relevance, and published-output inspection are based on the current tests and limited source checks, not a full regression validation.
 
 - PDFium reads stored XFA packets; pypdf reads embedded-file name-tree keys and attachment metadata. Attachments without valid declared sizes cannot be extracted. The stored datasets can be inspected, but dynamic form execution and rendering remain unsupported. PDF search currently reports an error for standard AcroForms and whenever PDFium cannot map matches to locations; the removed fallback has not been restored.
 

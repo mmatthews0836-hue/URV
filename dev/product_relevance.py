@@ -10,7 +10,10 @@ import zipfile
 
 from PySide6.QtCore import QSettings
 
+import pypdfium2 as pdfium
+
 from file_security import local_path
+from input_limits import MAX_FILE_BYTES, MAX_PDF_PAGES, InputLimitError, checked_file
 from non_ectd_content import EXTRACTABLE_SUFFIXES, extract_non_pdf_text
 from icsr_reader import read_xml_source
 from user_entity_data import EntityDataBridge
@@ -136,6 +139,53 @@ class RelevanceSettings:
                 raise OSError("Unable to save product relevance settings.")
 
 
+
+def scan_record(record: dict, names: list[str], numbers: list[str]) -> tuple[list[dict], str]:
+    """Return explicit identity conflicts and an assessment warning for one record."""
+    try:
+        path = local_path(Path(record["path"]))
+    except (OSError, ValueError, TypeError) as error:
+        return [], "Unable to assess product relevance: {}".format(error)
+    suffix = path.suffix.casefold()
+    if suffix != ".pdf" and suffix not in EXTRACTABLE_SUFFIXES:
+        return [], "Unsupported file type for product relevance review ({}).".format(suffix or "no extension")
+    if not path.is_file():
+        return [], "Unable to assess product relevance: the file is missing or is not a file."
+    if suffix == ".pdf":
+        findings: list[dict] = []
+        comparable = False
+        try:
+            path = checked_file(path, MAX_FILE_BYTES)
+            with pdfium.PdfDocument(str(path)) as document:
+                if len(document) > MAX_PDF_PAGES:
+                    raise InputLimitError("PDF exceeds the safe page-count limit.")
+                for index in range(len(document)):
+                    page = document[index]
+                    try:
+                        text_page = page.get_textpage()
+                        try:
+                            text = text_page.get_text_range()
+                        finally:
+                            text_page.close()
+                    finally:
+                        page.close()
+                    if has_comparable_identity(text, names, numbers):
+                        comparable = True
+                    findings.extend(find_conflicts(text, names, numbers, "Page {}".format(index + 1)))
+        except (OSError, ValueError, RuntimeError) as error:
+            return [], "Unable to assess product relevance: {}".format(error)
+        if not comparable:
+            return findings, ("Product relevance cannot be assessed: this record has no "
+                              "explicit product name or application number.")
+        return findings, ""
+    try:
+        text = extract_non_pdf_text(path)
+    except (OSError, ValueError, RuntimeError) as error:
+        return [], "Unable to assess product relevance: {}".format(error)
+    if not has_comparable_identity(text, names, numbers):
+        return [], ("Product relevance cannot be assessed: this record has no explicit "
+                    "product name or application number.")
+    return find_conflicts(text, names, numbers, "Document text"), ""
 
 
 def relevance_worker() -> int:

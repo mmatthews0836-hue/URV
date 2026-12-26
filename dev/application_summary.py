@@ -109,10 +109,18 @@ def extract_suggestions(request: dict, xfa_extractor: Callable) -> dict:
         try:
             names = {"db_prdct_name", "db_trade_name", "db_established_name",
                      "db_drug_names", "db_indication"}
-            fields = {} if is_xfa(form) else dict(read_widget_values(form, names.__contains__))
+            fields = {}
+            widget_error = ""
+            if not is_xfa(form):
+                try:
+                    fields = dict(read_widget_values(form, names.__contains__))
+                except (OSError, RuntimeError, ValueError) as error:
+                    widget_error = str(error)
             xfa = xfa_extractor(form)
             if xfa:
                 fields.update(xfa)
+            elif widget_error:
+                raise ValueError(widget_error)
             origin = "FDA form: " + str(form)
             for key, names in (
                 ("product_name", ("db_prdct_name", "db_trade_name", "db_established_name", "db_drug_names")),
