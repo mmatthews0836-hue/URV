@@ -19,10 +19,19 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Checking GitHub for updates...
-git pull --ff-only
+echo Fetching the latest changes from GitHub...
+git fetch origin
 if errorlevel 1 (
-  echo Could not update from GitHub. Check your internet connection.
+  echo Could not fetch from GitHub.
+  echo Check your internet connection and GitHub sign-in. URV files were not changed.
+  pause
+  exit /b 1
+)
+echo Updating files to match origin/main...
+git pull --ff-only origin main
+if errorlevel 1 (
+  echo Could not update from GitHub.
+  echo Local changes or a branch problem blocked the update. URV files were not replaced.
   pause
   exit /b 1
 )
