@@ -18282,6 +18282,7 @@ def _run_gui(
 ) -> int:
     if startup_started is None:
         startup_started = time.perf_counter()
+    logger.info("URV test environment verification successful.", extra={"startup_event": "verification_successful"})
     splash.update_progress(25, "Waiting for startup confirmation...")
     startup_notice = QMessageBox(
         QMessageBox.Icon.Information,

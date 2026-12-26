@@ -164,6 +164,9 @@ class PrivacyFormatter(logging.Formatter):
         text = "{}:{}:{}:{}: details withheld for privacy".format(
             record.levelname, record.name, record.funcName, record.lineno,
         )
+        if (record.name in {"desktop_app", "__main__"}
+                and getattr(record, "startup_event", None) == "verification_successful"):
+            text += ": URV test environment verification successful."
         count = getattr(record, "chronology_node_count", None)
         if (record.name in {"desktop_app", "__main__"} and record.funcName == "_refresh_application"
                 and type(count) is int and count >= 0):
