@@ -85,6 +85,7 @@ from spl_reader import SplDocument, is_spl, parse_spl
 from spl_viewer import SplViewer
 from leafy_assistant import FREQUENCIES, LeafyAssistant, LeafyContext, LeafyKind
 from xml_source_view import XmlSourceEdit
+from ectd_toc import ECTD_INDEX_DOCUMENT_LABEL, EctdTocPreview
 from node_classification import NavigatorNode
 from node_icons import getDmsDocumentIcon, getNodeIcon
 from user_notes_editor import UserNotesEditor
@@ -378,6 +379,7 @@ def _is_fda_regional_wrapper(context: List[Tuple[str, Dict[str, str]]]) -> bool:
 
 from submission_model import (
     DocumentNode,
+    NodeMetadata,
     SectionNode,
     SubmissionMetadata,
     SubmissionModel,
@@ -3655,6 +3657,9 @@ class DocumentViewerPane(QWidget):
         self.text_preview = QPlainTextEdit()
         self.text_preview.setReadOnly(True)
         self.viewer_stack.addWidget(self.text_preview)
+        self.ectd_toc = EctdTocPreview(self)
+        self.ectd_toc.document_requested.connect(self.define_document_requested.emit)
+        self.viewer_stack.addWidget(self.ectd_toc)
         self.image_preview = QLabel()
         self.image_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.image_scroll = QScrollArea()
@@ -4031,6 +4036,7 @@ class DocumentViewerPane(QWidget):
         self.define_inventory.show()
         self.define_empty_content.hide()
         self.text_preview.clear()
+        self.ectd_toc.clear_preview()
         self.image_preview.clear()
         self.stf_preview.clear_preview()
         self.dataset_preview.clear_preview()
@@ -4148,6 +4154,9 @@ class DocumentViewerPane(QWidget):
                 self._show_define_document(document_path)
                 return
             if document_path.suffix.casefold() == ".xml":
+                if document_path.name.casefold() == "index.xml":
+                    self._show_ectd_index_document(document_path)
+                    return
                 try:
                     if is_stf(document_path):
                         self.stf_preview.set_file(document_path, self.study_application)
@@ -4799,6 +4808,13 @@ class DocumentViewerPane(QWidget):
 
     def icsr_copy_selection(self) -> None:
         self.icsr_source.copy()
+
+    def _show_ectd_index_document(self, document_path: Path) -> None:
+        self._show_message("")
+        self.ectd_toc.set_file(document_path)
+        self.viewer_stack.setCurrentWidget(self.ectd_toc)
+        self._update_search_controls()
+        self._finish_dms_open()
 
     def _show_define_document(self, document_path: Path | bytes) -> None:
         task = DefineTask(document_path, read_source=True)
@@ -14327,6 +14343,7 @@ class EctdWindow(QMainWindow):
             application_item.addChild(item)
             for node in sequence.nodes:
                 yield from self._add_node_steps(item, node, sequence.number, [], sequence.metadata)
+            self._add_ectd_index_tree_item(item, sequence)
         yield from self._build_non_ectd_content_steps(application, application_item, incremental)
         yield from self._add_unindexed_content_steps(application, application_item)
         if self.display_preferences.enabled("estar"):
@@ -14503,8 +14520,11 @@ class EctdWindow(QMainWindow):
                     collect_backbones(node.children)
                 elif node.source_path is not None:
                     backbones.add(local_path(node.source_path))
+        ectd_index_paths: set[Path] = set()
         for sequence in application.sequences:
             backbones.add(local_path(sequence.backbone_path))
+            if sequence.format_version != "4.0":
+                ectd_index_paths.add(local_path(sequence.backbone_path))
             collect_backbones(sequence.nodes)
         sequence_items: Dict[Path, QTreeWidgetItem] = {}
         if self.navigator_view_mode.currentIndex() == 0:
@@ -14519,6 +14539,7 @@ class EctdWindow(QMainWindow):
             for path in paths:
                 yield
                 if (local_path(path) not in linked_files
+                        and local_path(path) not in ectd_index_paths
                         and not any(local_path(path).is_relative_to(excluded) for excluded in excluded_roots)
                         and (self.show_ectd_technical_files
                              or not self._is_ectd_technical_path(path, root, backbones))):
@@ -16827,6 +16848,56 @@ class EctdWindow(QMainWindow):
         self.tree.setCurrentItem(item)
         self.metadata_dock.show()
         self.metadata_dock.raise_()
+
+    def _add_ectd_index_tree_item(
+        self, sequence_item: QTreeWidgetItem, sequence: SubmissionSequence,
+    ) -> None:
+        """Add the sequence's index.xml as a direct child after Module 1."""
+        if sequence.format_version == "4.0":
+            return
+        try:
+            index_path = local_path(sequence.backbone_path)
+        except (OSError, ValueError) as error:
+            logger.warning("Unable to resolve eCTD index.xml for sequence %s: %s",
+                           sequence.number, error)
+            return
+        if index_path.name.casefold() != "index.xml" or not index_path.is_file():
+            return
+        node = DocumentNode(
+            title=ECTD_INDEX_DOCUMENT_LABEL,
+            document_path=index_path,
+            has_reference=True,
+            path_error=None,
+            metadata=NodeMetadata(attributes={"ID": "index"}),
+            source_context=[],
+            source_path=index_path,
+        )
+        item = QTreeWidgetItem([ECTD_INDEX_DOCUMENT_LABEL])
+        item.setIcon(0, getNodeIcon(_navigator_file_node(index_path)))
+        item.setToolTip(0, str(index_path))
+        item.setData(0, Qt.ItemDataRole.UserRole, SubmissionNodeSelection(
+            node, sequence.number, [], sequence.metadata,
+        ))
+        last_module_one = None
+        first_later_module = None
+        for index in range(sequence_item.childCount()):
+            payload = sequence_item.child(index).data(0, Qt.ItemDataRole.UserRole)
+            if not isinstance(payload, SubmissionNodeSelection) or not isinstance(
+                payload.node, SectionNode
+            ):
+                continue
+            label = payload.node.label.casefold()
+            if re.match(r"^m1(?:-|$)", label):
+                last_module_one = index
+            elif first_later_module is None and re.match(r"^m[2-5](?:-|$)", label):
+                first_later_module = index
+        if last_module_one is not None:
+            position = last_module_one + 1
+        elif first_later_module is not None:
+            position = first_later_module
+        else:
+            position = sequence_item.childCount()
+        sequence_item.insertChild(position, item)
 
     def _add_node(
         self,
