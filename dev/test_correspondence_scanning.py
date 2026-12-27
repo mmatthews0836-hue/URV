@@ -1046,6 +1046,126 @@ class NonEctdFolderIntegrationTests(unittest.TestCase):
                          bad_event.extraction_error)
         self.assertEqual(self.snapshot(source_paths), before)
 
+    def test_chronology_preserves_folder_hierarchy_and_avoids_folder_mtime_dates(self):
+        self.write_application()
+        team = self.root / "Team 18 - United Biotherapeutics"
+        casgevy = team / "Casgevy"
+        encelto = team / "Encelto"
+        deeper = casgevy / "Nested"
+        deeper.mkdir(parents=True)
+        encelto.mkdir()
+        casgevy_doc = casgevy / "2023-03-31_casgevy review.txt"
+        casgevy_doc.write_text("General review note", encoding="utf-8")
+        deep_doc = deeper / "2023-04-01_deep review.txt"
+        deep_doc.write_text("General review note", encoding="utf-8")
+        encelto_doc = encelto / "2024-04-18_encelto review.txt"
+        encelto_doc.write_text("General review note", encoding="utf-8")
+        direct_files = {
+            "2024-04-20_guidance list.txt": "General guidance note",
+            "2024-10-15_HW#1.txt": "General meeting note",
+            "2024-12-30_RegulatoryStrategy.txt": "General strategy note",
+            "2025-01-05_regulatory questions.txt": "General question note",
+            "2025-02-10_Wang-2020.txt": "General publication note",
+        }
+        for name, text in direct_files.items():
+            (team / name).write_text(text, encoding="utf-8")
+        set_mtime(team, date(2026, 12, 22))
+        set_mtime(casgevy, date(2026, 12, 21))
+        set_mtime(encelto, date(2026, 12, 20))
+        set_mtime(deeper, date(2026, 12, 19))
+
+        window = self.window()
+        model = self.model()
+        window.non_ectd_folders.add(model.folder_path, team)
+        window._load_library_application(model)
+        window._navigator_refresh_timer.stop()
+        window._refresh_navigator_projection()
+        state = self.state(window, model)
+        folders = self.folder_items(window, model)
+        casgevy_item = folders[casgevy.absolute()]
+        encelto_item = folders[encelto.absolute()]
+        deeper_item = folders[deeper.absolute()]
+        tree_doc = next(
+            item for item in self.tree_items(casgevy_item)
+            if isinstance(item.data(0, Qt.ItemDataRole.UserRole), LifecycleTreeItem)
+            and item.data(0, Qt.ItemDataRole.UserRole).event.source_document
+            == casgevy_doc.absolute()
+        )
+        deep_tree_doc = next(
+            item for item in self.tree_items(deeper_item)
+            if isinstance(item.data(0, Qt.ItemDataRole.UserRole), LifecycleTreeItem)
+            and item.data(0, Qt.ItemDataRole.UserRole).event.source_document
+            == deep_doc.absolute()
+        )
+        self.assertIs(deep_tree_doc.parent(), deeper_item)
+        self.assertIs(tree_doc.parent(), casgevy_item)
+        self.assertIs(deeper_item.parent(), casgevy_item)
+
+        for folder_item, folder_path in (
+            (casgevy_item, casgevy), (encelto_item, encelto), (deeper_item, deeper),
+        ):
+            event = folder_item.data(0, Qt.ItemDataRole.UserRole).event
+            self.assertIsNone(event.event_date, folder_path)
+            self.assertEqual(event.date_source, "unavailable")
+            self.assertIsNone(event.original_extracted_values["date"])
+        nested_event = tree_doc.data(0, Qt.ItemDataRole.UserRole).event
+        self.assertEqual(nested_event.event_date, date(2023, 3, 31))
+        self.assertEqual(nested_event.date_source, "filename")
+
+        proxy = window.navigator_model
+        application_index = proxy.mapFromSource(window.tree.indexFromItem(state.tree_item))
+        self.assertTrue(application_index.isValid())
+        def proxy_children(index):
+            return [proxy.index(row, 0, index) for row in range(proxy.rowCount(index))]
+        def source_item(index):
+            return window.tree.itemFromIndex(proxy.mapToSource(index))
+        def proxy_path(index):
+            payload = source_item(index).data(0, Qt.ItemDataRole.UserRole)
+            if isinstance(payload, LifecycleTreeItem):
+                return payload.event.source_document
+            if isinstance(payload, NonEctdFolder):
+                return payload.path
+            return None
+        top_level = proxy_children(application_index)
+        team_paths = {path.absolute() for path in (
+            casgevy, encelto, deeper, casgevy_doc, deep_doc, encelto_doc,
+            *(team / name for name in direct_files),
+        )}
+        top_team_paths = [proxy_path(index) for index in top_level
+                          if proxy_path(index) in team_paths]
+        immediate = ({casgevy.absolute(), encelto.absolute()}
+                     | {(team / name).absolute() for name in direct_files})
+        self.assertEqual(len(top_team_paths), 7)
+        self.assertEqual(set(top_team_paths), immediate)
+        self.assertNotIn(casgevy_doc.absolute(), top_team_paths)
+        self.assertNotIn(deep_doc.absolute(), top_team_paths)
+        self.assertNotIn(encelto_doc.absolute(), top_team_paths)
+        casgevy_index = proxy.mapFromSource(window.tree.indexFromItem(casgevy_item))
+        encelto_index = proxy.mapFromSource(window.tree.indexFromItem(encelto_item))
+        self.assertTrue(proxy.hasChildren(casgevy_index))
+        self.assertTrue(proxy.hasChildren(encelto_index))
+        casgevy_children = proxy_children(casgevy_index)
+        self.assertEqual({proxy_path(index) for index in casgevy_children},
+                         {deeper.absolute(), casgevy_doc.absolute()})
+        self.assertEqual({proxy_path(index) for index in proxy_children(encelto_index)},
+                         {encelto_doc.absolute()})
+        deeper_index = proxy.mapFromSource(window.tree.indexFromItem(deeper_item))
+        self.assertEqual({proxy_path(index) for index in proxy_children(deeper_index)},
+                         {deep_doc.absolute()})
+        self.assertEqual(proxy.parent(proxy.mapFromSource(
+            window.tree.indexFromItem(tree_doc))), casgevy_index)
+
+        top_dates = []
+        for index in top_level:
+            payload = source_item(index).data(0, Qt.ItemDataRole.UserRole)
+            if isinstance(payload, SubmissionSequence):
+                continue
+            if isinstance(payload, (LifecycleTreeItem, NonEctdFolder)):
+                top_dates.append(payload.event.event_date)
+        dated = [value for value in top_dates if value is not None]
+        self.assertEqual(dated, sorted(dated))
+        self.assertEqual(top_dates, sorted(top_dates, key=lambda value: (value is None, value or date.max)))
+
 
 if __name__ == "__main__":
     unittest.main()

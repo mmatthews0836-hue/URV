@@ -949,25 +949,17 @@ class CorrespondenceService(RegulatoryMetadataStore):
             event = self._copy_loaded_event(self._loaded_folders[folder])
             self._apply_overrides(application_path, event)
             return event
-        extraction_error = ""
-        try:
-            record_date = datetime.fromtimestamp(folder.stat().st_mtime).date()
-        except OSError as error:
-            logger.warning("Unable to read folder metadata for %s: %s", folder, error)
-            record_date = None
-            extraction_error = str(error)
         event = LifecycleEvent(
-            event_date=record_date, event_type="Folder", event_title=folder.name,
+            event_date=None, event_type="Folder", event_title=folder.name,
             source_document=folder.absolute(), source_type="Non-eCTD",
             original_extracted_values={
-                "date": record_date.isoformat() if record_date else None,
-                "date_source": "file_modified" if record_date else "unavailable",
+                "date": None, "date_source": "unavailable",
                 "event_type": "Folder", "event_title": folder.name,
                 "source_type": "Non-eCTD", "associated_sequence": None,
                 "user_notes": None, "author": None, "description": None,
             },
-            date_source="file_modified" if record_date else "unavailable",
-            extraction_error=extraction_error,
+            date_source="unavailable",
+            extraction_error="",
             is_folder=True,
         )
         if self._retain_loaded:

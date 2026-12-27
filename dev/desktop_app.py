@@ -800,10 +800,11 @@ class ProductNavigatorModel(QAbstractProxyModel):
                 entry_set = set(entries)
                 removed: Dict[QPersistentModelIndex, set[QPersistentModelIndex]] = {}
                 for source in sources:
-                    if source not in entry_set:
-                        entries.append(source)
-                        source_parent = QPersistentModelIndex(QModelIndex(source).parent())
-                        removed.setdefault(source_parent, set()).add(source)
+                    if source in entry_set or self._source_nested_in_folder(source, parent_index):
+                        continue
+                    entries.append(source)
+                    source_parent = QPersistentModelIndex(QModelIndex(source).parent())
+                    removed.setdefault(source_parent, set()).add(source)
                 for source_parent, removed_children in removed.items():
                     parent_item = self.tree.itemFromIndex(QModelIndex(source_parent))
                     if parent_item is not None:
@@ -842,6 +843,20 @@ class ProductNavigatorModel(QAbstractProxyModel):
         profile_elapsed("navigator tree creation", tree_started)
         self.endResetModel()
         del old_nodes
+
+    def _source_nested_in_folder(
+        self, source: QPersistentModelIndex, application_index: QPersistentModelIndex,
+    ) -> bool:
+        """Keep content below a folder node attached to that folder in the tree."""
+        parent = QPersistentModelIndex(QModelIndex(source).parent())
+        while parent.isValid() and parent != application_index:
+            item = self.tree.itemFromIndex(QModelIndex(parent))
+            if item is not None and isinstance(
+                item.data(0, Qt.ItemDataRole.UserRole), NonEctdFolder,
+            ):
+                return True
+            parent = QPersistentModelIndex(QModelIndex(parent).parent())
+        return False
 
     def _proxy_index(self, source: QModelIndex, row: int, column: int = 0,
                      product: Optional[QPersistentModelIndex] = None) -> QModelIndex:
