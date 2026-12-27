@@ -7392,6 +7392,9 @@ class EctdWindow(QMainWindow):
         QApplication.instance().focusChanged.connect(
             self._on_document_focus_changed
         )
+        screen_removed = getattr(QApplication.instance(), "screenRemoved", None)
+        if screen_removed is not None:
+            screen_removed.connect(self._on_screen_removed)
         if startup_progress is not None:
             startup_progress(85, "Restoring the workspace...")
         try:
@@ -8645,6 +8648,12 @@ class EctdWindow(QMainWindow):
     def _create_dock_widgets(self, metadata_panel: QWidget) -> None:
         self.navigator_dock = QDockWidget("Navigator", self)
         self.navigator_dock.setObjectName("navigatorDock")
+        self.navigator_dock.setAllowedAreas(Qt.DockWidgetArea.AllDockWidgetAreas)
+        self.navigator_dock.setFeatures(
+            QDockWidget.DockWidgetFeature.DockWidgetClosable
+            | QDockWidget.DockWidgetFeature.DockWidgetMovable
+            | QDockWidget.DockWidgetFeature.DockWidgetFloatable
+        )
         navigator_panel = QWidget()
         navigator_layout = QVBoxLayout(navigator_panel)
         navigator_layout.setContentsMargins(4, 4, 4, 4)
@@ -9386,6 +9395,16 @@ class EctdWindow(QMainWindow):
         window_menu = menu_bar.addMenu("&Window")
         window_menu.addAction(self.previous_tab_action)
         window_menu.addAction(self.next_tab_action)
+        window_menu.addSeparator()
+        self.undock_navigator_action = QAction("Undock Navigator", self)
+        self.undock_navigator_action.setObjectName("undockNavigatorAction")
+        self.undock_navigator_action.setToolTip(
+            "Detach the Navigator panel into its own window, or dock it back into URV."
+        )
+        self.undock_navigator_action.triggered.connect(self._toggle_navigator_docked)
+        self.navigator_dock.topLevelChanged.connect(self._navigator_dock_floating_changed)
+        self._update_navigator_dock_action()
+        window_menu.addAction(self.undock_navigator_action)
         window_menu.addSeparator()
         for dock in (
             self.navigator_dock,
@@ -11028,6 +11047,83 @@ class EctdWindow(QMainWindow):
                 pane.pdf_view.zoomFactor(),
             )
 
+    def _toggle_navigator_docked(self, _checked: bool = False) -> None:
+        self._set_navigator_floating(not self.navigator_dock.isFloating())
+
+    def _set_navigator_floating(self, floating: bool) -> None:
+        dock = self.navigator_dock
+        if floating:
+            if not dock.isFloating():
+                dock.setFloating(True)
+            dock.show()
+            self._ensure_dock_on_screen(dock)
+            dock.raise_()
+            dock.activateWindow()
+        else:
+            if dock.isFloating():
+                dock.setFloating(False)
+            self.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, dock)
+            dock.show()
+        self._update_navigator_dock_action()
+
+    def _navigator_dock_floating_changed(self, floating: bool) -> None:
+        self._update_navigator_dock_action()
+        if floating:
+            self._ensure_dock_on_screen(self.navigator_dock)
+
+    def _update_navigator_dock_action(self) -> None:
+        action = getattr(self, "undock_navigator_action", None)
+        if action is not None:
+            action.setText(
+                "Dock Navigator" if self.navigator_dock.isFloating() else "Undock Navigator"
+            )
+
+    def _on_screen_removed(self, _screen: object = None) -> None:
+        QTimer.singleShot(0, lambda: self._ensure_dock_on_screen(self.navigator_dock))
+
+    @staticmethod
+    def _ensure_dock_on_screen(dock: QDockWidget) -> None:
+        """Keep a floating dock visible if its previous monitor is unavailable."""
+        if not dock.isFloating():
+            return
+        screens = QApplication.screens()
+        if not screens:
+            return
+        frame = dock.frameGeometry()
+        best_screen = None
+        best_intersection = None
+        best_area = 0
+        for screen in screens:
+            intersection = screen.availableGeometry().intersected(frame)
+            area = intersection.width() * intersection.height() if intersection.isValid() else 0
+            if area > best_area:
+                best_area = area
+                best_screen = screen
+                best_intersection = intersection
+        if best_screen is None or best_intersection is None or best_area <= 0:
+            target = QApplication.primaryScreen() or screens[0]
+            available = target.availableGeometry()
+            width = min(max(dock.width(), 240), max(1, available.width()))
+            height = min(max(dock.height(), 240), max(1, available.height()))
+            x = available.x() + max(0, (available.width() - width) // 2)
+            y = available.y() + max(0, (available.height() - height) // 2)
+            dock.setGeometry(x, y, width, height)
+            return
+        available = best_screen.availableGeometry()
+        if best_intersection.width() < 120 or best_intersection.height() < 60:
+            width = min(max(dock.width(), 240), max(1, available.width()))
+            height = min(max(dock.height(), 240), max(1, available.height()))
+            x = available.x() + max(0, (available.width() - width) // 2)
+            y = available.y() + max(0, (available.height() - height) // 2)
+            dock.setGeometry(x, y, width, height)
+            return
+        width = min(frame.width(), available.width())
+        height = min(frame.height(), available.height())
+        x = min(max(frame.x(), available.x()), available.right() - width + 1)
+        y = min(max(frame.y(), available.y()), available.bottom() - height + 1)
+        if (x, y, width, height) != (frame.x(), frame.y(), frame.width(), frame.height()):
+            dock.setGeometry(x, y, width, height)
+
     def _restore_window_state(self) -> None:
         if self._window_state_restored:
             return
@@ -11109,6 +11205,8 @@ class EctdWindow(QMainWindow):
                 "window/state": self.saveState(5), "window/state_version": 5,
             }, write_store=state_source != "fallback"):
                 logger.error("Unable to save migrated window layout.")
+        self._update_navigator_dock_action()
+        self._ensure_dock_on_screen(self.navigator_dock)
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)
