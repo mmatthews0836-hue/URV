@@ -440,8 +440,8 @@ class ReleaseBuildTests(unittest.TestCase):
             self.assertEqual(set(report["checks"]), set(CHECKS))
             self.assertTrue(all(value["status"] == "pass" for value in report["checks"].values()))
             combined = report["checks"]["combined_pdf"].get("detail", "").casefold()
-            self.assertIn("unavailable", combined)
-            self.assertIn("deferred", combined)
+            self.assertIn("combined pdf worker created", combined)
+            self.assertIn("bookmarks", combined)
 
     def test_release_smoke_does_not_overwrite_reports_and_records_setup_failures(self):
         import release_smoke

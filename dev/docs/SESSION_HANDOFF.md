@@ -1,5 +1,12 @@
 # Session Handoff
 
+## 2026-12-27 - Beta 0.4 initial manual testing recorded
+
+- Recorded the Beta 0.4 manual testing report for Windows build `cc08eb0` in [MANUAL_TESTING_REPORT_BETA_0.4.md](MANUAL_TESTING_REPORT_BETA_0.4.md). Six areas passed: combined PDF generation, PDF viewing, PDF search, application search, Current CMC View, and Navigator detachment.
+- Application startup is marked NEEDS INVESTIGATION: startup did not appear noticeably faster, but no timing measurements exist yet. The report asks for measurement and bottleneck findings before any performance code change, separating executable launch, main window appearance, interface responsiveness, and application restore/load time.
+- Pending manual tests: regional XML with multiple Module 1 structures, PDF/Excel reports and exports, eSTAR identification/inspection/chronology, and small/large/repeat application loading.
+- No code, build, commit, or push was made. Passed features must not be changed without a specific defect. Phase 5C architectural refactoring must not start. Wait for further manual testing results or specific instructions.
+
 ## Current recovery note (R7, 2026-12-26)
 
 - Recovery R7 completed documentation consolidation, the full 59-file/747-test inventory, stale test corrections, source-side release smoke restoration (15 checks), static checks (`static_checks.py`), and Windows packaging readiness assessment. All entries below are preserved as historical records; where older entries mention PyMuPDF, 14 frozen smoke checks, Combined PDF availability, or unresolved test failures, use [CURRENT_STATE.md](CURRENT_STATE.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), [URV_TEST_INVENTORY.md](URV_TEST_INVENTORY.md) and [RECOVERY_R7_READINESS_REPORT.md](RECOVERY_R7_READINESS_REPORT.md) for current verified status. No executable was built in R7; packaged-runtime validation remains an R8/release gate.

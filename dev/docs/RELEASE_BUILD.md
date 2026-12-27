@@ -320,8 +320,8 @@ python -m unittest test_release_build
   source change. Restart and confirm products, metadata and hidden records
   persist.
 - [ ] Search all scopes; compare PDFs; create and inspect CSV, XLSX and PDF
-  reports outside source roots. Confirm Create Combined PDF is unavailable
-  (deferred R6.6 for Beta 0.4).
+  reports outside source roots. Confirm Create Combined PDF generates a
+  bookmarked package with cover and contents from PDF and preview records.
 - [ ] Create and follow a record link after restart; exercise Product Relevance
   Review and Leafy.
 - [ ] Exercise malformed settings in a disposable Windows user profile: verify

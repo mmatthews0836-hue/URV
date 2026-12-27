@@ -122,16 +122,16 @@ See `KNOWN_LIMITATIONS.md` for the full list. Key limitations relevant to Beta 0
 
 - No Beta 0.4 executable has been built; packaged-runtime smoke, native Windows UI/worker/font/dialog acceptance, clean-machine testing, code signing/timestamping, security scans, and controlled network verification remain outstanding.
 - **Licensing blockers/questions remain open:** full Qt/PySide6 module/plugin/third-party notices/re-linking/source obligations and entitlement; native `mtdxpdf` Rust/Skia SBOM and notices; Microsoft VC++ runtime redistribution terms; native `cryptography` dependency notices; exact Python/OpenSSL/SQLite provenance against a future built binary. `ThirdPartyLicenses/` is a source-side authentic inventory, not legal clearance.
-- Combined PDF generation is unavailable/deferred (section 17).
+- Combined PDF generation is restored (section 17).
 - No OCR; dynamic XFA rendering/scripts require an external XFA viewer; PDF comparison is text-only; PDF report export layout is simple and relies on OS fonts.
 - DMS validation uses loopback mocks; eCTD 4.0 lifecycle-derived views and formal regulatory validation are not implemented; some background workers lack explicit user cancellation or have bounded timeouts; historical offscreen single-process shutdown behavior remains unmonitored.
 - R8.2 build-tool dependencies (`PyInstaller 6.22.3`, `pefile 2024.8.26`, and the other build-lock tools) are not installed in the development venv; the documented isolated build procedure would install them in a temporary locked venv after authorization.
 
-## 17. Deferred Combined PDF functionality
+## 17. Restored Combined PDF functionality (2026-12-27)
 
-- **Deferred:** R6.6 Combined PDF restoration is deferred under approved **Option C**; Combined PDF remains **unavailable in Beta 0.4**. The generation function is still an explicit unavailable stub, the UI actions display an unavailable message, and the `--combined-pdf-worker` entry point returns the expected unavailable error.
-- Disabled modules/interfaces remain in the source and packaging module lists for future restoration; they were not removed. The release smoke's `combined_pdf` check passes only by confirming this unavailable/deferred behavior; it does not claim generation works.
-- Historical design descriptions (PDF page copying, optional cover/contents, mixed-format previews, sanitization/redaction handling) are preserved for a future authorized restoration. No new generator, sanitizer, or Combined PDF validation is included in Beta 0.4.
+- **Restored:** Create Combined PDF now generates a read-only bookmarked PDF from selected records using pypdf and PDFium, without PyMuPDF. The worker `--combined-pdf-worker` returns the generated PDF in memory or saves it through the existing protected atomic export.
+- Original PDF pages are copied without rasterization; local page links and local bookmarks are remapped. Annotations, form fields, non-local links and attachments are omitted with a notice; PDFs with redaction annotations are skipped. DOCX, text, email and Excel records use plain-text URV previews; XML uses recognized summaries or source text. Encrypted, unsupported and unreadable records are skipped with explicit warnings.
+- Optional cover page, table of contents and hierarchical bookmarks are available. The release smoke's `combined_pdf` check now generates a package from synthetic PDF, XML and XLSX records and verifies pages, bookmarks and extracted text.
 
 ## 18. Remaining validation requirements
 
@@ -139,7 +139,7 @@ Before Beta 0.4 can be built, signed, released, or distributed (all require expl
 
 1. Resolve the licensing/notice blockers in `ThirdPartyLicenses/README.txt`, including Qt obligations, mtdxpdf Rust/Skia notices/SBOM, Microsoft VC++ redistribution terms, cryptography native notices, and exact runtime provenance for the built artifact.
 2. Build in the documented isolated, hash-locked Windows x64 CPython 3.15 environment; inspect the built executable for PE subsystem/icon, archive resources, **Beta 0.4 / 0.4.0 / 0.4.0.0** metadata, all required modules, license materials, and absence of ReadStat/PyMuPDF/development payloads.
-3. Run packaged `--release-smoke` (all 15 checks), packaged worker stdio checks for all eight flags, PDF/Unicode font/report behavior, and combined-unavailable behavior on a clean approved Windows machine.
+3. Run packaged `--release-smoke` (all 15 checks), packaged worker stdio checks for all eight flags, PDF/Unicode font/report behavior, and combined-PDF generation on a clean approved Windows machine.
 4. Sign and timestamp the executable with an authorized certificate; regenerate and verify the post-signing SHA-256; complete component/advisory/AV scans and policy/network checks.
-5. Complete native Windows interactive acceptance (dialogs, DPI/scaling, detached panes, link clicking, export, DMS mock/configured flows, PDF comparison/Published Output Check/Product Relevance Review, Combined PDF unavailable messaging) and representative large/real-world synthetic regulatory data checks.
+5. Complete native Windows interactive acceptance (dialogs, DPI/scaling, detached panes, link clicking, export, DMS mock/configured flows, PDF comparison/Published Output Check/Product Relevance Review, Combined PDF generation) and representative large/real-world synthetic regulatory data checks.
 6. Do not mark R8 complete or publish Beta 0.4 until these validation gates pass.

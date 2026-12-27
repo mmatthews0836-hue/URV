@@ -37,7 +37,7 @@ from spl_reader import is_spl, parse_spl
 from study_tagging import is_stf, read_stf
 
 
-URV_VERSION = "0.3"
+URV_VERSION = "0.4"
 PREVIEW_NOTICE = (
     "Converted from URV's preview. Formatting, images, charts, and email attachments "
     "may be omitted; consult the original record."

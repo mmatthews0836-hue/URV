@@ -23,6 +23,7 @@ class FeatureFlags:
     enable_submissions_planning: bool = True
     enable_leafy: bool = False
     enable_snapshot_startup: bool = False
+    enable_progressive_startup: bool = True
 
     @classmethod
     def from_settings(cls, settings: QSettings) -> "FeatureFlags":

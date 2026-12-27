@@ -412,6 +412,9 @@ from sequence_comparison_ui import SequenceComparisonPane
 from pdf_comparison_ui import PdfComparisonPane
 from report_ui import RegulatorySubmissionsReportDialog
 from feature_flags import FeatureFlags, parse_boolean_setting, read_boolean_setting
+from progressive_loading import (
+    ApplicationLoadingQueue, ApplicationLoadState, LoadPriority, checkpoint_timing_operation,
+)
 from display_preferences import CONTENT_AREAS, FOLDER_AREAS, DisplayPreferences
 from non_ectd_folders import ContentFolder, InvalidNonEctdConfiguration, NonEctdFolders
 from workspace_applications import WorkspaceApplications, read_session, save_session
@@ -554,6 +557,16 @@ class UnavailableWorkspaceApplication:
     model: SubmissionModel
     error: str
     parent_key: str = ""
+
+
+@dataclass
+class LoadingWorkspaceApplication:
+    key: str
+    name: str
+    path: Path
+    model: Optional[SubmissionModel] = None
+    state: ApplicationLoadState = ApplicationLoadState.QUEUED
+    error: str = ""
 
 
 @dataclass(frozen=True)
@@ -1776,11 +1789,22 @@ class WorkspaceRestoreJob:
     preparation_error: str = ""
 
 
+@dataclass
+class WorkspaceRestorePlan:
+    jobs: List[WorkspaceRestoreJob]
+    session: dict
+    local_applications: dict
+    errors: List[str]
+    completed_job: Callable[[WorkspaceRestoreJob, str], None]
+    finalize: Callable[[], None]
+
+
 class WorkspaceRestoreDialog(SubmissionParseDialog):
     def __init__(
         self, parent: "EctdWindow", jobs: List[WorkspaceRestoreJob], include_records: bool,
         completed_job: Callable[[WorkspaceRestoreJob, str], None],
         finalize: Callable[[], None],
+        on_job_started: Optional[Callable[[WorkspaceRestoreJob], None]] = None,
     ) -> None:
         first = jobs[0]
         super().__init__(
@@ -1799,6 +1823,9 @@ class WorkspaceRestoreDialog(SubmissionParseDialog):
         self._failed_sources: Dict[str, str] = {}
         self._restored_applications: set[str] = set()
         self._tasks: List[SubmissionParseTask] = []
+        self._on_job_started = on_job_started
+        self._cancelled_keys: set[str] = set()
+        self._current_job: Optional[WorkspaceRestoreJob] = None
         self.count_label = QLabel()
         layout = self.layout()
         assert isinstance(layout, QVBoxLayout)
@@ -1806,6 +1833,35 @@ class WorkspaceRestoreDialog(SubmissionParseDialog):
 
     def start(self) -> None:
         QTimer.singleShot(0, self._start_next)
+
+    def promote_job(self, key: str) -> bool:
+        """Move the queued job for key (and its linked sources) to be next."""
+        for index in range(self._job_index + 1, len(self._jobs)):
+            job = self._jobs[index]
+            if job.parent_key:
+                continue
+            if self._window._document_key(job.path) != key:
+                continue
+            start = index
+            while start - 1 > self._job_index and self._jobs[start - 1].parent_key == key:
+                start -= 1
+            if start == self._job_index + 1:
+                return False
+            group = self._jobs[start:index + 1]
+            del self._jobs[start:index + 1]
+            insert_at = self._job_index + 1
+            self._jobs[insert_at:insert_at] = group
+            return True
+        return False
+
+    def cancel_job(self, key: str) -> None:
+        """Cancel a queued or running job for key without touching other jobs."""
+        self._cancelled_keys.add(key)
+        for index in range(len(self._jobs) - 1, self._job_index, -1):
+            job = self._jobs[index]
+            if (self._window._document_key(job.path) == key
+                    or job.parent_key == key):
+                del self._jobs[index]
 
     def _start_next(self) -> None:
         if self.abandoned:
@@ -1819,12 +1875,24 @@ class WorkspaceRestoreDialog(SubmissionParseDialog):
     def _start_next_job(self) -> None:
         self._job_index += 1
         if self._job_index == len(self._jobs):
+            self._current_job = None
             self.count_label.setText("Workspace items completed: {} of {}; applications restored: {}.".format(
                 len(self._jobs), len(self._jobs), len(self._restored_applications)))
             self.label.setText("Finalizing workspace...")
             QTimer.singleShot(0, self._finish_workspace)
             return
         job = self._jobs[self._job_index]
+        self._current_job = job
+        key = self._window._document_key(job.path)
+        if key in self._cancelled_keys or (job.parent_key and job.parent_key in self._cancelled_keys):
+            self._completed_job(job, "__cancelled__")
+            QTimer.singleShot(0, self._start_next)
+            return
+        try:
+            if self._on_job_started is not None:
+                self._on_job_started(job)
+        except Exception:
+            logger.exception("Unable to update application loading status")
         self._name = (job.model.display_name if job.model is not None
                       else job.path.name or str(job.path))
         self.count_label.setText("Workspace items completed: {} of {}; applications restored: {}.".format(
@@ -1839,7 +1907,6 @@ class WorkspaceRestoreDialog(SubmissionParseDialog):
         self.exception = None
         self.discovery_task = None
         self.discovery_result = None
-        key = self._window._document_key(job.path)
         if job.preparation_error:
             self._record_completed_job(job, job.preparation_error)
             QTimer.singleShot(0, self._start_next)
@@ -1877,6 +1944,11 @@ class WorkspaceRestoreDialog(SubmissionParseDialog):
             return
         try:
             job = self._jobs[self._job_index]
+            key = self._window._document_key(job.path)
+            if key in self._cancelled_keys or (job.parent_key and job.parent_key in self._cancelled_keys):
+                self._record_completed_job(job, "__cancelled__")
+                QTimer.singleShot(0, self._start_next)
+                return
             error = self.error
             if not error and self._window._document_key(job.path) not in self._window._loaded_applications:
                 error = "Application settings or navigation could not be loaded."
@@ -6281,6 +6353,7 @@ class LibraryScanResult:
     invalid_candidates: int
     files_discovered: int
     folders_discovered: int
+    preloaded_roots: List[str] = field(default_factory=list)
 
 
 class LibraryScanSignals(QObject):
@@ -6292,12 +6365,21 @@ class LibraryScanTask(QRunnable):
     def __init__(
         self, roots: Tuple[Path, ...], include_records: bool,
         workspace_applications: Tuple[SubmissionModel, ...],
+        preloaded_roots: Tuple[Path, ...] = (),
     ) -> None:
         super().__init__()
         self.roots = roots
         self.include_records = include_records
         self.workspace_applications = workspace_applications
+        self.preloaded_roots = {self._preload_key(path) for path in preloaded_roots}
         self.signals = LibraryScanSignals()
+
+    @staticmethod
+    def _preload_key(path: Path) -> str:
+        try:
+            return str(Path(local_path(path)).resolve()).casefold()
+        except (OSError, ValueError):
+            return str(path).casefold()
 
     def run(self) -> None:
         try:
@@ -6350,7 +6432,12 @@ class LibraryScanTask(QRunnable):
         self.signals.progress.emit("Parsing detected applications...")
         applications: List[SubmissionModel] = []
         invalid_candidates = 0
+        preloaded_roots: List[str] = []
         for root in candidates.values():
+            key = self._preload_key(root)
+            if key in self.preloaded_roots:
+                preloaded_roots.append(key)
+                continue
             try:
                 with timing("application loading"), timing("regulatory parsing"):
                     application = (
@@ -6388,6 +6475,7 @@ class LibraryScanTask(QRunnable):
         return LibraryScanResult(
             applications, workspace_applications, workspace_error,
             invalid_roots, errors, invalid_candidates, files_discovered, folders_discovered,
+            preloaded_roots,
         )
 
 
@@ -6444,6 +6532,7 @@ class ApplicationLibraryPanel(QWidget):
         cached_applications: Optional[Dict[str, SubmissionModel]] = None,
         identity_registry: Optional[IdentityRegistry] = None,
         entity_data: Optional[EntityDataBridge] = None,
+        defer_scan: bool = False,
     ) -> None:
         super().__init__()
         self.settings = settings
@@ -6453,6 +6542,13 @@ class ApplicationLibraryPanel(QWidget):
         self._applications: Dict[str, SubmissionModel] = {}
         self._scan_succeeded = False
         self._scan_dialog: Optional[LibraryScanDialog] = None
+        self._background_scan_task: Optional[LibraryScanTask] = None
+        self._background_scan_roots: List[Path] = []
+        self._background_scan_workspace_error = ""
+        self._background_scan_abandoned = False
+        self._pending_preloaded_models: Dict[str, SubmissionModel] = {}
+        self._pending_preloaded_include_records = True
+        self._application_load_status: Dict[str, Tuple[ApplicationLoadState, str]] = {}
         self._root_paths = self._configured_roots()
         self._root_prompt_pending = False
 
@@ -6525,10 +6621,13 @@ class ApplicationLibraryPanel(QWidget):
         self.status_label.setWordWrap(True)
         layout.addWidget(self.status_label)
         self._refresh_roots_list()
-        if cached_applications is None:
-            self.scan()
-        else:
+        if cached_applications is not None:
             self._show_cached_applications(cached_applications)
+        elif defer_scan:
+            self._scan_succeeded = False
+            self.status_label.setText("Application library scan is queued.")
+        else:
+            self.scan()
 
     def _show_cached_applications(self, applications: Dict[str, SubmissionModel]) -> None:
         self._applications = dict(applications)
@@ -6554,6 +6653,8 @@ class ApplicationLibraryPanel(QWidget):
                        if application.workspace_product else str(application.folder_path))
             item.setToolTip(0, tooltip)
             item.setToolTip(1, tooltip)
+            item.setData(0, int(Qt.ItemDataRole.UserRole) + 1, tooltip)
+            self._apply_application_load_indicator(item, key)
             self.applications_list.addTopLevelItem(item)
         for column in (0, 2, 3):
             self.applications_list.resizeColumnToContents(column)
@@ -6683,6 +6784,9 @@ class ApplicationLibraryPanel(QWidget):
     def scan(self, prompt_for_root: bool = False) -> None:
         if self._scan_dialog is not None:
             return
+        if self._background_scan_task is not None:
+            self.status_label.setText("Application library scan is already in progress.")
+            return
         roots = self._scan_roots()
         include_records = self.settings.value("display/ectd", True, type=bool)
         workspace_error = ""
@@ -6738,6 +6842,163 @@ class ApplicationLibraryPanel(QWidget):
                 dialog.deleteLater()
         if finalization_error:
             QMessageBox.warning(self, "Unable to Scan Application Library", finalization_error)
+
+    def start_deferred_scan(
+        self, preloaded_models: Optional[Dict[str, SubmissionModel]] = None,
+    ) -> bool:
+        if self._scan_dialog is not None or self._background_scan_task is not None:
+            return False
+        roots = self._scan_roots()
+        include_records = self.settings.value("display/ectd", True, type=bool)
+        workspace_error = ""
+        try:
+            workspace_applications = tuple(deepcopy(self.workspace_applications.get()))
+        except (OSError, ValueError) as error:
+            workspace_applications = ()
+            workspace_error = str(error)
+            logger.exception("Unable to read created application registrations")
+        self._pending_preloaded_models = {
+            self._normalize_load_key(key): model
+            for key, model in (preloaded_models or {}).items()
+        }
+        self._pending_preloaded_include_records = include_records
+        self._background_scan_roots = roots
+        self._background_scan_workspace_error = workspace_error
+        self._background_scan_abandoned = False
+        self._scan_succeeded = False
+        if not roots and not workspace_applications:
+            result = LibraryScanResult([], [], workspace_error, [], [], 0, 0, 0)
+            self._background_scan_completed(result, "")
+            return True
+        preloaded_roots = tuple(
+            model.folder_path for model in self._pending_preloaded_models.values()
+        )
+        task = LibraryScanTask(
+            tuple(roots), include_records, workspace_applications,
+            preloaded_roots=preloaded_roots,
+        )
+        self._background_scan_task = task
+        self.status_label.setText("Scanning application library in the background...")
+        task.signals.progress.connect(self._background_scan_progress)
+        task.signals.completed.connect(self._background_scan_completed)
+        QThreadPool.globalInstance().start(task)
+        return True
+
+    def _background_scan_progress(self, message: str) -> None:
+        if self._background_scan_task is None or self._background_scan_abandoned:
+            return
+        self.status_label.setText(message)
+
+    def _background_scan_completed(
+        self, result: Optional[LibraryScanResult], error: str,
+    ) -> None:
+        if self._background_scan_abandoned:
+            self._background_scan_task = None
+            self._pending_preloaded_models = {}
+            return
+        roots = self._background_scan_roots
+        workspace_error = self._background_scan_workspace_error
+        include_records = self._pending_preloaded_include_records
+        preloaded_models = self._pending_preloaded_models
+        self._background_scan_task = None
+        self._background_scan_roots = []
+        self._background_scan_workspace_error = ""
+        self._pending_preloaded_models = {}
+        if result is None:
+            self._scan_succeeded = False
+            message = "Unable to scan application library: " + (error or "Unknown error")
+            self.status_label.setText(message)
+            self._notify_window_status(message)
+            return
+        for key in result.preloaded_roots:
+            model = preloaded_models.get(key)
+            if model is None:
+                continue
+            if include_records and not model.sequences:
+                continue
+            result.applications.append(model)
+        if workspace_error and not result.workspace_error:
+            result.workspace_error = workspace_error
+        finalization_error = ""
+        try:
+            self._apply_library_scan(result, roots, False)
+        except Exception as error_value:
+            logger.exception("Unable to finalize application library")
+            self._scan_succeeded = False
+            finalization_error = str(error_value) or type(error_value).__name__
+            self.status_label.setText("Unable to finalize application library: " + finalization_error)
+        if finalization_error:
+            self._notify_window_status(
+                "Application library scan could not finish. Check the application log."
+            )
+        elif not self._scan_succeeded:
+            self._notify_window_status(
+                "Application library scan finished with issues. Check the library panel."
+            )
+
+    def cancel_background_scan(self) -> None:
+        self._background_scan_abandoned = True
+        self._background_scan_task = None
+        self._background_scan_roots = []
+        self._background_scan_workspace_error = ""
+        self._pending_preloaded_models = {}
+
+    @staticmethod
+    def _normalize_load_key(value: str) -> str:
+        try:
+            return str(local_path(Path(value)).resolve()).casefold()
+        except (OSError, ValueError):
+            return str(value).casefold()
+
+    def set_application_load_state(
+        self, key: str, state: ApplicationLoadState, error: str = "",
+    ) -> None:
+        state = ApplicationLoadState(state)
+        normalized = self._normalize_load_key(key)
+        if state is ApplicationLoadState.NOT_LOADED:
+            self._application_load_status.pop(normalized, None)
+        else:
+            self._application_load_status[normalized] = (state, str(error))
+        for index in range(self.applications_list.topLevelItemCount()):
+            item = self.applications_list.topLevelItem(index)
+            self._apply_application_load_indicator(
+                item, item.data(0, Qt.ItemDataRole.UserRole)
+            )
+
+    def _apply_application_load_indicator(
+        self, item: QTreeWidgetItem, root_key: object,
+    ) -> None:
+        base_role = int(Qt.ItemDataRole.UserRole) + 1
+        base = item.data(0, base_role)
+        if not isinstance(base, str):
+            base = item.toolTip(0)
+            item.setData(0, base_role, base)
+        status = self._application_load_status.get(
+            self._normalize_load_key(str(root_key or ""))
+        )
+        if status is None or status[0] is ApplicationLoadState.READY:
+            item.setToolTip(0, base)
+            item.setToolTip(1, base)
+            return
+        state, error = status
+        if state is ApplicationLoadState.QUEUED:
+            suffix = "Loading status: Queued."
+        elif state is ApplicationLoadState.LOADING:
+            suffix = "Loading status: Loading..."
+        else:
+            suffix = "Loading status: Failed." + (" " + error if error else "")
+        tooltip = base + "\n" + suffix if base else suffix
+        item.setToolTip(0, tooltip)
+        item.setToolTip(1, tooltip)
+
+    def _notify_window_status(self, message: str) -> None:
+        parent = self.parent()
+        status_bar = getattr(parent, "statusBar", None)
+        if callable(status_bar):
+            try:
+                status_bar().showMessage(message, 15000)
+            except RuntimeError:
+                pass
 
     def _apply_library_scan(
         self, result: LibraryScanResult, roots: List[Path], prompt_for_root: bool,
@@ -6817,6 +7078,8 @@ class ApplicationLibraryPanel(QWidget):
                        if entry.application.workspace_product else str(entry.application.folder_path))
             item.setToolTip(0, tooltip)
             item.setToolTip(1, tooltip)
+            item.setData(0, int(Qt.ItemDataRole.UserRole) + 1, tooltip)
+            self._apply_application_load_indicator(item, root_key)
             items.append(item)
             if entry.application.product_identity_error:
                 scan_errors.append(entry.application.product_identity_error)
@@ -7058,8 +7321,10 @@ class EctdWindow(QMainWindow):
         startup_progress: Optional[Callable[[int, str], None]] = None,
         user_data_manager: Optional[UserDataManager] = None,
         regional_adapters: Optional[RegionalAdapterRegistry] = None,
+        startup_t0: Optional[float] = None,
     ) -> None:
         super().__init__()
+        self._startup_t0 = startup_t0
         if startup_progress is not None:
             startup_progress(30, "Initializing settings and services...")
         self.application: Optional[SubmissionModel] = None
@@ -7112,6 +7377,16 @@ class EctdWindow(QMainWindow):
         self._preserve_search_results_on_tab_change = False
         self._closing = False
         self._submission_parse_dialog: Optional[SubmissionParseDialog] = None
+        self._progressive_restore_active = False
+        self._progressive_restore_dialog: Optional[WorkspaceRestoreDialog] = None
+        self._progressive_restore_plan: Optional[WorkspaceRestorePlan] = None
+        self._progressive_auto_item: Optional[QTreeWidgetItem] = None
+        self._pending_saved_selected = ""
+        self._pending_saved_expanded: Optional[List[str]] = None
+        self._deferred_library_scan_scheduled = False
+        self._progressive_load_queue: Optional[ApplicationLoadingQueue] = None
+        self._progressive_placeholders: Dict[str, QTreeWidgetItem] = {}
+        self._progressive_user_selected_key: Optional[str] = None
         self._dms_sessions = DmsSessions()
         self._dms_dialog: Optional[DmsBrowserDialog] = None
         self._restoring_workspace = True
@@ -7278,6 +7553,7 @@ class EctdWindow(QMainWindow):
                 cached_applications=startup_snapshot.library_applications if startup_snapshot is not None else None,
                 identity_registry=self.identity_registry,
                 entity_data=self.entity_data,
+                defer_scan=self.feature_flags.enable_progressive_startup,
             )
         except (OSError, ValueError, RuntimeError, TypeError) as error:
             if startup_snapshot is None:
@@ -7287,6 +7563,7 @@ class EctdWindow(QMainWindow):
             self.library_panel = ApplicationLibraryPanel(
                 self.settings, additional_roots=library_roots, identity_registry=self.identity_registry,
                 entity_data=self.entity_data,
+                defer_scan=self.feature_flags.enable_progressive_startup,
             )
         self.library_panel.setParent(self)
         self.library_panel.hide()
@@ -7501,6 +7778,7 @@ class EctdWindow(QMainWindow):
             screen_removed.connect(self._on_screen_removed)
         if startup_progress is not None:
             startup_progress(85, "Restoring the workspace...")
+        progressive_pending = False
         try:
             if startup_snapshot is not None:
                 from snapshot_startup import restore_startup_snapshot
@@ -7523,15 +7801,31 @@ class EctdWindow(QMainWindow):
                     self.navigator_model.filters = HistoryFilters()
                     self.navigator_model.sort_column = 0
                     self.navigator_model.sort_order = Qt.SortOrder.AscendingOrder
-                    self.library_panel.scan()
-                    self._restore_workspace()
+                    if not self.feature_flags.enable_progressive_startup:
+                        self.library_panel.scan()
+                    if self.feature_flags.enable_progressive_startup:
+                        progressive_pending = self._prepare_progressive_restore()
+                    else:
+                        self._restore_workspace()
+            elif self.feature_flags.enable_progressive_startup:
+                progressive_pending = self._prepare_progressive_restore()
             else:
                 self._restore_workspace()
         finally:
-            self._restoring_workspace = False
+            if not progressive_pending:
+                self._restoring_workspace = False
             log_timing("snapshot startup path" if snapshot_restored else "current startup path",
                        startup_path_started)
+        if snapshot_restored:
+            self._log_startup_checkpoint("T2")
+            self._log_startup_checkpoint("T3")
         self._ui_zoom = UiZoomController(self, self.settings, self.preference_settings)
+
+    def _log_startup_checkpoint(self, checkpoint: str) -> None:
+        if self._startup_t0 is None:
+            return
+        elapsed = max(0.0, (time.perf_counter() - self._startup_t0) * 1000.0)
+        log_timing_ms(checkpoint_timing_operation(checkpoint), elapsed)
 
     def _connect_leafy_pane(self, pane: DocumentViewerPane) -> None:
         pane.spl_preview.loaded.connect(self._queue_leafy_context)
@@ -7893,6 +8187,8 @@ class EctdWindow(QMainWindow):
                 checkbox.setChecked(previous)
             return
 
+        if self._progressive_restore_active or self._progressive_restore_plan is not None:
+            self._cancel_progressive_restore()
         self._changing_display = True
         try:
             self._reset_display_search()
@@ -8152,13 +8448,20 @@ class EctdWindow(QMainWindow):
             index = self.tree.indexOfTopLevelItem(unavailable_item)
             if index >= 0:
                 self.tree.takeTopLevelItem(index)
-        self.application = application
+        if self._progressive_restore_active:
+            self._update_refresh_action()
+            self._update_workspace_empty_state()
+        else:
+            self._activate_loaded_application(application, state)
+
+    def _activate_loaded_application(self, application: SubmissionModel, state: LoadedApplicationState) -> None:
         application_item = state.tree_item
         selected_item = state.last_selected_item or application_item
         if application_item is None or selected_item is None:
             raise RuntimeError(
                 "Loaded application tree state was not initialized."
             )
+        self.application = application
         self.tree.setCurrentItem(selected_item if not application_item.isHidden() else None)
         self.setWindowTitle(
             "URV - {}".format(
@@ -8180,15 +8483,29 @@ class EctdWindow(QMainWindow):
         paths = [str(state.model.folder_path) for key, state in self._loaded_applications.items()
                  if not state.product_parent and key not in excluded]
         paths.extend(path for path in self._unrestored_workspace_paths
-                     if str(local_path(Path(path))).casefold() not in excluded)
+                     if self._document_key(Path(path)) not in excluded)
         expanded = [str(state.model.folder_path) for key, state in self._loaded_applications.items()
                     if key not in excluded and state.tree_item is not None and state.tree_item.isExpanded()]
+        if self._pending_saved_expanded:
+            for path in self._pending_saved_expanded:
+                if path not in expanded and self._document_key(Path(path)) not in excluded:
+                    expanded.append(path)
         current = self.tree.currentItem()
         payload = current.data(0, Qt.ItemDataRole.UserRole) if current is not None else None
-        selected = (payload.model if isinstance(payload, UnavailableWorkspaceApplication)
-                    else self._application_for_tree_item(current) or self.application)
-        selected_path = (str(selected.folder_path) if selected is not None
-                         and self._application_key(selected) not in excluded else "")
+        if isinstance(payload, LoadingWorkspaceApplication):
+            selected_path = str(payload.path) if payload.key not in excluded else ""
+        else:
+            selected = (payload.model if isinstance(payload, UnavailableWorkspaceApplication)
+                        else self._application_for_tree_item(current) or self.application)
+            selected_path = (str(selected.folder_path) if selected is not None
+                             and self._application_key(selected) not in excluded else "")
+        if self._pending_saved_selected and self._document_key(
+                Path(self._pending_saved_selected)) not in excluded:
+            current_item = current
+            if current_item is None or (
+                    self._progressive_auto_item is not None
+                    and current_item is self._progressive_auto_item):
+                selected_path = self._pending_saved_selected
         local_applications = [
             {"path": str(state.model.folder_path), "name": state.model.display_name,
              "description": state.model.workspace_description, "product_id": state.model.product_id}
@@ -8198,13 +8515,46 @@ class EctdWindow(QMainWindow):
         ]
         local_applications.extend(
             entry for entry in self._unrestored_local_applications
-            if str(local_path(Path(entry["path"]))).casefold() not in excluded)
+            if self._document_key(Path(entry["path"])) not in excluded)
         return {"paths": paths, "expanded": expanded, "selected": selected_path,
                 "local_applications": local_applications}
 
     @timed("workspace restoration")
     def _restore_workspace(self) -> None:
         restoration_started = time.perf_counter()
+        plan = self._build_workspace_restore_plan(restoration_started, progressive=False)
+        if plan is None:
+            return
+        errors = plan.errors
+        if plan.jobs:
+            dialog = WorkspaceRestoreDialog(
+                self, plan.jobs, self.display_preferences.enabled("ectd"),
+                plan.completed_job, plan.finalize,
+            )
+            self._submission_parse_dialog = dialog
+            dialog.start()
+            dialog.exec()
+            if not dialog.completed:
+                self._workspace_restore_error = True
+                dialog.abandoned = True
+                dialog.loading_finished.connect(lambda: self._finish_interrupted_submission_parse(dialog))
+                logger.warning("Workspace restoration was interrupted while work was still running.")
+                return
+            if dialog.fatal_error:
+                errors.append("Workspace restoration could not finish: " + dialog.fatal_error)
+            self._submission_parse_dialog = None
+            dialog.deleteLater()
+        else:
+            plan.finalize()
+        if errors:
+            QMessageBox.warning(self, "Unable to Restore Some Products",
+                                "Some sources or records could not be restored. Saved associations remain "
+                                "unchanged and will be retried on startup:\n\n"
+                                + "\n".join(dict.fromkeys(errors)))
+
+    def _build_workspace_restore_plan(
+        self, restoration_started: float, *, progressive: bool,
+    ) -> Optional[WorkspaceRestorePlan]:
         try:
             session = read_session(self.settings)
             registered = {self._application_key(model): model
@@ -8214,7 +8564,8 @@ class EctdWindow(QMainWindow):
             logger.exception("Unable to read workspace")
             QMessageBox.warning(self, "Unable to Restore Workspace", str(error))
             self._update_workspace_empty_state()
-            return
+            self._log_startup_checkpoint("T3")
+            return None
         if session is None:
             session = {"paths": [str(model.folder_path) for model in registered.values()],
                        "expanded": [], "selected": "", "local_applications": []}
@@ -8254,13 +8605,52 @@ class EctdWindow(QMainWindow):
                     jobs.append(WorkspaceRestoreJob(source, source_model, key))
             jobs.append(WorkspaceRestoreJob(Path(path), model))
 
+        first_application_logged = False
+
         def completed_job(job: WorkspaceRestoreJob, error: str) -> None:
+            nonlocal first_application_logged
+            if error == "__cancelled__":
+                if progressive:
+                    self._discard_cancelled_application(job.path)
+                return
             if not error:
+                key = self._document_key(job.path)
+                state = self._loaded_applications.get(key)
+                if progressive:
+                    user_selected = (not job.parent_key
+                                     and self._progressive_user_selected_key == key)
+                    if not job.parent_key:
+                        queue = self._progressive_load_queue
+                        status = queue.status(key) if queue is not None else None
+                        if status is not None:
+                            queue.mark_ready(key, status.generation)
+                        self._remove_progressive_placeholder(key)
+                        self._update_library_application_indicator(key, ApplicationLoadState.READY)
+                    attached = (state is not None and state.tree_item is not None
+                                and state.tree_item.treeWidget() is self.tree)
+                    if attached and (user_selected or (
+                            self.application is None and self.tree.currentItem() is None)):
+                        self._activate_loaded_application(state.model, state)
+                        if user_selected:
+                            self._progressive_user_selected_key = None
+                        else:
+                            self._progressive_auto_item = state.tree_item
+                    if attached:
+                        self._update_progressive_status()
+                if not first_application_logged and state is not None and not state.model.workspace_product:
+                    first_application_logged = True
+                    self._log_startup_checkpoint("T2")
                 return
             path = str(job.path)
             key = self._document_key(job.path)
             logger.warning("Unable to restore workspace application: %s", error)
             errors.append("{}: {}".format(path, error))
+            if progressive and not job.parent_key:
+                queue = self._progressive_load_queue
+                status = queue.status(key) if queue is not None else None
+                if status is not None:
+                    queue.mark_failed(key, status.generation, error)
+                self._update_library_application_indicator(key, ApplicationLoadState.FAILED, error)
             if job.parent_key:
                 model = SubmissionModel(job.path, job.path.name, "Not provided", [])
                 item = QTreeWidgetItem(["eCTD Application: " + job.path.name + " (Unavailable)"])
@@ -8268,27 +8658,49 @@ class EctdWindow(QMainWindow):
                              UnavailableWorkspaceApplication(model, error, job.parent_key))
                 item.setToolTip(0, _plain_tooltip("{}\n{}".format(path, error)))
                 self._unavailable_workspace_items[job.parent_key + "|" + key] = item
+                if progressive:
+                    self._update_progressive_status()
                 return
             for child_key, child in list(self._loaded_applications.items()):
                 if child.product_parent == key:
                     self._loaded_applications.pop(child_key)
-            self._unrestored_workspace_paths.append(path)
-            if key in local_applications:
+            if not any(self._document_key(Path(existing)) == key
+                       for existing in self._unrestored_workspace_paths):
+                self._unrestored_workspace_paths.append(path)
+            if key in local_applications and not any(
+                    self._document_key(Path(entry["path"])) == key
+                    for entry in self._unrestored_local_applications):
                 self._unrestored_local_applications.append(local_applications[key])
             model = registered.get(key) or SubmissionModel(job.path, job.path.name, "Not provided", [])
-            item = QTreeWidgetItem([self.library_panel.product_id_store.display_name(model) + " (Unavailable)"])
-            item.setData(0, Qt.ItemDataRole.UserRole, UnavailableWorkspaceApplication(model, error))
-            item.setToolTip(0, _plain_tooltip("{}\n{}".format(path, error)))
-            self._remember_product_order(model)
-            self.tree.addTopLevelItem(item)
+            placeholder = (self._progressive_placeholders.pop(key, None)
+                           if progressive else None)
+            if placeholder is not None:
+                item = placeholder
+                item.setText(0, self.library_panel.product_id_store.display_name(model) + " (Unavailable)")
+                item.setData(0, Qt.ItemDataRole.UserRole, UnavailableWorkspaceApplication(model, error))
+                item.setToolTip(0, _plain_tooltip("{}\n{}".format(path, error)))
+                self._remember_product_order(model)
+            else:
+                item = QTreeWidgetItem([self.library_panel.product_id_store.display_name(model) + " (Unavailable)"])
+                item.setData(0, Qt.ItemDataRole.UserRole, UnavailableWorkspaceApplication(model, error))
+                item.setToolTip(0, _plain_tooltip("{}\n{}".format(path, error)))
+                self._remember_product_order(model)
+                self.tree.addTopLevelItem(item)
             self._unavailable_workspace_items[key] = item
+            if progressive:
+                self._update_progressive_status()
 
         def finalize() -> None:
+            if progressive:
+                self._finalize_progressive_loading_ui()
             expanded = {str(local_path(Path(path))).casefold() for path in session["expanded"]}
             for key, state in self._loaded_applications.items():
                 if state.tree_item is not None:
                     state.tree_item.setExpanded(key in expanded)
-            if session["selected"]:
+            current_item = self.tree.currentItem()
+            user_selected = (progressive and current_item is not None
+                             and current_item is not self._progressive_auto_item)
+            if session["selected"] and not user_selected:
                 selected = self._loaded_applications.get(str(local_path(Path(session["selected"]))).casefold())
                 if selected is not None and selected.tree_item is not None and not selected.tree_item.isHidden():
                     self.tree.setCurrentItem(selected.tree_item)
@@ -8297,37 +8709,422 @@ class EctdWindow(QMainWindow):
                         str(local_path(Path(session["selected"]))).casefold())
                     if item is not None:
                         self.tree.setCurrentItem(item)
+            if progressive:
+                self._pending_saved_selected = ""
+                self._pending_saved_expanded = None
             self._update_workspace_empty_state()
             self._log_workspace_restoration_counts(
                 sum(not state.model.workspace_product for state in self._loaded_applications.values()),
                 len(set(errors)),
             )
             log_timing("total workspace restoration", restoration_started)
+            self._log_startup_checkpoint("T3")
+            if progressive:
+                self._progressive_user_selected_key = None
 
-        if jobs:
-            dialog = WorkspaceRestoreDialog(
-                self, jobs, self.display_preferences.enabled("ectd"), completed_job, finalize,
-            )
-            self._submission_parse_dialog = dialog
-            dialog.start()
-            dialog.exec()
-            if not dialog.completed:
-                self._workspace_restore_error = True
-                dialog.abandoned = True
-                dialog.loading_finished.connect(lambda: self._finish_interrupted_submission_parse(dialog))
-                logger.warning("Workspace restoration was interrupted while work was still running.")
-                return
-            if dialog.fatal_error:
-                errors.append("Workspace restoration could not finish: " + dialog.fatal_error)
-            self._submission_parse_dialog = None
+        return WorkspaceRestorePlan(
+            jobs=jobs, session=session, local_applications=local_applications,
+            errors=errors, completed_job=completed_job, finalize=finalize,
+        )
+
+    def _prepare_progressive_restore(self) -> bool:
+        restoration_started = time.perf_counter()
+        plan = self._build_workspace_restore_plan(restoration_started, progressive=True)
+        if plan is None:
+            self._schedule_deferred_library_scan()
+            return False
+        self._pending_saved_selected = plan.session["selected"]
+        self._pending_saved_expanded = list(plan.session["expanded"])
+        for path in plan.session["paths"]:
+            key = self._document_key(Path(path))
+            if all(self._document_key(Path(existing)) != key
+                   for existing in self._unrestored_workspace_paths):
+                self._unrestored_workspace_paths.append(path)
+        for entry in plan.session["local_applications"]:
+            key = self._document_key(Path(entry["path"]))
+            if all(self._document_key(Path(existing["path"])) != key
+                   for existing in self._unrestored_local_applications):
+                self._unrestored_local_applications.append(entry)
+        self._update_workspace_empty_state()
+        if not plan.jobs:
+            self._pending_saved_selected = ""
+            self._pending_saved_expanded = None
+            plan.finalize()
+            self._schedule_deferred_library_scan()
+            return False
+        self._init_progressive_loading_ui(plan)
+        self._progressive_restore_plan = plan
+        QTimer.singleShot(0, self._start_progressive_restore)
+        return True
+
+    def _start_progressive_restore(self) -> None:
+        plan = self._progressive_restore_plan
+        if plan is None or self._closing or self._progressive_restore_dialog is not None:
+            return
+        self._progressive_restore_plan = None
+        if not plan.jobs:
+            self._clear_progressive_loading_ui()
+            plan.finalize()
+            self._restoring_workspace = False
+            self._update_workspace_empty_state()
+            self._schedule_deferred_library_scan()
+            return
+        dialog = WorkspaceRestoreDialog(
+            self, plan.jobs, self.display_preferences.enabled("ectd"),
+            plan.completed_job, plan.finalize,
+            on_job_started=self._progressive_job_started,
+        )
+        dialog.setWindowModality(Qt.WindowModality.NonModal)
+        dialog.hide()
+        self._progressive_restore_active = True
+        self._progressive_restore_dialog = dialog
+        dialog.loading_finished.connect(lambda: self._progressive_restore_finished(dialog))
+        dialog.start()
+
+    def _progressive_restore_finished(self, dialog: "WorkspaceRestoreDialog") -> None:
+        if self._progressive_restore_dialog is not dialog:
+            return
+        self._progressive_restore_dialog = None
+        self._progressive_restore_active = False
+        self._restoring_workspace = False
+        self._schedule_deferred_library_scan()
+        if dialog.abandoned:
+            self._clear_progressive_loading_ui()
             dialog.deleteLater()
-        else:
-            finalize()
+            self._update_workspace_empty_state()
+            return
+        errors = self._workspace_restore_issues
+        if dialog.fatal_error:
+            errors.append("Workspace restoration could not finish: " + dialog.fatal_error)
+        dialog.deleteLater()
+        self._update_workspace_empty_state()
+        self._update_progressive_status(final=True)
         if errors:
-            QMessageBox.warning(self, "Unable to Restore Some Products",
-                                "Some sources or records could not be restored. Saved associations remain "
-                                "unchanged and will be retried on startup:\n\n"
-                                + "\n".join(dict.fromkeys(errors)))
+            self.statusBar().showMessage(
+                "Some workspace items could not be restored. Check unavailable items and the application log.",
+                15000,
+            )
+
+    def _schedule_deferred_library_scan(self) -> None:
+        if (not self.feature_flags.enable_progressive_startup
+                or self._deferred_library_scan_scheduled):
+            return
+        self._deferred_library_scan_scheduled = True
+        QTimer.singleShot(0, self._start_deferred_library_scan)
+
+    def _start_deferred_library_scan(self) -> None:
+        if not self.feature_flags.enable_progressive_startup or self._closing:
+            return
+        preloaded = {
+            key: state.model for key, state in self._loaded_applications.items()
+            if not state.model.workspace_product
+        }
+        self.library_panel.start_deferred_scan(preloaded_models=preloaded)
+
+    def _init_progressive_loading_ui(self, plan: WorkspaceRestorePlan) -> None:
+        queue = ApplicationLoadingQueue()
+        self._progressive_load_queue = queue
+        self._progressive_placeholders = {}
+        self._progressive_user_selected_key = None
+        seen = set()
+        first = True
+        for job in plan.jobs:
+            if job.parent_key:
+                continue
+            key = self._document_key(job.path)
+            if key in seen or key in self._loaded_applications:
+                continue
+            seen.add(key)
+            queue.enqueue(key, LoadPriority.FIRST if first else LoadPriority.BACKGROUND)
+            first = False
+            name = (job.model.display_name if job.model is not None
+                    else job.path.name or str(job.path))
+            payload = LoadingWorkspaceApplication(
+                key=key, name=name, path=job.path, model=job.model,
+            )
+            item = QTreeWidgetItem([name + " (Queued)"])
+            item.setIcon(0, getNodeIcon(NavigatorNode(is_folder=True)))
+            item.setData(0, Qt.ItemDataRole.UserRole, payload)
+            item.setToolTip(0, _plain_tooltip(
+                "{}\nWaiting to load. Select this application to load it sooner.".format(job.path)
+            ))
+            self.tree.addTopLevelItem(item)
+            self._progressive_placeholders[key] = item
+            self._update_library_application_indicator(key, ApplicationLoadState.QUEUED)
+        self._update_progressive_status()
+
+    def _progressive_job_started(self, job: WorkspaceRestoreJob) -> None:
+        queue = self._progressive_load_queue
+        if queue is None or self._closing:
+            return
+        key = job.parent_key or self._document_key(job.path)
+        status = queue.status(key)
+        if status is not None and status.state is ApplicationLoadState.QUEUED:
+            queue.begin(key)
+        self._set_progressive_placeholder_state(key, ApplicationLoadState.LOADING)
+        self._update_progressive_status()
+
+    def _set_progressive_placeholder_state(
+        self, key: str, state: ApplicationLoadState, error: str = "",
+    ) -> None:
+        item = self._progressive_placeholders.get(key)
+        if item is None:
+            return
+        payload = item.data(0, Qt.ItemDataRole.UserRole)
+        if not isinstance(payload, LoadingWorkspaceApplication):
+            return
+        payload.state = state
+        payload.error = error
+        if state is ApplicationLoadState.LOADING:
+            item.setText(0, payload.name + " (Loading...)")
+            item.setToolTip(0, _plain_tooltip("{}\nLoading application...".format(payload.path)))
+        else:
+            item.setText(0, payload.name + " (Queued)")
+            item.setToolTip(0, _plain_tooltip(
+                "{}\nWaiting to load. Select this application to load it sooner.".format(payload.path)
+            ))
+
+    def _remove_progressive_placeholder(self, key: str) -> None:
+        item = self._progressive_placeholders.pop(key, None)
+        if item is None:
+            return
+        index = self.tree.indexOfTopLevelItem(item)
+        if index >= 0:
+            self.tree.takeTopLevelItem(index)
+
+    def _finalize_progressive_loading_ui(self) -> None:
+        queue = self._progressive_load_queue
+        for key, item in list(self._progressive_placeholders.items()):
+            self._progressive_placeholders.pop(key, None)
+            payload = item.data(0, Qt.ItemDataRole.UserRole)
+            if not isinstance(payload, LoadingWorkspaceApplication):
+                continue
+            message = "Application was not restored."
+            if queue is not None:
+                status = queue.status(key)
+                if status is not None and status.state is ApplicationLoadState.QUEUED:
+                    status = queue.begin(key) or status
+                if status is not None and status.state is ApplicationLoadState.LOADING:
+                    queue.mark_failed(key, status.generation, message)
+            model = payload.model or SubmissionModel(
+                payload.path, payload.path.name or "Application", "Not provided", [],
+            )
+            item.setText(0, self.library_panel.product_id_store.display_name(model) + " (Unavailable)")
+            item.setData(0, Qt.ItemDataRole.UserRole,
+                         UnavailableWorkspaceApplication(model, message))
+            item.setToolTip(0, _plain_tooltip("{}\n{}".format(payload.path, message)))
+            self._remember_product_order(model)
+            self._unavailable_workspace_items[key] = item
+            self._update_library_application_indicator(key, ApplicationLoadState.FAILED, message)
+        self._progressive_placeholders.clear()
+
+    def _clear_progressive_loading_ui(self) -> None:
+        for item in self._progressive_placeholders.values():
+            index = self.tree.indexOfTopLevelItem(item)
+            if index >= 0:
+                self.tree.takeTopLevelItem(index)
+        self._progressive_placeholders.clear()
+        queue = self._progressive_load_queue
+        if queue is not None:
+            for key in queue.states():
+                self._update_library_application_indicator(key, ApplicationLoadState.NOT_LOADED)
+        self._progressive_load_queue = None
+        self._progressive_user_selected_key = None
+
+    def _update_progressive_status(self, final: bool = False) -> None:
+        queue = self._progressive_load_queue
+        if queue is None:
+            return
+        states = list(queue.states().values())
+        if not states:
+            return
+        total = len(states)
+        ready = states.count(ApplicationLoadState.READY)
+        loading = states.count(ApplicationLoadState.LOADING)
+        queued = states.count(ApplicationLoadState.QUEUED)
+        failed = states.count(ApplicationLoadState.FAILED)
+        if final:
+            message = "Applications loaded: {} of {} ready, {} failed.".format(
+                ready, total, failed)
+            self.statusBar().showMessage(message, 15000 if failed else 8000)
+        else:
+            self.statusBar().showMessage(
+                "Loading applications: {} of {} ready, {} loading, {} queued, {} failed.".format(
+                    ready, total, loading, queued, failed)
+            )
+
+    def _update_library_application_indicator(
+        self, key: str, state: ApplicationLoadState, error: str = "",
+    ) -> None:
+        setter = getattr(self.library_panel, "set_application_load_state", None)
+        if callable(setter):
+            setter(key, state, error)
+
+    def _promote_plan_jobs(self, plan: WorkspaceRestorePlan, key: str) -> None:
+        jobs = plan.jobs
+        for index, job in enumerate(jobs):
+            if job.parent_key or self._document_key(job.path) != key:
+                continue
+            start = index
+            while start > 0 and jobs[start - 1].parent_key == key:
+                start -= 1
+            if start == 0:
+                return
+            group = jobs[start:index + 1]
+            del jobs[start:index + 1]
+            jobs[0:0] = group
+            return
+
+    def _prioritize_progressive_application(self, key: str) -> None:
+        queue = self._progressive_load_queue
+        if queue is None:
+            return
+        status = queue.status(key)
+        if status is None:
+            return
+        if status.state is ApplicationLoadState.QUEUED:
+            if queue.promote(key):
+                dialog = self._progressive_restore_dialog
+                if dialog is not None:
+                    dialog.promote_job(key)
+                plan = self._progressive_restore_plan
+                if plan is not None:
+                    self._promote_plan_jobs(plan, key)
+        elif status.state is ApplicationLoadState.LOADING:
+            queue.promote(key)
+        self._update_progressive_status()
+
+    def _discard_cancelled_application(self, path: Path) -> None:
+        key = self._document_key(path)
+        state = self._loaded_applications.pop(key, None)
+        if state is not None and state.tree_item is not None:
+            item = state.tree_item
+            if item.parent() is not None:
+                item.parent().removeChild(item)
+            else:
+                index = self.tree.indexOfTopLevelItem(item)
+                if index >= 0:
+                    self.tree.takeTopLevelItem(index)
+        self._workspace_local_applications.discard(key)
+        self._product_relevance_flags.pop(key, None)
+        self._hidden_visibility_cache.pop(key, None)
+        self._content_configuration_errors.pop(key, None)
+        self._unrestored_workspace_paths = [
+            existing for existing in self._unrestored_workspace_paths
+            if self._document_key(Path(existing)) != key
+        ]
+        self._unrestored_local_applications = [
+            entry for entry in self._unrestored_local_applications
+            if self._document_key(Path(entry["path"])) != key
+        ]
+        unavailable = self._unavailable_workspace_items.pop(key, None)
+        if unavailable is not None:
+            index = self.tree.indexOfTopLevelItem(unavailable)
+            if index >= 0:
+                self.tree.takeTopLevelItem(index)
+        self._remove_progressive_placeholder(key)
+        self._update_library_application_indicator(key, ApplicationLoadState.NOT_LOADED)
+        self._update_workspace_empty_state()
+        self._update_progressive_status()
+        self._schedule_deferred_library_scan()
+
+    def _remove_loading_workspace_application(self, payload: LoadingWorkspaceApplication) -> None:
+        key = payload.key
+        model = payload.model
+        if model is None:
+            try:
+                registered = self.library_panel.workspace_applications.get()
+            except (OSError, ValueError):
+                registered = []
+            model = next((item for item in registered
+                          if self._application_key(item) == key), None)
+        if model is None:
+            model = SubmissionModel(payload.path, payload.name, "Not provided", [])
+        if QMessageBox.question(
+                self, "Remove Product",
+                "This will remove the product from URV but will not delete or alter any source files or folders.",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Cancel) != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            self.library_panel.workspace_applications.remove_from_workspace(
+                model, None, self._workspace_snapshot({key}))
+        except (OSError, ValueError) as error:
+            logger.exception("Unable to remove product from workspace")
+            QMessageBox.warning(self, "Unable to Remove Product", str(error))
+            return
+        queue = self._progressive_load_queue
+        if queue is not None:
+            queue.invalidate(key)
+        plan = self._progressive_restore_plan
+        if plan is not None:
+            plan.jobs[:] = [job for job in plan.jobs
+                            if self._document_key(job.path) != key and job.parent_key != key]
+        dialog = self._progressive_restore_dialog
+        if dialog is not None:
+            dialog.cancel_job(key)
+        self._remove_progressive_placeholder(key)
+        if self._progressive_user_selected_key == key:
+            self._progressive_user_selected_key = None
+        if self._pending_saved_selected and self._document_key(
+                Path(self._pending_saved_selected)) == key:
+            self._pending_saved_selected = ""
+        if self._pending_saved_expanded:
+            self._pending_saved_expanded = [
+                path for path in self._pending_saved_expanded
+                if self._document_key(Path(path)) != key
+            ]
+        self._unrestored_workspace_paths = [
+            existing for existing in self._unrestored_workspace_paths
+            if self._document_key(Path(existing)) != key
+        ]
+        self._unrestored_local_applications = [
+            entry for entry in self._unrestored_local_applications
+            if self._document_key(Path(entry["path"])) != key
+        ]
+        self._update_library_application_indicator(key, ApplicationLoadState.NOT_LOADED)
+        if self.tree.topLevelItemCount() and self.tree.currentItem() is None:
+            self.tree.setCurrentItem(self.tree.topLevelItem(0))
+        self._update_workspace_empty_state()
+        self._update_progressive_status()
+
+    def _retry_unavailable_workspace_application(
+        self, unavailable: UnavailableWorkspaceApplication,
+    ) -> None:
+        key = self._application_key(unavailable.model)
+        queue = self._progressive_load_queue
+        status = queue.status(key) if queue is not None else None
+        if status is None or status.state is not ApplicationLoadState.FAILED:
+            return
+        self._load_library_application(unavailable.model)
+        if key in self._loaded_applications:
+            if queue is not None:
+                retried = queue.enqueue(key, LoadPriority.FOREGROUND, retry=True)
+                queue.begin(key)
+                queue.mark_ready(key, retried.generation)
+            self._update_library_application_indicator(key, ApplicationLoadState.READY)
+            self._update_progressive_status()
+
+    def _cancel_progressive_restore(self) -> None:
+        self._progressive_restore_plan = None
+        self._restoring_workspace = False
+        self._clear_progressive_loading_ui()
+        dialog = self._progressive_restore_dialog
+        if dialog is None:
+            return
+        self._progressive_restore_dialog = None
+        self._progressive_restore_active = False
+        dialog.abandoned = True
+        try:
+            dialog.loading_finished.disconnect()
+        except (RuntimeError, TypeError):
+            pass
+        process = getattr(dialog, "_inspection", None)
+        if process is not None and process.state() != QProcess.ProcessState.NotRunning:
+            process.kill()
+        dialog.hide()
+        dialog.deleteLater()
+        self._restoring_workspace = False
 
     @staticmethod
     def _log_workspace_restoration_counts(applications: int, errors: int) -> None:
@@ -8413,6 +9210,9 @@ class EctdWindow(QMainWindow):
             logger.exception("Unable to remove unavailable product")
             QMessageBox.warning(self, "Unable to Remove Product", str(error))
             return
+        if self._progressive_load_queue is not None:
+            self._progressive_load_queue.invalidate(key)
+        self._update_library_application_indicator(key, ApplicationLoadState.NOT_LOADED)
         if parent is None:
             self._unrestored_workspace_paths = [
                 path for path in self._unrestored_workspace_paths
@@ -8506,6 +9306,11 @@ class EctdWindow(QMainWindow):
             logger.exception("Unable to remove product from workspace")
             QMessageBox.warning(self, "Unable to Remove Product", str(error))
             return
+        if self._progressive_load_queue is not None:
+            for removed_key in removed_keys:
+                self._progressive_load_queue.invalidate(removed_key)
+                self._update_library_application_indicator(
+                    removed_key, ApplicationLoadState.NOT_LOADED)
         self._reset_display_search()
         for pane in affected:
             detached = self._separate_document_windows.get(pane)
@@ -8612,7 +9417,25 @@ class EctdWindow(QMainWindow):
             self._active_document_pane.set_search_query(text)
 
     def _open_application_from_library(self, application: SubmissionModel) -> None:
+        key = self._application_key(application)
+        queue = self._progressive_load_queue
+        if self._progressive_restore_active and queue is not None:
+            status = queue.status(key)
+            if status is not None and status.state in (
+                    ApplicationLoadState.QUEUED, ApplicationLoadState.LOADING):
+                self._progressive_user_selected_key = key
+                self._pending_saved_selected = str(application.folder_path)
+                self._prioritize_progressive_application(key)
+                return
         self._load_library_application(application)
+        if key in self._loaded_applications and queue is not None:
+            status = queue.status(key)
+            if status is not None and status.state is ApplicationLoadState.FAILED:
+                retried = queue.enqueue(key, LoadPriority.FOREGROUND, retry=True)
+                queue.begin(key)
+                queue.mark_ready(key, retried.generation)
+            self._update_library_application_indicator(key, ApplicationLoadState.READY)
+            self._update_progressive_status()
         if self.isMinimized():
             self.showNormal()
         self.raise_()
@@ -11338,6 +12161,9 @@ class EctdWindow(QMainWindow):
         ):
             event.ignore()
             return
+        self._cancel_progressive_restore()
+        if library is not None and hasattr(library, "cancel_background_scan"):
+            library.cancel_background_scan()
         if not self._workspace_restore_error:
             try:
                 save_session(self.settings, self._workspace_snapshot())
@@ -15652,13 +16478,25 @@ class EctdWindow(QMainWindow):
     ) -> None:
         if self._pending_source_reveal is not None and not self._syncing_document_tree:
             self._pending_source_reveal = None
+        payload = current.data(0, Qt.ItemDataRole.UserRole) if current is not None else None
+        if isinstance(payload, LoadingWorkspaceApplication):
+            self.application = None
+            self.setWindowTitle("URV")
+            self._progressive_user_selected_key = payload.key
+            self._pending_saved_selected = str(payload.path)
+            self._prioritize_progressive_application(payload.key)
+            self._show_selection(current, None, update_viewer=False)
+            self.empty_product_message.setVisible(False)
+            self._update_status_bar()
+            return
         application = self._application_for_tree_item(current)
-        if current is not None and isinstance(
-                current.data(0, Qt.ItemDataRole.UserRole), UnavailableWorkspaceApplication):
+        if isinstance(payload, UnavailableWorkspaceApplication):
             self.application = None
             self.setWindowTitle("URV")
         if application is not None:
             self.application = application
+            if self._progressive_user_selected_key is not None:
+                self._progressive_user_selected_key = None
             if not self._preserve_application_selection and current is not None:
                 state = self._loaded_applications.get(
                     self._application_key(application)
@@ -15716,7 +16554,25 @@ class EctdWindow(QMainWindow):
             down.setEnabled(available and index.row() + 1 < self.navigator_model.rowCount())
             down.triggered.connect(lambda _checked=False, selected=item: self._move_product(selected, 1))
             menu.addSeparator()
+        if isinstance(payload, LoadingWorkspaceApplication):
+            queue = self._progressive_load_queue
+            status = queue.status(payload.key) if queue is not None else None
+            if status is not None and status.state is ApplicationLoadState.QUEUED:
+                menu.addAction("Load Sooner").triggered.connect(
+                    lambda _checked=False, key=payload.key:
+                    self._prioritize_progressive_application(key))
+            menu.addAction("Remove Product...").triggered.connect(
+                lambda _checked=False, loading=payload:
+                self._remove_loading_workspace_application(loading))
+            return menu
         if isinstance(payload, UnavailableWorkspaceApplication):
+            queue = self._progressive_load_queue
+            status = queue.status(self._application_key(payload.model)) if queue is not None else None
+            if status is not None and status.state is ApplicationLoadState.FAILED:
+                menu.addAction("Retry Loading").triggered.connect(
+                    lambda _checked=False, unavailable=payload:
+                    self._retry_unavailable_workspace_application(unavailable))
+                menu.addSeparator()
             menu.addAction("Remove Product...").triggered.connect(
                 lambda _checked=False, unavailable=payload:
                 self._remove_unavailable_workspace_application(unavailable))
@@ -18570,6 +19426,14 @@ class EctdWindow(QMainWindow):
                 self.workspace.setCurrentWidget(self.viewer_page)
                 self._open_record_source(source, source.name)
             return
+        if isinstance(payload, LoadingWorkspaceApplication):
+            self._add_property("Source", str(payload.path))
+            self._add_property(
+                "Status",
+                "Loading..." if payload.state is ApplicationLoadState.LOADING
+                else "Queued. Select to load sooner.",
+            )
+            return
         if isinstance(payload, UnavailableWorkspaceApplication):
             self._add_property("Source", str(payload.model.folder_path))
             self._add_property("Status", "Unavailable: " + payload.error)
@@ -19100,6 +19964,7 @@ def _run_gui(
 ) -> int:
     if startup_started is None:
         startup_started = time.perf_counter()
+    startup_origin = startup_started
     logger.info("URV test environment verification successful.", extra={"startup_event": "verification_successful"})
     splash.update_progress(25, "Waiting for startup confirmation...")
     startup_notice = QMessageBox(
@@ -19125,7 +19990,10 @@ def _run_gui(
     startup_notice.raise_()
     startup_notice.activateWindow()
     startup_notice.exec()
-    startup_started += time.perf_counter() - notice_started
+    checkpoint_t0 = time.perf_counter()
+    log_timing_ms(checkpoint_timing_operation("T0"),
+                  max(0.0, (checkpoint_t0 - startup_origin) * 1000.0))
+    startup_started += checkpoint_t0 - notice_started
     roots = list(args.library_roots)
     if args.library_root:
         roots.insert(0, args.library_root)
@@ -19133,7 +20001,7 @@ def _run_gui(
         try:
             window = EctdWindow(
                 roots, settings=settings, startup_progress=splash.update_progress,
-                user_data_manager=user_data_manager,
+                user_data_manager=user_data_manager, startup_t0=checkpoint_t0,
             )
             break
         except (OSError, ValueError) as error:
@@ -19149,6 +20017,8 @@ def _run_gui(
         window.statusBar().showMessage("Temporary workspace: changes will be lost when URV closes.")
     splash.update_progress(95, "Starting the user interface...")
     window.show()
+    log_timing_ms(checkpoint_timing_operation("T1"),
+                  max(0.0, (time.perf_counter() - checkpoint_t0) * 1000.0))
     log_timing("startup", startup_started)
     splash.update_progress(100, "Main window shown.")
     splash.close()

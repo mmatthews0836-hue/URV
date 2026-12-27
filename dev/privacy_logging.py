@@ -28,6 +28,7 @@ TIMING_OPERATIONS = frozenset({
     "viewer initialization",
     "library scanning", "filesystem discovery", "regulatory parsing",
     "indexed PDF inspection", "application UI construction", "application finalization", "total application loading",
+    "startup checkpoint T0", "startup checkpoint T1", "startup checkpoint T2", "startup checkpoint T3",
 })
 
 SCAN_STEPS = (

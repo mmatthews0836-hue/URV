@@ -113,6 +113,25 @@ the full run (40 of 45 rows) but passed when rerun independently; its cause is
 not established. The same two fixture-specific warnings were acknowledged by
 the runner only. These results do not establish a clean regression suite.
 
+## Progressive startup tuning (2026-12-27)
+
+Source-side Phase 5 tuning behind `features/enable_progressive_startup`
+(default true after 2026-12-27 real-startup measurement) defers the background library scan until progressive restore
+finishes and reuses parsed models that are already loaded in this startup.
+No new cache was added. Reuse applies only to live READY models; explicit
+Rescan, Refresh, or a later start parses from disk again.
+
+Offscreen synthetic check: two one-sequence eCTD applications in one workspace,
+both under a configured library root. A patched `load_submission` counter
+recorded 2 parse calls total (one per application) and the library listed both
+applications after the scan. Before this change the same path parsed each
+application in restore and again as a library candidate. A separate slow-source
+check added 300 ms to the parse worker; a 20 ms Qt timer continued to fire
+(at least 5 ticks observed) while the application stayed in LOADING state.
+No wall-clock speedup, memory improvement, native visible UI, packaged runtime,
+or OneDrive/network hydration was measured. Source `--release-smoke` passed
+all 15 checks under Qt offscreen; no packaged executable was present.
+
 ## Metadata edits and view switching (2026-12-18)
 
 Shared-application regression fixtures also instrument two products referencing
