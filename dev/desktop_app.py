@@ -92,7 +92,12 @@ from regional_adapters import (
     regional_reference_boundary, regional_toc_title,
 )
 from regional_detection import RecognitionStatus
-from regional_toc_view import RegionalTocPreview
+from regional_toc_view import (
+    GENERIC_REGIONAL_TOC_TITLE, RegionalTocPreview,
+)
+from regional_xml_discovery import (
+    find_generic_regional_xml_candidates, generic_regional_xml_candidate,
+)
 from unindexed_classification import indexed_document_paths, prune_unindexed_paths
 from node_classification import NavigatorNode
 from node_icons import getDmsDocumentIcon, getNodeIcon
@@ -4199,7 +4204,10 @@ class DocumentViewerPane(QWidget):
                         document_path, regional_result, regional_adapter
                     )
                     return
-                if regional_result.status == RecognitionStatus.CONFLICTING:
+                if (regional_result.status == RecognitionStatus.CONFLICTING
+                        and self._regional_conflict_involves_registered_format(
+                            regional_result
+                        )):
                     self._report_regional_conflict(document_path)
                 elif (regional_result.status == RecognitionStatus.INVALID
                         and regional_filename_looks_regional(document_path)):
@@ -4208,6 +4216,9 @@ class DocumentViewerPane(QWidget):
                         "Unable to display the regional XML table of contents. "
                         "The XML file is malformed, oversized, or could not be read safely."
                     )
+                    return
+                elif generic_regional_xml_candidate(document_path) is not None:
+                    self._show_generic_regional_toc_document(document_path)
                     return
             if self._show_text_document(document_path):
                 return
@@ -4859,6 +4870,37 @@ class DocumentViewerPane(QWidget):
             "" if self.regional_toc.loaded_regional
             else "Regional XML table of contents could not be loaded."
         )
+
+    def _show_generic_regional_toc_document(self, document_path: Path) -> None:
+        self._show_message("")
+        boundary = regional_reference_boundary(document_path)
+        self.regional_toc.set_generic_document(
+            document_path,
+            boundary=boundary,
+            title=GENERIC_REGIONAL_TOC_TITLE,
+        )
+        self.viewer_stack.setCurrentWidget(self.regional_toc)
+        self._update_search_controls()
+        self._finish_dms_open(
+            "" if self.regional_toc.loaded_generic
+            else "Regional XML table of contents could not be loaded."
+        )
+
+    def _regional_conflict_involves_registered_format(
+        self, regional_result,
+    ) -> bool:
+        """Separate known-format conflicts from filename-only hints."""
+        format_registry = getattr(self.regional_adapters, "format_registry", None)
+        if format_registry is None:
+            return True
+        try:
+            spec = format_registry.format_for_signature(
+                regional_result.root_local_name or "",
+                regional_result.namespace or "",
+            )
+        except (AttributeError, TypeError, ValueError):
+            return True
+        return spec is not None
 
     def _report_regional_conflict(self, document_path: Path) -> None:
         message = (
@@ -14695,13 +14737,11 @@ class EctdWindow(QMainWindow):
             if sequence.format_version != "4.0":
                 ectd_index_paths.add(local_path(sequence.backbone_path))
             collect_backbones(sequence.nodes)
-            try:
-                for reference in find_sequence_regional_xmls(
-                    sequence.nodes, self.regional_adapters
-                ):
-                    regional_toc_paths.add(local_path(reference.path))
-            except (OSError, ValueError, RuntimeError):
-                pass
+            for path, _label in self._sequence_regional_toc_entries(sequence):
+                try:
+                    regional_toc_paths.add(local_path(path))
+                except (OSError, ValueError):
+                    continue
         sequence_items: Dict[Path, QTreeWidgetItem] = {}
         if self.navigator_view_mode.currentIndex() == 0:
             for index in range(parent.childCount()):
@@ -17016,12 +17056,12 @@ class EctdWindow(QMainWindow):
         self.metadata_dock.show()
         self.metadata_dock.raise_()
 
-    def _add_regional_toc_tree_items(
-        self, sequence_item: QTreeWidgetItem, sequence: SubmissionSequence,
-    ) -> None:
-        """Add recognized regional TOC items as first children of Module 1."""
+    def _sequence_regional_toc_entries(
+        self, sequence: SubmissionSequence,
+    ) -> List[Tuple[Path, str]]:
+        """Return adapter and generic regional TOC entries for one sequence."""
         if sequence.format_version == "4.0":
-            return
+            return []
         try:
             references = find_sequence_regional_xmls(
                 sequence.nodes, self.regional_adapters
@@ -17031,8 +17071,100 @@ class EctdWindow(QMainWindow):
                 "Unable to identify regional XML for sequence %s: %s",
                 sequence.number, error,
             )
-            return
-        if not references:
+            references = ()
+        entries: List[Tuple[Path, str]] = []
+        seen: set[str] = set()
+        adapter_paths: List[Path] = []
+        for reference in references:
+            try:
+                key = str(local_path(reference.path)).casefold()
+            except (OSError, ValueError):
+                continue
+            if key in seen:
+                continue
+            seen.add(key)
+            adapter_paths.append(reference.path)
+            entries.append((
+                reference.path,
+                regional_toc_title(reference.detection, reference.adapter),
+            ))
+        try:
+            candidates = find_generic_regional_xml_candidates(
+                sequence.folder_path,
+                sequence.nodes,
+                exclude_paths=adapter_paths,
+            )
+        except (OSError, ValueError, RuntimeError) as error:
+            logger.warning(
+                "Unable to discover generic regional XML for sequence %s: %s",
+                sequence.number, error,
+            )
+            candidates = ()
+        for candidate in candidates:
+            try:
+                key = str(local_path(candidate.path)).casefold()
+            except (OSError, ValueError):
+                continue
+            if key in seen:
+                continue
+            try:
+                candidate_result, _candidate_adapter = self.regional_adapters.detect(
+                    candidate.path
+                )
+            except (OSError, ValueError, RuntimeError):
+                candidate_result = None
+            if (candidate_result is not None
+                    and candidate_result.status == RecognitionStatus.CONFLICTING):
+                format_registry = getattr(
+                    self.regional_adapters, "format_registry", None
+                )
+                registered = True
+                if format_registry is not None:
+                    try:
+                        registered = format_registry.format_for_signature(
+                            candidate_result.root_local_name or "",
+                            candidate_result.namespace or "",
+                        ) is not None
+                    except (AttributeError, TypeError, ValueError):
+                        registered = True
+                if registered:
+                    continue
+            seen.add(key)
+            entries.append((candidate.path, GENERIC_REGIONAL_TOC_TITLE))
+        return entries
+
+    def _remove_duplicate_regional_xml_items(
+        self, sequence_item: QTreeWidgetItem, candidate_keys: set[str],
+    ) -> None:
+        """Hide ordinary XML presentation nodes for dedicated TOC files."""
+        def visit(parent: QTreeWidgetItem) -> None:
+            for index in range(parent.childCount() - 1, -1, -1):
+                item = parent.child(index)
+                payload = item.data(0, Qt.ItemDataRole.UserRole)
+                if (isinstance(payload, SubmissionNodeSelection)
+                        and isinstance(payload.node, DocumentNode)
+                        and payload.node.document_path is not None
+                        and not payload.node.path_error
+                        and (payload.node.metadata.attributes or {}).get("ID")
+                        != "regional-toc"):
+                    try:
+                        key = str(
+                            local_path(payload.node.document_path)
+                        ).casefold()
+                    except (OSError, ValueError):
+                        key = ""
+                    if key in candidate_keys:
+                        parent.removeChild(item)
+                        continue
+                visit(item)
+        visit(sequence_item)
+
+    def _add_regional_toc_tree_items(
+        self, sequence_item: QTreeWidgetItem, sequence: SubmissionSequence,
+    ) -> None:
+        """Add regional and generic TOC items as first children of Module 1."""
+        entries = self._sequence_regional_toc_entries(sequence)
+        if not entries:
             return
         module_one_item = None
         for index in range(sequence_item.childCount()):
@@ -17044,30 +17176,37 @@ class EctdWindow(QMainWindow):
                 break
         if module_one_item is None:
             return
-        labels = [regional_toc_title(ref.detection, ref.adapter) for ref in references]
+        candidate_keys: set[str] = set()
+        for path, _base_label in entries:
+            try:
+                candidate_keys.add(str(local_path(path)).casefold())
+            except (OSError, ValueError):
+                continue
+        self._remove_duplicate_regional_xml_items(sequence_item, candidate_keys)
+        labels = [base_label for _path, base_label in entries]
         counts = {label: labels.count(label) for label in labels}
-        for position, (reference, base_label) in enumerate(zip(references, labels)):
-            label = base_label
+        for position, ((path, base_label), label) in enumerate(zip(entries, labels)):
+            display_label = label
             if counts[base_label] > 1:
                 try:
-                    relative = reference.path.relative_to(
+                    relative = path.relative_to(
                         local_path(sequence.folder_path)
                     ).as_posix()
                 except ValueError:
-                    relative = reference.path.name
-                label = "{} - {}".format(base_label, relative)
+                    relative = path.name
+                display_label = "{} - {}".format(base_label, relative)
             node = DocumentNode(
-                title=label,
-                document_path=reference.path,
+                title=display_label,
+                document_path=path,
                 has_reference=True,
                 path_error=None,
                 metadata=NodeMetadata(attributes={"ID": "regional-toc"}),
                 source_context=[],
-                source_path=reference.path,
+                source_path=path,
             )
-            item = QTreeWidgetItem([label])
-            item.setIcon(0, getNodeIcon(_navigator_file_node(reference.path)))
-            item.setToolTip(0, str(reference.path))
+            item = QTreeWidgetItem([display_label])
+            item.setIcon(0, getNodeIcon(_navigator_file_node(path)))
+            item.setToolTip(0, str(path))
             item.setData(0, Qt.ItemDataRole.UserRole, SubmissionNodeSelection(
                 node, sequence.number, [], sequence.metadata,
             ))

@@ -480,7 +480,7 @@ class RegionalTocTests(unittest.TestCase):
         self.assertEqual(cover_pane.text_preview.toPlainText(), "Mock cover text")
         self.assertEqual(path_a.read_bytes(), original_a)
 
-    def test_recognized_format_without_adapter_is_not_inserted_or_routed(self):
+    def test_recognized_format_without_adapter_uses_generic_fallback(self):
         root = self.temp / "no_adapter"
         sequence = root / "0000"
         for folder in ("m1/zz", "m2"):
@@ -497,12 +497,21 @@ class RegionalTocTests(unittest.TestCase):
 
         registry = mock_registry(with_adapter=False)
         window, model, state = self.load_window(root, regional_adapters=registry)
-        self.assertFalse(self.regional_tree_items(state))
+        toc_items = self.regional_tree_items(state)
+        self.assertEqual(len(toc_items), 1)
+        self.assertEqual(toc_items[0].text(0), "Regional Table of Contents")
+        payload = toc_items[0].data(0, Qt.ItemDataRole.UserRole)
+        self.assertIsInstance(payload.node, DocumentNode)
+        self.assertEqual(Path(payload.node.document_path).resolve(), path.resolve())
         window._open_document_from_tree(path.resolve(), "Mock Regional")
         pane = window.document_tabs.currentWidget()
-        self.assertIs(pane.viewer_stack.currentWidget(), pane.text_preview)
-        self.assertIn("zz-regional", pane.text_preview.toPlainText())
-        self.assertFalse(pane.regional_toc.loaded_regional)
+        self.assertIs(pane.viewer_stack.currentWidget(), pane.regional_toc)
+        self.assertTrue(pane.regional_toc.loaded_regional)
+        self.assertTrue(pane.regional_toc.loaded_generic)
+        html = pane.regional_toc.overview.toHtml()
+        self.assertIn("Regional Table of Contents", html)
+        self.assertIn("Mock Cover A", html)
+        self.assertNotIn("zz-regional", pane.text_preview.toPlainText())
 
 
 if __name__ == "__main__":
