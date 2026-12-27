@@ -315,11 +315,12 @@ class RegulatorySubmissionsReportDialog(QDialog):
         self.notice.setText("\n".join(messages))
         self.table.setModel(ReportTableModel(report, self.table))
         metrics = self.table.fontMetrics()
-        limits = (160, 260, 200, 500, 140, 500)
+        limits = (160, 260, 200, 500, 140, 500, 160)
         for column, heading in enumerate(report.columns):
             texts = [heading] + [row.values[column] for row in report.rows[:100]]
             width = max(metrics.horizontalAdvance(text) for text in texts) + 32
-            self.table.setColumnWidth(column, min(limits[column], max(85, width)))
+            limit = limits[column] if column < len(limits) else 260
+            self.table.setColumnWidth(column, min(limit, max(85, width)))
         if report.applications:
             width = max(metrics.horizontalAdvance(name) for name in report.applications) + 24
             self.table.verticalHeader().setFixedWidth(min(300, max(100, width)))

@@ -42,6 +42,7 @@ class RestoreAuthorityTests(unittest.TestCase):
         self.manager = UserDataManager()
         self.settings = QSettings(str(self.root / "legacy.ini"), QSettings.Format.IniFormat)
         self.settings.setFallbacksEnabled(False)
+        self.settings.setValue("license/tier", "professional")
         self.source = self.root / "source"
         self.source.mkdir()
         self.document = self.source / "document.txt"

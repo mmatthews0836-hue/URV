@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 
 import pypdfium2 as pdfium
 from pypdf import PdfReader
+from pypdf.generic import NullObject
 
 from application_identifiers import normalize_application_type
 from ectd_index import Leaf, Section, _fda_date, _local_name, parse_index_tree
@@ -221,7 +222,7 @@ def _pdf_fields(reader: PdfReader) -> list[tuple[str, str, str]]:
         if fields is None:
             return result
 
-        def visit(field, inherited_type: str, prefix: str) -> None:
+        def visit(field, inherited_type: str, prefix: str, inherited_value=None) -> None:
             try:
                 field = field.get_object()
             except (AttributeError, ValueError):
@@ -232,12 +233,16 @@ def _pdf_fields(reader: PdfReader) -> list[tuple[str, str, str]]:
             name = str(field.get("/T", "") or "")
             full_name = (prefix + "." + name) if prefix and name else (prefix or name)
             value = field.get("/V")
+            if value is None:
+                value = inherited_value
             if value is not None:
                 value = value.get_object() if hasattr(value, "get_object") else value
+                if isinstance(value, NullObject):
+                    value = None
             kids = field.get("/Kids")
             if kids is not None:
                 for kid in kids:
-                    visit(kid, field_type, full_name)
+                    visit(kid, field_type, full_name, value)
             if field_type and not kids:
                 result.append((field_type.lstrip("/"), full_name, "" if value is None else str(value)))
 

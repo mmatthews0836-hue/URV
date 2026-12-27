@@ -367,7 +367,8 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertEqual(
             menus["&Reports"].actions(),
             [window.regulatory_report_action, window.study_inventory_action,
-             window.product_relevance_action, window.record_date_report_action],
+             window.product_relevance_action, window.user_data_report_action,
+             window.record_date_report_action],
         )
         self.assertEqual(window.product_relevance_action.text(), "Product Relevance View")
         self.assertIn(window.refresh_action, menus["&View"].actions())
@@ -471,12 +472,12 @@ class DocumentViewerDockTests(unittest.TestCase):
             self.assertEqual(main(["example"]), 0)
             args = message_box.call_args.args
             self.assertEqual(args[0], message_box.Icon.Information)
-            self.assertEqual(args[1], "URV Beta 0.3")
+            self.assertEqual(args[1], "URV Beta 0.4")
             text = QTextDocument()
             text.setHtml(args[2])
             self.assertEqual(
                 text.toPlainText(),
-                "Welcome to URV Beta 0.3\n\n"
+                "Welcome to URV Beta 0.4\n\n"
                 "Built by a regulatory professional, for regulatory professionals.\n\n"
                 "URV (Universal Regulatory Viewer) helps users review regulatory records while preserving the original source content.\n\n"
                 "Key principles:\n\n"
@@ -586,7 +587,7 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertEqual(about.call_args.args[1], "About URV")
         self.assertEqual(
             about.call_args.args[2],
-            "Universal Regulatory Viewer (URV)\nVersion 0.3\n\n"
+            "Universal Regulatory Viewer (URV)\nVersion Beta 0.4\n\n"
             "Copyright © 2026 Michael Matthews\n\n"
             "Third-party software notices available in the release package.",
         )
@@ -628,11 +629,11 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertEqual(
             text,
             "URV uses third-party open-source and commercial software components.\n\n"
-            "Additional licensing and attribution information may be provided in future releases.\n\n"
-            "See the ThirdPartyLicenses folder for included notices and license information.\n\n"
-            "Component inventory (subject to verification):\n\n"
-            "- Python\n- PyInstaller\n- PySide6 / Qt\n- OpenSSL\n"
-            "- SQLite\n- openpyxl\n- et_xmlfile\n- defusedxml\n- olefile\n- mtdxpdf",
+            "See the ThirdPartyLicenses folder or bundled notice materials for license and attribution information.\n\n"
+            "Component inventory:\n\n"
+            "- Python\n- PyInstaller\n- PySide6 / Qt / shiboken6\n- OpenSSL\n"
+            "- SQLite\n- pypdfium2 / PDFium\n- pypdf\n- cryptography\n- cffi\n- pycparser\n"
+            "- openpyxl\n- et_xmlfile\n- defusedxml\n- olefile\n- mtdxpdf",
         )
         self.assertEqual(buttons, QMessageBox.StandardButton.Close)
 
@@ -640,34 +641,41 @@ class DocumentViewerDockTests(unittest.TestCase):
         window = self.make_window()
         window.workspace.setCurrentWidget(window.viewer_page)
         pane = window.document_tabs.currentWidget()
-        self.assertEqual(pane.layout.count(), 2)
+        self.assertEqual(pane.layout.count(), 4)
         self.assertIs(pane.layout.itemAt(0).widget(), pane.viewer_toolbar)
-        self.assertEqual(len(pane.viewer_toolbar.actions()), 2)
-        self.assertIs(pane.viewer_toolbar.actions()[0], pane.bookmarks_action)
+        self.assertIs(pane.layout.itemAt(1).widget(), pane.remote_provenance_notice)
+        self.assertIs(pane.layout.itemAt(2).widget(), pane.docx_notice)
+        self.assertEqual(len(pane.viewer_toolbar.actions()), 4)
+        toolbar_actions = pane.viewer_toolbar.actions()
+        self.assertIs(toolbar_actions[0], pane.bookmarks_action)
         self.assertIs(
-            pane.viewer_toolbar.widgetForAction(pane.viewer_toolbar.actions()[1]),
+            pane.viewer_toolbar.widgetForAction(toolbar_actions[1]),
             pane.actions_button,
         )
+        self.assertIs(toolbar_actions[2], pane.extracted_form_action)
+        self.assertIs(toolbar_actions[3], pane.original_pdf_action)
+        self.assertFalse(toolbar_actions[2].isVisible())
+        self.assertFalse(toolbar_actions[3].isVisible())
         self.assertEqual(pane.actions_button.text(), "Actions")
         self.assertEqual(pane.actions_menu.actions(), [
             pane.reveal_action, pane.separate_window_action, pane.external_action,
-            pane.user_links_action,
+            pane.user_links_action, pane.remote_provenance_action,
         ])
-        self.assertEqual([action.text() for action in pane.actions_menu.actions()], [
+        self.assertEqual([action.text() for action in pane.actions_menu.actions()[:4]], [
             "Reveal in Submission Tree", "Open in Separate Window",
-            "Open in Default Application",
-            "View Linked Records",
+            "Open in Default Application", "View Linked Records",
         ])
+        self.assertFalse(pane.remote_provenance_action.isVisible())
         self.assertTrue(pane.bookmarks_action.toolTip())
         self.assertTrue(pane.actions_button.toolTip())
         self.assertTrue(all(action.toolTip() for action in pane.actions_menu.actions()))
         self.assertTrue(all(action.icon().isNull() for action in pane.actions_menu.actions()))
-        self.assertIs(pane.layout.itemAt(1).widget(), pane.viewer_splitter)
+        self.assertIs(pane.layout.itemAt(3).widget(), pane.viewer_splitter)
         pane.viewer_toolbar.setFixedWidth(320)
         self.app.processEvents()
         buttons = [
             pane.viewer_toolbar.widgetForAction(action)
-            for action in pane.viewer_toolbar.actions()
+            for action in toolbar_actions if action.isVisible()
         ]
         self.assertTrue(all(button.isVisible() for button in buttons))
         self.assertTrue(all(button.geometry().right() < 320 for button in buttons))
@@ -1435,7 +1443,7 @@ class DocumentViewerDockTests(unittest.TestCase):
         state = LoadedApplicationState(model=application)
         window._loaded_applications[window._application_key(application)] = state
         with patch.object(
-            window.correspondence_service, "correspondence_events",
+            type(window.correspondence_service), "_correspondence_events",
             return_value=[event],
         ):
             window._populate_tree(application)

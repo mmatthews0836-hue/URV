@@ -2,6 +2,7 @@ import importlib.util
 import io
 import json
 import os
+import shutil
 from email.message import Message
 from importlib.metadata import PackagePath
 from pathlib import Path
@@ -17,12 +18,18 @@ from worker_stdio import configure_windowed_stdio
 
 
 ROOT = Path(__file__).resolve().parent
+HAS_PYINSTALLER = importlib.util.find_spec("PyInstaller") is not None
+HAS_PEFILE = importlib.util.find_spec("pefile") is not None
+HAS_WINDOWS_BUILD_TOOLS = HAS_PYINSTALLER and HAS_PEFILE
 
 
 def run_spec_with_distributions(root, distributions):
     (root / "assets").mkdir(exist_ok=True)
     (root / "assets" / "urv.ico").touch()
     (root / "docs").mkdir(exist_ok=True)
+    (root / "ThirdPartyLicenses").mkdir(exist_ok=True)
+    if not (root / "ThirdPartyLicenses" / "README.txt").exists():
+        (root / "ThirdPartyLicenses" / "README.txt").write_text("fixture", encoding="utf-8")
     for filename in (
         "DMS_PROFILE_SCHEMA_1.0.json",
         "DMS_PROFILE_MASTERCONTROL_MOCK.json",
@@ -51,12 +58,46 @@ def run_spec_with_distributions(root, distributions):
 
 
 class ReleaseBuildTests(unittest.TestCase):
+    def test_version_constants_and_windows_metadata_are_consistent(self):
+        import ast
+
+        def module_version(path):
+            tree = ast.parse((ROOT / path).read_text(encoding="utf-8"))
+            for node in tree.body:
+                if isinstance(node, ast.Assign) and any(
+                    isinstance(target, ast.Name) and target.id == "URV_VERSION"
+                    for target in node.targets
+                ):
+                    return ast.literal_eval(node.value)
+            self.fail("URV_VERSION is missing from " + path)
+
+        display_version = module_version("desktop_app.py")
+        self.assertEqual(display_version, "0.4")
+        self.assertEqual(module_version("combined_pdf.py"), display_version)
+        metadata = ast.parse((ROOT / "packaging" / "version_info.txt").read_text(encoding="utf-8"))
+        root_call = metadata.body[0].value
+        fixed = next(keyword.value for keyword in root_call.keywords if keyword.arg == "ffi")
+        fixed_values = {
+            keyword.arg: ast.literal_eval(keyword.value) for keyword in fixed.keywords
+        }
+        self.assertEqual(fixed_values["filevers"], (0, 4, 0, 0))
+        self.assertEqual(fixed_values["prodvers"], (0, 4, 0, 0))
+        string_values = {}
+        for node in ast.walk(root_call):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "StringStruct":
+                string_values[ast.literal_eval(node.args[0])] = ast.literal_eval(node.args[1])
+        self.assertEqual(string_values["FileVersion"], "0.4.0")
+        self.assertEqual(string_values["ProductVersion"], "0.4.0")
+        self.assertEqual(display_version.split(".")[0], str(fixed_values["filevers"][0]))
+        self.assertEqual(display_version.split(".")[1], str(fixed_values["filevers"][1]))
+
+    @unittest.skipUnless(HAS_PYINSTALLER, "PyInstaller build dependency is not installed")
     def test_windows_version_resource_matches_release_metadata(self):
         from PyInstaller.utils.win32.versioninfo import load_version_info_from_text_file
 
         info = load_version_info_from_text_file(str(ROOT / "packaging" / "version_info.txt"))
-        self.assertEqual((info.ffi.fileVersionMS, info.ffi.fileVersionLS), (3, 0))
-        self.assertEqual((info.ffi.productVersionMS, info.ffi.productVersionLS), (3, 0))
+        self.assertEqual((info.ffi.fileVersionMS, info.ffi.fileVersionLS), (4, 0))
+        self.assertEqual((info.ffi.productVersionMS, info.ffi.productVersionLS), (4, 0))
         values = {entry.name: entry.val for entry in info.kids[0].kids[0].kids}
         self.assertEqual({name: values[name] for name in (
             "CompanyName", "ProductName", "FileDescription", "ProductVersion",
@@ -65,17 +106,18 @@ class ReleaseBuildTests(unittest.TestCase):
             "CompanyName": "Michael Matthews",
             "ProductName": "Universal Regulatory Viewer",
             "FileDescription": "Universal Regulatory Viewer (URV)",
-            "ProductVersion": "0.3",
-            "FileVersion": "0.3",
+            "ProductVersion": "0.4.0",
+            "FileVersion": "0.4.0",
             "LegalCopyright": "Copyright © 2026 Michael Matthews",
         })
 
     def test_windowed_spec_is_onefile_and_bundles_only_designated_resources(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
-            for folder in ("assets", "config", "config/nested", "templates", "docs", "assets/tests"):
+            for folder in ("assets", "config", "config/nested", "templates", "docs", "assets/tests", "ThirdPartyLicenses"):
                 (root / folder).mkdir(parents=True, exist_ok=True)
             for resource in (
+                "ThirdPartyLicenses/README.txt",
                 "assets/urv.ico", "assets/urv.svg", "config/defaults.json", "config/nested/example.json",
                 "templates/report.html", "docs/private.txt", "assets/tests/test.txt",
                 "docs/DMS_PROFILE_SCHEMA_1.0.json",
@@ -135,6 +177,7 @@ class ReleaseBuildTests(unittest.TestCase):
                     "docs/DMS_PROFILE_MASTERCONTROL_MOCK.json",
                     "docs/DMS_PROFILE_VAULT_MOCK.json",
                     "docs/DMS_PROFILE_ZENQMS_MOCK.json",
+                    "ThirdPartyLicenses/README.txt",
                 )},
             )
             self.assertIn("test_release_build", captured["excludes"])
@@ -193,10 +236,11 @@ class ReleaseBuildTests(unittest.TestCase):
             root = Path(name)
             site = root / "site"
             distributions = {}
-            for package in ("openpyxl", "et-xmlfile", "olefile"):
+            packages = sorted({item.split("/")[1] for item in required})
+            for package in packages:
                 paths = [PackagePath(item.removeprefix("licenses/" + package + "/"))
                          for item in sorted(required) if item.startswith("licenses/" + package + "/")]
-                self.assertTrue(paths)
+                self.assertTrue(paths, package)
                 metadata = Message()
                 for path in paths:
                     file = site.joinpath(*path.parts)
@@ -214,6 +258,65 @@ class ReleaseBuildTests(unittest.TestCase):
                 for source, destination in datas
             }
             self.assertTrue(required.issubset(selected), required - selected)
+
+    def test_third_party_license_materials_are_present_and_selected(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        folder = ROOT / "ThirdPartyLicenses"
+        for relative in builder.REQUIRED_THIRD_PARTY_LICENSES:
+            with self.subTest(relative=relative):
+                self.assertTrue((folder / relative).is_file(), relative)
+                self.assertIn("thirdpartylicenses/" + relative.casefold(), builder.REQUIRED_RESOURCES)
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            shutil.copytree(folder, root / "ThirdPartyLicenses")
+            datas = run_spec_with_distributions(root, {})
+            selected = {
+                (Path(destination) / Path(source).name).as_posix().casefold()
+                for source, destination in datas
+                if (Path(destination) / Path(source).name).parts[0].casefold() == "thirdpartylicenses"
+            }
+            expected = {
+                (Path("ThirdPartyLicenses") / path.relative_to(folder)).as_posix().casefold()
+                for path in folder.rglob("*")
+                if path.is_file()
+                and path.name not in {".gitkeep", "_Tracker.xlsx"}
+                and not any(part.startswith(".") for part in path.relative_to(folder).parts)
+            }
+            self.assertEqual(selected, expected)
+            for internal in (".gitkeep", "_Tracker.xlsx"):
+                self.assertFalse(any(item.endswith("/" + internal.casefold()) for item in selected))
+
+    def test_spec_with_installed_distributions_selects_all_required_resources(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        captured = {}
+
+        def analysis(scripts, **kwargs):
+            captured.update(kwargs)
+            return SimpleNamespace(pure=[], binaries=[], datas=[], scripts=scripts)
+
+        env = dict(
+            SPECPATH=str(ROOT), Analysis=analysis, PYZ=lambda value: value,
+            EXE=lambda *args, **kwargs: None,
+        )
+        with tempfile.TemporaryDirectory() as name:
+            config = SimpleNamespace(CONF={"workpath": name})
+            with patch.dict(sys.modules, {"PyInstaller.config": config}):
+                exec(compile((ROOT / "urv.spec").read_text(), "urv.spec", "exec"), env)
+        selected = {
+            (Path(destination) / Path(source).name).as_posix().casefold()
+            for source, destination in captured["datas"]
+        }
+        resource_prefixes = ("assets/", "config/", "docs/", "licenses/", "thirdpartylicenses/")
+        missing = [
+            name for name in builder.REQUIRED_RESOURCES
+            if name.startswith(resource_prefixes) and name not in selected
+        ]
+        self.assertEqual(missing, [])
+        self.assertTrue(any(name.startswith("thirdpartylicenses/") for name in selected))
 
     def test_license_collection_fails_on_missing_or_duplicate_files(self):
         with tempfile.TemporaryDirectory() as name:
@@ -336,6 +439,9 @@ class ReleaseBuildTests(unittest.TestCase):
             self.assertTrue(report["passed"], report)
             self.assertEqual(set(report["checks"]), set(CHECKS))
             self.assertTrue(all(value["status"] == "pass" for value in report["checks"].values()))
+            combined = report["checks"]["combined_pdf"].get("detail", "").casefold()
+            self.assertIn("unavailable", combined)
+            self.assertIn("deferred", combined)
 
     def test_release_smoke_does_not_overwrite_reports_and_records_setup_failures(self):
         import release_smoke
@@ -351,6 +457,18 @@ class ReleaseBuildTests(unittest.TestCase):
             with patch.object(release_smoke, "run_smoke", side_effect=OSError("temp unavailable")):
                 self.assertEqual(release_smoke.main(str(output)), 1)
             self.assertIn("temp unavailable", json.loads(output.read_text(encoding="utf-8"))["error"])
+
+    def test_release_smoke_records_failed_checks_and_exits_nonzero(self):
+        import release_smoke
+        with tempfile.TemporaryDirectory() as name:
+            output = Path(name) / "failed-check.json"
+            result = {
+                "checks": {"application_launch": {"status": "fail", "error": "boom"}},
+                "passed": False,
+            }
+            with patch.object(release_smoke, "run_smoke", return_value=result):
+                self.assertEqual(release_smoke.main(str(output)), 1)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), result)
 
     @unittest.skipUnless(os.name == "nt", "Windows inherited handles")
     def test_worker_missing_pipes_fails_instead_of_discarding_results(self):
@@ -466,6 +584,7 @@ class ReleaseBuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "no status"):
                 builder.signature_status(target)
 
+    @unittest.skipUnless(HAS_WINDOWS_BUILD_TOOLS, "PyInstaller and pefile build dependencies are not installed")
     def test_executable_verifier_rejects_readstat_in_python_archive(self):
         spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
         builder = importlib.util.module_from_spec(spec)
@@ -486,6 +605,7 @@ class ReleaseBuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "ReadStat module"):
                 builder.verify_executable(ROOT / "candidate.exe")
 
+    @unittest.skipUnless(HAS_WINDOWS_BUILD_TOOLS, "PyInstaller and pefile build dependencies are not installed")
     def test_executable_verifier_requires_feature_modules_and_resources(self):
         spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
         builder = importlib.util.module_from_spec(spec)

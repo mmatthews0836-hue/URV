@@ -165,7 +165,9 @@ class FeatureFlagTests(unittest.TestCase):
                 self.assertEqual(set(window._content_services), {"non_ectd"} if non_ectd else set())
                 expected_roots = {self.folders[name] for name in enabled}
                 self.assertEqual({call.args[0] for call in record_walk.call_args_list}, expected_roots)
-                self.assertEqual({call.args[0] for call in tree_walk.call_args_list}, expected_roots)
+                self.assertEqual({call.args[0] for call in tree_walk.call_args_list},
+                                 {local_path(self.model.folder_path),
+                                  local_path(self.model.sequences[0].folder_path)})
                 expected_paths = {(folder / "record.txt").resolve() for folder in expected_roots}
                 self.assertEqual(self.record_paths(window), expected_paths)
                 self.assertEqual({item.document_path.resolve() for item in window._search_event_candidates(self.model)},
@@ -200,6 +202,7 @@ class FeatureFlagTests(unittest.TestCase):
 
     def test_legacy_folders_are_consolidated_under_non_ectd(self):
         window = self.window(True, True)
+        window._load_library_application(self.model)
         folders = window._enabled_content_folders(self.model)
         self.assertEqual([(name, folder) for name, _, folder in folders],
                          [("non_ectd", self.folders["non_ectd"]),
@@ -241,7 +244,12 @@ class FeatureFlagTests(unittest.TestCase):
              patch("desktop_app.QMessageBox.warning") as warning:
             window._load_library_application(self.model)
         scan.assert_not_called()
-        tree_scan.assert_not_called()
+        self.assertEqual({call.args[0] for call in tree_scan.call_args_list},
+                         {local_path(self.model.folder_path),
+                          local_path(self.model.sequences[0].folder_path)})
+        for call in tree_scan.call_args_list:
+            self.assertIn(local_path(self.folders["non_ectd"]),
+                          {local_path(path) for path in call.kwargs["excluded_roots"]})
         state = window._loaded_applications[window._application_key(self.model)]
         self.assertIn("must be separate", state.content_scan_errors[0])
         self.assertIn("must be separate", warning.call_args.args[2])
@@ -289,6 +297,7 @@ class FeatureFlagTests(unittest.TestCase):
             with self.subTest(non_ectd=non_ectd, correspondence=correspondence):
                 self.settings.remove("non_ectd_folders")
                 window = self.window(non_ectd, correspondence)
+                window._load_library_application(self.model)
                 with patch.object(QProcess, "start"):
                     window._start_summary_refresh(self.model)
                 request_path = Path(window._summary_temp.name) / "request.json"

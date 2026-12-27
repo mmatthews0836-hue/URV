@@ -194,6 +194,15 @@ def relevance_worker() -> int:
 
     try:
         request = json.load(sys.stdin)
+        if (not isinstance(request, dict)
+                or not isinstance(request.get("records"), list)
+                or not isinstance(request.get("names"), list)
+                or not isinstance(request.get("numbers"), list)
+                or any(not isinstance(value, str) for value in request["names"])
+                or any(not isinstance(value, str) for value in request["numbers"])
+                or any(not isinstance(record, dict) or not isinstance(record.get("path"), str)
+                       for record in request["records"])):
+            raise ValueError("Invalid product relevance request.")
         records, names, numbers = request["records"], request["names"], request["numbers"]
         for index, record in enumerate(records, 1):
             findings, warning = scan_record(record, names, numbers)

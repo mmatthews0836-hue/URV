@@ -44,9 +44,33 @@ for filename in (
         raise SystemExit("Missing or unsafe approved DMS resource: docs\\" + filename)
     datas.append((str(source), "docs"))
 
+third_party_root = root / "ThirdPartyLicenses"
+if (
+    not third_party_root.is_dir()
+    or third_party_root.is_symlink()
+    or not third_party_root.resolve().is_relative_to(root.resolve())
+):
+    raise SystemExit("Missing or unsafe ThirdPartyLicenses directory.")
+third_party_count = 0
+for path in sorted(third_party_root.rglob("*")):
+    relative = path.relative_to(third_party_root)
+    if any(part.startswith(".") or part == "__pycache__" for part in relative.parts):
+        continue
+    if path.name == "_Tracker.xlsx" or path.name.startswith("~$"):
+        continue
+    if not path.is_file():
+        continue
+    if not path.resolve().is_relative_to(third_party_root.resolve()):
+        raise SystemExit("Bundled license materials must not link outside ThirdPartyLicenses.")
+    datas.append((str(path), str(Path("ThirdPartyLicenses") / relative.parent)))
+    third_party_count += 1
+if third_party_count == 0 or not (third_party_root / "README.txt").is_file():
+    raise SystemExit("ThirdPartyLicenses must contain recipient-facing license materials.")
+
 license_destinations = set()
 for package in (
     "PySide6_Essentials", "PySide6_Pdf", "shiboken6", "pypdfium2",
+    "pypdf", "cryptography", "cffi", "pycparser",
     "openpyxl", "et-xmlfile", "defusedxml", "olefile", "mtdxpdf",
 ):
     installed = distribution(package)

@@ -4,7 +4,7 @@
 
 - Application: [`dist/URV.exe`](../dist/URV.exe), a **single-file Windows GUI executable** (`console=False`), with an embedded multi-resolution URV icon.
 - Build inputs: [`urv.spec`](../urv.spec), [`build_release.bat`](../build_release.bat), and the SHA-256-locked [`requirements-build-win.lock`](../requirements-build-win.lock).
-- Windows version metadata: [`packaging/version_info.txt`](../packaging/version_info.txt), currently Alpha 0.2 (Windows file version 0.2.0.0).
+- Windows version metadata: [`packaging/version_info.txt`](../packaging/version_info.txt), currently application/display version **Beta 0.4** (`URV_VERSION = "0.4"`), numeric version **0.4.0**, and Windows file/product version **0.4.0.0**. Updated in R8.1; no Beta 0.4 executable was built, so built-artifact metadata is unverified.
 - Build machine: Windows x64, CPython **3.15 x64** on `PATH` (tested with 3.15.2), internet access to obtain the pinned wheels or an approved package mirror/cache.
 - End users do not need Python, Qt, or a separately installed application DLL folder.
 
@@ -53,8 +53,8 @@ That produces `C:\URV-builds\candidate-001\dist\URV.exe`. The existing PowerShel
 | Templates | **None currently required by runtime code.** There is no existing template directory; the spec supports it without bundling development/reference documents. |
 | `config\ectd_v4_contexts.json` | Required eCTD v4 context labels, loaded at runtime and checked at startup and by the executable verifier. |
 | User configuration | Feature flags, Display selections, notes, preferences and overrides use QSettings/Windows registry. No user settings, repository paths, secrets or annotations are copied into the executable. |
-| Dependency license texts | Metadata-declared license files and recognized license/notice files from the pinned runtime distributions are embedded under `licenses\<package>\` with their installed relative paths preserved. The build fails for missing declared or selected files and duplicate license destinations. The executable verifier checks the openpyxl, et-xmlfile and olefile license paths from the current lock; update those paths when changing these locked versions. Wheel contents and embedded notices alone do not establish redistribution compliance; review the actual terms and provide any additional required recipient-accessible notices and materials. |
-| `ThirdPartyLicenses\` | Placeholder source folder referenced by Help > Third-Party Software. The current build does not bundle it or copy it alongside the executable; its eventual distribution is deferred. |
+| Dependency license texts | Metadata-declared license files and recognized license/notice files from the pinned runtime distributions are embedded under `licenses\<package>\` with their installed relative paths preserved. The Windows spec collects license files for PySide6 (Essentials/PDF), shiboken6, pypdfium2, pypdf, cryptography, cffi, pycparser, openpyxl, et-xmlfile, defusedxml, olefile and mtdxpdf. The build fails for missing declared or selected files and duplicate license destinations. R8.2 extended the executable verifier to require key PDFium/pypdf/cryptography/cffi/pycparser/defusedxml/mtdxpdf license paths in addition to the existing openpyxl/et-xmlfile/olefile paths and PDFium notice; update those checks when changing locked versions. Wheel contents and embedded notices alone do not establish redistribution compliance; review the actual terms and provide any additional required recipient-accessible notices and materials. |
+| `ThirdPartyLicenses\` | Recipient-accessible Beta 0.4 license/notice inventory prepared in R8.2. The Windows spec collects the folder's authentic files under `ThirdPartyLicenses\`, excluding hidden placeholder files and internal `_Tracker.xlsx`; `packaging/build_release.py` requires key paths (including README, Python, OpenSSL, SQLite notice, PyInstaller/hooks-contrib, Qt GNU/commercial notices, and per-package license files). Source-side tests verify presence and selection. **No executable has been built or inspected**, and unresolved licensing blockers remain documented in `ThirdPartyLicenses\README.txt`. |
 
 Use `Path(__file__).resolve().parent / "assets"` (or the equivalent designated directory) for read-only bundled resources, **not the current working directory**. PyInstaller sets the entry script's `__file__` inside its extraction directory. Never save preferences or notes next to bundled resources.
 
@@ -113,13 +113,14 @@ The development configuration uses pinned `pypdfium2==5.16.0` for PDF search and
 
 Other necessary native components include CPython's runtime/stdlib extensions and PDFium. ReadStat, NumPy and Narwhals are excluded from new builds. Application tests, dependency test suites, pytest, unittest, IPython, pip, setuptools and PyInstaller are not shipped.
 
-The D8 removal changes are development-only and have not been validated as a release build.
+The PyMuPDF/D8 removal and replacement PDF stack were validated by source-side recovery R0-R5 and R7; packaged-runtime validation remains outstanding. R8.1 updated the source version to Beta 0.4 / 0.4.0 / 0.4.0.0 and prepared `docs/RELEASE_NOTES_BETA_0.4.md`; R8.2 prepared the build-environment/licensing inventory and source-side packaging checks. No Beta 0.4 executable was built, signed, or released; see `docs/RECOVERY_R8_1_R8_2_REPORT.md`.
 
 The exact machine-readable resource/native/module list is generated at **`build\release\bundled-resources.json`**. `components.json` records installed runtime **and build** package versions; it is a build-environment inventory, not a list claiming every build package is shipped and not a standardized SBOM.
 
-For the Alpha 0.2 pre-build configuration review, see
+For the historical Alpha 0.2 pre-build configuration review, see
 [Packaging Inventory](ALPHA_0_2_PACKAGING_INVENTORY.md). That review is not a
-substitute for the inventory generated from the actual executable build.
+substitute for the inventory generated from the actual executable build and
+does not describe the current version or package set.
 
 ## No-console worker compatibility
 
@@ -135,11 +136,12 @@ Search uses JSON over QProcess pipes. Windowed Python normally sets `sys.stdin`,
 - In the main GUI, absent output streams go to the OS null device, not a console or a file inside source data.
 - Health and summary retain their private application-data request/result files and existing resource limits.
 
-Source and `pythonw.exe` tests cover search, health, summary, PDF comparison,
-combined PDF, and product relevance workers. The release smoke command below
-also checks PDF content search through the PDFium search worker, combined PDF,
-and product relevance IPC in the executable being tested. It does not replace
-native Windows acceptance.
+Source and `pythonw.exe` tests cover the worker entry points, including search,
+summary, PDF comparison, product relevance, published output and the disabled
+combined PDF worker. The release smoke command below also checks PDF content
+search through the PDFium search worker, the expected unavailable response of
+the combined PDF worker, and product relevance IPC in the executable being
+tested. It does not replace native Windows acceptance.
 
 ## Size, extraction and integrity
 
@@ -223,9 +225,22 @@ passed static verification and all 14 synthetic frozen smoke checks using Qt
 offscreen on the development machine. It was removed, was not built by the
 isolated hash-locked release pipeline, and was not a signed release candidate.
 Native UI, clean-machine and managed-policy acceptance remain outstanding.
-Separate targeted test runs passed, but search followed by PDF comparison
-exposed two selection-dependent failures; a security-boundary test also
-imports a missing symbol. Resolve these test-suite issues before release.
+That historical review also noted selection-dependent PDF-comparison failures
+after search and a security-boundary test importing a missing symbol; those
+test-suite issues were addressed in R7 (see below).
+
+Recovery R7 (2026-12-26) corrected stale test expectations/setup in six
+existing test files, added the missing `run_smoke` implementation (15 checks,
+passing from source with explicit expected-unavailable detail for deferred
+Combined PDF), added the stdlib-only `static_checks.py`, and added missing
+`published_output_check`/`pypdf` module requirements and runtime license
+collection entries to the packaging specs. The bounded per-file source suite
+ran **59 files, 747 collected tests: 741 passed, 0 failed, 0 errors, 6 skipped,
+0 timed out**; 3 release-build tests skipped because `PyInstaller`/`pefile` are
+not installed in the development venv. No executable was built in R7, so
+packaged-runtime smoke validation remains outstanding. See
+[URV_TEST_INVENTORY.md](URV_TEST_INVENTORY.md) and
+[RECOVERY_R7_READINESS_REPORT.md](RECOVERY_R7_READINESS_REPORT.md).
 
 1. Review runtime licensing/redistribution terms for the exact wheels supplied.
 2. Scan exact Python/native component versions and the final artifact with approved security tools.
@@ -261,8 +276,9 @@ if (Test-Path -LiteralPath $report) { Get-Content -LiteralPath $report }
 if ($process.ExitCode -ne 0) { throw "URV smoke test failed: $($process.ExitCode)" }
 ```
 
-The checks cover application window construction, PDF, DOCX-to-PDF, Excel, XML, SPL and
-XPT viewers, search worker, XLSX report export, combined PDF worker, SQLite
+The 15 checks cover application window construction, PDF, DOCX-to-PDF, Excel,
+XML, SPL and XPT viewers, search worker, XLSX report export, combined PDF worker
+(verifying its expected unavailable/deferred response, not generation), SQLite
 record links, model refresh, product relevance worker, Leafy and eCTD v4
 records. The runner uses synthetic examples; it does not exercise every UI
 gesture, the normal startup notice, real submission formats, or all edge cases.
@@ -293,7 +309,8 @@ python -m unittest test_release_build
   source change. Restart and confirm products, metadata and hidden records
   persist.
 - [ ] Search all scopes; compare PDFs; create and inspect CSV, XLSX and PDF
-  reports and a combined PDF outside source roots.
+  reports outside source roots. Confirm Create Combined PDF is unavailable
+  (deferred R6.6 for Beta 0.4).
 - [ ] Create and follow a record link after restart; exercise Product Relevance
   Review and Leafy.
 - [ ] Exercise malformed settings in a disposable Windows user profile: verify

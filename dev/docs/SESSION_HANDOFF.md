@@ -1,5 +1,9 @@
 # Session Handoff
 
+## Current recovery note (R7, 2026-12-26)
+
+- Recovery R7 completed documentation consolidation, the full 59-file/747-test inventory, stale test corrections, source-side release smoke restoration (15 checks), static checks (`static_checks.py`), and Windows packaging readiness assessment. All entries below are preserved as historical records; where older entries mention PyMuPDF, 14 frozen smoke checks, Combined PDF availability, or unresolved test failures, use [CURRENT_STATE.md](CURRENT_STATE.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), [URV_TEST_INVENTORY.md](URV_TEST_INVENTORY.md) and [RECOVERY_R7_READINESS_REPORT.md](RECOVERY_R7_READINESS_REPORT.md) for current verified status. No executable was built in R7; packaged-runtime validation remains an R8/release gate.
+
 ## 2026-12-05 - DOCX external-save preview investigation
 
 - Confirmed two failures with regression tests before patching: a permission-denied read on the first save notification was not retried, and PDF-load fallback reread the DOCX instead of using its already-loaded bytes. Added bounded background read retries and retained the successful snapshot in `DocxRenderTask`; no watcher, cache-key or source-storage redesign was needed.

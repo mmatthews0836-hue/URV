@@ -28,16 +28,16 @@ The application is a flat Python project at the repository root; it does not cur
 - `file_security.py`, `input_limits.py`, `privacy_logging.py`, `worker_security.py` — local path/export boundaries, bounded document parsing, privacy-safe diagnostics, and child-process resource limits.
 - `urv.spec`, `build_release.bat`, `packaging/build_release.py`, `build_release.ps1`, `requirements*-win.lock` — single-file/windowed Windows packaging, isolated dependency-locked builds, resource/component/integrity inventories, and an unsigned-release gate.
 - `worker_stdio.py`, `packaging/rthook_worker_stdio.py` — preserve inherited worker IPC pipes in windowed Python before application imports; the main GUI has no console.
-- `release_smoke.py` — isolated synthetic window, viewer, worker and persistence checks invoked by `--release-smoke`; writes a new user-selected JSON report.
+- `release_smoke.py` — isolated 15-check synthetic window, viewer, worker and persistence smoke suite invoked by `--release-smoke`; writes a new user-selected JSON report with per-check status, detail and duration.
 - `assets/urv.svg`, `assets/urv.ico`, `packaging/generate_icon.py` — original vector/multi-resolution Windows icon and its reproducible generator.
 - `print_application.py`, `print_ectd_index.py`, `parse_index.ps1` — command-line/PowerShell inspection utilities.
-- `test_*.py` — root-level unittest modules covering search, reports and export, dates, application summary, statistics, XPORT, correspondence, Define-XML, lifecycle, viewer docking, ICSR, non-eCTD content, and PDF selection.
+- `test_*.py` — root-level unittest modules covering search, reports and export, dates, application summary, statistics, XPORT, correspondence, Define-XML, lifecycle, viewer docking, ICSR, non-eCTD content, PDF selection, recovery suites and release validation.
 - `Reference materials/`, `Mock submissions/` and `URV_Mocks/` — test data and reference material; not application modules. They live outside the source tree in OneDrive: `Mock submissions/` and `URV_Mocks/` in `C:\Users\mmatt\OneDrive\Mock stuff\`, and `Reference materials/` in `C:\Users\mmatt\OneDrive\URV docs\`. `mock_paths.py` resolves them for the tests; set `URV_MOCKS_DIR`, `URV_MOCK_SUBMISSIONS_DIR` or `URV_REFERENCE_MATERIALS_DIR` to use another location.
 - `dist/` — prebuilt distribution artifacts; they are not updated automatically with source edits.
 - `Back-ups/` — dated historical source/document copies; do not treat these as the active source of truth.
 - `docs/` — project memory and session handoff documents.
 
-Direct dependencies are listed in `requirements.txt`. Windows x64 CPython 3.15 runtime and build locks pin transitive packages and wheel SHA-256 hashes. The tested build interpreter is CPython 3.15.2; the locks are platform-specific. D8 dependency removal is development-only and is not a validated release.
+Direct dependencies are listed in `requirements.txt`. Windows x64 CPython 3.15 runtime and build locks pin transitive packages and wheel SHA-256 hashes. The tested build interpreter is CPython 3.15.2; the locks are platform-specific. The PyMuPDF/D8 removal and replacement PDF stack (Qt PDF, PDFium, pypdf and mtdxpdf) are validated by source-side recovery tests and R7; packaged-runtime validation remains outstanding.
 
 ## DMS connector foundation
 
@@ -390,13 +390,13 @@ Refresh replaces the application tree and its derived scan data in a single rebu
 
 Source Type is restricted to `SOURCE_TYPES` in `correspondence.py`. Legacy values are normalized on read without rewriting settings; before replacing or resetting a legacy override, its original value is preserved under per-record legacy keys and remains visible in metadata. Internal FDA/sponsor correspondence detection remains separate so application-summary FDA suggestions retain their source distinction.
 
-The application-level summary is a separate model: `application_summary.py` gathers source candidates and returns conservative suggestions; `EctdWindow` persists user values and can refresh suggestions without replacing edits. The application editor exposes only application ID, sponsor/applicant, indication, country and current status. Product name and DSUR suggestions remain for product relevance, combined PDF and Product Details; obsolete saved summary keys are ignored when read and are not rewritten as new suggestions.
+The application-level summary is a separate model: `application_summary.py` gathers source candidates and returns conservative suggestions; `EctdWindow` persists user values and can refresh suggestions without replacing edits. The application editor exposes only application ID, sponsor/applicant, indication, country and current status. Product name and DSUR suggestions remain for product relevance, the deferred combined PDF feature and Product Details; obsolete saved summary keys are ignored when read and are not rewritten as new suggestions.
 
 Submission sequences also use `RegulatorySummaryRecord` and the shared editor. Sequence-specific QSettings keys retain existing date and descriptor overrides; the descriptor backs the shared Description field. Author defaults to the sequence's parsed XML sponsor, with saved user overrides taking precedence and reset restoring that sponsor. Additional summary overrides remain per application and sequence. The eCTD format and sequence number are derived, and source sequence metadata is not modified. Individual eCTD sections and documents retain their own summaries; administrative selections display the XML sponsor as Author. The redundant sequence, sponsor, date, application number, description, and contact rows are not rendered in eCTD record summaries.
 
 ## Parsing and viewer architecture
 
-- **PDF:** Qt PDF widgets/models and PDFium provide the remaining PDF components. D8 removal has not been validated as a complete application.
+- **PDF:** Qt PDF widgets/models, PDFium, pypdf and the mtdxpdf DOCX renderer provide the PDF components. Source-side recovery tests and R7 cover the PyMuPDF/D8 removal; packaged-runtime validation remains outstanding.
 - **Plain text / DOCX / EML:** `non_ectd_content.extract_non_pdf_text` extracts UTF-8 text or DOCX paragraphs / EML headers and body. It does not preserve original Word formatting or email attachments.
 - **Define-XML:** `read_define_metadata` reads ODM/Define XML, caches parsed detail keyed by file identity/content signature, and returns dataset/variable/document models. `DefineTask` executes parsing away from the UI thread.
 - **ICSR:** `is_icsr` identifies HL7 message roots; `parse_icsr` extracts supported E2B(R3) fields from case elements. `IcsrTask` runs parsing in the thread pool. The report HTML and section tree are built in the viewer; `XmlSourceEdit` supplies line numbers and syntax highlighting for source.

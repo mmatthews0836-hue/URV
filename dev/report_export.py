@@ -2,6 +2,7 @@
 
 import csv
 import ctypes
+import os
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -132,31 +133,127 @@ def _pdf_lines(report: Report) -> list[str]:
     return lines
 
 
+def _pdf_cjk(character: str) -> bool:
+    code = ord(character)
+    return (0x2E80 <= code <= 0x9FFF or 0xAC00 <= code <= 0xD7AF
+            or 0xF900 <= code <= 0xFAFF or 0x3040 <= code <= 0x30FF
+            or 0x31F0 <= code <= 0x31FF or 0xFF66 <= code <= 0xFF9F
+            or 0x20000 <= code <= 0x2FA1F)
+
+
+def _pdf_unicode_font_path(lines: list[str]) -> Path | None:
+    text = "\n".join(lines)
+    try:
+        text.encode("cp1252")
+        return None
+    except UnicodeEncodeError:
+        pass
+    if any(_pdf_cjk(character) for character in text):
+        names = ("simsun.ttc", "msyh.ttc", "msjh.ttc", "msgothic.ttc", "malgun.ttf",
+                 "Arial Unicode.ttf", "NotoSansCJK-Regular.ttc")
+    elif any(0x0590 <= ord(character) < 0x0900 for character in text):
+        names = ("arial.ttf", "segoeui.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf")
+    elif any(ord(character) >= 0x2600 for character in text):
+        names = ("seguisym.ttf", "seguiemj.ttf", "arial.ttf", "l_10646.ttf",
+                 "DejaVuSans.ttf", "LiberationSans-Regular.ttf")
+    else:
+        names = ("l_10646.ttf", "arial.ttf", "segoeui.ttf", "DejaVuSans.ttf",
+                 "LiberationSans-Regular.ttf")
+    directories = (
+        Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts",
+        Path("/System/Library/Fonts"), Path("/System/Library/Fonts/Supplemental"),
+        Path("/Library/Fonts"), Path("/usr/share/fonts/truetype/dejavu"),
+        Path("/usr/share/fonts/truetype/liberation"), Path("/usr/share/fonts/opentype/noto"),
+    )
+    for directory in directories:
+        for name in names:
+            candidate = directory / name
+            if candidate.is_file():
+                return candidate
+    return None
+
+
+def _wrap_pdf_line(text: str, character_width, max_width: float) -> list[str]:
+    if not text:
+        return [""]
+    lines: list[str] = []
+    current: list[str] = []
+    current_width = 0.0
+    for character in text:
+        width = character_width(character)
+        if current and current_width + width > max_width:
+            space = len(current) - 1
+            while space >= 0 and current[space] != " ":
+                space -= 1
+            if space > 0:
+                lines.append("".join(current[:space]))
+                current = current[space + 1:] + [character]
+                current_width = sum(character_width(item) for item in current)
+                continue
+            lines.append("".join(current))
+            current = []
+            current_width = 0.0
+        current.append(character)
+        current_width += width
+    lines.append("".join(current))
+    return lines
+
+
 def _write_pdf(report: Report, path: Path) -> None:
-    """Write a simple text report with PDFium using standard Helvetica."""
+    """Write a simple text report with PDFium and a Unicode font when needed."""
     width, height = 595.0, 842.0
     margin, font_size, line_height = 36.0, 8.0, 10.5
-    characters = 128
-    wrapped: list[str] = []
+    max_width = width - margin * 2
+    cleaned_lines = []
     for line in _pdf_lines(report):
-        cleaned = "".join(character for character in line.replace("\t", " ")
-                          if character >= " " or character == "\n")
-        if not cleaned:
-            wrapped.append("")
-            continue
-        wrapped.extend(textwrap.wrap(cleaned, width=characters, replace_whitespace=False,
-                                     drop_whitespace=False, break_long_words=True) or [""])
+        cleaned_lines.append("".join(
+            " " if character in "\t\n\r" else character
+            for character in line
+            if character >= " " or character in "\t\n\r"
+        ))
+    font_path = _pdf_unicode_font_path(cleaned_lines)
     max_lines = max(1, int((height - margin * 2) // line_height))
     with _PDFIUM_LOCK:
         with pdfium.PdfDocument.new() as document:
+            font_buffer = None
+            if font_path is None:
+                font = pdfium_raw.FPDFText_LoadStandardFont(document.raw, b"Helvetica")
+                if not font:
+                    raise ValueError("Unable to load PDF Helvetica font.")
+            else:
+                data = font_path.read_bytes()
+                font_buffer = (ctypes.c_ubyte * len(data)).from_buffer_copy(data)
+                font = pdfium_raw.FPDFText_LoadFont(
+                    document.raw, font_buffer, len(data), pdfium_raw.FPDF_FONT_TRUETYPE, 1
+                )
+                if not font:
+                    raise ValueError("Unable to load Unicode font for PDF export.")
+            widths: dict[str, float] = {}
+
+            def character_width(character: str) -> float:
+                if character not in widths:
+                    result = ctypes.c_float()
+                    if not pdfium_raw.FPDFFont_GetGlyphWidth(
+                        font, ord(character), font_size, ctypes.byref(result)
+                    ) or result.value <= 0:
+                        result = ctypes.c_float(font_size * 0.5)
+                    widths[character] = result.value
+                return widths[character]
+
+            wrapped: list[str] = []
+            for line in cleaned_lines:
+                if not line:
+                    wrapped.append("")
+                    continue
+                wrapped.extend(_wrap_pdf_line(line, character_width, max_width))
             for start in range(0, max(1, len(wrapped)), max_lines):
                 page = document.new_page(width, height)
                 try:
                     for position, line in enumerate(wrapped[start:start + max_lines]):
                         if not line:
                             continue
-                        obj = pdfium_raw.FPDFPageObj_NewTextObj(
-                            document.raw, b"Helvetica", font_size
+                        obj = pdfium_raw.FPDFPageObj_CreateTextObj(
+                            document.raw, font, font_size
                         )
                         if not obj:
                             raise ValueError("Unable to create PDF text object.")

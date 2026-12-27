@@ -41,6 +41,7 @@ _PRODUCT_NAME = re.compile(
     r"(?im)^[ \t]*product[ \t]+name[ \t]*:[ \t]*([^\r\n]{1,160})\r?$"
 )
 _PLACEHOLDER_NAMES = {"n/a", "na", "none", "not available", "not provided", "unknown", "unknown product"}
+_COVER_PDF_PAGES = 5
 
 
 def _cover_text(path: Path) -> str:
@@ -51,7 +52,7 @@ def _cover_text(path: Path) -> str:
                 raise ValueError("PDF exceeds the safe page-count limit.")
             parts: list[str] = []
             total = 0
-            for index in range(len(document)):
+            for index in range(min(len(document), _COVER_PDF_PAGES)):
                 page = document[index]
                 try:
                     text_page = page.get_textpage()

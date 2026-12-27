@@ -261,11 +261,13 @@ class IdentityRegistryTests(unittest.TestCase):
         with patch.object(ApplicationLibraryPanel, "scan"), \
              patch.object(EctdWindow, "_start_summary_refresh"), \
              patch.object(EctdWindow, "_schedule_document_index"), \
+             patch("desktop_app.QMessageBox.warning") as warning, \
              self.assertLogs("desktop_app", level="ERROR"):
             window = EctdWindow(settings=settings, user_data_manager=self.manager)
             try:
                 window._load_library_application(load_submission(application))
                 self.assertIsNotNone(window.application)
+                self.assertGreaterEqual(warning.call_count, 1)
                 self.assertEqual(path.read_bytes(), b"{broken")
             finally:
                 window.close()

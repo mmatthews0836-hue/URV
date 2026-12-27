@@ -46,6 +46,7 @@ for filename in (
 license_destinations = set()
 for package in (
     "PySide6_Essentials", "PySide6_Pdf", "shiboken6", "pypdfium2",
+    "pypdf", "cryptography", "cffi", "pycparser",
     "openpyxl", "et-xmlfile", "defusedxml", "olefile", "mtdxpdf",
 ):
     installed = distribution(package)

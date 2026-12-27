@@ -25,8 +25,8 @@ REQUIRED_MODULES = (
     "form_extractors.xfa_template", "extracted_form_viewer", "openpyxl",
     "defusedxml", "olefile", "email_records", "container_records",
     "pypdfium2", "pypdfium2.raw", "pypdfium2_raw",
-    "sqlite3", "release_smoke", "dms_connector", "universal_dms_connector",
-    "dms_integration_ui",
+    "sqlite3", "release_smoke", "published_output_check", "pypdf",
+    "dms_connector", "universal_dms_connector", "dms_integration_ui",
 )
 REQUIRED_DMS_RESOURCES = (
     "docs/DMS_PROFILE_SCHEMA_1.0.json",

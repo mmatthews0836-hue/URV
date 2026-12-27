@@ -412,7 +412,7 @@ class SecurityBoundaryTests(unittest.TestCase):
                 }],
             }],
         }
-        with patch("application_summary.open_pdf") as read:
+        with patch("application_summary._pdf_content") as read:
             result = extract_suggestions(request, lambda path: {})
         read.assert_not_called()
         self.assertEqual(result["values"]["next_dsur_due_date"], "")

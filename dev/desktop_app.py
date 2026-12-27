@@ -225,7 +225,7 @@ logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 configure_logging()
 
-URV_VERSION = "0.3"
+URV_VERSION = "0.4"
 COMBINED_PDF_UNAVAILABLE = "Combined-PDF generation is temporarily unavailable."
 COMBINED_PDF_ACTION_LABEL = "Create Combined PDF (temporarily unavailable)"
 
@@ -5372,6 +5372,16 @@ class DocumentViewerPane(QWidget):
         )
         navigator.jump(link.page(), link.location(), zoom)
 
+    def _show_pdf_link_error(self, message: str) -> None:
+        if (
+            self.pdf_document.status() == QPdfDocument.Status.Ready
+            and self.document_path is not None
+            and Path(self.document_path).suffix.casefold() == ".pdf"
+        ):
+            QMessageBox.warning(self, "Unable to Follow PDF Link", message)
+            return
+        self._show_message(message)
+
     def _open_remote_link(
         self, link: QPdfLink, source_page: int, page_position: QPointF
     ) -> None:
@@ -5396,7 +5406,7 @@ class DocumentViewerPane(QWidget):
                 link.url().toString(),
                 error,
             )
-            self._show_message(
+            self._show_pdf_link_error(
                 "Unable to follow this PDF link. This remote link action is "
                 "not supported."
             )
@@ -5414,7 +5424,7 @@ class DocumentViewerPane(QWidget):
                 target_path,
                 error,
             )
-            self._show_message(
+            self._show_pdf_link_error(
                 "Unable to follow this PDF link. The destination is invalid "
                 "or this remote link action is not supported."
             )
@@ -5428,13 +5438,13 @@ class DocumentViewerPane(QWidget):
         )
         if not target_path.is_file():
             logger.warning("Remote PDF target does not exist: %s", target_path)
-            self._show_message(
+            self._show_pdf_link_error(
                 "Unable to follow this PDF link. The target document could "
                 "not be found:\n\n{}".format(target_path)
             )
             return
         if target_path.suffix.lower() != ".pdf":
-            self._show_message(
+            self._show_pdf_link_error(
                 "Unable to follow this PDF link. The target is not a PDF "
                 "document."
             )
@@ -5457,7 +5467,7 @@ class DocumentViewerPane(QWidget):
                 destination_page + 1,
                 error,
             )
-            self._show_message(
+            self._show_pdf_link_error(
                 "Unable to follow this PDF link. The target document or "
                 "destination page could not be read."
             )
@@ -5474,6 +5484,7 @@ class DocumentViewerPane(QWidget):
     ) -> int:
         """Return the zero-based remote GoToR destination page for a clicked link."""
         from pypdf import PdfReader
+        from pypdf.errors import PyPdfError
 
         def action_value(annotation, key: str):
             value = annotation.get(key)
@@ -5529,10 +5540,19 @@ class DocumentViewerPane(QWidget):
                     candidates.append((contains, destination))
                 if not candidates:
                     raise ValueError("No matching remote PDF link was found on the source page.")
-                chosen = next((destination for contains, destination in candidates if contains),
-                              candidates[0][1])
+                inside = [destination for contains, destination in candidates if contains]
+                if len(inside) > 1:
+                    raise ValueError("Multiple remote PDF links match the click position.")
+                if inside:
+                    chosen = inside[0]
+                elif len(candidates) == 1:
+                    chosen = candidates[0][1]
+                else:
+                    raise ValueError(
+                        "The remote PDF link at the click position could not be resolved."
+                    )
                 if chosen is None:
-                    return 0
+                    raise ValueError("The remote PDF destination is missing.")
                 chosen = chosen.get_object() if hasattr(chosen, "get_object") else chosen
                 if not isinstance(chosen, (list, tuple)):
                     raise ValueError("Remote named or non-array PDF destinations are not supported.")
@@ -5540,17 +5560,22 @@ class DocumentViewerPane(QWidget):
                     raise ValueError("The remote PDF destination is empty.")
                 first = chosen[0]
                 first = first.get_object() if hasattr(first, "get_object") else first
-                if isinstance(first, bool) or not isinstance(first, (int, float)):
-                    raise ValueError("The remote PDF destination page is not numeric.")
-                destination_page = int(first)
+                if isinstance(first, bool) or not isinstance(first, int):
+                    raise ValueError("The remote PDF destination page is not an integer.")
+                destination_page = first
                 if destination_page < 0:
                     raise ValueError("The remote PDF destination page is negative.")
         except ValueError:
             raise
-        except (OSError, RuntimeError, KeyError, TypeError) as error:
+        except (OSError, RuntimeError, KeyError, TypeError, PyPdfError) as error:
             raise ValueError("Unable to read the source PDF remote link: {}".format(error)) from error
         if target_path.is_file():
-            structure = inspect_pdf_structure(target_path)
+            try:
+                structure = inspect_pdf_structure(target_path)
+            except (OSError, RuntimeError, ValueError) as error:
+                raise ValueError(
+                    "Unable to inspect the destination PDF: {}".format(error)
+                ) from error
             if destination_page >= structure.page_count:
                 raise ValueError(
                     "Destination page {} is outside the target document ({} pages).".format(
@@ -9308,7 +9333,7 @@ class EctdWindow(QMainWindow):
         QMessageBox.about(
             self,
             "About URV",
-            "Universal Regulatory Viewer (URV)\nVersion {}\n\n"
+            "Universal Regulatory Viewer (URV)\nVersion Beta {}\n\n"
             "Copyright © 2026 Michael Matthews\n\n"
             "Third-party software notices available in the release package.".format(URV_VERSION),
         )
@@ -9318,14 +9343,18 @@ class EctdWindow(QMainWindow):
             self,
             "Third-Party Software",
             "URV uses third-party open-source and commercial software components.\n\n"
-            "Additional licensing and attribution information may be provided in future releases.\n\n"
-            "See the ThirdPartyLicenses folder for included notices and license information.\n\n"
-            "Component inventory (subject to verification):\n\n"
+            "See the ThirdPartyLicenses folder or bundled notice materials for license and attribution information.\n\n"
+            "Component inventory:\n\n"
             "- Python\n"
             "- PyInstaller\n"
-            "- PySide6 / Qt\n"
+            "- PySide6 / Qt / shiboken6\n"
             "- OpenSSL\n"
             "- SQLite\n"
+            "- pypdfium2 / PDFium\n"
+            "- pypdf\n"
+            "- cryptography\n"
+            "- cffi\n"
+            "- pycparser\n"
             "- openpyxl\n"
             "- et_xmlfile\n"
             "- defusedxml\n"
@@ -10121,13 +10150,10 @@ class EctdWindow(QMainWindow):
         candidates = [
             candidate for candidate in candidates if self._path_display_enabled(candidate.document_path)
         ]
-        if mode == "index":
-            raise RuntimeError("PDF indexing is unavailable.")
-        else:
-            if search_generation is None:
-                self._search_generation += 1
-                search_generation = self._search_generation
-            generation = search_generation
+        if search_generation is None:
+            self._search_generation += 1
+            search_generation = self._search_generation
+        generation = search_generation
         task = SearchTask(
             generation,
             mode,
@@ -14076,6 +14102,8 @@ class EctdWindow(QMainWindow):
         service: CorrespondenceService, path: Path, sequence: SubmissionSequence,
     ) -> None:
         event = service._read_event(application.folder_path, path)
+        if not event.associated_sequence and "associated_sequence" not in event.user_override_values:
+            event.associated_sequence = sequence.number
         item = self._non_ectd_file_item(application, event)
         item.setData(0, Qt.ItemDataRole.UserRole, LifecycleTreeItem(application.folder_path, event, sequence))
         prefix = self._lifecycle_date_label(event.event_date, event.date_evidence) + ": "
@@ -14122,8 +14150,17 @@ class EctdWindow(QMainWindow):
             (path, self._estar_index_cache.get(path)) for path, _sequence in candidates
         ])
         yield request
-        if request.error or request.results is None:
-            raise RuntimeError(request.error or "Indexed PDF inspection failed.")
+        if (request.error or not isinstance(request.results, list)
+                or len(request.results) != len(candidates)):
+            message = "Indexed PDF inspection unavailable: {}".format(
+                request.error or "invalid inspection results")
+            errors.append(message)
+            state.indexed_estar_errors = errors
+            state.content_scan_errors.append(message)
+            logger.warning("%s", message)
+            self.statusBar().showMessage(
+                "Some indexed PDFs could not be checked for eSTAR; see the report.", 10000)
+            return
         for (path, sequence), result in zip(candidates, request.results):
             try:
                 status = result["status"]

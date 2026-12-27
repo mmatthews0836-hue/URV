@@ -1,0 +1,6 @@
+SQLite 3.53.4 (as distributed with the Python 3.15.2 runtime)
+Status: SQLite's deliverable code is public domain.
+No license text is required by SQLite itself.
+Source statement: https://www.sqlite.org/copyright.html
+Version evidence: sqlite3.sqlite_version and existing runtime provenance review.
+This file is a provenance note, not a license text.

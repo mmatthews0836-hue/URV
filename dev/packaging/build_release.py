@@ -15,6 +15,59 @@ import venv
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Recipient-accessible license materials selected by urv.spec from this folder.
+REQUIRED_THIRD_PARTY_LICENSES = (
+    "README.txt",
+    "Python/LICENSE.txt",
+    "OpenSSL/LICENSE.txt",
+    "SQLite/NOTICE.txt",
+    "PyInstaller/COPYING.txt",
+    "PyInstaller/hooks-contrib-LICENSE.txt",
+    "Qt/LGPL-3.0-only.txt",
+    "Qt/GPL-2.0-only.txt",
+    "Qt/GPL-3.0-only.txt",
+    "Qt/PySide6_Essentials/LicenseRef-Qt-Commercial.txt",
+    "Qt/PySide6_Pdf/LicenseRef-Qt-Commercial.txt",
+    "Qt/shiboken6/LicenseRef-Qt-Commercial.txt",
+    "pypdfium2/LICENSES/BSD-3-Clause.txt",
+    "pypdfium2/LICENSES/Apache-2.0.txt",
+    "pypdfium2/LICENSES/CC-BY-4.0.txt",
+    "pypdfium2/BUILD_LICENSES/pdfium.txt",
+    "pypdf/LICENSE",
+    "cryptography/LICENSE",
+    "cryptography/LICENSE.APACHE",
+    "cryptography/LICENSE.BSD",
+    "cffi/LICENSE",
+    "pycparser/LICENSE",
+    "openpyxl/LICENCE.rst",
+    "et_xmlfile/LICENCE.rst",
+    "et_xmlfile/LICENCE.python",
+    "et_xmlfile/AUTHORS.txt",
+    "defusedxml/LICENSE",
+    "olefile/olefile-0.47.dist-info/LICENSE.txt",
+    "olefile/olefile/LICENSE.txt",
+    "olefile/olefile/doc/License.html",
+    "olefile/olefile/doc/License.md",
+    "mtdxpdf/LICENSE",
+    "mtdxpdf/fonts/README.md",
+)
+
+REQUIRED_LICENSE_RESOURCES = (
+    "licenses/pypdfium2/pypdfium2-5.16.0.dist-info/licenses/licenses/bsd-3-clause.txt",
+    "licenses/pypdfium2/pypdfium2-5.16.0.dist-info/licenses/licenses/apache-2.0.txt",
+    "licenses/pypdfium2/pypdfium2-5.16.0.dist-info/licenses/licenses/cc-by-4.0.txt",
+    "licenses/pypdfium2/pypdfium2-5.16.0.dist-info/licenses/build_licenses/pdfium.txt",
+    "licenses/pypdf/pypdf-7.3.1.dist-info/licenses/license",
+    "licenses/cryptography/cryptography-51.0.1.dist-info/licenses/license",
+    "licenses/cryptography/cryptography-51.0.1.dist-info/licenses/license.apache",
+    "licenses/cryptography/cryptography-51.0.1.dist-info/licenses/license.bsd",
+    "licenses/cffi/cffi-2.1.1.dist-info/licenses/license",
+    "licenses/pycparser/pycparser-3.12.dist-info/licenses/license",
+    "licenses/defusedxml/defusedxml-0.7.1.dist-info/license",
+    "licenses/mtdxpdf/mtdxpdf-0.4.0.dist-info/licenses/license",
+    "licenses/mtdxpdf/dxpdf/fonts/licenses/readme.md",
+)
+
 REQUIRED_RESOURCES = (
     "assets/urv.ico", "config/ectd_v4_contexts.json",
     "docs/dms_profile_schema_1.0.json",
@@ -34,6 +87,8 @@ REQUIRED_RESOURCES = (
     "licenses/et-xmlfile/et_xmlfile-2.0.0.dist-info/authors.txt",
     "licenses/olefile/olefile-0.47.dist-info/license.txt",
     "licenses/olefile/olefile/license.txt",
+    *REQUIRED_LICENSE_RESOURCES,
+    *("thirdpartylicenses/" + path.casefold() for path in REQUIRED_THIRD_PARTY_LICENSES),
 )
 
 REQUIRED_MODULES = (
@@ -49,6 +104,7 @@ REQUIRED_MODULES = (
     "openpyxl", "defusedxml", "olefile", "email_records",
     "pypdfium2", "pypdfium2.raw", "pypdfium2_raw",
     "container_records", "docx_renderer", "dxpdf", "dxpdf._paths", "sqlite3", "release_smoke",
+    "published_output_check", "pypdf",
     "dms_connector", "universal_dms_connector", "dms_integration_ui",
 )
 
