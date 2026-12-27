@@ -407,7 +407,7 @@ from correspondence import (
     RegulatoryMetadataStore,
     normalize_source_type,
 )
-from document_lifecycle import CurrentSection, LifecycleRecord, LifecycleResult, build_current_view
+from document_lifecycle import CurrentSection, LifecycleRecord, LifecycleResult, build_current_view, current_cmc_records
 from sequence_comparison import previous_sequence
 from sequence_comparison_ui import SequenceComparisonPane
 from pdf_comparison_ui import PdfComparisonPane
@@ -7318,7 +7318,7 @@ class EctdWindow(QMainWindow):
         self.tree.itemExpanded.connect(self._populate_contained_records)
         self.tree.itemClicked.connect(self._on_tree_item_clicked)
         self.navigator_view_mode = QComboBox()
-        self.navigator_view_mode.addItems(["Chronology View", "Current View", "Study View"])
+        self.navigator_view_mode.addItems(["Chronology View", "Current View", "Study View", "Current CMC View"])
         self.navigator_view_mode.setAccessibleName("Navigator view")
         self.navigator_view_mode.currentIndexChanged.connect(
             self._navigator_view_changed
@@ -13590,8 +13590,8 @@ class EctdWindow(QMainWindow):
                 rows = self._collect_history_rows()
             with profile_step("navigator model population"):
                 self.navigator_model.rebuild(
-                    rows, self.navigator_view_mode.currentIndex() == 0,
-                    self.navigator_view_mode.currentIndex() == 1,
+                    rows,                     self.navigator_view_mode.currentIndex() == 0,
+                    self.navigator_view_mode.currentIndex() in (1, 3),
                     self._product_order_ranks(),
                 )
             rendering_started = time.perf_counter()
@@ -14168,12 +14168,12 @@ class EctdWindow(QMainWindow):
             for state in self._loaded_applications.values()
             if state.lifecycle_result is not None
         )
+        mode = self.navigator_view_mode.currentIndex()
         self.lifecycle_warnings_button.setText(
-            "Current View incomplete: {} warning(s) - Details".format(count)
+            ("Current CMC View incomplete: {} warning(s) - Details"
+             if mode == 3 else "Current View incomplete: {} warning(s) - Details").format(count)
         )
-        self.lifecycle_warnings_button.setVisible(
-            self.navigator_view_mode.currentIndex() == 1 and count > 0
-        )
+        self.lifecycle_warnings_button.setVisible(mode in (1, 3) and count > 0)
 
     def _show_lifecycle_warnings(self) -> None:
         if self.navigator_view_mode.currentIndex() == 2:
@@ -14196,10 +14196,13 @@ class EctdWindow(QMainWindow):
                     state.model.product_id, "\n".join(result.warnings)
                 ))
         if messages:
+            cmc = self.navigator_view_mode.currentIndex() == 3
             QMessageBox.warning(
-                self, "Current View Lifecycle Warnings",
+                self,
+                "Current CMC View Lifecycle Warnings" if cmc else "Current View Lifecycle Warnings",
                 "Some lifecycle operations could not be resolved. "
-                "Current View may be incomplete or include superseded documents.\n\n"
+                + ("Current CMC View may be incomplete or include superseded documents.\n\n"
+                   if cmc else "Current View may be incomplete or include superseded documents.\n\n")
                 + "\n\n".join(messages),
             )
 
@@ -14504,6 +14507,25 @@ class EctdWindow(QMainWindow):
                 self._add_study_view(state, application_item)
             yield from self._build_non_ectd_content_steps(application, application_item, incremental)
             yield from self._add_unindexed_content_steps(application, application_item)
+            self._update_lifecycle_warnings()
+            yield from self._apply_hidden_records_steps(application)
+            self._finish_product_tree(state)
+            return
+        if self.navigator_view_mode.currentIndex() == 3:
+            state.lifecycle_result = build_current_view(application) if application.sequences else None
+            if not application.sequences:
+                application_item.setHidden(not application.workspace_product)
+                self._update_lifecycle_warnings()
+                yield from self._apply_hidden_records_steps(application)
+                self._finish_product_tree(state)
+                return
+            for record in current_cmc_records(application, state.lifecycle_result):
+                yield
+                yield from self._add_node_steps(
+                    application_item, record.document, record.sequence.number,
+                    [(section.label, section.metadata.attributes) for section in record.sections],
+                    record.sequence.metadata,
+                )
             self._update_lifecycle_warnings()
             yield from self._apply_hidden_records_steps(application)
             self._finish_product_tree(state)

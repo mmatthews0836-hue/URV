@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 import logging
 from pathlib import Path
+import re
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import unquote, urlsplit
 
@@ -166,3 +167,84 @@ def build_current_view(application: SubmissionModel) -> LifecycleResult:
             children = current.children
         children.append(record)
     return LifecycleResult(records, nodes, warnings)
+
+
+_CMC_BACKBONE_NAMES = frozenset({
+    "index.xml", "submissionunit.xml", "backbone.xml", "regional.xml",
+    "index-md5.txt", "index-metadata.json",
+})
+
+
+def _section_identifier(section: SectionNode) -> Optional[str]:
+    """Return the structured section identifier (for example 2.3 or 3.2) from a label."""
+    match = re.match(
+        r"^m?(\d+)(?:[-._](\d+))?", (section.label or "").strip(), re.IGNORECASE
+    )
+    if match is None:
+        return None
+    module, subsection = match.group(1), match.group(2)
+    return "{}.{}".format(module, subsection) if subsection is not None else module
+
+
+def is_cmc_section(section: SectionNode) -> bool:
+    """Return True for Module 3 and Module 2.3 sections using parsed tags only."""
+    identifier = _section_identifier(section)
+    if identifier is None:
+        return False
+    return (
+        identifier == "3" or identifier.startswith("3.")
+        or identifier == "2.3" or identifier.startswith("2.3.")
+    )
+
+
+def _is_backbone_document(record: LifecycleRecord, application: SubmissionModel) -> bool:
+    path = record.document.document_path
+    if path is None:
+        return False
+    name = path.name.casefold()
+    if name in _CMC_BACKBONE_NAMES or name.endswith(("-regional.xml", "-backbone.xml")):
+        return True
+    try:
+        resolved = local_path(path)
+        backbones = {local_path(sequence.backbone_path) for sequence in application.sequences}
+    except (OSError, ValueError):
+        return False
+    return resolved in backbones
+
+
+def _flatten_current_records(nodes: List[CurrentNode]) -> List[LifecycleRecord]:
+    records: List[LifecycleRecord] = []
+    for node in nodes:
+        if isinstance(node, LifecycleRecord):
+            records.append(node)
+        else:
+            records.extend(_flatten_current_records(node.children))
+    return records
+
+
+def current_cmc_records(
+    application: SubmissionModel, result: LifecycleResult,
+) -> List[LifecycleRecord]:
+    """Select lifecycle-current Module 2.3 and Module 3 documents in Current View order."""
+    records: List[LifecycleRecord] = []
+    seen: set[str] = set()
+    for record in _flatten_current_records(result.nodes):
+        if record.status != "active" or not record.sections:
+            continue
+        if not any(is_cmc_section(section) for section in record.sections):
+            continue
+        if _is_backbone_document(record, application):
+            continue
+        path = record.document.document_path
+        key = ""
+        if path is not None and not record.document.path_error:
+            try:
+                key = str(local_path(path)).casefold()
+            except (OSError, ValueError):
+                key = ""
+        if key:
+            if key in seen:
+                continue
+            seen.add(key)
+        records.append(record)
+    return records
