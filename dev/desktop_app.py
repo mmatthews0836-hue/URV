@@ -36,11 +36,13 @@ from privacy_logging import (
 )
 from performance_metrics import metrics_manager
 from performance_metrics_ui import PerformanceMetricsDialog
+from dataset_summary import human_size
 from metadata_export import ExportRecord
 from metadata_export_ui import MetadataExportDialog
-from input_limits import InputLimitError, MAX_FILE_BYTES, MAX_TEXT_BYTES, checked_file
+from input_limits import InputLimitError, MAX_FILE_BYTES, MAX_PDF_PAGES, MAX_TEXT_BYTES, checked_file
 from pdf_search import (
-    PdfFormType, PdfSearchCancelled, inspect_pdf_structure, search_pdf, search_text_spans,
+    PdfDocumentProcessingError, PdfFormType, PdfSearchCancelled, PdfStructureError,
+    inspect_pdf_structure, search_pdf, search_text_spans,
 )
 from fda_form_data import extract_fda_1571_xfa_fields
 from application_snapshot import application_from_snapshot, snapshot_application
@@ -2934,8 +2936,12 @@ class SelectablePdfView(QPdfView):
         if not bounds:
             return None
         rectangles = [polygon.boundingRect() for polygon in bounds]
+        aligned = [
+            item for item in rectangles
+            if item.top() <= point.y() <= item.bottom()
+        ] or rectangles
         rect = min(
-            rectangles,
+            aligned,
             key=lambda item: (
                 max(item.left() - point.x(), 0.0, point.x() - item.right()) ** 2
                 + max(item.top() - point.y(), 0.0, point.y() - item.bottom()) ** 2
@@ -2945,6 +2951,31 @@ class SelectablePdfView(QPdfView):
             max(rect.left(), min(rect.right(), point.x())),
             max(rect.top(), min(rect.bottom(), point.y())),
         )
+
+    @staticmethod
+    def _text_position_key(
+        all_text: QPdfSelection, point: QPointF
+    ) -> Optional[Tuple[int, float]]:
+        rectangles = [polygon.boundingRect() for polygon in all_text.bounds()]
+        if not rectangles:
+            return None
+        aligned = [
+            index for index, item in enumerate(rectangles)
+            if item.top() <= point.y() <= item.bottom()
+        ]
+        candidates = aligned or list(range(len(rectangles)))
+        index = min(
+            candidates,
+            key=lambda item: (
+                max(rectangles[item].left() - point.x(), 0.0,
+                    point.x() - rectangles[item].right()) ** 2
+                + max(rectangles[item].top() - point.y(), 0.0,
+                      point.y() - rectangles[item].bottom()) ** 2
+            ),
+        )
+        rect = rectangles[index]
+        offset = point.x() if rect.width() >= rect.height() else point.y()
+        return index, offset
 
     def _update_selection(self, position: QPoint) -> None:
         document = self.document()
@@ -2974,6 +3005,12 @@ class SelectablePdfView(QPdfView):
                 )
                 if start is None or end is None:
                     continue
+                if page == first[0] and page == last[0]:
+                    start_key = self._text_position_key(all_text, start)
+                    end_key = self._text_position_key(all_text, end)
+                    if (start_key is not None and end_key is not None
+                            and start_key > end_key):
+                        start, end = end, start
                 selection = document.getSelection(page, start, end)
                 if page != first[0] and selection.isValid():
                     selection = document.getSelectionAtIndex(page, 0, selection.endIndex())
@@ -3340,6 +3377,40 @@ def _measure_document_completion(active_attribute):
 class DocumentViewerPane(QWidget):
     """Reusable document preview pane with Qt PDF viewing and navigation."""
 
+    PDF_PREVIEW_BUSY_RETRY_MS = 50
+    PDF_PREVIEW_BUSY_TIMEOUT_SECONDS = 10.0
+    PDF_FILE_SIZE_LIMIT_MESSAGE = (
+        "This PDF exceeds URV's maximum supported file size of {} MiB.".format(
+            MAX_FILE_BYTES // (1024 * 1024)
+        )
+    )
+    PDF_PAGE_COUNT_LIMIT_MESSAGE = (
+        "This PDF exceeds URV's maximum supported page count of {:,} pages.".format(
+            MAX_PDF_PAGES
+        )
+    )
+    PDF_PASSWORD_REQUIRED_MESSAGE = (
+        "This PDF is password-protected and cannot be previewed without a password."
+    )
+    PDF_INVALID_MESSAGE = (
+        "This PDF could not be opened because its structure is invalid or damaged."
+    )
+    PDF_MISSING_MESSAGE = (
+        "The source PDF could not be found at its recorded location."
+    )
+    PDF_ACCESS_MESSAGE = (
+        "URV could not access this PDF. Check the file location and permissions."
+    )
+    PDF_BUSY_MESSAGE = (
+        "PDF inspection is temporarily unavailable. Please try opening the document again."
+    )
+    PDF_UNSUPPORTED_MESSAGE = (
+        "This PDF contains features that URV cannot currently preview."
+    )
+    PDF_UNKNOWN_MESSAGE = (
+        "URV could not display this PDF. The specific cause could not be determined."
+    )
+
     remote_document_requested = Signal(object, int, object)
     search_requested = Signal(object, str, str)
     search_availability_changed = Signal()
@@ -3414,6 +3485,16 @@ class DocumentViewerPane(QWidget):
         self._hover_request_id = 0
         self._hover_check_pending = False
         self._hover_link_position: Optional[Tuple[int, QPointF]] = None
+        self._pdf_preview_retry_token = 0
+        self._pdf_preview_retry_state: Optional[Tuple[int, Path, float]] = None
+        self._pdf_preview_retry_timer = QTimer(self)
+        self._pdf_preview_retry_timer.setSingleShot(True)
+        self._pdf_preview_retry_timer.timeout.connect(self._retry_pdf_preview)
+        self._contained_pdf_retry_token = 0
+        self._contained_pdf_retry_state: Optional[Tuple[int, bytes, float]] = None
+        self._contained_pdf_retry_timer = QTimer(self)
+        self._contained_pdf_retry_timer.setSingleShot(True)
+        self._contained_pdf_retry_timer.timeout.connect(self._retry_contained_pdf_preview)
         self.pdf_document = QPdfDocument(self)
         self.pdf_document.statusChanged.connect(self._on_document_status_changed)
         self.bookmark_model = QPdfBookmarkModel(self)
@@ -3887,6 +3968,12 @@ class DocumentViewerPane(QWidget):
         remote_source_path: Optional[Path] = None,
     ) -> None:
         """Load a selected document while retaining the pane's stable interface."""
+        self._pdf_preview_retry_token += 1
+        self._pdf_preview_retry_timer.stop()
+        self._pdf_preview_retry_state = None
+        self._contained_pdf_retry_token += 1
+        self._contained_pdf_retry_timer.stop()
+        self._contained_pdf_retry_state = None
         self._dms_open_pending = False
         self._dms_docx_pdf_loading = False
         self.remote_dms_document = None
@@ -3982,23 +4069,31 @@ class DocumentViewerPane(QWidget):
                 else checked_file(document_path)
             )
         except InputLimitError as error:
-            logger.warning("Oversized document rejected: %s", error)
+            logger.warning("Oversized document rejected: %s", type(error).__name__)
             if document_path.suffix.casefold() == ".xml":
                 self._show_message(
                     "This XML file exceeds the supported viewing limit and cannot be opened in URV."
                 )
+            elif document_path.suffix.casefold() == ".pdf":
+                self._show_message(self._pdf_input_limit_message(error))
             else:
                 self._show_message("Unable to preview this file: " + str(error))
             return
         except (OSError, ValueError) as error:
-            logger.warning("Unsafe or oversized document rejected: %s", error)
-            self._show_message("Unable to preview this file: " + str(error))
+            logger.warning("Unsafe or unreadable document rejected: %s", type(error).__name__)
+            if document_path.suffix.casefold() == ".pdf":
+                message = (self._pdf_os_error_message(error) if isinstance(error, OSError)
+                           else self.PDF_ACCESS_MESSAGE)
+                self._show_message(message)
+            else:
+                self._show_message("Unable to preview this file: " + str(error))
             return
         if not document_path.exists() or not document_path.is_file():
             self._pending_destination_page = None
             self._pending_remote_source_path = None
             self._show_message(
-                "Unable to preview this document. The file could not be found."
+                self.PDF_MISSING_MESSAGE if document_path.suffix.casefold() == ".pdf"
+                else "Unable to preview this document. The file could not be found."
             )
             return
         try:
@@ -4006,8 +4101,11 @@ class DocumentViewerPane(QWidget):
                 self._show_empty_content("File is empty.")
                 return
         except OSError as error:
-            logger.warning("Unable to inspect file %s: %s", document_path, error)
-            self._show_message("Unable to read this file.")
+            logger.warning("Unable to inspect selected file: %s", type(error).__name__)
+            self._show_message(
+                self._pdf_os_error_message(error)
+                if document_path.suffix.casefold() == ".pdf" else "Unable to read this file."
+            )
             return
         if document_path.suffix.lower() != ".pdf":
             self._pending_destination_page = None
@@ -4064,27 +4162,45 @@ class DocumentViewerPane(QWidget):
                 "Preview is not supported for this file type.", unsupported=True,
             )
             return
+        self._start_pdf_preview(document_path, self._pdf_preview_retry_token)
+
+    def _start_pdf_preview(
+        self,
+        document_path: Path,
+        token: int,
+        deadline: Optional[float] = None,
+    ) -> None:
+        if token != self._pdf_preview_retry_token or self.document_path != document_path:
+            return
+        if deadline is None:
+            deadline = time.monotonic() + self.PDF_PREVIEW_BUSY_TIMEOUT_SECONDS
+        self._pdf_preview_retry_state = None
         try:
             page_count, requires_xfa = self._pdf_preview_info(document_path)
-            if requires_xfa:
-                self._show_dynamic_form(document_path)
-                return
-            if page_count == 0:
-                self._show_empty_content("PDF contains no pages.")
-                return
         except InputLimitError as error:
-            logger.warning("Oversized PDF rejected: %s", error)
-            self._show_message(
-                "This PDF exceeds the supported viewing limit and cannot be opened in URV."
-            )
+            logger.warning("Oversized PDF rejected: %s", type(error).__name__)
+            self._show_message(self._pdf_input_limit_message(error))
+            return
+        except PdfDocumentProcessingError as error:
+            if getattr(error, "reason", "") == "pdfium_busy":
+                if time.monotonic() >= deadline:
+                    logger.warning("PDF preview inspection remained busy until timeout.")
+                    self._show_message(self.PDF_BUSY_MESSAGE)
+                    return
+                self._show_message("Waiting for another PDF task to finish...")
+                self._pdf_preview_retry_state = (token, document_path, deadline)
+                self._pdf_preview_retry_timer.start(self.PDF_PREVIEW_BUSY_RETRY_MS)
+                return
+            self._show_pdf_inspection_failure(error)
             return
         except (OSError, RuntimeError, ValueError) as error:
-            logger.exception(
-                "Unable to inspect PDF form type: %s", document_path
-            )
-            self._show_message(
-                "Unable to determine whether this PDF can be previewed."
-            )
+            self._show_pdf_inspection_failure(error)
+            return
+        if requires_xfa:
+            self._show_dynamic_form(document_path)
+            return
+        if page_count == 0:
+            self._show_empty_content("PDF contains no pages.")
             return
 
         self.pdf_view.setDocument(self.pdf_document)
@@ -4098,12 +4214,8 @@ class DocumentViewerPane(QWidget):
         except Exception as error:
             self._pending_destination_page = None
             self._pending_remote_source_path = None
-            logger.exception("Failed to load PDF: %s", document_path)
-            self._show_message(
-                "Unable to load this PDF. The file may be corrupted or unreadable.\n\n{}".format(
-                    error
-                )
-            )
+            logger.warning("PDF loading raised %s", type(error).__name__)
+            self._show_message(self.PDF_UNKNOWN_MESSAGE)
             return
 
         if error != QPdfDocument.Error.None_:
@@ -4112,6 +4224,153 @@ class DocumentViewerPane(QWidget):
             self._show_message(self._pdf_error_message(error))
             return
         self._on_document_status_changed()
+
+    def _retry_pdf_preview(self) -> None:
+        state = self._pdf_preview_retry_state
+        if state is None:
+            return
+        token, document_path, deadline = state
+        self._start_pdf_preview(document_path, token, deadline)
+
+    def _start_contained_pdf_preview(
+        self,
+        data: bytes,
+        token: int,
+        deadline: Optional[float] = None,
+    ) -> None:
+        if token != self._contained_pdf_retry_token:
+            return
+        if deadline is None:
+            deadline = time.monotonic() + self.PDF_PREVIEW_BUSY_TIMEOUT_SECONDS
+        self._contained_pdf_retry_state = None
+        try:
+            page_count, requires_xfa = self._pdf_preview_info(data)
+        except InputLimitError as error:
+            logger.warning("Oversized PDF rejected: %s", type(error).__name__)
+            message = self._pdf_input_limit_message(error)
+            self._show_message(message)
+            self._finish_dms_open("Document rendering failed: " + message)
+            return
+        except PdfDocumentProcessingError as error:
+            if getattr(error, "reason", "") == "pdfium_busy":
+                if time.monotonic() >= deadline:
+                    logger.warning("Contained PDF preview remained busy until timeout.")
+                    message = self.PDF_BUSY_MESSAGE
+                    self._show_message(message)
+                    self._finish_dms_open("Document rendering failed: " + message)
+                    return
+                self._show_message("Waiting for another PDF task to finish...")
+                self._contained_pdf_retry_state = (token, data, deadline)
+                self._contained_pdf_retry_timer.start(self.PDF_PREVIEW_BUSY_RETRY_MS)
+                return
+            message = self._pdf_inspection_failure_message(error)
+            self._show_pdf_inspection_failure(error)
+            self._finish_dms_open("Document rendering failed: " + message)
+            return
+        except (OSError, RuntimeError, ValueError) as error:
+            message = self._pdf_inspection_failure_message(error)
+            self._show_pdf_inspection_failure(error)
+            self._finish_dms_open("Document rendering failed: " + message)
+            return
+        if requires_xfa:
+            self._show_dynamic_form(data)
+            self._finish_dms_open(
+                "Unsupported document format: dynamic PDF forms cannot be displayed in the viewer."
+            )
+            return
+        if page_count == 0:
+            self._show_empty_content("PDF contains no pages.")
+            return
+        try:
+            self._pdf_buffer = QBuffer(self)
+            self._pdf_buffer.setData(QByteArray(data))
+            if not self._pdf_buffer.open(QIODevice.OpenModeFlag.ReadOnly):
+                raise ValueError("Unable to open the PDF buffer.")
+            self.pdf_view.setDocument(self.pdf_document)
+            self.bookmark_model.setDocument(self.pdf_document)
+            self.link_model.setDocument(self.pdf_document)
+            self.search_model.setDocument(self.pdf_document)
+            self._show_message("Loading PDF...")
+            with timing("PDF loading"):
+                self.pdf_document.load(self._pdf_buffer)
+            if self.pdf_document.error() != QPdfDocument.Error.None_:
+                self._show_message(self._pdf_error_message(self.pdf_document.error()))
+                self._finish_dms_open(
+                    "Document rendering failed: " + self._pdf_error_message(self.pdf_document.error())
+                )
+            else:
+                self._on_document_status_changed()
+        except (OSError, RuntimeError, ValueError) as exc:
+            logger.warning("Unable to preview contained PDF (%s).", type(exc).__name__)
+            message = self.PDF_UNKNOWN_MESSAGE
+            self._show_message(message)
+            self._finish_dms_open("Document rendering failed: " + message)
+
+    def _retry_contained_pdf_preview(self) -> None:
+        state = self._contained_pdf_retry_state
+        if state is None:
+            return
+        token, data, deadline = state
+        self._start_contained_pdf_preview(data, token, deadline)
+
+    @classmethod
+    def _pdf_task_failure_message(cls, error: str) -> str:
+        text = error.casefold()
+        if "page-count" in text or "page count" in text or "pages" in text:
+            return cls.PDF_PAGE_COUNT_LIMIT_MESSAGE
+        if "size limit" in text or "file size" in text:
+            return cls.PDF_FILE_SIZE_LIMIT_MESSAGE
+        if "password" in text or "encrypted" in text:
+            return cls.PDF_PASSWORD_REQUIRED_MESSAGE
+        if "permission" in text or "access" in text:
+            return cls.PDF_ACCESS_MESSAGE
+        if ("not found" in text or "missing" in text or "not available" in text
+                or "no longer available" in text or "no longer present" in text):
+            return cls.PDF_MISSING_MESSAGE
+        if "unsupported" in text or "not supported" in text:
+            return cls.PDF_UNSUPPORTED_MESSAGE
+        return cls.PDF_UNKNOWN_MESSAGE
+
+    @classmethod
+    def _pdf_os_error_message(cls, error: OSError) -> str:
+        if isinstance(error, FileNotFoundError):
+            return cls.PDF_MISSING_MESSAGE
+        return cls.PDF_ACCESS_MESSAGE
+
+    @classmethod
+    def _pdf_input_limit_message(cls, error: BaseException) -> str:
+        text = str(error).casefold()
+        if "page" in text:
+            return cls.PDF_PAGE_COUNT_LIMIT_MESSAGE
+        if "file" in text or "size" in text:
+            return cls.PDF_FILE_SIZE_LIMIT_MESSAGE
+        return cls.PDF_UNKNOWN_MESSAGE
+
+    @classmethod
+    def _pdf_inspection_failure_message(cls, error: BaseException) -> str:
+        if isinstance(error, FileNotFoundError):
+            return cls.PDF_MISSING_MESSAGE
+        if isinstance(error, OSError):
+            return cls.PDF_ACCESS_MESSAGE
+        reason = getattr(error, "reason", "")
+        if reason == "pdfium_password_required":
+            return cls.PDF_PASSWORD_REQUIRED_MESSAGE
+        if reason == "pdfium_unsupported_security":
+            return cls.PDF_UNSUPPORTED_MESSAGE
+        if reason == "pdfium_file_error":
+            return cls.PDF_ACCESS_MESSAGE
+        if reason in {"pdfium_format_error", "pdfium_page_error"}:
+            return cls.PDF_INVALID_MESSAGE
+        if reason == "pdfium_busy":
+            return cls.PDF_BUSY_MESSAGE
+        if isinstance(error, (PdfStructureError, ValueError, RuntimeError)):
+            return cls.PDF_UNKNOWN_MESSAGE
+        return cls.PDF_UNKNOWN_MESSAGE
+
+    def _show_pdf_inspection_failure(self, error: BaseException) -> None:
+        reason = getattr(error, "reason", "") or type(error).__name__
+        logger.warning("Unable to inspect PDF preview (%s).", reason)
+        self._show_message(self._pdf_inspection_failure_message(error))
 
     def set_source(self, source: ContentSource) -> None:
         if isinstance(source, DiskFileSource):
@@ -4171,42 +4430,22 @@ class DocumentViewerPane(QWidget):
         if task is not self._active_source_task:
             return
         self._active_source_task = None
+        suffix = Path(task.source.name).suffix.casefold()
         if error or data is None:
-            self._show_message("Unable to preview this record: " + error)
+            message = (self._pdf_task_failure_message(error or "No content was returned.")
+                       if suffix == ".pdf" else "Unable to preview this record: " + error)
+            self._show_message(message)
             if isinstance(task.source, EStarAttachmentSource):
                 QMessageBox.warning(self, "Unable to Open eSTAR Attachment", error)
-            self._finish_dms_open("Document rendering failed: " + (error or "No content was returned."))
+            self._finish_dms_open("Document rendering failed: " + (message if suffix == ".pdf"
+                                      else (error or "No content was returned.")))
             return
-        suffix = Path(task.source.name).suffix.casefold()
         if not data:
             self._show_empty_content("File is empty.")
             return
         try:
             if suffix == ".pdf":
-                page_count, requires_xfa = self._pdf_preview_info(data)
-                if requires_xfa:
-                    self._show_dynamic_form(data)
-                    self._finish_dms_open("Unsupported document format: dynamic PDF forms cannot be displayed in the viewer.")
-                    return
-                if page_count == 0:
-                    self._show_empty_content("PDF contains no pages.")
-                    return
-                self._pdf_buffer = QBuffer(self)
-                self._pdf_buffer.setData(QByteArray(data))
-                if not self._pdf_buffer.open(QIODevice.OpenModeFlag.ReadOnly):
-                    raise ValueError("Unable to open the PDF buffer.")
-                self.pdf_view.setDocument(self.pdf_document)
-                self.bookmark_model.setDocument(self.pdf_document)
-                self.link_model.setDocument(self.pdf_document)
-                self.search_model.setDocument(self.pdf_document)
-                self._show_message("Loading PDF...")
-                with timing("PDF loading"):
-                    self.pdf_document.load(self._pdf_buffer)
-                if self.pdf_document.error() != QPdfDocument.Error.None_:
-                    self._show_message(self._pdf_error_message(self.pdf_document.error()))
-                    self._finish_dms_open("Document rendering failed: " + self._pdf_error_message(self.pdf_document.error()))
-                else:
-                    self._on_document_status_changed()
+                self._start_contained_pdf_preview(data, self._contained_pdf_retry_token)
                 return
             if suffix in {".xlsx", ".xlsm"}:
                 self.excel_preview.set_file(data)
@@ -4250,9 +4489,11 @@ class DocumentViewerPane(QWidget):
                 return
             self._display_text_content(text, suffix, navigation, task.source.name)
         except (OSError, RuntimeError, ValueError, LookupError, ET.ParseError) as exc:
-            logger.warning("Unable to preview contained record: %s", exc)
-            self._show_message("Unable to preview this record: " + str(exc))
-            self._finish_dms_open("Document rendering failed: " + str(exc))
+            logger.warning("Unable to preview contained record (%s).", type(exc).__name__)
+            message = (self.PDF_UNKNOWN_MESSAGE if suffix == ".pdf"
+                       else "Unable to preview this record: " + str(exc))
+            self._show_message(message)
+            self._finish_dms_open("Document rendering failed: " + message)
 
     def _show_docx_document(self, source: ContentSource, data: Optional[bytes] = None) -> None:
         self._show_message("Rendering Word document...")
@@ -4967,8 +5208,10 @@ class DocumentViewerPane(QWidget):
             else:
                 self._on_document_status_changed()
         except (OSError, RuntimeError, ValueError) as error:
-            logger.warning("Unable to open original PDF pages: %s", error)
-            self._show_message("Unable to open the original PDF pages.")
+            logger.warning("Unable to open original PDF pages (%s).", type(error).__name__)
+            message = (self._pdf_os_error_message(error) if isinstance(error, OSError)
+                       else self.PDF_UNKNOWN_MESSAGE)
+            self._show_message(message)
 
     def _open_document_externally(self) -> None:
         if self.document_path is None:
@@ -5013,20 +5256,15 @@ class DocumentViewerPane(QWidget):
                 "and associated with this file type.",
             )
 
-    @staticmethod
-    def _pdf_error_message(error: QPdfDocument.Error) -> str:
+    @classmethod
+    def _pdf_error_message(cls, error: QPdfDocument.Error) -> str:
         messages = {
-            QPdfDocument.Error.FileNotFound: "The PDF file could not be found.",
-            QPdfDocument.Error.InvalidFileFormat:
-                "The PDF could not be read. It may be damaged or unsupported.",
-            QPdfDocument.Error.IncorrectPassword:
-                "This PDF is password-protected and cannot be opened.",
-            QPdfDocument.Error.UnsupportedSecurityScheme:
-                "This PDF uses a security feature that is not supported.",
+            QPdfDocument.Error.FileNotFound: cls.PDF_MISSING_MESSAGE,
+            QPdfDocument.Error.InvalidFileFormat: cls.PDF_INVALID_MESSAGE,
+            QPdfDocument.Error.IncorrectPassword: cls.PDF_PASSWORD_REQUIRED_MESSAGE,
+            QPdfDocument.Error.UnsupportedSecurityScheme: cls.PDF_UNSUPPORTED_MESSAGE,
         }
-        return "Unable to load this PDF. {}".format(
-            messages.get(error, "The file may be corrupted or unreadable.")
-        )
+        return messages.get(error, cls.PDF_UNKNOWN_MESSAGE)
 
     def _on_document_status_changed(self, *_args: object) -> None:
         self.view_state_changed.emit(self)
@@ -5078,7 +5316,7 @@ class DocumentViewerPane(QWidget):
             self._pending_destination_page = None
             self._pending_remote_source_path = None
             error = self.pdf_document.error()
-            logger.error("Qt PDF failed to load %s: %s", self.document_path, error)
+            logger.error("Qt PDF failed to load selected document: %s", error)
             self._show_message(self._pdf_error_message(error))
             if not self._dms_docx_pdf_loading:
                 self._finish_dms_open("Document rendering failed: " + self._pdf_error_message(error))
@@ -16729,11 +16967,27 @@ class EctdWindow(QMainWindow):
         notes_editor: Optional[UserNotesEditor] = None,
         status_target: Optional[Tuple[Path, Path, Optional[str]]] = None,
         source_file: Optional[Path] = None,
+        source_size: Optional[int] = None,
+        pdf_page_count: Optional[int] = None,
+        source_is_pdf: Optional[bool] = None,
+        source_is_folder: bool = False,
         date_confirmation_payload: Optional[LifecycleTreeItem | NonEctdFolder] = None,
         published_sequence: Optional[SubmissionSequence] = None,
     ) -> None:
         self._add_property("Title", title if title.strip() else "Not Available")
         self._add_property("File Format", file_format if file_format.strip() else "Not Available")
+        size_text, exact_size = self._record_file_size_details(
+            source_file, source_size, source_is_folder=source_is_folder
+        )
+        size_label = self._add_property("File Size", size_text)
+        if exact_size is not None:
+            size_label.setToolTip("{} bytes".format(exact_size))
+        self._add_property(
+            "Page Count",
+            self._record_page_count_details(
+                source_file, source_is_pdf, pdf_page_count, source_is_folder=source_is_folder
+            ),
+        )
         self._add_status(status_target or notes_target)
         date_text = format_display_date(record_date) if record_date else "Not Available"
         needs_review = date_evidence is not None and date_evidence.date_status == DateStatus.NEEDS_VERIFICATION
@@ -16761,6 +17015,49 @@ class EctdWindow(QMainWindow):
             )
         self.properties.addRow("User Notes:", editor)
         self._add_record_actions(source_file, date_confirmation_payload, published_sequence)
+
+    @staticmethod
+    def _record_file_size_details(
+        source_file: Optional[Path], source_size: Optional[int], *, source_is_folder: bool = False,
+    ) -> Tuple[str, Optional[int]]:
+        if source_is_folder:
+            return "Unable to determine", None
+        if source_file is not None:
+            try:
+                target = local_path(source_file)
+                if target.is_dir() or not target.is_file():
+                    return "Unable to determine", None
+                size = target.stat().st_size
+            except (OSError, ValueError):
+                return "Unable to determine", None
+            if type(size) is not int or size < 0:
+                return "Unable to determine", None
+            return human_size(size), size
+        if source_size is not None:
+            if type(source_size) is not int or source_size < 0:
+                return "Unable to determine", None
+            return human_size(source_size), source_size
+        return "Unable to determine", None
+
+    @staticmethod
+    def _record_page_count_details(
+        source_file: Optional[Path], source_is_pdf: Optional[bool],
+        pdf_page_count: Optional[int], *, source_is_folder: bool = False,
+    ) -> str:
+        if source_is_folder:
+            return "Not applicable"
+        is_pdf = source_is_pdf
+        if is_pdf is None and source_file is not None:
+            try:
+                target = local_path(source_file)
+                is_pdf = target.suffix.casefold() == ".pdf" and not target.is_dir()
+            except (OSError, ValueError):
+                is_pdf = Path(source_file).suffix.casefold() == ".pdf"
+        if not is_pdf:
+            return "Not applicable"
+        if type(pdf_page_count) is int and pdf_page_count >= 0:
+            return str(pdf_page_count)
+        return "Unable to determine"
 
     def _add_record_actions(
         self, source_file: Optional[Path],
@@ -17783,7 +18080,12 @@ class EctdWindow(QMainWindow):
         if isinstance(payload, (ContainedRecord, ZipEntrySource, ZipFolderSource)):
             source = content_source(payload) if isinstance(payload, ContainedRecord) else payload
             is_folder = isinstance(source, ZipFolderSource)
-            self._add_record_summary(title=source.name, file_format=record_format(Path(source.name), is_folder=is_folder))
+            self._add_record_summary(
+                title=source.name, file_format=record_format(Path(source.name), is_folder=is_folder),
+                source_size=source.size if isinstance(source, ZipEntrySource) else None,
+                source_is_pdf=(not is_folder and Path(source.name).suffix.casefold() == ".pdf"),
+                source_is_folder=is_folder,
+            )
             self._add_property("Parent Record", payload.parent.name)
             if isinstance(source, (ZipEntrySource, ZipFolderSource)):
                 self._add_property("Archive Path", source.entry_name if isinstance(source, ZipEntrySource)
@@ -17806,6 +18108,7 @@ class EctdWindow(QMainWindow):
             if isinstance(payload, EStarFormSelection):
                 self._add_record_summary(
                     title=current.text(0), file_format="eSTAR", source_file=event.source_document,
+                    pdf_page_count=event.pdf_page_count,
                 )
                 self._add_advanced_property("Completion", event.estar.completion if event.estar else "Unknown")
             else:
@@ -17813,6 +18116,8 @@ class EctdWindow(QMainWindow):
                 self._add_record_summary(
                     title=attachment.name, file_format=record_format(Path(attachment.name)),
                     description=attachment.description,
+                    source_size=attachment.size,
+                    source_is_pdf=Path(attachment.name).suffix.casefold() == ".pdf",
                 )
                 self._add_property("Embedded in", str(event.source_document))
                 self._add_property("Size", "{} bytes".format(attachment.size)
@@ -17856,6 +18161,7 @@ class EctdWindow(QMainWindow):
                 if application is not None and path is not None else None,
                 notes_editor=notes_editor,
                 source_file=path,
+                pdf_page_count=extracted.pdf_page_count if extracted is not None else None,
             )
             if error or (extracted is not None and extracted.extraction_error):
                 self._add_advanced_property("Metadata extraction", error or extracted.extraction_error)
@@ -17909,6 +18215,9 @@ class EctdWindow(QMainWindow):
                 ),
                 notes_editor=notes_editor,
                 source_file=event.source_document if sequence_event is None else None,
+                pdf_page_count=(None if event.is_folder or sequence_event is not None
+                                else event.pdf_page_count),
+                source_is_folder=sequence_event is not None or event.is_folder,
                 date_confirmation_payload=payload if isinstance(payload, (LifecycleTreeItem, NonEctdFolder))
                 and sequence_event is None else None,
                 published_sequence=payload if isinstance(payload, SubmissionSequence) else None,
@@ -18008,6 +18317,7 @@ class EctdWindow(QMainWindow):
             ),
             notes_editor=notes_editor,
             source_file=document_path,
+            pdf_page_count=extracted.pdf_page_count if extracted is not None else None,
         )
         if document_path is not None and document_path.suffix.casefold() == ".zip":
             self._add_zip_details(DiskFileSource(document_path))

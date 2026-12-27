@@ -987,10 +987,12 @@ future maintenance project.
 
 ### R8 - Beta 0.4 release preparation
 
-R8.1 and R8.2 are complete and VALIDATED for release preparation; R8 as a whole
-remains **IN PROGRESS** (not complete). R8.3 packaged build/runtime validation
-has not started and requires explicit authorization; no executable was built.
-Evidence: [RECOVERY_R8_1_R8_2_REPORT.md](RECOVERY_R8_1_R8_2_REPORT.md).
+R8.1, R8.2, R8.2.1, R8.2.2, and R8.2.3 are complete and VALIDATED for release
+preparation; R8 as a whole remains **IN PROGRESS** (not complete). R8.3 packaged
+build/runtime validation has not started and requires explicit authorization; no
+executable was built. Evidence: [RECOVERY_R8_1_R8_2_REPORT.md](RECOVERY_R8_1_R8_2_REPORT.md),
+[RECOVERY_R8_2_1_R8_2_2_PDF_COMPATIBILITY.md](RECOVERY_R8_2_1_R8_2_2_PDF_COMPATIBILITY.md),
+and [RECOVERY_R8_2_3_PDF_DIAGNOSTICS.md](RECOVERY_R8_2_3_PDF_DIAGNOSTICS.md).
 
 #### R8.1 - Beta 0.4 version and documentation
 
@@ -1070,6 +1072,35 @@ Evidence: [RECOVERY_R8_1_R8_2_REPORT.md](RECOVERY_R8_1_R8_2_REPORT.md).
   49/49 modules, 8 worker flags, 33 required license paths); source release
   smoke 15/15 PASS. The error and a `test_reports.py` post-OK exit-127 shutdown
   anomaly are documented in the R8 report; no executable was built or inspected.
+
+#### R8.2.3 - PDF viewer diagnostics and Record Details metadata
+
+- Status: `VALIDATED` (completed 2026-12-27).
+- Added exact, evidence-based PDF viewer failure messages for file-size limit,
+  page-count limit, password-protected, corrupted/invalid structure, missing
+  source, file access error, temporary PDFium busy, unsupported feature, and
+  unknown failure. Preserved the R8.2.1 asynchronous busy retry, token
+  cancellation, security/resource limits, XFA dynamic-form path, navigation,
+  and R6.5 remote-link behavior; generic load/inspection failures are not
+  labelled corruption without evidence.
+- Added `File Size` and `Page Count` to Record Details in the order `File
+  Format`, `File Size`, `Page Count`, `Status`. File Size reads live filesystem
+  metadata only, uses the existing binary `human_size` convention, shows exact
+  bytes in a tooltip, and shows `Unable to determine` when unavailable. Page
+  Count reuses the existing background `RecordMetadataTask`/
+  `LifecycleEvent` extraction and cache via a new optional `pdf_page_count`
+  field populated from the existing `inspect_pdf_structure` call; it shows the
+  actual count for local PDFs, `Not applicable` for non-PDFs, and
+  `Unable to determine` for unavailable PDFs (never zero on failure). Cache
+  validation was extended for the new field and stale async results remain
+  guarded by path/application/stamp checks.
+- Focused tests: `dev/test_pdf_diagnostics_r823.py` 21 passed, covering 12 PDF
+  diagnostics cases and 15 Record Details cases. Prior R8.2.1/R8.2.2 suite 27
+  passed. Bounded cross-feature regression 31 files / 483 tests: 482 passed, 1
+  skipped, 0 failed. Static checks PASS (167 Python files). Source files and
+  prior uncommitted R8.2.1/R8.2.2 changes preserved; no commit, push, build,
+  sign, or publish. Native Windows interactive validation remains required.
+  See [RECOVERY_R8_2_3_PDF_DIAGNOSTICS.md](RECOVERY_R8_2_3_PDF_DIAGNOSTICS.md).
 
 R8 acceptance requirements remaining after R8.1/R8.2:
 
@@ -1210,6 +1241,9 @@ Phases were initialized as `NOT STARTED`; current phase statuses are below. Vali
 | R7 - Documentation, tests, packaging | VALIDATED | Completed 2026-12-26. Restored 15-check `release_smoke.run_smoke` (source run passes 15/15); added `dev/static_checks.py` (PASS, 165 files, 49/49 required modules, 8 worker flags consistent); bounded per-file suite 59 files / 747 collected: 741 passed, 0 failed, 0 errors, 6 skipped, 0 timed out; corrected stale test expectations/setup in 6 files (no valid app behavior changed); corrected current docs; added `published_output_check`/`pypdf` to required module lists and runtime license collection to specs; no executable built. See [URV_TEST_INVENTORY.md](URV_TEST_INVENTORY.md) and [RECOVERY_R7_READINESS_REPORT.md](RECOVERY_R7_READINESS_REPORT.md). Packaged-runtime, signing and isolated locked-build evidence remain release gates for R8. |
 | R8.1 - Beta 0.4 version and documentation | VALIDATED | Completed 2026-12-26. Display/constant Beta 0.4 (`URV_VERSION = "0.4"`), numeric 0.4.0, Windows metadata 0.4.0.0/0.4.0; About/startup strings updated; non-skipped version consistency test and focused tests pass; `RELEASE_NOTES_BETA_0.4.md` created; current docs updated; historical records preserved; no executable built. See [RECOVERY_R8_1_R8_2_REPORT.md](RECOVERY_R8_1_R8_2_REPORT.md). |
 | R8.2 - Build environment and licensing | VALIDATED | Completed 2026-12-26 for build environment assessment, dependency/license inventory, authentic `ThirdPartyLicenses/` materials, and source-side packaging/license verification. Build-only tools identified with exact locked versions; unresolved licensing blockers documented; source-side license/packaging checks and release smoke pass; full bounded suite 750 ran / 743 passed with 1 pre-existing concurrency-test flake and 1 reported shutdown exit anomaly documented in the R8 report; no tools installed for build and no executable built/inspected. See [RECOVERY_R8_1_R8_2_REPORT.md](RECOVERY_R8_1_R8_2_REPORT.md). |
-| R8 - Beta 0.4 release preparation | IN PROGRESS | R8.1 and R8.2 are VALIDATED; R8 is not complete. R8.3 (isolated locked build, packaged-runtime smoke, artifact metadata/license inspection, signing/security/clean-machine validation) has not started and requires explicit authorization. Remaining licensing blockers documented in `ThirdPartyLicenses/README.txt`. |
+| R8.2.1 - PDF preview lock-contention repair | VALIDATED | Completed 2026-12-27. Confirmed `RecordMetadataTask`/`_PDFIUM_LOCK` race with non-blocking preview inspection; added bounded asynchronous retry (50 ms interval, 10 s budget) for local and contained PDF previews, busy-specific timeout message, cancellation on new selection, and classified preview errors (busy, password, security, damaged/unreadable, missing, size/page limit, other); preserved `_PDFIUM_LOCK`, limits, security, and source integrity; `metadata_only` optimization deferred to preserve metadata/chronology. Focused tests 27 passed in `test_pdf_compatibility_r82.py`; bounded cross-feature regression 21 files / 345 tests: 344 passed, 1 skipped, 0 failed; static checks PASS. Native Windows validation remains required. See [RECOVERY_R8_2_1_R8_2_2_PDF_COMPATIBILITY.md](RECOVERY_R8_2_1_R8_2_2_PDF_COMPATIBILITY.md). |
+| R8.2.2 - PDF text selection and search recovery | VALIDATED | Completed 2026-12-27. Confirmed and repaired AcroForm search pre-emptive rejection in `PdfiumSearchBackend.search`; confirmed and repaired same-page backward selection endpoint truncation and short-line snapping to a longer neighbour line; investigated selection geometry across columns, font sizes, embedded fonts, rotated text/pages, zoom, email layouts, and imperfect invisible text layers; recorded hidden-layer limitation and coordinate-mapping search limitation without weakening errors. Focused tests 27 passed; bounded regression 21 files / 345 tests: 344 passed, 1 skipped, 0 failed; static checks PASS; local AcroForm read-only search returned 31 located matches across 11 pages. Native Windows validation of the reported exported-email PDF remains required. See [RECOVERY_R8_2_1_R8_2_2_PDF_COMPATIBILITY.md](RECOVERY_R8_2_1_R8_2_2_PDF_COMPATIBILITY.md). |
+| R8.2.3 - PDF viewer diagnostics and Record Details metadata | VALIDATED | Completed 2026-12-27. Added nine exact evidence-based PDF failure messages (size/page limits, password, invalid structure, missing, access, temporary PDFium busy, unsupported feature, unknown) while preserving R8.2.1 retry/lock safeguards, limits, XFA, navigation, and R6.5 remote-link behavior; added Record Details `File Size` (live stat, existing binary `human_size`, exact-byte tooltip, `Unable to determine` when unavailable) and `Page Count` (reused cached background metadata via optional `pdf_page_count`; actual local PDF count, `Not applicable` non-PDF, `Unable to determine` failure; cache validation updated); `File Format`, `File Size`, `Page Count`, `Status` order. Focused tests 21 passed (12 diagnostics, 15 Record Details); prior R8.2.1/R8.2.2 suite 27 passed; bounded regression 31 files / 483 tests: 482 passed, 1 skipped, 0 failed; static checks PASS (167 files). Source/previous changes preserved; no commit/push/build; native Windows validation remains required. See [RECOVERY_R8_2_3_PDF_DIAGNOSTICS.md](RECOVERY_R8_2_3_PDF_DIAGNOSTICS.md). |
+| R8 - Beta 0.4 release preparation | IN PROGRESS | R8.1, R8.2, R8.2.1, R8.2.2, and R8.2.3 are VALIDATED; R8 is not complete. R8.3 (isolated locked build, packaged-runtime smoke, artifact metadata/license inspection, signing/security/clean-machine validation) has not started and requires explicit authorization. Remaining licensing blockers documented in `ThirdPartyLicenses/README.txt`; native Windows manual validation of the reported exported-email PDF and interactive preview/search/selection checks remains outstanding. |
 
 Update this document after each completed phase.

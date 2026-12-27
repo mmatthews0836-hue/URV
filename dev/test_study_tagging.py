@@ -253,7 +253,7 @@ class StudyTaggingTests(unittest.TestCase):
         pane = window._active_document_pane
         self.wait_for(lambda: pane.stf_preview._active_task is None)
         self.wait_for(lambda: not window._record_metadata_tasks)
-        notes = window.properties.itemAt(8, QFormLayout.ItemRole.FieldRole).widget()
+        notes = window.properties.itemAt(10, QFormLayout.ItemRole.FieldRole).widget()
         self.assertTrue(notes.edit_button.isEnabled())
         notes.edit_button.click()
         notes.editor.setPlainText("Study note")
@@ -387,7 +387,7 @@ class StudyTaggingTests(unittest.TestCase):
         window._refresh_lifecycle_tree(self.model, state.tree_item)
         item = window._find_document_tree_item(source, self.model)
         window.tree.setCurrentItem(item)
-        editor = window.properties.itemAt(8, QFormLayout.ItemRole.FieldRole).widget()
+        editor = window.properties.itemAt(10, QFormLayout.ItemRole.FieldRole).widget()
         editor.edit_button.click()
         editor.editor.setPlainText("Unsaved draft")
         state.study_catalog = None
@@ -397,7 +397,7 @@ class StudyTaggingTests(unittest.TestCase):
         state.tree_item.insertChild(0, state.study_loading_item)
         window._study_catalog_loaded(state.study_task, catalog, None, "", "")
         self.assertIs(window.tree.currentItem(), item)
-        self.assertIs(window.properties.itemAt(8, QFormLayout.ItemRole.FieldRole).widget(), editor)
+        self.assertIs(window.properties.itemAt(10, QFormLayout.ItemRole.FieldRole).widget(), editor)
         self.assertEqual(editor.editor.toPlainText(), "Unsaved draft")
         self.assertEqual(editor.pages.currentIndex(), 1)
 

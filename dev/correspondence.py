@@ -117,6 +117,7 @@ class RegulatorySummaryRecord:
     date_location: str = ""
     date_context: str = ""
     application_id_evidence: ApplicationIdEvidence = field(default_factory=ApplicationIdEvidence)
+    pdf_page_count: Optional[int] = None
 
     @property
     def application_id(self) -> str:
@@ -1120,6 +1121,7 @@ class CorrespondenceService(RegulatoryMetadataStore):
         estar: Optional[EStarInfo] = None
         format_override: Optional[str] = None
         children: tuple = ()
+        pdf_page_count: Optional[int] = None
         extraction_error = ""
         application_sources: List[Tuple[str, str, ApplicationIdConfidence]] = []
         complete = True
@@ -1131,6 +1133,8 @@ class CorrespondenceService(RegulatoryMetadataStore):
             if suffix == ".pdf":
                 try:
                     structure = inspect_pdf_structure(target)
+                    if type(structure.page_count) is int and structure.page_count >= 0:
+                        pdf_page_count = structure.page_count
                     metadata = {
                         "creationDate": structure.metadata.creation_date or "",
                         "modDate": structure.metadata.modification_date or "",
@@ -1348,6 +1352,7 @@ class CorrespondenceService(RegulatoryMetadataStore):
             date_location=date_location,
             date_context=date_context,
             application_id_evidence=evidence,
+            pdf_page_count=pdf_page_count,
         )
 
     @classmethod

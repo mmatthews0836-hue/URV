@@ -322,7 +322,7 @@ class ApplicationSummaryTests(unittest.TestCase):
                                  if isinstance(state.tree_item.child(i).data(0, 256), SubmissionSequence))
             window.tree.setCurrentItem(sequence_item)
             self.assertEqual(
-                window.properties.itemAt(5, window.properties.ItemRole.FieldRole).widget().text(),
+                window.properties.itemAt(7, window.properties.ItemRole.FieldRole).widget().text(),
                 "Changed Sponsor",
             )
             window.close()

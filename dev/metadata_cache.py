@@ -120,6 +120,9 @@ def _decode_event(payload: str, path: Path):
             raise ValueError("Invalid cached optional event value.")
     if type(data["is_folder"]) is not bool or data["is_folder"] or data["extraction_error"]:
         raise ValueError("Invalid cached event state.")
+    page_count = data["pdf_page_count"]
+    if page_count is not None and (type(page_count) is not int or page_count < 0):
+        raise ValueError("Invalid cached PDF page count.")
     original = data["original_extracted_values"]
     if (not isinstance(original, dict) or
             any(not isinstance(k, str) or (v is not None and not isinstance(v, str))

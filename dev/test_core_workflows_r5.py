@@ -291,7 +291,7 @@ class CoreWorkflowTests(unittest.TestCase):
 
         pane.set_document(missing)
         self.assertIs(pane.viewer_stack.currentWidget(), pane.message_page)
-        self.assertIn("Unable to preview this file", pane.message_label.text())
+        self.assertIn("source PDF could not be found", pane.message_label.text())
 
         self.assertEqual(snapshot(sources), before)
 

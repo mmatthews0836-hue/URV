@@ -475,8 +475,6 @@ class PdfiumSearchBackend:
                         pdfium.raw.FORMTYPE_XFA_FOREGROUND,
                     ):
                         fallback_reason = "xfa_form"
-                    elif form_type == pdfium.raw.FORMTYPE_ACRO_FORM:
-                        fallback_reason = "acro_form_compatibility"
                     else:
                         pages = []
                         for page_index in range(len(document)):
