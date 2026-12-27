@@ -86,6 +86,13 @@ from spl_viewer import SplViewer
 from leafy_assistant import FREQUENCIES, LeafyAssistant, LeafyContext, LeafyKind
 from xml_source_view import XmlSourceEdit
 from ectd_toc import ECTD_INDEX_DOCUMENT_LABEL, EctdTocPreview
+from regional_adapters import (
+    RegionalAdapterRegistry, default_regional_adapter_registry,
+    find_sequence_regional_xmls, regional_filename_looks_regional,
+    regional_reference_boundary, regional_toc_title,
+)
+from regional_detection import RecognitionStatus
+from regional_toc_view import RegionalTocPreview
 from node_classification import NavigatorNode
 from node_icons import getDmsDocumentIcon, getNodeIcon
 from user_notes_editor import UserNotesEditor
@@ -3452,6 +3459,7 @@ class DocumentViewerPane(QWidget):
         self.settings = settings if settings is not None else QSettings("eCTD Viewer", "eCTD Viewer")
         self.preference_settings = preference_settings or PreferenceSettings(self.settings, None)
         self.repository_roots: tuple[Path, ...] = ()
+        self.regional_adapters = default_regional_adapter_registry()
         self.study_application: Optional[SubmissionModel] = None
         self._bookmarks_manual_visibility: Optional[bool] = None
         self._restoring_bookmark_width = False
@@ -3660,6 +3668,9 @@ class DocumentViewerPane(QWidget):
         self.ectd_toc = EctdTocPreview(self)
         self.ectd_toc.document_requested.connect(self.define_document_requested.emit)
         self.viewer_stack.addWidget(self.ectd_toc)
+        self.regional_toc = RegionalTocPreview(self)
+        self.regional_toc.document_requested.connect(self.define_document_requested.emit)
+        self.viewer_stack.addWidget(self.regional_toc)
         self.image_preview = QLabel()
         self.image_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.image_scroll = QScrollArea()
@@ -4037,6 +4048,7 @@ class DocumentViewerPane(QWidget):
         self.define_empty_content.hide()
         self.text_preview.clear()
         self.ectd_toc.clear_preview()
+        self.regional_toc.clear_preview()
         self.image_preview.clear()
         self.stf_preview.clear_preview()
         self.dataset_preview.clear_preview()
@@ -4179,6 +4191,22 @@ class DocumentViewerPane(QWidget):
                 except (OSError, ValueError) as error:
                     logger.warning("Unable to read XML %s: %s", document_path, error)
                     self._show_message("Unable to read this XML file.")
+                    return
+                regional_result, regional_adapter = self.regional_adapters.detect(document_path)
+                if regional_adapter is not None:
+                    self._show_regional_toc_document(
+                        document_path, regional_result, regional_adapter
+                    )
+                    return
+                if regional_result.status == RecognitionStatus.CONFLICTING:
+                    self._report_regional_conflict(document_path)
+                elif (regional_result.status == RecognitionStatus.INVALID
+                        and regional_filename_looks_regional(document_path)):
+                    logger.warning("Invalid regional XML rejected: %s", document_path.name)
+                    self._show_message(
+                        "Unable to display the regional XML table of contents. "
+                        "The XML file is malformed, oversized, or could not be read safely."
+                    )
                     return
             if self._show_text_document(document_path):
                 return
@@ -4815,6 +4843,35 @@ class DocumentViewerPane(QWidget):
         self.viewer_stack.setCurrentWidget(self.ectd_toc)
         self._update_search_controls()
         self._finish_dms_open()
+
+    def _show_regional_toc_document(
+        self, document_path: Path, detection, adapter,
+    ) -> None:
+        self._show_message("")
+        boundary = regional_reference_boundary(document_path)
+        self.regional_toc.set_regional_document(
+            document_path, detection=detection, adapter=adapter, boundary=boundary,
+        )
+        self.viewer_stack.setCurrentWidget(self.regional_toc)
+        self._update_search_controls()
+        self._finish_dms_open(
+            "" if self.regional_toc.loaded_regional
+            else "Regional XML table of contents could not be loaded."
+        )
+
+    def _report_regional_conflict(self, document_path: Path) -> None:
+        message = (
+            "Regional XML recognition conflict for {}; showing generic XML preview.".format(
+                document_path.name
+            )
+        )
+        logger.warning("Regional XML recognition conflict; showing generic XML preview.")
+        status_bar = getattr(self.window(), "statusBar", None)
+        if callable(status_bar):
+            try:
+                status_bar().showMessage(message, 10000)
+            except (RuntimeError, AttributeError):
+                pass
 
     def _show_define_document(self, document_path: Path | bytes) -> None:
         task = DefineTask(document_path, read_source=True)
@@ -6958,6 +7015,7 @@ class EctdWindow(QMainWindow):
         settings: Optional[QSettings] = None,
         startup_progress: Optional[Callable[[int, str], None]] = None,
         user_data_manager: Optional[UserDataManager] = None,
+        regional_adapters: Optional[RegionalAdapterRegistry] = None,
     ) -> None:
         super().__init__()
         if startup_progress is not None:
@@ -7136,6 +7194,10 @@ class EctdWindow(QMainWindow):
         self._summary_selection: Optional[QTreeWidgetItem] = None
         self.metadata_store = RegulatoryMetadataStore(self.settings, self.review_data, self.entity_data)
         self.non_ectd_folders = NonEctdFolders(self.settings)
+        self.regional_adapters = (
+            regional_adapters if regional_adapters is not None
+            else default_regional_adapter_registry()
+        )
         self.dms_sources = DmsSourceStore(self.settings)
         self._content_services: Dict[str, CorrespondenceService] = {}
         if self.display_preferences.enabled("non_ectd"):
@@ -11375,6 +11437,7 @@ class EctdWindow(QMainWindow):
         if document_path is not None and not self._path_display_enabled(document_path):
             raise ValueError(DISABLED_CONTENT_AREA_MESSAGE)
         pane = DocumentViewerPane(settings=self.settings, preference_settings=self.preference_settings)
+        pane.regional_adapters = self.regional_adapters
         pane.metrics_document_started.connect(self._metrics_file_started)
         pane.metrics_search_changing.connect(lambda: setattr(self, "_metric_search", None))
         for preview in (pane.excel_preview, pane.dataset_preview, pane.spl_preview, pane.stf_preview):
@@ -14441,6 +14504,7 @@ class EctdWindow(QMainWindow):
             application_item.addChild(item)
             for node in sequence.nodes:
                 yield from self._add_node_steps(item, node, sequence.number, [], sequence.metadata)
+            self._add_regional_toc_tree_items(item, sequence)
             self._add_ectd_index_tree_item(item, sequence)
         yield from self._build_non_ectd_content_steps(application, application_item, incremental)
         yield from self._add_unindexed_content_steps(application, application_item)
@@ -14619,11 +14683,19 @@ class EctdWindow(QMainWindow):
                 elif node.source_path is not None:
                     backbones.add(local_path(node.source_path))
         ectd_index_paths: set[Path] = set()
+        regional_toc_paths: set[Path] = set()
         for sequence in application.sequences:
             backbones.add(local_path(sequence.backbone_path))
             if sequence.format_version != "4.0":
                 ectd_index_paths.add(local_path(sequence.backbone_path))
             collect_backbones(sequence.nodes)
+            try:
+                for reference in find_sequence_regional_xmls(
+                    sequence.nodes, self.regional_adapters
+                ):
+                    regional_toc_paths.add(local_path(reference.path))
+            except (OSError, ValueError, RuntimeError):
+                pass
         sequence_items: Dict[Path, QTreeWidgetItem] = {}
         if self.navigator_view_mode.currentIndex() == 0:
             for index in range(parent.childCount()):
@@ -14638,6 +14710,7 @@ class EctdWindow(QMainWindow):
                 yield
                 if (local_path(path) not in linked_files
                         and local_path(path) not in ectd_index_paths
+                        and local_path(path) not in regional_toc_paths
                         and not any(local_path(path).is_relative_to(excluded) for excluded in excluded_roots)
                         and (self.show_ectd_technical_files
                              or not self._is_ectd_technical_path(path, root, backbones))):
@@ -16946,6 +17019,63 @@ class EctdWindow(QMainWindow):
         self.tree.setCurrentItem(item)
         self.metadata_dock.show()
         self.metadata_dock.raise_()
+
+    def _add_regional_toc_tree_items(
+        self, sequence_item: QTreeWidgetItem, sequence: SubmissionSequence,
+    ) -> None:
+        """Add recognized regional TOC items as first children of Module 1."""
+        if sequence.format_version == "4.0":
+            return
+        try:
+            references = find_sequence_regional_xmls(
+                sequence.nodes, self.regional_adapters
+            )
+        except (OSError, ValueError, RuntimeError) as error:
+            logger.warning(
+                "Unable to identify regional XML for sequence %s: %s",
+                sequence.number, error,
+            )
+            return
+        if not references:
+            return
+        module_one_item = None
+        for index in range(sequence_item.childCount()):
+            payload = sequence_item.child(index).data(0, Qt.ItemDataRole.UserRole)
+            if (isinstance(payload, SubmissionNodeSelection)
+                    and isinstance(payload.node, SectionNode)
+                    and re.match(r"^m1(?:-|$)", payload.node.label, re.IGNORECASE)):
+                module_one_item = sequence_item.child(index)
+                break
+        if module_one_item is None:
+            return
+        labels = [regional_toc_title(ref.detection, ref.adapter) for ref in references]
+        counts = {label: labels.count(label) for label in labels}
+        for position, (reference, base_label) in enumerate(zip(references, labels)):
+            label = base_label
+            if counts[base_label] > 1:
+                try:
+                    relative = reference.path.relative_to(
+                        local_path(sequence.folder_path)
+                    ).as_posix()
+                except ValueError:
+                    relative = reference.path.name
+                label = "{} - {}".format(base_label, relative)
+            node = DocumentNode(
+                title=label,
+                document_path=reference.path,
+                has_reference=True,
+                path_error=None,
+                metadata=NodeMetadata(attributes={"ID": "regional-toc"}),
+                source_context=[],
+                source_path=reference.path,
+            )
+            item = QTreeWidgetItem([label])
+            item.setIcon(0, getNodeIcon(_navigator_file_node(reference.path)))
+            item.setToolTip(0, str(reference.path))
+            item.setData(0, Qt.ItemDataRole.UserRole, SubmissionNodeSelection(
+                node, sequence.number, [], sequence.metadata,
+            ))
+            module_one_item.insertChild(position, item)
 
     def _add_ectd_index_tree_item(
         self, sequence_item: QTreeWidgetItem, sequence: SubmissionSequence,
