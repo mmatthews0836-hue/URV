@@ -87,6 +87,79 @@ def _pdf_fixture(text: str) -> bytes:
     return bytes(output)
 
 
+def _text_pdf(*pages: str, bookmarks: tuple[tuple[str, int], ...] = ()) -> bytes:
+    """Build a small text PDF with pypdf for source-side smoke fixtures."""
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+    writer = PdfWriter()
+    font = DictionaryObject({
+        NameObject("/Type"): NameObject("/Font"),
+        NameObject("/Subtype"): NameObject("/Type1"),
+        NameObject("/BaseFont"): NameObject("/Helvetica"),
+        NameObject("/Encoding"): NameObject("/WinAnsiEncoding"),
+    })
+    font_reference = writer._add_object(font)
+    for text in pages:
+        page = writer.add_blank_page(width=612, height=792)
+        fonts = DictionaryObject()
+        fonts[NameObject("/F1")] = font_reference
+        resources = DictionaryObject()
+        resources[NameObject("/Font")] = fonts
+        page[NameObject("/Resources")] = resources
+        stream = DecodedStreamObject()
+        lines = text.splitlines() or [""]
+        operators = ["BT", "/F1 12 Tf", "72 720 Td"]
+        for index, line in enumerate(lines):
+            if index:
+                operators.append("0 -16 Td")
+            escaped = line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+            operators.append("({}) Tj".format(escaped))
+        operators.append("ET")
+        stream.set_data("\n".join(operators).encode("latin-1", errors="replace"))
+        page[NameObject("/Contents")] = writer._add_object(stream)
+    for title, page_index in bookmarks:
+        writer.add_outline_item(title=title, page_number=page_index)
+    output = io.BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def _json_lines(data: bytes | str) -> list[dict]:
+    if isinstance(data, bytes):
+        data = data.decode("utf-8", errors="replace")
+    messages = []
+    for line in data.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            value = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(value, dict):
+            messages.append(value)
+    return messages
+
+
+def _outline_entries(reader) -> list[tuple[str, int | None]]:
+    entries: list[tuple[str, int | None]] = []
+
+    def visit(items):
+        for item in items:
+            if isinstance(item, list):
+                visit(item)
+                continue
+            try:
+                page = reader.get_destination_page_number(item)
+            except (KeyError, TypeError, ValueError):
+                page = None
+            entries.append((str(getattr(item, "title", "")), page))
+
+    visit(reader.outline)
+    return entries
+
+
 def _docx_fixture() -> bytes:
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w") as archive:
@@ -339,6 +412,20 @@ def run_smoke() -> dict:
                     _close_pane(pane)
 
             def check_docx_viewing():
+                from docx_renderer import render_docx
+                try:
+                    render_docx(docx_path.read_bytes())
+                except (ValueError, RuntimeError) as error:
+                    if getattr(sys, "frozen", False):
+                        raise RuntimeError(
+                            "DOCX-to-PDF rendering failed in the packaged application: {}".format(error)
+                        ) from error
+                    from non_ectd_content import extract_non_pdf_text
+                    text = extract_non_pdf_text(docx_path)
+                    _require("URV smoke Word" in text,
+                             "DOCX text preview did not contain the expected text.")
+                    return ("DOCX-to-PDF renderer unavailable in this source environment; "
+                            "verified text preview: {}".format(error))
                 pane = viewer_pane()
                 try:
                     pane.set_document(docx_path)
@@ -457,21 +544,121 @@ def run_smoke() -> dict:
                 return "XLSX report export completed and reopened."
 
             def check_combined_pdf():
-                from desktop_app import COMBINED_PDF_UNAVAILABLE
+                from combined_pdf import PackageOptions, PackageRecord
+
+                source_a = root / "alpha.pdf"
+                source_b = root / "beta.pdf"
+                source_a.write_bytes(_text_pdf(
+                    "URV smoke combined alpha page one",
+                    "URV smoke combined alpha page two",
+                    bookmarks=(("Alpha bookmark", 1),),
+                ))
+                source_b.write_bytes(_text_pdf("URV smoke combined beta page one"))
+                before = {source_a: source_a.read_bytes(), source_b: source_b.read_bytes()}
+                output = root / "combined-review-package.pdf"
+                records = [
+                    PackageRecord(source_a, "Alpha Record", (("application", "Smoke Product"),)),
+                    PackageRecord(source_b, "Beta Record", (("application", "Smoke Product"),)),
+                ]
+                options = PackageOptions(
+                    ("P-001",), ("Smoke Product",), ("NDA 123456",),
+                    include_cover=True, include_toc=True,
+                )
+                request = {
+                    "records": [
+                        {"path": str(record.path), "title": record.title, "parents": record.parents}
+                        for record in records
+                    ],
+                    "options": {
+                        "product_ids": list(options.product_ids),
+                        "product_names": list(options.product_names),
+                        "application_numbers": list(options.application_numbers),
+                        "include_cover": options.include_cover,
+                        "include_toc": options.include_toc,
+                    },
+                    "output": str(output),
+                }
                 try:
-                    result = subprocess.run(
-                        _worker_command("--combined-pdf-worker"), input=b"{}",
-                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90,
-                    )
-                except (OSError, subprocess.TimeoutExpired) as error:
-                    raise RuntimeError("Unable to start combined PDF worker: {}".format(error)) from error
-                stderr = result.stderr.decode("utf-8", errors="replace")
-                _require(result.returncode == 1, "Combined PDF worker unexpectedly succeeded.")
-                _require(COMBINED_PDF_UNAVAILABLE in stderr,
-                         "Combined PDF worker did not report the expected unavailable message.")
-                _require(result.stdout == b"", "Combined PDF worker produced unexpected output.")
-                return ("Expected unavailable: Combined PDF is deferred for Beta 0.4 "
-                        "(R6.6 disposition); the disabled worker behavior was verified.")
+                    result = _worker("--combined-pdf-worker", request)
+                except RuntimeError as error:
+                    raise RuntimeError("Combined PDF worker failed: {}".format(error)) from error
+                messages = _json_lines(result.stderr)
+                complete = [message for message in messages if message.get("type") == "complete"]
+                _require(bool(complete), "Combined PDF worker did not report completion: {}".format(
+                    result.stderr.decode("utf-8", errors="replace").strip()))
+                _require(complete[-1].get("count") == 2,
+                         "Combined PDF worker reported {} included records instead of 2.".format(complete[-1].get("count")))
+                _require(output.is_file() and output.stat().st_size > 0,
+                         "Combined PDF worker did not create a non-empty output file.")
+                for source, content in before.items():
+                    _require(source.read_bytes() == content, "Combined PDF generation modified a source file: {}".format(source.name))
+
+                from pypdf import PdfReader
+                reader = PdfReader(str(output))
+                pypdf_pages = len(reader.pages)
+                _require(pypdf_pages >= 5, "Combined PDF has an unexpected page count: {}.".format(pypdf_pages))
+
+                import pypdfium2 as pdfium
+                document = pdfium.PdfDocument(str(output))
+                try:
+                    page_count = len(document)
+                    texts = []
+                    for index in range(page_count):
+                        page = document[index]
+                        try:
+                            text_page = page.get_textpage()
+                            try:
+                                texts.append(" ".join(text_page.get_text_range().split()))
+                            finally:
+                                text_page.close()
+                        finally:
+                            page.close()
+                finally:
+                    document.close()
+                _require(page_count == pypdf_pages,
+                         "Combined PDF page count differs between pypdf ({}) and PDFium ({}).".format(pypdf_pages, page_count))
+
+                def page_for(marker: str) -> int | None:
+                    for index, text in enumerate(texts):
+                        if marker.casefold() in text.casefold():
+                            return index
+                    return None
+
+                alpha_one = page_for("URV smoke combined alpha page one")
+                alpha_two = page_for("URV smoke combined alpha page two")
+                beta_one = page_for("URV smoke combined beta page one")
+                _require(alpha_one is not None and alpha_two is not None and beta_one is not None,
+                         "Combined PDF is missing one or more source pages.")
+                _require(alpha_one < alpha_two < beta_one,
+                         "Combined PDF pages are not in the selected document order: {}, {}, {}.".format(
+                             alpha_one, alpha_two, beta_one))
+                _require(alpha_two == alpha_one + 1 and beta_one == alpha_two + 1,
+                         "Combined PDF has unexpected gaps between source pages: {}, {}, {}.".format(
+                             alpha_one, alpha_two, beta_one))
+                _require(alpha_one >= 2, "Combined PDF is missing the cover page and table of contents.")
+                _require(page_count - beta_one == 1,
+                         "Combined PDF page count does not match the combined source pages.")
+                front = " ".join(texts[:alpha_one])
+                _require("Smoke Product" in front or "NDA 123456" in front or "P-001" in front,
+                         "Combined PDF cover page is missing product information.")
+                _require("contents" in front.casefold(), "Combined PDF is missing a table of contents page.")
+
+                entries = _outline_entries(reader)
+                destinations = {}
+                for title, page in entries:
+                    destinations.setdefault(title, page)
+                _require("Alpha Record" in destinations and "Beta Record" in destinations,
+                         "Combined PDF bookmarks are missing record entries: {}".format(sorted(destinations)))
+                _require(destinations["Alpha Record"] == alpha_one,
+                         "Alpha Record bookmark points to page {}, expected {}.".format(
+                             destinations["Alpha Record"], alpha_one))
+                _require(destinations["Beta Record"] == beta_one,
+                         "Beta Record bookmark points to page {}, expected {}.".format(
+                             destinations["Beta Record"], beta_one))
+                bookmark = next((page for title, page in entries if title == "Alpha bookmark"), None)
+                _require(bookmark == alpha_two,
+                         "Copied source PDF bookmark points to page {}, expected {}.".format(bookmark, alpha_two))
+                return "Combined PDF worker created {} pages with record and source bookmarks.".format(page_count)
 
             def check_record_links():
                 from record_links import LinkManager, RecordAnchor, RecordLocation, RecordReference

@@ -25,3 +25,5 @@ olefile==0.47 \
     --hash=sha256:543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f
 mtdxpdf==0.4.0 \
     --hash=sha256:beebe69a79dc8bd58b9eef5b227956c50add2342b2aa0ca79f410839ddb3c33a
+pyflakes==4.1.0 \
+    --hash=sha256:b2e05e6bac8e49b67be2a6ffa63422c60f7193fc72e8180255907b41ec997dc1

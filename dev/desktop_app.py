@@ -242,8 +242,7 @@ logger.setLevel(logging.INFO)
 configure_logging()
 
 URV_VERSION = "0.4"
-COMBINED_PDF_UNAVAILABLE = "Combined-PDF generation is temporarily unavailable."
-COMBINED_PDF_ACTION_LABEL = "Create Combined PDF (temporarily unavailable)"
+COMBINED_PDF_ACTION_LABEL = "Create Combined PDF"
 
 
 def _navigator_file_node(path: Optional[Path]) -> NavigatorNode:
@@ -9184,7 +9183,7 @@ class EctdWindow(QMainWindow):
         self._create_combined_pdf(items, search=search)
 
     def _create_combined_pdf(self, items: List[QTreeWidgetItem], *, search: bool = False) -> None:
-        QMessageBox.information(self, "Create Combined PDF", COMBINED_PDF_UNAVAILABLE)
+        self._create_combined_pdf_enabled(items, search=search)
 
     def _create_combined_pdf_enabled(self, items: List[QTreeWidgetItem], *, search: bool = False) -> None:
         from combined_pdf import PackageOptions
@@ -9352,7 +9351,8 @@ class EctdWindow(QMainWindow):
         self.study_inventory_action.setStatusTip("Report STF studies, linked documents and document lifecycle history")
         self.study_inventory_action.triggered.connect(self._show_study_inventory_report)
         self.combined_pdf_action = QAction(COMBINED_PDF_ACTION_LABEL, self)
-        self.combined_pdf_action.setStatusTip(COMBINED_PDF_UNAVAILABLE)
+        self.combined_pdf_action.setStatusTip(
+            "Create a read-only combined PDF review package from selected records")
         self.combined_pdf_action.triggered.connect(self._create_combined_pdf_from_selection)
         self.product_relevance_action = QAction("Product Relevance View", self)
         self.product_relevance_action.setStatusTip("Review possible product identity conflicts")
@@ -19183,8 +19183,8 @@ if __name__ == "__main__":
         from pdf_comparison import pdf_comparison_worker
         raise SystemExit(pdf_comparison_worker())
     if sys.argv[1:] == ["--combined-pdf-worker"]:
-        sys.stderr.write(json.dumps({"type": "error", "error": COMBINED_PDF_UNAVAILABLE}) + "\n")
-        raise SystemExit(1)
+        from combined_pdf_ui import combined_pdf_worker
+        raise SystemExit(combined_pdf_worker())
     if len(sys.argv) == 4 and sys.argv[1] == "--summary-worker":
         raise SystemExit(_summary_worker(sys.argv[2], sys.argv[3]))
     raise SystemExit(main())

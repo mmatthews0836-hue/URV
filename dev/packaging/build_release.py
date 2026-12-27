@@ -182,6 +182,7 @@ def build(output_root: Path, allow_unsigned: bool) -> None:
             "--require-hashes", "--only-binary=:all:", "-r", str(ROOT / "requirements-build-win.lock"),
         ], cwd=ROOT, check=True)
         subprocess.run([str(python), "-m", "pip", "check"], cwd=ROOT, check=True)
+        subprocess.run([str(python), str(ROOT / "validate_code.py")], cwd=ROOT, check=True)
         subprocess.run([
             str(python), "-m", "PyInstaller", "--clean", "--noconfirm",
             "--distpath", str(executable.parent), "--workpath", str(work), str(ROOT / "urv.spec"),

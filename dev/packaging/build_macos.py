@@ -105,6 +105,7 @@ def build(output_root: Path) -> None:
             "--require-hashes", "--only-binary=:all:", "-r", str(ROOT / "requirements-build-macos.lock"),
         ], cwd=ROOT, check=True)
         subprocess.run([str(python), "-m", "pip", "check"], cwd=ROOT, check=True)
+        subprocess.run([str(python), str(ROOT / "validate_code.py")], cwd=ROOT, check=True)
         subprocess.run([
             str(python), "-m", "PyInstaller", "--clean",
             "--distpath", str(dist), "--workpath", str(work), str(ROOT / "urv_macos.spec"),

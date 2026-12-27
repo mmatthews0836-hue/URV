@@ -32,19 +32,35 @@ python -m venv .venv
 
 ## Tests
 
-Run the unit tests from `dev/`:
+Run the fast read-only pre-test validation from `dev/` before targeted tests:
 
 ```
 cd dev
+.venv\Scripts\python.exe -B validate_code.py
+```
+
+It checks Python syntax, undefined names (Pyflakes), and production-module imports with Qt offscreen. It prints file names, line numbers and error details, and exits nonzero on new failures. Known unresolved findings are listed in `dev/validation_baseline.json`; use `--strict` to fail on those known findings too, or `--json` for machine-readable output.
+
+To run validation and then targeted tests in one command:
+
+```
+.venv\Scripts\python.exe -B run_tests.py test_reports test_ectd_v4 test_dms_connector
+```
+
+Or run the unit tests directly after validation:
+
+```
 set QT_QPA_PLATFORM=offscreen
 .venv\Scripts\python.exe -B -m unittest -q test_reports test_ectd_v4 test_dms_connector
 ```
 
 Some tests need the external mock and reference data described above. Tests that need it skip or fail when the folders are missing.
 
+`validate_code.py` needs Pyflakes (pinned in `dev/requirements.txt`). Pyflakes is a development/build check only; it is not bundled in the application.
+
 ## Build the Windows release
 
-Use `dev\build_release.bat` (or `dev\build_release.ps1`) with the locked environment. See `dev/docs/RELEASE_BUILD.md` for details and the signing requirements.
+Use `dev\build_release.bat` (or `dev\build_release.ps1`) with the locked environment. The build runs `validate_code.py` before PyInstaller. See `dev/docs/RELEASE_BUILD.md` for details and the signing requirements.
 
 ## Licence
 

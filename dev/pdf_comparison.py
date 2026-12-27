@@ -9,6 +9,8 @@ import sys
 from typing import Iterable
 
 import pypdfium2 as pdfium
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 from document_comparison import TextChange, TextSection, changed_lines, compare_sections, normalize_text
 from file_security import atomic_export, local_path
@@ -39,10 +41,40 @@ class PdfComparison:
 
 
 
+def _bookmark_headings(path: Path) -> dict[int, str | None]:
+    """Map zero-based page indices to a single unambiguous bookmark label."""
+    try:
+        reader = PdfReader(str(path))
+        if reader.is_encrypted:
+            return {}
+        labels: dict[int, list[str]] = {}
+
+        def visit(items) -> None:
+            for item in items:
+                if isinstance(item, list):
+                    visit(item)
+                    continue
+                title = " ".join(str(getattr(item, "title", "") or "").split())
+                try:
+                    page_index = reader.get_destination_page_number(item)
+                except (KeyError, TypeError, ValueError, PyPdfError):
+                    continue
+                if not title or not isinstance(page_index, int) or page_index < 0:
+                    continue
+                labels.setdefault(page_index, [])
+                if title.casefold() not in {value.casefold() for value in labels[page_index]}:
+                    labels[page_index].append(title)
+
+        visit(reader.outline)
+    except (OSError, ValueError, KeyError, IndexError, TypeError, PyPdfError):
+        return {}
+    return {index: values[0] if len(values) == 1 else None for index, values in labels.items()}
+
 
 def extract_pdf(path: Path) -> PdfText:
     """Extract bounded page paragraphs for read-only comparison."""
     target = checked_file(Path(path), MAX_FILE_BYTES)
+    headings = _bookmark_headings(target)
     sections: list[TextSection] = []
     empty_pages: list[int] = []
     total = 0
@@ -73,7 +105,7 @@ def extract_pdf(path: Path) -> PdfText:
                         continue
                     found = True
                     lines = tuple(line.strip() for line in paragraph.splitlines() if line.strip())
-                    sections.append(TextSection(normalized, index + 1, None, lines))
+                    sections.append(TextSection(normalized, index + 1, headings.get(index), lines))
                     if len(sections) > MAX_SECTIONS:
                         raise ValueError("PDF contains too many text sections to compare safely.")
                 if not found:

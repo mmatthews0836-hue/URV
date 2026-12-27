@@ -8,7 +8,18 @@
 - Build machine: Windows x64, CPython **3.15 x64** on `PATH` (tested with 3.15.2), internet access to obtain the pinned wheels or an approved package mirror/cache.
 - End users do not need Python, Qt, or a separately installed application DLL folder.
 
-The BAT entry point creates a short-lived isolated virtual environment, verifies all dependency hashes, runs `pip check`, and invokes PyInstaller. It does not activate or modify the developer's environment, request elevation, disable Windows protections, or execute the newly built application.
+The BAT entry point creates a short-lived isolated virtual environment, verifies all dependency hashes, runs `pip check`, runs `validate_code.py`, and invokes PyInstaller. It does not activate or modify the developer's environment, request elevation, disable Windows protections, or execute the newly built application.
+
+## Pre-build validation
+
+The build runs `validate_code.py` in the locked environment before PyInstaller. It checks Python syntax, undefined names with Pyflakes, and imports of production modules under `QT_QPA_PLATFORM=offscreen`. New failures stop the build. Known unresolved issues in `validation_baseline.json` are reported and do not stop the build in this version.
+
+Pyflakes is pinned only in `requirements.txt` and the build lock files for this check; it is not an application runtime dependency and is not bundled. To run the same check independently before tests:
+
+```bat
+cd dev
+.venv\Scripts\python.exe -B validate_code.py
+```
 
 The Windows runtime lock pins the `mtdxpdf` wheel used for optional DOCX
 rendering. The PyInstaller spec explicitly includes `docx_renderer`, `dxpdf`,

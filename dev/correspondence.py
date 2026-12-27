@@ -1231,7 +1231,8 @@ class CorrespondenceService(RegulatoryMetadataStore):
                                 source_type = "ICSR"
                                 event_type = "Safety Report"
                                 title = cls._sections_lookup(case, "Case Information", "Case ID")
-                                author = cls._sections_lookup(case, "Reporter Information", "Name")
+                                author = (cls._sections_lookup(case, "Reporter Information", "Name")
+                                          or case.sender.strip())
                                 recent = cls._sections_lookup(
                                     case, "Case Information", "Most Recent Information Date")
                                 receipt = cls._sections_lookup(case, "Case Information", "Receipt Date")
@@ -1314,6 +1315,7 @@ class CorrespondenceService(RegulatoryMetadataStore):
                 date_context = "File modification time"
             except OSError:
                 event_date = None
+        associated_sequence = cls._extract_sequence(content)
         evidence = identify_application_ids(application_sources, complete=complete)
         original_values = {
             "date": event_date.isoformat() if event_date else None,
@@ -1321,7 +1323,7 @@ class CorrespondenceService(RegulatoryMetadataStore):
             "event_type": event_type,
             "event_title": title,
             "source_type": source_type,
-            "associated_sequence": None,
+            "associated_sequence": associated_sequence,
             "user_notes": None,
             "author": author or None,
             "description": description or None,
@@ -1333,6 +1335,7 @@ class CorrespondenceService(RegulatoryMetadataStore):
             event_title=title,
             source_document=target.absolute(),
             source_type=source_type,
+            associated_sequence=associated_sequence,
             author=author or None,
             description=description or None,
             original_extracted_values=original_values,

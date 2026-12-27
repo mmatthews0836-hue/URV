@@ -150,7 +150,10 @@ class MacBuildTests(unittest.TestCase):
                            for package in builder.PROTOTYPE_QT_LICENSE_EXCEPTIONS)
             ]
 
+            commands = []
+
             def run(command, **kwargs):
+                commands.append([str(part) for part in command])
                 if "PyInstaller" in command:
                     work.mkdir(parents=True)
                     (work / "bundled-resources.json").write_text(json.dumps(sample), encoding="utf-8")
@@ -176,6 +179,14 @@ class MacBuildTests(unittest.TestCase):
             self.assertIn("INTERNAL macOS PROTOTYPE ONLY - DO NOT DISTRIBUTE", warning.getvalue())
             self.assertIn("Licensing review remains unresolved", warning.getvalue())
             self.assertTrue((output / "build" / "macos-development" / "bundled-resources.json").is_file())
+            validate_index = next(
+                index for index, command in enumerate(commands)
+                if any(part.endswith("validate_code.py") for part in command)
+            )
+            pyinstaller_index = next(
+                index for index, command in enumerate(commands) if "PyInstaller" in command
+            )
+            self.assertLess(validate_index, pyinstaller_index)
 
     def test_non_macos_build_fails_before_creating_output(self):
         with tempfile.TemporaryDirectory() as directory:

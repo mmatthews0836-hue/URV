@@ -402,24 +402,22 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertTrue(pane.viewer_toolbar.isVisible())
         self.assertIn(pane.bookmarks_action, pane.viewer_toolbar.actions())
 
-    def test_combined_pdf_is_unavailable_from_ui_and_worker(self):
+    def test_combined_pdf_is_available_from_ui_and_worker(self):
         window = self.make_window()
-        self.assertIn("temporarily unavailable", window.combined_pdf_action.text())
-        with patch("desktop_app.QMessageBox.information") as message, \
-             patch.object(window, "_create_combined_pdf_enabled") as generate:
+        self.assertEqual(window.combined_pdf_action.text(), "Create Combined PDF")
+        with patch.object(window, "_create_combined_pdf_enabled") as generate:
             window.combined_pdf_action.trigger()
             window._create_combined_pdf([], search=True)
-        self.assertEqual(message.call_count, 2)
-        for call in message.call_args_list:
-            self.assertEqual(call.args[2], "Combined-PDF generation is temporarily unavailable.")
-        generate.assert_not_called()
+        self.assertEqual(generate.call_count, 2)
+        self.assertIn("Create a read-only", window.combined_pdf_action.statusTip())
         result = subprocess.run(
             [sys.executable, "-B", str(Path(__file__).with_name("desktop_app.py")),
              "--combined-pdf-worker"],
             input="{}", capture_output=True, text=True, timeout=30,
         )
         self.assertEqual(result.returncode, 1)
-        self.assertIn("Combined-PDF generation is temporarily unavailable.", result.stderr)
+        self.assertIn('"type": "error"', result.stderr)
+        self.assertNotIn("temporarily unavailable", result.stderr)
         self.assertEqual(result.stdout, "")
 
     def test_legacy_toolbar_layout_restores_without_toolbar(self):

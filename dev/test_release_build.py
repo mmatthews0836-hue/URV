@@ -645,6 +645,35 @@ class ReleaseBuildTests(unittest.TestCase):
                         builder.verify_executable(ROOT / "candidate.exe")
                     modules[name] = ()
 
+    def test_build_stops_before_pyinstaller_when_validation_fails(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            path_class = type(root)
+            commands = []
+
+            def run(command, **kwargs):
+                commands.append([str(part) for part in command])
+                if any(part.endswith("validate_code.py") for part in command):
+                    raise builder.subprocess.CalledProcessError(1, command)
+
+            with patch.object(builder.os, "name", "nt"), \
+                 patch.object(builder, "Path", path_class), \
+                 patch.object(builder.sys, "version_info", (3, 15)), \
+                 patch.object(builder.struct, "calcsize", return_value=8), \
+                 patch.object(builder.venv, "EnvBuilder"), \
+                 patch.object(builder.subprocess, "run", side_effect=run), \
+                 patch.object(builder.subprocess, "check_output") as check_output:
+                with self.assertRaises(builder.subprocess.CalledProcessError):
+                    builder.build(root, True)
+            self.assertTrue(any(
+                any(part.endswith("validate_code.py") for part in command) for command in commands
+            ))
+            self.assertFalse(any("PyInstaller" in command for command in commands))
+            check_output.assert_not_called()
+
     def test_build_helper_refuses_existing_executable(self):
         spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
         builder = importlib.util.module_from_spec(spec)
