@@ -148,7 +148,16 @@ class HiddenRecordTests(unittest.TestCase):
 
     def test_hide_section_filters_its_documents_without_removing_index(self):
         seq = self.sequence_item("0000")
-        section = seq.child(0)
+        section = next(
+            seq.child(index) for index in range(seq.childCount())
+            if isinstance(
+                seq.child(index).data(0, Qt.ItemDataRole.UserRole), SubmissionNodeSelection
+            )
+            and isinstance(
+                seq.child(index).data(0, Qt.ItemDataRole.UserRole).node, SectionNode
+            )
+            and seq.child(index).data(0, Qt.ItemDataRole.UserRole).node.label.startswith("m2-")
+        )
         self.assertIsInstance(section.data(0, Qt.ItemDataRole.UserRole).node, SectionNode)
         target = self.application / "0000" / "document.txt"
         visible = self.application / "0001" / "document.txt"

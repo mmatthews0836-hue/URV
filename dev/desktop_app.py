@@ -93,6 +93,7 @@ from regional_adapters import (
 )
 from regional_detection import RecognitionStatus
 from regional_toc_view import RegionalTocPreview
+from unindexed_classification import indexed_document_paths, prune_unindexed_paths
 from node_classification import NavigatorNode
 from node_icons import getDmsDocumentIcon, getNodeIcon
 from user_notes_editor import UserNotesEditor
@@ -14633,16 +14634,9 @@ class EctdWindow(QMainWindow):
         self, application: SubmissionModel, include_application_root: bool,
     ) -> Tuple[Dict[Path, Tuple[Path, ...]], List[str]]:
         indexed: set[Path] = set(self.non_ectd_folders.files(application.folder_path))
-
-        def collect(nodes: List[SubmissionNode]) -> None:
-            for node in nodes:
-                if isinstance(node, SectionNode):
-                    collect(node.children)
-                elif node.document_path is not None:
-                    indexed.add(local_path(node.document_path))
-
-        for sequence in application.sequences:
-            collect(sequence.nodes)
+        indexed.update(indexed_document_paths(
+            application.sequences, self.regional_adapters,
+        ))
         excluded = tuple(self._configured_content_roots(application))
         content: Dict[Path, Tuple[Path, ...]] = {}
         errors: List[str] = []
@@ -14651,14 +14645,26 @@ class EctdWindow(QMainWindow):
         for root in roots:
             if not root.is_dir():
                 continue
-            paths = []
+            paths: set[Path] = set()
             def onerror(error: OSError) -> None:
                 errors.append("{}: {}".format(root, error))
             root_exclusions = excluded + (tuple(sequence_roots) if root == local_path(application.folder_path) else ())
-            for directory, folders, files in walk_content(root, onerror=onerror, excluded_roots=root_exclusions):
-                paths.extend(Path(directory) / name for name in folders)
-                paths.extend(Path(directory) / name for name in files
-                             if local_path(Path(directory) / name) not in indexed)
+            for directory, _folders, files in walk_content(root, onerror=onerror, excluded_roots=root_exclusions):
+                current = Path(directory)
+                for name in files:
+                    path = current / name
+                    try:
+                        resolved = local_path(path)
+                    except (OSError, ValueError) as error:
+                        errors.append("{}: {}".format(path, error))
+                        continue
+                    if resolved in indexed:
+                        continue
+                    paths.add(path)
+                    parent = path.parent
+                    while parent != root and parent.is_relative_to(root):
+                        paths.add(parent)
+                        parent = parent.parent
             if paths:
                 content[root] = tuple(paths)
         return content, errors
@@ -14704,7 +14710,6 @@ class EctdWindow(QMainWindow):
                 if isinstance(payload, SubmissionSequence):
                     sequence_items[local_path(payload.folder_path)] = item
         for root, paths in state.unindexed_content.items():
-            original_paths = paths
             filtered_paths = set()
             for path in paths:
                 yield
@@ -14715,18 +14720,9 @@ class EctdWindow(QMainWindow):
                         and (self.show_ectd_technical_files
                              or not self._is_ectd_technical_path(path, root, backbones))):
                     filtered_paths.add(path)
-            paths = filtered_paths
-            if not self.show_ectd_technical_files:
-                original_parents = {path.parent for path in original_paths}
-                child_counts: Dict[Path, int] = {}
-                for path in paths:
-                    yield
-                    child_counts[path.parent] = child_counts.get(path.parent, 0) + 1
-                for path in sorted(paths, key=lambda value: len(value.parts), reverse=True):
-                    yield
-                    if service.source_is_folder(path) and path in original_parents and not child_counts.get(path):
-                        paths.remove(path)
-                        child_counts[path.parent] -= 1
+            paths = prune_unindexed_paths(
+                filtered_paths, is_folder=service.source_is_folder,
+            )
             if not paths or any(local_path(root).is_relative_to(excluded) for excluded in excluded_roots):
                 continue
             try:
