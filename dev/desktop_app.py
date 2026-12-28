@@ -244,6 +244,28 @@ configure_logging()
 URV_VERSION = "0.4.1"
 COMBINED_PDF_ACTION_LABEL = "Create Combined PDF"
 
+from navigator_display import (
+    _application_summary_tooltip,
+    _is_fda_regional_wrapper,
+    _plain_tooltip,
+    format_application_display_name,
+    format_navigator_display_name,
+    format_sequence_display_name,
+)
+from identity_keys import (
+    _identity_model_keys,
+    _identity_path_key,
+    _identity_record_key,
+    _identity_record_path_key,
+    _register_identity_keys,
+)
+from task_contracts import (
+    ContentReadSignals, DefineTaskSignals, DocxRenderSignals, EStarAttachmentSelection,
+    EStarFormSelection, ExtractedFormSignals, IcsrTaskSignals, ImageTaskSignals,
+    IndexedPdfInspectionRequest, LibraryScanSignals, RecordMetadataSignals, SearchCandidate,
+    SearchHit, SearchTaskSignals, SubmissionParseSignals, UnindexedScanResult, ZipIndexSignals,
+)
+
 
 def _navigator_file_node(path: Optional[Path]) -> NavigatorNode:
     if path is None:
@@ -276,119 +298,14 @@ def _limit_worker_lifetime(process: QProcess) -> None:
     process.finished.connect(timer.stop)
 
 
-def _plain_tooltip(text: str) -> str:
-    return "<qt>{}</qt>".format(escape(text).replace("\n", "<br>"))
-
-
 AUTO_SEARCH_COMMON_FOLDERS_SETTING = "library/auto_search_common_folders"
 HIDDEN_RECORD_MESSAGE = "This record is hidden. Use Manage Hidden Records to restore it."
 DISABLED_CONTENT_AREA_MESSAGE = "This content area is disabled in Display."
 
 
-def format_sequence_display_name(
-    sequence_number: str,
-    submission_date: Optional[str] = None,
-    description: Optional[str] = None,
-) -> str:
-    sequence_label = sequence_number
-    if submission_date:
-        try:
-            display_date = format_display_date(date.fromisoformat(submission_date))
-        except ValueError:
-            logger.warning("Invalid submission date %r", submission_date)
-            display_date = ""
-        if display_date:
-            sequence_label = "{}  {}".format(display_date, sequence_label)
-
-    if description and description.strip():
-        sequence_label = "{} {}".format(
-            sequence_label, description.strip()
-        )
-    return sequence_label
-
-
-def format_application_display_name(folder_name: str) -> str:
-    match = re.fullmatch(
-        r"(IND|NDA|ANDA|BLA|DMF)(\d+)", folder_name, re.IGNORECASE
-    )
-    if match is None:
-        return folder_name
-    return "{} {}".format(match.group(1).upper(), match.group(2))
-
-
-_MODULE_DISPLAY_NAMES = {
-    "m1-regional": "Module 1: Administrative Information",
-    "m1-administrative-information-and-prescribing-information":
-        "Module 1: Administrative Information",
-    "m2-common-technical-document-summaries": "Module 2: Summaries",
-    "m3-quality": "Module 3: Quality",
-    "m4-nonclinical-study-reports": "Module 4: Nonclinical",
-    "m5-clinical-study-reports": "Module 5: Clinical",
-}
-
-
-def format_navigator_display_name(
-    name: str,
-    xml_title: Optional[str] = None,
-    document_count: Optional[int] = None,
-) -> str:
-    if document_count is not None:
-        sequence_number = re.sub(r"^Sequence\s+", "", name, flags=re.IGNORECASE)
-        noun = "document" if document_count == 1 else "documents"
-        return "{} ({} {})".format(sequence_number, document_count, noun)
-
-    if name.casefold() == "fda-regional":
-        return "United States FDA"
-
-    if xml_title and xml_title.strip():
-        return xml_title.strip()
-
-    module_title = _MODULE_DISPLAY_NAMES.get(name.casefold())
-    if module_title is not None:
-        return module_title
-
-    match = re.fullmatch(
-        r"m?(?P<section>\d+(?:-\d+)*)(?:-(?P<description>.+))?",
-        name,
-        re.IGNORECASE,
-    )
-    if match is None:
-        return name
-    section_number = match.group("section").replace("-", ".")
-    description = match.group("description")
-    if not description:
-        return section_number
-    words = []
-    for word in description.split("-"):
-        words.append(
-            word.upper()
-            if len(word) == 1 and word.isalpha()
-            else word.capitalize()
-        )
-    if len(words[0]) == 1 and words[0].isalpha():
-        section_number = "{}.{}".format(section_number, words.pop(0))
-    if not words:
-        return section_number
-    return "{} {}".format(section_number, " ".join(words))
-
-
 _REGIONAL_HIDDEN_ANCESTORS_ROLE = Qt.ItemDataRole.UserRole + 101
 _DMS_UNDATED_GROUP_ROLE = Qt.ItemDataRole.UserRole + 102
 _DMS_ICON_INFO_ROLE = Qt.ItemDataRole.UserRole + 103
-_FDA_REGIONAL_WRAPPER_PATHS = {
-    ("fda-regional", "admin"),
-    ("fda-regional", "admin", "application-set"),
-    ("fda-regional", "admin", "application-set", "application"),
-    ("fda-regional", "admin", "application-set", "application", "submission-information"),
-    ("fda-regional", "m1-regional"),
-}
-
-
-def _is_fda_regional_wrapper(context: List[Tuple[str, Dict[str, str]]]) -> bool:
-    labels = tuple(name.casefold() for name, _ in context)
-    return any(labels[-len(path):] == path for path in _FDA_REGIONAL_WRAPPER_PATHS)
-
-
 from submission_model import (
     DocumentNode,
     NodeMetadata,
@@ -492,41 +409,6 @@ FDA_1571_SUMMARY_FIELDS = (
     "db_sbmsn_contains_8",
     "db_sbmsn_contains_other",
 )
-
-@dataclass
-class SearchHit:
-    sequence_number: str
-    sequence_title: str
-    document_title: str
-    document_path: Path
-    page_number: int
-    snippet: str
-    match_index: int
-    location: Optional[Tuple[float, float]] = None
-    application_title: str = ""
-    application_path: Optional[Path] = None
-    record_type: str = ""
-    location_label: str = ""
-    match_source: str = "content"
-    content_source: Optional[ContentSource] = None
-
-
-@dataclass(frozen=True)
-class SearchCandidate:
-    application_title: str
-    application_path: Path
-    sequence_number: str
-    sequence_title: str
-    document_title: str
-    document_path: Path
-    record_type: str = ""
-    location_label: str = ""
-    metadata_text: str = ""
-    metadata_only: bool = False
-    event_date: Optional[date] = None
-    event_date_source: str = ""
-    event_application_id: str = ""
-
 
 @dataclass
 class LoadedApplicationState:
@@ -1299,25 +1181,6 @@ class HistoryFilterDialog(QDialog):
         super().accept()
 
 
-@dataclass(frozen=True)
-class EStarFormSelection:
-    event: LifecycleEvent
-
-
-@dataclass(frozen=True)
-class EStarAttachmentSelection:
-    event: LifecycleEvent
-    attachment: EStarAttachment
-
-
-class RecordMetadataSignals(QObject):
-    completed = Signal(object, object, str)
-
-
-class SubmissionParseSignals(QObject):
-    completed = Signal(object, str)
-
-
 class SubmissionParseTask(QRunnable):
     def __init__(
         self, path: str | Path, include_records: bool, require_ectd: bool = False,
@@ -1353,14 +1216,6 @@ class SubmissionParseTask(QRunnable):
             self.signals.completed.emit(None, str(error) or type(error).__name__)
             return
         self.signals.completed.emit(application, "")
-
-
-@dataclass
-class UnindexedScanResult:
-    content: Dict[Path, Tuple[Path, ...]]
-    errors: List[str]
-    files_discovered: int
-    folders_discovered: int
 
 
 class UnindexedScanTask(QRunnable):
@@ -1415,14 +1270,6 @@ class UnindexedScanTask(QRunnable):
             if paths:
                 content[root] = tuple(paths)
         return UnindexedScanResult(content, errors, files_discovered, folders_discovered)
-
-
-@dataclass
-class IndexedPdfInspectionRequest:
-    paths: List[Tuple[Path, Optional[Tuple[Tuple[int, int], bool]]]]
-    results: Optional[list] = None
-    error: str = ""
-    request_id: str = ""
 
 
 def inspect_indexed_pdf_entries(entries: list, progress: Optional[Callable[[int], None]] = None) -> list:
@@ -2362,10 +2209,6 @@ class RecordMetadataTask(QRunnable):
         self.signals.completed.emit(self, event, error)
 
 
-class DefineTaskSignals(QObject):
-    completed = Signal(object, object, object, object)
-
-
 class DefineTask(QRunnable):
     def __init__(self, path: Path | bytes, read_source: bool = False) -> None:
         super().__init__()
@@ -2396,10 +2239,6 @@ class DefineTask(QRunnable):
                            self.path if isinstance(self.path, Path) else "(contained record)", exc)
             error = str(exc)
         self.signals.completed.emit(self, metadata, error, source)
-
-
-class IcsrTaskSignals(QObject):
-    completed = Signal(object, object, object, object, object)
 
 
 class IcsrTask(QRunnable):
@@ -2434,63 +2273,6 @@ class NonEctdFolder:
     application_path: Path
     event: LifecycleEvent
     is_unindexed_group: bool = False
-
-
-def _application_summary_tooltip(overridden: bool, source: str) -> str:
-    if overridden:
-        return "User-entered value; retained when suggestions are refreshed."
-    return "Suggested from: " + source if source else "No suggested value identified."
-
-
-def _identity_path_key(path: Path) -> str:
-    return "path-sha256:" + RegulatoryMetadataStore._identity(path)
-
-
-def _identity_record_path_key(application_path: Path, record_path: Path) -> str:
-    return _identity_record_key(RegulatoryMetadataStore._identity(application_path), record_path)
-
-
-def _identity_record_key(application_hash: str, record_path: Path) -> str:
-    return "record-path-sha256:{}:{}".format(application_hash, RegulatoryMetadataStore._identity(record_path))
-
-
-def _identity_model_keys(
-    models: Iterable[SubmissionModel], *, include_products: bool,
-) -> Dict[IdentityKind, List[str]]:
-    models = list(models)
-    linked = {str(local_path(path)).casefold() for model in models for path in model.ectd_sources}
-    keys: Dict[IdentityKind, List[str]] = {"products": [], "applications": [], "records": []}
-    for model in models:
-        if include_products and (model.workspace_product or str(local_path(model.folder_path)).casefold() not in linked):
-            keys["products"].append(_identity_path_key(model.folder_path))
-        if not model.workspace_product:
-            keys["applications"].append(_identity_path_key(model.folder_path))
-        keys["applications"].extend(_identity_path_key(path) for path in model.ectd_sources)
-        application_hash = RegulatoryMetadataStore._identity(model.folder_path)
-
-        def visit(nodes: List[SubmissionNode]) -> None:
-            for node in nodes:
-                if isinstance(node, SectionNode):
-                    visit(node.children)
-                elif node.has_reference and node.document_path is not None and not node.path_error:
-                    keys["records"].append(_identity_record_key(application_hash, node.document_path))
-
-        for sequence in model.sequences:
-            keys["records"].append("sequence:{}:{}".format(application_hash, sequence.number))
-            visit(sequence.nodes)
-    return keys
-
-
-def _register_identity_keys(
-    registry: Optional[IdentityRegistry], keys: Dict[IdentityKind, List[str]],
-) -> None:
-    if registry is None:
-        return
-    try:
-        registry.ensure_identities(keys)
-    except IdentityRegistryError:
-        logger.error("Unable to persist stable identities; existing application behavior is unchanged.",
-                     extra={"identity_event": "unavailable"})
 
 
 LOCAL_METADATA_NOTICE = (
@@ -2796,11 +2578,6 @@ def _summary_worker(request_path: str, report_path: str) -> int:
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, ET.ParseError):
         logger.exception("Application summary refresh failed")
         return 1
-
-
-class SearchTaskSignals(QObject):
-    progress = Signal(int, int, int)
-    completed = Signal(int, str, object, object, object)
 
 
 class SearchTask(QRunnable):
@@ -3628,14 +3405,6 @@ class EmptyContentPanel(QWidget):
         self.details_label.setText("\n".join(details))
 
 
-class ContentReadSignals(QObject):
-    completed = Signal(object, object, object, str)
-
-
-class ZipIndexSignals(QObject):
-    completed = Signal(object, object, str)
-
-
 class ZipIndexTask(QRunnable):
     def __init__(self, source: ContentSource) -> None:
         super().__init__()
@@ -3655,10 +3424,6 @@ class ZipIndexTask(QRunnable):
 
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".webp", ".ico", ".svg"}
 MAX_IMAGE_PIXELS = 20_000_000
-
-
-class ImageTaskSignals(QObject):
-    completed = Signal(object, object, str)
 
 
 class ImageTask(QRunnable):
@@ -3715,10 +3480,6 @@ class ContentReadTask(QRunnable):
         self.signals.completed.emit(self, data, preview, error)
 
 
-class DocxRenderSignals(QObject):
-    completed = Signal(object, object, object, object, str)
-
-
 class DocxRenderTask(QRunnable):
     def __init__(self, source: ContentSource, data: Optional[bytes] = None) -> None:
         super().__init__()
@@ -3758,10 +3519,6 @@ class DocxRenderTask(QRunnable):
         except (OSError, ValueError, RuntimeError, LookupError) as exc:
             error = str(exc)
         self.signals.completed.emit(self, pdf, text, navigation, error)
-
-
-class ExtractedFormSignals(QObject):
-    completed = Signal(object, object, str)
 
 
 class ExtractedFormTask(QRunnable):
@@ -6698,11 +6455,6 @@ class LibraryScanResult:
     files_discovered: int
     folders_discovered: int
     preloaded_roots: List[str] = field(default_factory=list)
-
-
-class LibraryScanSignals(QObject):
-    progress = Signal(str)
-    completed = Signal(object, str)
 
 
 class LibraryScanTask(QRunnable):

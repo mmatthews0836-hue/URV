@@ -57,3 +57,15 @@ Other contract rules for later steps:
 | `test_release_build` | 26 | OK (3 skipped: build tools not installed) |
 
 Total: **162 tests, 0 failures, 3 skipped**.
+
+Note: `test_product_order` and `test_application_summary` also fail in the same way at baseline `3de0b1f`; these are existing failures, not caused by modularization.
+
+## Step 1 — pure helpers and task contracts (completed 2026-12-28)
+
+Moved without logic changes. `desktop_app.py` imports and re-exports every moved name.
+
+- `navigator_display.py`: `_plain_tooltip`, `format_sequence_display_name`, `format_application_display_name`, `format_navigator_display_name`, `_is_fda_regional_wrapper`, `_application_summary_tooltip` (with their private constants).
+- `identity_keys.py`: `_identity_path_key`, `_identity_record_path_key`, `_identity_record_key`, `_identity_model_keys`, `_register_identity_keys`.
+- `task_contracts.py`: `SearchHit`, `SearchCandidate`, `EStarFormSelection`, `EStarAttachmentSelection`, `UnindexedScanResult`, `IndexedPdfInspectionRequest`, and the task signal classes `RecordMetadataSignals`, `SubmissionParseSignals`, `DefineTaskSignals`, `IcsrTaskSignals`, `SearchTaskSignals`, `ContentReadSignals`, `ZipIndexSignals`, `ImageTaskSignals`, `DocxRenderSignals`, `ExtractedFormSignals`, `LibraryScanSignals`.
+- Tests `test_document_viewer_dock` and `test_identity_registry` now check the new module log channels (`navigator_display`, `identity_keys`).
+- Checks: `validate_code.py` PASS; `test_modularization_contracts` 2 tests OK; affected targeted tests pass (see Step 1 commit message).

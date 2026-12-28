@@ -1395,7 +1395,7 @@ class DocumentViewerDockTests(unittest.TestCase):
             "2026 MAR 02  0001 Amendment",
         )
         self.assertEqual(format_sequence_display_name("0002"), "0002")
-        with self.assertLogs("desktop_app", level="WARNING"):
+        with self.assertLogs("navigator_display", level="WARNING"):
             self.assertEqual(
                 format_sequence_display_name("0003", "invalid", "Update"),
                 "0003 Update",

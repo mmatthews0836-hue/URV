@@ -262,7 +262,7 @@ class IdentityRegistryTests(unittest.TestCase):
              patch.object(EctdWindow, "_start_summary_refresh"), \
              patch.object(EctdWindow, "_schedule_document_index"), \
              patch("desktop_app.QMessageBox.warning") as warning, \
-             self.assertLogs("desktop_app", level="ERROR"):
+             self.assertLogs("identity_keys", level="ERROR"):
             window = EctdWindow(settings=settings, user_data_manager=self.manager)
             try:
                 window._load_library_application(load_submission(application))
