@@ -15893,41 +15893,57 @@ class EctdWindow(QMainWindow):
             self.statusBar().showMessage(
                 "Some indexed PDFs could not be checked for eSTAR; see the report.", 10000)
             return
-        with self._estar_detection_cache(application) as cache:
-            for (path, sequence), result in zip(candidates, request.results):
-                try:
-                    status = result["status"]
-                    if status == "missing":
-                        if self._restoring_workspace:
-                            message = "Indexed PDF is unavailable: {}".format(path)
-                            state.content_scan_errors.append(message)
-                            errors.append(message)
-                        continue
-                    if status == "error":
-                        raise ValueError(result["error"])
-                    if status != "checked":
-                        raise ValueError("Invalid PDF inspection result.")
-                    stamp = tuple(result["stamp"])
-                    if len(stamp) != 2 or not all(isinstance(value, int) for value in stamp):
-                        raise ValueError("Invalid PDF inspection timestamp.")
-                    detected = result["detected"]
-                    if not isinstance(detected, bool):
-                        raise ValueError("Invalid PDF inspection classification.")
-                    self._estar_index_cache[path] = (stamp, detected)
-                    if cache is not None and path in pending:
-                        resolved_path, fingerprint = pending[path]
-                        if stamp == (fingerprint[2], fingerprint[1]):
-                            cache.write_detection(resolved_path, detected, fingerprint)
-                    if detected:
-                        self._add_indexed_estar_event(application, parent, service, path, sequence)
-                        state.indexed_estar_sources.append((path, sequence))
-                except (OSError, RuntimeError, ValueError, CorrespondenceError, ET.ParseError,
-                        KeyError, TypeError) as error:
-                    message = "{}: Unable to inspect PDF for eSTAR: {}".format(path, error)
-                    state.content_scan_errors.append(message)
-                    errors.append(message)
-                    logger.warning("%s", message)
-                yield None
+        validated: List[Tuple[Path, SubmissionSequence, bool]] = []
+        writes: List[Tuple[Path, bool, Tuple[str, int, int]]] = []
+        for (path, sequence), result in zip(candidates, request.results):
+            try:
+                status = result["status"]
+                if status == "missing":
+                    if self._restoring_workspace:
+                        message = "Indexed PDF is unavailable: {}".format(path)
+                        state.content_scan_errors.append(message)
+                        errors.append(message)
+                    continue
+                if status == "error":
+                    raise ValueError(result["error"])
+                if status != "checked":
+                    raise ValueError("Invalid PDF inspection result.")
+                stamp = tuple(result["stamp"])
+                if len(stamp) != 2 or not all(isinstance(value, int) for value in stamp):
+                    raise ValueError("Invalid PDF inspection timestamp.")
+                detected = result["detected"]
+                if not isinstance(detected, bool):
+                    raise ValueError("Invalid PDF inspection classification.")
+                self._estar_index_cache[path] = (stamp, detected)
+                if path in pending:
+                    resolved_path, fingerprint = pending[path]
+                    if stamp == (fingerprint[2], fingerprint[1]):
+                        writes.append((resolved_path, detected, fingerprint))
+                validated.append((path, sequence, detected))
+            except (OSError, RuntimeError, ValueError, CorrespondenceError, ET.ParseError,
+                    KeyError, TypeError) as error:
+                message = "{}: Unable to inspect PDF for eSTAR: {}".format(path, error)
+                state.content_scan_errors.append(message)
+                errors.append(message)
+                logger.warning("%s", message)
+            yield None
+        if writes:
+            with self._estar_detection_cache(application) as cache:
+                if cache is not None:
+                    for resolved_path, detected, fingerprint in writes:
+                        cache.write_detection(resolved_path, detected, fingerprint)
+        for path, sequence, detected in validated:
+            try:
+                if detected:
+                    self._add_indexed_estar_event(application, parent, service, path, sequence)
+                    state.indexed_estar_sources.append((path, sequence))
+            except (OSError, RuntimeError, ValueError, CorrespondenceError, ET.ParseError,
+                    KeyError, TypeError) as error:
+                message = "{}: Unable to inspect PDF for eSTAR: {}".format(path, error)
+                state.content_scan_errors.append(message)
+                errors.append(message)
+                logger.warning("%s", message)
+            yield None
         state.indexed_estar_errors = errors
         if errors:
             self.statusBar().showMessage(

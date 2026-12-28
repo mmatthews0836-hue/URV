@@ -20,6 +20,8 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 import desktop_app as desktop_app_module
+import metadata_cache
+from metadata_cache import MetadataCache
 from desktop_app import (
     ApplicationLibraryPanel, EctdWindow, IndexedPdfInspectionRequest,
     IndexedPdfInspectionWorker, SubmissionParseDialog, inspect_indexed_pdf_entries,
@@ -633,6 +635,62 @@ class PersistentIndexedPdfInspectionIntegrationTests(unittest.TestCase):
         self.assertEqual([path.name for path, _sequence in state.indexed_estar_sources],
                          ["estar_warm.pdf"])
         self.assertEqual(state.indexed_estar_errors, [])
+
+    def test_partial_detection_cache_starts_worker_for_missing_entry_and_caches_both(self):
+        root = self.root / "nda900012"
+        write_sequence(root, "0000", m2=(
+            leaf("plain", "new", "plain_partial.pdf", title="Plain PDF") +
+            leaf("estar", "new", "estar_partial.pdf", title="eSTAR PDF")
+        ))
+        plain = root / "0000" / "plain_partial.pdf"
+        estar = root / "0000" / "estar_partial.pdf"
+        plain.write_bytes(text_pdf("Plain indexed PDF"))
+        estar.write_bytes(estar_pdf())
+        settings = self.make_settings("partial-cache.ini", [root])
+        prefill = QSettings(str(self.root / "partial-cache.ini"), QSettings.Format.IniFormat)
+        prefill.setFallbacksEnabled(False)
+        with MetadataCache(prefill, (root,)) as cache:
+            _detected, fingerprint = cache.read_detection(estar)
+            cache.write_detection(estar, True, fingerprint)
+        warnings = []
+        original_warning = metadata_cache.logger.warning
+
+        def capture(message, *args, **kwargs):
+            warnings.append(message % args if args else message)
+            return original_warning(message, *args, **kwargs)
+
+        with patch.object(metadata_cache.logger, "warning", side_effect=capture):
+            window = self.window(settings)
+            window.show()
+            worker = window._indexed_pdf_inspection_worker
+            self.wait_restored(window)
+        self.assertEqual(worker.worker_start_count, 1)
+        model = load_submission(root)
+        state = window._loaded_applications[window._application_key(model)]
+        self.assertEqual([path.name for path, _sequence in state.indexed_estar_sources],
+                         ["estar_partial.pdf"])
+        self.assertEqual(state.indexed_estar_errors, [])
+        self.assertEqual(warnings, [])
+        with MetadataCache(settings, (root,)) as cache:
+            rows = cache.connection.execute("SELECT detected FROM detections").fetchall()
+        self.assertEqual(sorted(row[0] for row in rows), [0, 1])
+        window.close()
+        QTest.qWait(50)
+
+        restarted = QSettings(str(self.root / "partial-cache.ini"), QSettings.Format.IniFormat)
+        restarted.setFallbacksEnabled(False)
+        with patch.object(metadata_cache.logger, "warning", side_effect=capture):
+            second = self.window(restarted)
+            second.show()
+            second_worker = second._indexed_pdf_inspection_worker
+            self.wait_restored(second)
+        self.assertEqual(second_worker.worker_start_count, 0)
+        model = load_submission(root)
+        state = second._loaded_applications[second._application_key(model)]
+        self.assertEqual([path.name for path, _sequence in state.indexed_estar_sources],
+                         ["estar_partial.pdf"])
+        self.assertEqual(state.indexed_estar_errors, [])
+        self.assertEqual(warnings, [])
 
     def test_same_size_same_timestamp_replacement_invalidates_persistent_cache(self):
         app_root = self.make_application("nda900011", indexed_pdf="estar_replace.pdf")

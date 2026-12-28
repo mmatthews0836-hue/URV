@@ -540,6 +540,21 @@ class EstarDetectionCacheTests(unittest.TestCase):
                 detected, _current = cache.read_detection(self.pdf)
                 self.assertIsNone(detected)
 
+    def test_connection_closes_on_normal_and_error_exit(self):
+        with self.open_cache() as cache:
+            _detected, fingerprint = cache.read_detection(self.pdf)
+            cache.write_detection(self.pdf, True, fingerprint)
+        self.assertIsNone(cache.connection)
+        with self.assertRaises(RuntimeError):
+            with self.open_cache() as failing:
+                failing.connection.execute("UPDATE detections SET detected=0")
+                raise RuntimeError("stop")
+        self.assertIsNone(failing.connection)
+        with self.open_cache() as cache:
+            detected, _fingerprint = cache.read_detection(self.pdf)
+            self.assertIs(detected, True)
+        self.assertIsNone(cache.connection)
+
     def test_detection_cache_rejects_same_size_same_timestamp_replacement(self):
         original = self.pdf.stat()
         with self.open_cache() as cache:

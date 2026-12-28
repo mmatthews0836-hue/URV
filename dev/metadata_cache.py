@@ -242,10 +242,20 @@ class MetadataCache:
             )
         except (OSError, sqlite3.Error, ValueError) as error:
             logger.warning("Chronology cache unavailable; source metadata will be re-extracted: %s", type(error).__name__)
-            if self.connection is not None:
-                self.connection.close()
-                self.connection = None
+            self._close()
+        except BaseException:
+            self._close()
+            raise
         return self
+
+    def _close(self) -> None:
+        connection = self.connection
+        self.connection = None
+        if connection is not None:
+            try:
+                connection.close()
+            except sqlite3.Error:
+                pass
 
     def __exit__(self, exc_type, exc_value, traceback):
         if self.connection is None:
@@ -281,12 +291,14 @@ class MetadataCache:
                     oldest.sort()
                     for _accessed, table, key in oldest[:100]:
                         self.connection.execute(
-                            "DELETE FROM {} WHERE key = ?".format(table), (key,))
+                            "DELETE FROM {} WHERE key = ?".format(table), (key,)
+                        )
                 self.connection.commit()
         except sqlite3.Error as error:
             logger.warning("Chronology cache could not be saved: %s", type(error).__name__)
         finally:
-            self.connection.close()
+            self._close()
+
 
     def read_detection(self, path: Path):
         """Return (detected, fingerprint) for a content-validated cached detection."""

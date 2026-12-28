@@ -1,5 +1,6 @@
 """Focused R3 validation for indexed eSTAR chronology."""
 
+import hashlib
 import os
 import tempfile
 import unittest
@@ -14,6 +15,8 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 import desktop_app as desktop_app_module
+import metadata_cache
+from metadata_cache import MetadataCache
 from desktop_app import (
     ApplicationLibraryPanel, EctdWindow, EStarAttachmentSelection, EStarFormSelection,
     LifecycleTreeItem, SubmissionParseDialog,
@@ -80,6 +83,14 @@ class IndexedEStarChronologyTests(unittest.TestCase):
         self.window_count += 1
         settings = QSettings(str(self.root / "settings_{}.ini".format(self.window_count)),
                              QSettings.Format.IniFormat)
+        settings.setFallbacksEnabled(False)
+        settings.setValue("license/tier", "professional")
+        window = EctdWindow(settings=settings, user_data_manager=self.manager)
+        self.addCleanup(self.close_window, window)
+        return window
+
+    def window_with_settings(self, settings_path):
+        settings = QSettings(str(settings_path), QSettings.Format.IniFormat)
         settings.setFallbacksEnabled(False)
         settings.setValue("license/tier", "professional")
         window = EctdWindow(settings=settings, user_data_manager=self.manager)
@@ -499,6 +510,87 @@ class IndexedEStarChronologyTests(unittest.TestCase):
                 dialog.abandoned = True
             window._submission_parse_dialog = None
             dialog.deleteLater()
+
+    def test_persistent_detection_cache_cold_warm_and_event_cache_without_locking_errors(self):
+        plain, estar = self.build_single_estar_application()
+        settings_path = self.root / "persistent.ini"
+        warnings = []
+        original_warning = metadata_cache.logger.warning
+
+        def capture(message, *args, **kwargs):
+            warnings.append(message % args if args else message)
+            return original_warning(message, *args, **kwargs)
+
+        window = self.window_with_settings(settings_path)
+        model = self.model()
+        with patch.object(metadata_cache.logger, "warning", side_effect=capture):
+            window._load_library_application(model)
+        self.assertEqual(len(self.events(window, model)), 1)
+        self.assertEqual(self.state(window, model).indexed_estar_errors, [])
+        self.assertEqual(warnings, [])
+        event_key = hashlib.sha256(
+            (str(estar.absolute()) + "\0full").encode("utf-8")
+        ).hexdigest()
+        with MetadataCache(window.settings, (self.application_root,)) as cache:
+            rows = cache.connection.execute(
+                "SELECT payload FROM events WHERE key=?", (event_key,)
+            ).fetchall()
+            detections = cache.connection.execute("SELECT detected FROM detections").fetchall()
+        self.assertEqual(len(rows), 1)
+        self.assertIn("electronic Submission Template And Resource", rows[0][0])
+        self.assertEqual(sorted(row[0] for row in detections), [0, 0, 1])
+        window.close()
+        QTest.qWait(20)
+
+        with patch.object(desktop_app_module, "inspect_indexed_pdf_entries",
+                          side_effect=AssertionError("must not inspect")) as inspect:
+            second = self.window_with_settings(settings_path)
+            second_model = self.model()
+            with patch.object(metadata_cache.logger, "warning", side_effect=capture):
+                second._load_library_application(second_model)
+        self.assertEqual(inspect.call_count, 0)
+        self.assertEqual(len(self.events(second, second_model)), 1)
+        self.assertEqual(self.state(second, second_model).indexed_estar_errors, [])
+        self.assertEqual(warnings, [])
+
+    def test_partial_detection_cache_skips_cached_entry_and_caches_missing_entry(self):
+        plain, estar = self.build_single_estar_application()
+        settings_path = self.root / "partial.ini"
+        settings = QSettings(str(settings_path), QSettings.Format.IniFormat)
+        settings.setFallbacksEnabled(False)
+        with MetadataCache(settings, (self.application_root,)) as cache:
+            _detected, fingerprint = cache.read_detection(estar)
+            cache.write_detection(estar, True, fingerprint)
+        window = self.window_with_settings(settings_path)
+        model = self.model()
+        captured = []
+        warnings = []
+        original = desktop_app_module.inspect_indexed_pdf_entries
+        original_warning = metadata_cache.logger.warning
+
+        def spy(entries):
+            captured.append(entries)
+            return original(entries)
+
+        def capture(message, *args, **kwargs):
+            warnings.append(message % args if args else message)
+            return original_warning(message, *args, **kwargs)
+
+        with patch.object(desktop_app_module, "inspect_indexed_pdf_entries", side_effect=spy), \
+                patch.object(metadata_cache.logger, "warning", side_effect=capture):
+            window._load_library_application(model)
+        self.assertEqual(len(captured), 1)
+        entries = {Path(entry["path"]).resolve(): entry["cached"] for entry in captured[0]}
+        self.assertEqual(entries[estar.resolve()][1], True)
+        self.assertIsNone(entries[plain.resolve()])
+        self.assertEqual(len(self.events(window, model)), 1)
+        self.assertEqual(self.state(window, model).indexed_estar_errors, [])
+        self.assertEqual(warnings, [])
+        with MetadataCache(window.settings, (self.application_root,)) as cache:
+            detections = cache.connection.execute(
+                "SELECT key, detected FROM detections"
+            ).fetchall()
+        self.assertEqual(len(detections), 3)
 
 
 if __name__ == "__main__":
