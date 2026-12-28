@@ -1422,6 +1422,7 @@ class IndexedPdfInspectionRequest:
     paths: List[Tuple[Path, Optional[Tuple[Tuple[int, int], bool]]]]
     results: Optional[list] = None
     error: str = ""
+    request_id: str = ""
 
 
 def inspect_indexed_pdf_entries(entries: list, progress: Optional[Callable[[int], None]] = None) -> list:
@@ -1478,7 +1479,94 @@ def inspect_indexed_pdf_entries(entries: list, progress: Optional[Callable[[int]
     return results
 
 
-def _indexed_pdf_inspection_worker() -> int:
+INDEXED_PDF_INSPECTION_REQUEST_TIMEOUT_MS = 600_000
+INDEXED_PDF_INSPECTION_MAX_MESSAGE_BYTES = MAX_TEXT_BYTES
+
+
+def _indexed_pdf_inspection_arguments(persistent: bool = False) -> list[str]:
+    arguments = ["--indexed-pdf-inspection-worker"]
+    if persistent:
+        arguments.append("--persistent")
+    if not getattr(sys, "frozen", False):
+        arguments.insert(0, str(Path(__file__).resolve()))
+    return arguments
+
+
+def _indexed_pdf_inspection_persistent_worker() -> int:
+    """Serve sequential newline-delimited inspection requests until shutdown."""
+    limit = INDEXED_PDF_INSPECTION_MAX_MESSAGE_BYTES
+    stream = sys.stdin.buffer
+
+    def send(message: dict) -> None:
+        text = json.dumps(message, ensure_ascii=True)
+        if len(text.encode("utf-8")) > limit:
+            text = json.dumps({
+                "id": message.get("id"),
+                "error": "Inspection response exceeds the safe message size limit.",
+            }, ensure_ascii=True)
+        print(text, flush=True)
+
+    while True:
+        line = stream.readline(limit + 1)
+        if not line:
+            return 0
+        if len(line) > limit:
+            while not line.endswith(b"\n"):
+                line = stream.readline(limit + 1)
+                if not line:
+                    break
+            send({"error": "Inspection request exceeds the safe message size limit."})
+            continue
+        if not line.strip():
+            send({"error": "Invalid protocol message."})
+            continue
+        try:
+            message = json.loads(line.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            send({"error": "Invalid protocol message."})
+            continue
+        if not isinstance(message, dict):
+            send({"error": "Invalid protocol message."})
+            continue
+        request_id = message.get("id")
+        if not isinstance(request_id, str) or not request_id or len(request_id) > 128:
+            send({"error": "Invalid request ID."})
+            continue
+        message_type = message.get("type")
+        if message_type == "shutdown":
+            if set(message) != {"id", "type"}:
+                send({"id": request_id, "error": "Invalid protocol message."})
+                continue
+            send({"id": request_id, "shutdown": True})
+            return 0
+        if message_type != "inspect":
+            send({"id": request_id, "error": "Unsupported inspection request."})
+            continue
+        if set(message) != {"id", "type", "entries"}:
+            send({"id": request_id, "error": "Invalid inspection request."})
+            continue
+        entries = message["entries"]
+        if (not isinstance(entries, list)
+                or any(not isinstance(entry, dict)
+                       or not isinstance(entry.get("path"), str)
+                       for entry in entries)):
+            send({"id": request_id, "error": "Invalid indexed PDF inspection entry."})
+            continue
+
+        def progress(processed: int) -> None:
+            send({"id": request_id, "processed": processed})
+
+        try:
+            results = inspect_indexed_pdf_entries(entries, progress)
+        except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
+            send({"id": request_id, "error": str(error) or type(error).__name__})
+            continue
+        send({"id": request_id, "results": results})
+
+
+def _indexed_pdf_inspection_worker(persistent: bool = False) -> int:
+    if persistent:
+        return _indexed_pdf_inspection_persistent_worker()
     try:
         entries = json.loads(sys.stdin.buffer.read(MAX_TEXT_BYTES + 1))
         def progress(processed: int) -> None:
@@ -1489,6 +1577,278 @@ def _indexed_pdf_inspection_worker() -> int:
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, json.JSONDecodeError) as error:
         print(json.dumps({"error": str(error)}, ensure_ascii=True), flush=True)
         return 1
+
+
+class _IndexedPdfInspectionJob:
+    def __init__(self, request: "IndexedPdfInspectionRequest", request_id: str,
+                 on_progress: Callable[[str, int], None],
+                 on_finished: Callable[[str, Optional[list], str], None]) -> None:
+        self.request = request
+        self.request_id = request_id
+        self.on_progress = on_progress
+        self.on_finished = on_finished
+        self.processed = 0
+
+
+class IndexedPdfInspectionWorker(QObject):
+    """Own one persistent indexed PDF inspection subprocess for a URV window."""
+
+    def __init__(self, parent: Optional[QObject] = None) -> None:
+        super().__init__(parent)
+        self._process: Optional[QProcess] = None
+        self._process_ready = False
+        self._buffer = b""
+        self._active: Optional[_IndexedPdfInspectionJob] = None
+        self._queue: List[_IndexedPdfInspectionJob] = []
+        self._timeout_timer = QTimer(self)
+        self._timeout_timer.setSingleShot(True)
+        self._timeout_timer.timeout.connect(self._request_timed_out)
+        self._closed = False
+        self._request_counter = 0
+        self.worker_start_count = 0
+
+    @property
+    def active_request_id(self) -> str:
+        return self._active.request_id if self._active is not None else ""
+
+    def is_running(self) -> bool:
+        return (self._process is not None
+                and self._process.state() != QProcess.ProcessState.NotRunning)
+
+    def inspect(self, request: "IndexedPdfInspectionRequest",
+                on_progress: Callable[[str, int], None],
+                on_finished: Callable[[str, Optional[list], str], None]) -> str:
+        self._request_counter += 1
+        request_id = "{}-{}".format(self._request_counter, time.monotonic_ns())
+        request.request_id = request_id
+        job = _IndexedPdfInspectionJob(request, request_id, on_progress, on_finished)
+        if self._closed:
+            QTimer.singleShot(0, lambda: on_finished(
+                request_id, None, "The PDF inspection worker is closed."))
+            return request_id
+        self._queue.append(job)
+        self._dispatch()
+        return request_id
+
+    def cancel(self, request_id: Optional[str] = None) -> None:
+        if (self._active is not None
+                and (request_id is None or self._active.request_id == request_id)):
+            self._active = None
+            self._timeout_timer.stop()
+            self._discard_process()
+        if request_id is None:
+            self._queue.clear()
+        else:
+            self._queue = [job for job in self._queue if job.request_id != request_id]
+        if not self._closed:
+            self._dispatch()
+
+    def shutdown(self) -> None:
+        self._closed = True
+        self._timeout_timer.stop()
+        active = self._active
+        self._active = None
+        self._queue.clear()
+        process = self._process
+        self._process = None
+        self._process_ready = False
+        self._buffer = b""
+        if process is None:
+            return
+        process.blockSignals(True)
+        if process.state() != QProcess.ProcessState.NotRunning:
+            if active is not None:
+                process.kill()
+                process.waitForFinished(1000)
+            else:
+                process.closeWriteChannel()
+                if not process.waitForFinished(500):
+                    process.kill()
+                    process.waitForFinished(1000)
+        process.deleteLater()
+
+    def _dispatch(self) -> None:
+        if self._closed or self._active is not None or not self._queue:
+            return
+        job = self._queue.pop(0)
+        self._active = job
+        if self._process is not None and self._process_ready:
+            self._send_request(job)
+            return
+        if self._process is not None:
+            self._discard_process()
+        self._start_process()
+
+    def _start_process(self) -> None:
+        process = QProcess(self)
+        self._process = process
+        self._process_ready = False
+        self._buffer = b""
+        process.readyReadStandardOutput.connect(self._read_output)
+        process.errorOccurred.connect(self._process_error)
+        process.finished.connect(self._process_finished)
+        process.started.connect(self._process_started)
+        self.worker_start_count += 1
+        process.start(sys.executable, _indexed_pdf_inspection_arguments(persistent=True))
+
+    def _process_started(self) -> None:
+        if self.sender() is not self._process:
+            return
+        self._process_ready = True
+        if self._active is not None:
+            self._send_request(self._active)
+
+    def _send_request(self, job: _IndexedPdfInspectionJob) -> None:
+        payload = (json.dumps({
+            "id": job.request_id,
+            "type": "inspect",
+            "entries": [
+                {"path": str(path), "cached": cached}
+                for path, cached in job.request.paths
+            ],
+        }, ensure_ascii=True).encode("utf-8") + b"\n")
+        if len(payload) - 1 > INDEXED_PDF_INSPECTION_MAX_MESSAGE_BYTES:
+            self._complete(None, "Invalid indexed PDF inspection request.")
+            return
+        process = self._process
+        if process is None or not self._process_ready:
+            self._discard_process()
+            self._complete(None, "The PDF inspection worker is unavailable.")
+            return
+        if process.write(payload) < 0:
+            self._discard_process()
+            self._complete(None, "The PDF inspection worker could not receive the request.")
+            return
+        self._buffer = b""
+        self._timeout_timer.start(INDEXED_PDF_INSPECTION_REQUEST_TIMEOUT_MS)
+
+    def _read_output(self) -> None:
+        process = self.sender()
+        if process is not self._process:
+            return
+        self._buffer += bytes(process.readAllStandardOutput())
+        while b"\n" in self._buffer:
+            line, self._buffer = self._buffer.split(b"\n", 1)
+            if len(line) > INDEXED_PDF_INSPECTION_MAX_MESSAGE_BYTES:
+                self._protocol_failure("The PDF inspection worker returned an invalid response.")
+                return
+            if not self._handle_message(line):
+                return
+        if len(self._buffer) > INDEXED_PDF_INSPECTION_MAX_MESSAGE_BYTES:
+            self._protocol_failure("The PDF inspection worker returned an invalid response.")
+
+    def _handle_message(self, line: bytes) -> bool:
+        job = self._active
+        if job is None:
+            return True
+        try:
+            message = json.loads(line.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._protocol_failure("The PDF inspection worker returned an invalid response.")
+            return False
+        if not isinstance(message, dict):
+            self._protocol_failure("The PDF inspection worker returned an invalid response.")
+            return False
+        request_id = message.get("id")
+        if not isinstance(request_id, str) or request_id != job.request_id:
+            self._protocol_failure("The PDF inspection worker returned an invalid response.")
+            return False
+        if "error" in message:
+            if set(message) != {"id", "error"} or not isinstance(message["error"], str):
+                self._protocol_failure("The PDF inspection worker returned an invalid response.")
+                return False
+            self._complete(None, message["error"]
+                           or "The PDF inspection worker did not complete successfully.")
+            return False
+        if "processed" in message:
+            if set(message) != {"id", "processed"}:
+                self._protocol_failure("The PDF inspection worker returned an invalid response.")
+                return False
+            processed = message["processed"]
+            total = len(job.request.paths)
+            if (not isinstance(processed, int) or isinstance(processed, bool)
+                    or not 0 <= processed <= total or processed < job.processed):
+                self._protocol_failure("Invalid inspection progress.")
+                return False
+            job.processed = processed
+            job.on_progress(job.request_id, processed)
+            return True
+        if "results" in message:
+            if set(message) != {"id", "results"}:
+                self._protocol_failure("The PDF inspection worker returned an invalid response.")
+                return False
+            results = message["results"]
+            if not isinstance(results, list) or len(results) != len(job.request.paths):
+                self._protocol_failure("The PDF inspection worker did not complete successfully.")
+                return False
+            self._complete(results, "")
+            return False
+        self._protocol_failure("The PDF inspection worker returned an invalid response.")
+        return False
+
+    def _protocol_failure(self, message: str) -> None:
+        self._discard_process()
+        self._complete(None, message)
+
+    def _process_error(self, error: QProcess.ProcessError) -> None:
+        if self.sender() is not self._process:
+            return
+        if error == QProcess.ProcessError.FailedToStart:
+            self._discard_process()
+            self._complete(None, "Unable to start the PDF inspection worker.")
+        elif error in (QProcess.ProcessError.Crashed, QProcess.ProcessError.Timedout):
+            self._discard_process()
+            self._complete(None, "The PDF inspection worker did not complete successfully.")
+        elif self._active is not None:
+            self._discard_process()
+            self._complete(None, "The PDF inspection worker did not complete successfully.")
+
+    def _process_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
+        if self.sender() is not self._process:
+            return
+        process = self._process
+        self._process = None
+        self._process_ready = False
+        self._buffer = b""
+        if process is not None:
+            process.deleteLater()
+        if self._active is not None:
+            self._complete(None, "The PDF inspection worker did not complete successfully.")
+        elif not self._closed:
+            self._dispatch()
+
+    def _request_timed_out(self) -> None:
+        if self._active is None:
+            return
+        self._discard_process()
+        seconds = INDEXED_PDF_INSPECTION_REQUEST_TIMEOUT_MS / 1000
+        self._complete(None, "The PDF inspection timed out after {:g} seconds.".format(seconds))
+
+    def _complete(self, results: Optional[list], error: str) -> None:
+        job = self._active
+        if job is None:
+            return
+        self._active = None
+        self._timeout_timer.stop()
+        self._buffer = b""
+        try:
+            job.on_finished(job.request_id, results, error)
+        finally:
+            if not self._closed:
+                self._dispatch()
+
+    def _discard_process(self) -> None:
+        process = self._process
+        self._process = None
+        self._process_ready = False
+        self._buffer = b""
+        if process is None:
+            return
+        process.blockSignals(True)
+        if process.state() != QProcess.ProcessState.NotRunning:
+            process.kill()
+            process.waitForFinished(1000)
+        process.deleteLater()
 
 
 
@@ -1506,6 +1866,7 @@ class SubmissionParseDialog(QDialog):
         existing_keys: frozenset[str] = frozenset(),
         resolve_existing: Optional[Callable[[Path], Optional[SubmissionModel]]] = None,
         refresh_model: Optional[SubmissionModel] = None,
+        inspection_worker: Optional["IndexedPdfInspectionWorker"] = None,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle("Loading Regulatory Records")
@@ -1526,6 +1887,12 @@ class SubmissionParseDialog(QDialog):
         self._construction: Optional[Generator[object, None, None]] = None
         self._construction_active_ms = 0.0
         self._inspection: Optional[QProcess] = None
+        self._inspection_worker = inspection_worker or getattr(
+            parent, "_indexed_pdf_inspection_worker", None)
+        self._owns_inspection_worker = False
+        if self._inspection_worker is None:
+            self._inspection_worker = IndexedPdfInspectionWorker(self)
+            self._owns_inspection_worker = True
         self._inspection_request: Optional[IndexedPdfInspectionRequest] = None
         self._inspection_buffer = b""
         self._inspection_started = 0.0
@@ -1665,52 +2032,44 @@ class SubmissionParseDialog(QDialog):
             self._name, len(request.paths)))
         self.progress.setRange(0, len(request.paths))
         self.progress.setValue(0)
-        process = QProcess(self)
-        self._inspection = process
-        process.readyReadStandardOutput.connect(self._read_pdf_inspection)
-        process.errorOccurred.connect(self._pdf_inspection_error)
-        process.finished.connect(self._pdf_inspection_finished)
-        payload = json.dumps([
-            {"path": str(path), "cached": cached} for path, cached in request.paths
-        ]).encode("utf-8")
-        def send_request() -> None:
-            process.write(payload)
-            process.closeWriteChannel()
-        process.started.connect(send_request)
-        arguments = ["--indexed-pdf-inspection-worker"]
-        if not getattr(sys, "frozen", False):
-            arguments.insert(0, str(Path(__file__).resolve()))
-        process.start(sys.executable, arguments)
+        self._inspection_worker.inspect(
+            request, self._pdf_inspection_progress, self._pdf_inspection_complete)
 
-    def _read_pdf_inspection(self) -> None:
-        if self._inspection is None or self._inspection_request is None:
+    def _pdf_inspection_progress(self, request_id: str, processed: int) -> None:
+        request = self._inspection_request
+        if request is None or request.request_id != request_id or self.abandoned:
             return
-        self._inspection_buffer += bytes(self._inspection.readAllStandardOutput())
-        while b"\n" in self._inspection_buffer:
-            line, self._inspection_buffer = self._inspection_buffer.split(b"\n", 1)
-            try:
-                message = json.loads(line)
-                if "processed" in message:
-                    processed = message["processed"]
-                    total = len(self._inspection_request.paths)
-                    if (not isinstance(processed, int)
-                            or not self._inspection_processed <= processed <= total):
-                        raise ValueError("Invalid inspection progress.")
-                    if processed > self._inspection_processed:
-                        self._inspection_last_progress = time.monotonic()
-                        self._inspection_processed = processed
-                    self.progress.setValue(processed)
-                    self.label.setText("Inspecting indexed PDF records for {}: {} of {}...".format(
-                        self._name, processed, total))
-                    self._update_inspection_eta(processed, total)
-                elif "results" in message:
-                    self._inspection_request.results = message["results"]
-                else:
-                    raise ValueError("Invalid inspection response.")
-            except (ValueError, TypeError, KeyError) as error:
-                self._inspection_request.error = str(error)
-                self._inspection.kill()
-                return
+        total = len(request.paths)
+        if (not isinstance(processed, int) or isinstance(processed, bool)
+                or not self._inspection_processed <= processed <= total):
+            request.error = "Invalid inspection progress."
+            self._inspection_worker.cancel(request_id)
+            self._finish_pdf_inspection()
+            return
+        if processed > self._inspection_processed:
+            self._inspection_last_progress = time.monotonic()
+            self._inspection_processed = processed
+        self.progress.setValue(processed)
+        self.label.setText("Inspecting indexed PDF records for {}: {} of {}...".format(
+            self._name, processed, total))
+        self._update_inspection_eta(processed, total)
+
+    def _pdf_inspection_complete(self, request_id: str, results: Optional[list], error: str) -> None:
+        request = self._inspection_request
+        if request is None or request.request_id != request_id:
+            return
+        if error:
+            request.error = error
+        else:
+            request.results = results
+        self._finish_pdf_inspection()
+
+    def cancel_pdf_inspection(self) -> None:
+        request = self._inspection_request
+        self._inspection_request = None
+        self._inspection_eta_timer.stop()
+        if request is not None:
+            self._inspection_worker.cancel(request.request_id)
 
     def _update_inspection_eta(self, processed: int, total: int) -> None:
         now = time.monotonic()
@@ -1736,27 +2095,9 @@ class SubmissionParseDialog(QDialog):
         if time.monotonic() - self._inspection_last_progress >= 10:
             self.eta_label.setText("Remaining time: unavailable.")
 
-    def _pdf_inspection_error(self, error: QProcess.ProcessError) -> None:
-        if error == QProcess.ProcessError.FailedToStart and self._inspection_request is not None:
-            self._inspection_request.error = "Unable to start the PDF inspection worker."
-            self._finish_pdf_inspection()
-
-    def _pdf_inspection_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
-        if self._inspection_request is None:
-            return
-        self._read_pdf_inspection()
-        request = self._inspection_request
-        if (exit_code != 0 or exit_status != QProcess.ExitStatus.NormalExit
-                or not isinstance(request.results, list) or len(request.results) != len(request.paths)):
-            request.error = request.error or "The PDF inspection worker did not complete successfully."
-        self._finish_pdf_inspection()
-
     def _finish_pdf_inspection(self) -> None:
-        process = self._inspection
         self._inspection = None
         self._inspection_request = None
-        if process is not None:
-            process.deleteLater()
         self._inspection_eta_timer.stop()
         log_timing("indexed PDF inspection", self._inspection_started)
         self.progress.setRange(0, 0)
@@ -1765,6 +2106,9 @@ class SubmissionParseDialog(QDialog):
         QTimer.singleShot(0, self._continue_construction)
 
     def _complete(self) -> None:
+        if self._owns_inspection_worker:
+            self.cancel_pdf_inspection()
+            self._inspection_worker.shutdown()
         log_timing("total application loading", self._started)
         self.completed = True
         self.loading_finished.emit()
@@ -7397,6 +7741,7 @@ class EctdWindow(QMainWindow):
             Tuple[Path, Path], Tuple[Tuple[int, int], Optional[LifecycleEvent], str]
         ] = {}
         self._estar_index_cache: Dict[Path, Tuple[Tuple[int, int], bool]] = {}
+        self._indexed_pdf_inspection_worker = IndexedPdfInspectionWorker(self)
         self._active_document_pane: Optional[DocumentViewerPane] = None
         self._search_pane_context: Dict[DocumentViewerPane, Tuple[str, str]] = {}
         self._separate_document_windows: Dict[
@@ -9119,9 +9464,7 @@ class EctdWindow(QMainWindow):
             dialog.loading_finished.disconnect()
         except (RuntimeError, TypeError):
             pass
-        process = getattr(dialog, "_inspection", None)
-        if process is not None and process.state() != QProcess.ProcessState.NotRunning:
-            process.kill()
+        dialog.cancel_pdf_inspection()
         dialog.hide()
         dialog.deleteLater()
         self._restoring_workspace = False
@@ -10520,6 +10863,7 @@ class EctdWindow(QMainWindow):
     def _finish_interrupted_submission_parse(self, dialog: SubmissionParseDialog) -> None:
         if self._submission_parse_dialog is dialog:
             self._submission_parse_dialog = None
+        dialog.cancel_pdf_inspection()
         dialog.deleteLater()
 
     def _navigate_back(self) -> None:
@@ -12162,6 +12506,9 @@ class EctdWindow(QMainWindow):
             event.ignore()
             return
         self._cancel_progressive_restore()
+        worker = getattr(self, "_indexed_pdf_inspection_worker", None)
+        if worker is not None:
+            worker.shutdown()
         if library is not None and hasattr(library, "cancel_background_scan"):
             library.cancel_background_scan()
         if not self._workspace_restore_error:
@@ -20034,10 +20381,12 @@ if __name__ == "__main__":
                           ["--published-output-worker"]):
         from worker_security import restrict_worker
         restrict_worker()
-    if sys.argv[1:] == ["--indexed-pdf-inspection-worker"]:
+    if sys.argv[1:] in (["--indexed-pdf-inspection-worker"],
+                        ["--indexed-pdf-inspection-worker", "--persistent"]):
         from worker_security import restrict_worker
         restrict_worker(cpu_seconds=3600)
-        raise SystemExit(_indexed_pdf_inspection_worker())
+        raise SystemExit(_indexed_pdf_inspection_worker(
+            persistent=len(sys.argv) == 3))
     if sys.argv[1:] == ["--published-output-worker"]:
         from published_output_check import published_output_worker
         raise SystemExit(published_output_worker())

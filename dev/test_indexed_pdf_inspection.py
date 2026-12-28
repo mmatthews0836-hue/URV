@@ -1,5 +1,6 @@
 """Focused R2 validation for indexed PDF inspection, caching and eCTD loading."""
 
+from contextlib import redirect_stdout
 import io
 import json
 import os
@@ -18,9 +19,10 @@ from PySide6.QtCore import QSettings
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
+import desktop_app as desktop_app_module
 from desktop_app import (
     ApplicationLibraryPanel, EctdWindow, IndexedPdfInspectionRequest,
-    SubmissionParseDialog, inspect_indexed_pdf_entries,
+    IndexedPdfInspectionWorker, SubmissionParseDialog, inspect_indexed_pdf_entries,
 )
 from pdf_test_fixtures import text_pdf
 from submission_model import load_submission
@@ -376,6 +378,384 @@ class IndexedPdfEctdLoadingTests(unittest.TestCase):
                 dialog.abandoned = True
             window._submission_parse_dialog = None
             dialog.deleteLater()
+
+
+
+class PersistentIndexedPdfWorkerProtocolTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.plain = self.root / "plain.pdf"
+        self.plain.write_bytes(text_pdf("Plain indexed PDF"))
+        self.estar = self.root / "estar.pdf"
+        self.estar.write_bytes(estar_pdf())
+        self.missing = self.root / "missing.pdf"
+        self.corrupt = self.root / "corrupt.pdf"
+        self.corrupt.write_bytes(b"not a pdf")
+
+    def command(self):
+        return [sys.executable, "-B", str(Path(__file__).with_name("desktop_app.py")),
+                "--indexed-pdf-inspection-worker", "--persistent"]
+
+    def run_worker(self, requests):
+        environment = dict(os.environ, QT_QPA_PLATFORM="offscreen",
+                           PYTHONDONTWRITEBYTECODE="1")
+        return subprocess.run(
+            self.command(), input="".join(json.dumps(item) + "\n" for item in requests),
+            capture_output=True, text=True, encoding="utf-8", timeout=60, env=environment,
+        )
+
+    def test_multiple_sequential_requests_progress_ids_and_shutdown(self):
+        originals = {path: path.read_bytes() for path in (self.plain, self.estar, self.corrupt)}
+        completed = self.run_worker([
+            {"id": "req-a", "type": "inspect", "entries": [
+                {"path": str(self.estar), "cached": None},
+                {"path": str(self.plain), "cached": None},
+            ]},
+            {"id": "req-b", "type": "inspect", "entries": [
+                {"path": str(self.missing), "cached": None},
+                {"path": str(self.corrupt), "cached": None},
+            ]},
+            {"id": "req-c", "type": "shutdown"},
+        ])
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        messages = [json.loads(line) for line in completed.stdout.splitlines()]
+        self.assertEqual([m["processed"] for m in messages
+                          if m.get("id") == "req-a" and "processed" in m], [1, 2])
+        first = next(m["results"] for m in messages
+                     if m.get("id") == "req-a" and "results" in m)
+        self.assertEqual([item["status"] for item in first], ["checked", "checked"])
+        self.assertEqual([item["detected"] for item in first], [True, False])
+        self.assertEqual([m["processed"] for m in messages
+                          if m.get("id") == "req-b" and "processed" in m], [1, 2])
+        second = next(m["results"] for m in messages
+                      if m.get("id") == "req-b" and "results" in m)
+        self.assertEqual(second[0], {"status": "missing"})
+        self.assertEqual(second[1]["status"], "error")
+        self.assertTrue(second[1]["error"])
+        self.assertTrue(any(m.get("id") == "req-c" and m.get("shutdown") is True
+                            for m in messages))
+        for path, original in originals.items():
+            self.assertEqual(path.read_bytes(), original)
+
+    def test_malformed_messages_are_rejected_and_worker_continues(self):
+        completed = subprocess.run(
+            self.command(),
+            input="not json\n"
+                  + json.dumps({"id": "bad-entry", "type": "inspect",
+                                "entries": [{"path": 4}]}) + "\n"
+                  + json.dumps({"id": "bad-type", "type": "other", "entries": []}) + "\n"
+                  + json.dumps({"id": 4, "type": "inspect", "entries": []}) + "\n"
+                  + json.dumps({"id": "good", "type": "inspect",
+                                "entries": [{"path": str(self.plain), "cached": None}]}) + "\n",
+            capture_output=True, text=True, encoding="utf-8", timeout=60,
+            env=dict(os.environ, QT_QPA_PLATFORM="offscreen", PYTHONDONTWRITEBYTECODE="1"),
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        messages = [json.loads(line) for line in completed.stdout.splitlines()]
+        self.assertTrue(any("error" in m and "id" not in m for m in messages))
+        for request_id in ("bad-entry", "bad-type"):
+            self.assertTrue(any(m.get("id") == request_id and "error" in m
+                                for m in messages))
+        self.assertTrue(any("error" in m and m.get("id") is None for m in messages))
+        good = next(m["results"] for m in messages
+                    if m.get("id") == "good" and "results" in m)
+        self.assertEqual(good[0]["status"], "checked")
+        self.assertFalse(good[0]["detected"])
+
+    def test_oversized_protocol_message_is_rejected(self):
+        class FakeStdin:
+            def __init__(self, data):
+                self.buffer = io.BytesIO(data)
+        data = (b'{"id":"oversized","type":"inspect","entries":[]}\n'
+                b'{"id":"ok","type":"inspect","entries":[]}\n')
+        output = io.StringIO()
+        with patch.object(desktop_app_module, "INDEXED_PDF_INSPECTION_MAX_MESSAGE_BYTES", 48), \
+             patch.object(desktop_app_module.sys, "stdin", FakeStdin(data)), \
+             redirect_stdout(output):
+            code = desktop_app_module._indexed_pdf_inspection_worker(persistent=True)
+        self.assertEqual(code, 0)
+        messages = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertTrue(any("exceeds" in m.get("error", "") for m in messages))
+        self.assertTrue(any(m.get("id") == "ok" and m.get("results") == [] for m in messages))
+
+
+class PersistentIndexedPdfInspectionIntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        patch("user_data_manager._default_user_data_path",
+              return_value=self.root / "store").start()
+        patch.object(ApplicationLibraryPanel, "scan").start()
+        patch.object(EctdWindow, "_schedule_document_index").start()
+        patch.object(EctdWindow, "_start_summary_refresh").start()
+        self.addCleanup(patch.stopall)
+        self.manager = UserDataManager()
+        self.windows = []
+        self.addCleanup(self.close_windows)
+        self.plain = self.root / "plain.pdf"
+        self.plain.write_bytes(text_pdf("Plain indexed PDF"))
+
+    def close_windows(self):
+        for window in self.windows:
+            try:
+                window.close()
+                window.deleteLater()
+            except RuntimeError:
+                pass
+        QTest.qWait(80)
+
+    def wait_until(self, condition, timeout=30000):
+        waited = 0
+        while waited < timeout:
+            if condition():
+                return
+            QTest.qWait(20)
+            waited += 20
+        self.fail("Timed out waiting for persistent inspection state")
+
+    def make_application(self, name, *, indexed_pdf=None):
+        root = self.root / name
+        if indexed_pdf is None:
+            write_sequence(root, "0000", m2=leaf("doc", "new", "doc.txt"))
+            (root / "0000" / "doc.txt").write_text("Document content", encoding="utf-8")
+            return root
+        is_estar = "estar" in indexed_pdf
+        write_sequence(root, "0000", m2=leaf(
+            "doc", "new", indexed_pdf,
+            title="eSTAR PDF" if is_estar else "Plain PDF",
+        ))
+        target = root / "0000" / indexed_pdf
+        target.write_bytes(estar_pdf() if is_estar else text_pdf("Plain indexed PDF"))
+        return root
+
+    def make_settings(self, name, paths):
+        settings = QSettings(str(self.root / name), QSettings.Format.IniFormat)
+        settings.setFallbacksEnabled(False)
+        settings.setValue("license/tier", "professional")
+        settings.setValue("features/enable_progressive_startup", True)
+        settings.setValue("workspace/session", json.dumps({
+            "paths": [str(path) for path in paths],
+            "expanded": [], "selected": str(paths[0]) if paths else "",
+            "local_applications": [],
+        }))
+        settings.sync()
+        return settings
+
+    def window(self, settings):
+        window = EctdWindow(settings=settings, user_data_manager=self.manager)
+        self.windows.append(window)
+        return window
+
+    def wait_restored(self, window, timeout=60000):
+        self.wait_until(lambda: not window._restoring_workspace
+                        and window._progressive_restore_dialog is None, timeout=timeout)
+
+    @staticmethod
+    def request(paths):
+        return IndexedPdfInspectionRequest([(path, None) for path in paths])
+
+    def run_owner_request(self, worker, request):
+        holder = {"done": False, "results": None, "error": None, "progress": [], "id": ""}
+        def progress(request_id, processed):
+            holder["progress"].append(processed)
+        def finished(request_id, results, error):
+            holder.update(done=True, results=results, error=error, id=request_id)
+        holder["id"] = worker.inspect(request, progress, finished)
+        return holder
+
+    def make_owner(self):
+        worker = IndexedPdfInspectionWorker()
+        self.addCleanup(worker.shutdown)
+        return worker
+
+    def test_progressive_restore_reuses_one_worker_for_multiple_applications(self):
+        first = self.make_application("nda900001", indexed_pdf="estar_one.pdf")
+        second = self.make_application("nda900002", indexed_pdf="estar_two.pdf")
+        settings = self.make_settings("reuse.ini", [first, second])
+        window = self.window(settings)
+        window.show()
+        worker = window._indexed_pdf_inspection_worker
+        self.wait_restored(window)
+        self.assertEqual(worker.worker_start_count, 1)
+        expected = [(first, "estar_one.pdf"), (second, "estar_two.pdf")]
+        for app_root, file_name in expected:
+            model = load_submission(app_root)
+            state = window._loaded_applications[window._application_key(model)]
+            self.assertEqual(state.indexed_estar_errors, [])
+            self.assertEqual([path.name for path, _sequence in state.indexed_estar_sources],
+                             [file_name])
+        self.assertTrue(worker.is_running())
+        window.close()
+        QTest.qWait(50)
+        self.assertFalse(worker.is_running())
+        self.assertIsNone(worker._process)
+
+    def test_no_worker_started_when_no_indexed_pdf_requires_inspection(self):
+        app_root = self.make_application("nda900003")
+        settings = self.make_settings("no-pdf.ini", [app_root])
+        window = self.window(settings)
+        window.show()
+        worker = window._indexed_pdf_inspection_worker
+        self.wait_restored(window)
+        self.assertEqual(worker.worker_start_count, 0)
+        self.assertFalse(worker.is_running())
+        self.assertIsNone(worker._process)
+
+    def test_request_timeout_discards_worker_and_replacement_request_succeeds(self):
+        worker = self.make_owner()
+        with patch.object(desktop_app_module, "INDEXED_PDF_INSPECTION_REQUEST_TIMEOUT_MS", 80):
+            holder = self.run_owner_request(worker, self.request([self.plain]))
+            self.wait_until(lambda: holder["done"])
+        self.assertIn("timed out", holder["error"])
+        self.assertIsNone(holder["results"])
+        self.assertEqual(worker.worker_start_count, 1)
+        self.assertFalse(worker.is_running())
+        self.assertIsNone(worker._process)
+        second = self.run_owner_request(worker, self.request([self.plain]))
+        self.wait_until(lambda: second["done"])
+        self.assertEqual(second["error"], "")
+        self.assertEqual(second["results"][0]["status"], "checked")
+        self.assertFalse(second["results"][0]["detected"])
+        self.assertEqual(worker.worker_start_count, 2)
+
+    def test_worker_crash_during_active_request_is_reported_and_next_request_restarts(self):
+        worker = self.make_owner()
+        holder = self.run_owner_request(worker, self.request([self.plain]))
+        self.wait_until(lambda: worker.is_running())
+        QTest.qWait(50)
+        process = worker._process
+        self.assertIsNotNone(process)
+        process.kill()
+        self.wait_until(lambda: holder["done"])
+        self.assertIn("did not complete", holder["error"])
+        self.assertIsNone(holder["results"])
+        self.assertEqual(worker.worker_start_count, 1)
+        self.assertIsNone(worker._process)
+        second = self.run_owner_request(worker, self.request([self.plain]))
+        self.wait_until(lambda: second["done"])
+        self.assertEqual(second["error"], "")
+        self.assertEqual(worker.worker_start_count, 2)
+
+    def test_worker_startup_failure_is_reported_and_next_request_restarts(self):
+        worker = self.make_owner()
+        missing_executable = str(self.root / "missing-python.exe")
+        with patch.object(desktop_app_module.sys, "executable", missing_executable):
+            holder = self.run_owner_request(worker, self.request([self.plain]))
+            self.wait_until(lambda: holder["done"])
+        self.assertEqual(holder["error"], "Unable to start the PDF inspection worker.")
+        self.assertIsNone(holder["results"])
+        self.assertEqual(worker.worker_start_count, 1)
+        second = self.run_owner_request(worker, self.request([self.plain]))
+        self.wait_until(lambda: second["done"])
+        self.assertEqual(second["error"], "")
+        self.assertEqual(worker.worker_start_count, 2)
+
+    def test_invalid_response_id_and_truncated_response_fail_safely_without_stale_results(self):
+        worker = self.make_owner()
+        bad_id = self.root / "bad_id_worker.py"
+        bad_id.write_text("import sys\nsys.stdin.readline()\n"
+                          "print('{\"id\": \"wrong\", \"results\": []}', flush=True)\n",
+                          encoding="utf-8")
+        truncated = self.root / "truncated_worker.py"
+        truncated.write_text("import sys\nsys.stdin.readline()\n"
+                             "sys.stdout.write('{\"id\": \"x\", \"results\": [')\n"
+                             "sys.stdout.flush()\n",
+                             encoding="utf-8")
+        for script in (bad_id, truncated):
+            with patch.object(desktop_app_module, "_indexed_pdf_inspection_arguments",
+                              side_effect=lambda persistent=True, script=script: ["-B", str(script)]):
+                holder = self.run_owner_request(worker, self.request([self.plain]))
+                self.wait_until(lambda: holder["done"])
+            self.assertIsNone(holder["results"])
+            self.assertTrue(holder["error"])
+            self.assertIsNone(worker._process)
+        second = self.run_owner_request(worker, self.request([self.plain]))
+        self.wait_until(lambda: second["done"])
+        self.assertEqual(second["error"], "")
+        self.assertEqual(worker.worker_start_count, 3)
+
+    def test_cancel_active_request_discards_worker_without_callback_and_next_request_restarts(self):
+        worker = self.make_owner()
+        calls = []
+        request = self.request([self.plain])
+        request_id = worker.inspect(
+            request, lambda *_args: None,
+            lambda *_args: calls.append(_args),
+        )
+        self.wait_until(lambda: worker.is_running())
+        worker.cancel(request_id)
+        QTest.qWait(100)
+        self.assertEqual(calls, [])
+        self.assertFalse(worker.is_running())
+        self.assertEqual(worker.active_request_id, "")
+        self.assertIsNone(worker._process)
+        holder = self.run_owner_request(worker, self.request([self.plain]))
+        self.wait_until(lambda: holder["done"])
+        self.assertEqual(holder["error"], "")
+        self.assertEqual(worker.worker_start_count, 2)
+
+    def test_window_close_during_inspection_stops_worker_without_blocks(self):
+        app_root = self.make_application("nda900004", indexed_pdf="estar_close.pdf")
+        settings = self.make_settings("close-active.ini", [app_root])
+        window = self.window(settings)
+        window.show()
+        worker = window._indexed_pdf_inspection_worker
+        self.wait_until(lambda: worker.active_request_id != "")
+        self.assertTrue(worker.is_running())
+        window.close()
+        QTest.qWait(80)
+        self.assertFalse(worker.is_running())
+        self.assertIsNone(worker._process)
+        self.assertEqual(worker.active_request_id, "")
+
+    def test_window_close_while_worker_idle_shuts_down_worker(self):
+        app_root = self.make_application("nda900005", indexed_pdf="estar_idle.pdf")
+        settings = self.make_settings("close-idle.ini", [app_root])
+        window = self.window(settings)
+        window.show()
+        worker = window._indexed_pdf_inspection_worker
+        self.wait_restored(window)
+        self.assertTrue(worker.is_running())
+        self.assertEqual(worker.active_request_id, "")
+        window.close()
+        QTest.qWait(80)
+        self.assertFalse(worker.is_running())
+        self.assertIsNone(worker._process)
+
+    def test_display_change_cancels_progressive_inspection(self):
+        app_root = self.make_application("nda900006", indexed_pdf="estar_display.pdf")
+        settings = self.make_settings("display-change.ini", [app_root])
+        window = self.window(settings)
+        window.show()
+        worker = window._indexed_pdf_inspection_worker
+        self.wait_until(lambda: worker.active_request_id != "")
+        self.assertTrue(worker.is_running())
+        with patch("desktop_app.QMessageBox.warning"):
+            window.display_checkboxes["folders"].setChecked(False)
+        QTest.qWait(80)
+        self.assertFalse(worker.is_running())
+        self.assertIsNone(worker._process)
+        self.assertFalse(window._progressive_restore_active)
+
+    def test_inspect_indexed_pdf_entries_inaccessible_path_reports_error(self):
+        original = desktop_app_module.local_path
+        def blocked(path):
+            if Path(path).name == "blocked.pdf":
+                raise OSError("Access is denied")
+            return original(path)
+        with patch.object(desktop_app_module, "local_path", side_effect=blocked):
+            result = inspect_indexed_pdf_entries([
+                {"path": str(self.root / "blocked.pdf"), "cached": None},
+            ])
+        self.assertEqual(result[0]["status"], "error")
+        self.assertIn("Access is denied", result[0]["error"])
 
 
 if __name__ == "__main__":
