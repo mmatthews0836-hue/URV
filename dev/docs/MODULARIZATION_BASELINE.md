@@ -87,3 +87,12 @@ Moved without logic changes. `desktop_app.py` imports and re-exports every moved
 - `HistoryFilterDialog`, `_REGIONAL_HIDDEN_ANCESTORS_ROLE`, `_DMS_UNDATED_GROUP_ROLE`, chronology and lifecycle tree building stay in `desktop_app.py`.
 - `test_core_workflows_r5.py` now checks the `identity_keys` log channel for its corrupt identity registry test (the logger moved in Step 1).
 - Checks: `validate_code.py` PASS; `test_modularization_contracts` 2 tests OK; `test_navigator_dock` (6), `test_current_cmc_view` (11), `test_node_icons` (6), `test_hidden_records` (7), `test_metadata_export` (7), `test_document_viewer_dock` (46), `test_indexed_estar_chronology` (12), `test_correspondence_scanning` (11), `test_core_workflows_r5` (8), `test_unindexed_classification` (8), `test_regional_generic_integration` (9), `test_feature_flags` (18) and `test_identity_registry` (14) all pass.
+
+## Step 4 — Small dialogs with callbacks (completed 2026-12-28)
+
+Moved without logic changes. `desktop_app.py` imports and re-exports every moved name. Data stores, override logic, saving and window wiring stay in `desktop_app.py`.
+
+- `application_summary_ui.py`: `LOCAL_METADATA_NOTICE`, `_confirm_high_confidence_application_id`, `ApplicationRegulatoryEditor`, `RegulatorySummaryEditDialog`.
+- `hidden_records_ui.py`: `ManageHiddenRecordsDialog` (it now uses its own `hidden_records_ui` logger; tests do not check that log channel).
+- `HistoryFilterDialog` stays in `desktop_app.py`.
+- Checks: `validate_code.py` PASS; `test_modularization_contracts` 2 tests OK; `test_hidden_records` (7), `test_correspondence_scanning` (11), `test_core_workflows_r5` (8), `test_metadata_export` (7), `test_study_tagging` (19), `test_security_boundaries` (31) and `test_document_viewer_dock` (46) all pass. `test_application_summary` has the same 1 failure and 2 errors as baseline `3de0b1f` (rechecked in a separate worktree: `test_enabling_ectd_initializes_product_and_updates_navigator`, `test_product_id_from_first_cover_and_persistence`, `test_ui_overrides_refresh_restart_export_and_sequence_summary`).
