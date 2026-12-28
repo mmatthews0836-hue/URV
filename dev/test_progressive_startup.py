@@ -290,7 +290,7 @@ class ProgressiveStartupTests(unittest.TestCase):
         settings.setValue("library/root_folders", [str(library_root)])
         window = self.window(settings)
         window.show()
-        with patch("desktop_app.LibraryScanDialog") as scan_dialog, \
+        with patch("application_library_ui.LibraryScanDialog") as scan_dialog, \
              patch("desktop_app.QMessageBox.warning") as warning:
             self.wait_until(lambda: "Found 0 application(s)" in window.library_panel.status_label.text())
         scan_dialog.assert_not_called()
@@ -303,7 +303,7 @@ class ProgressiveStartupTests(unittest.TestCase):
         settings.setValue("library/root_folders", [str(self.root / "missing-library-root")])
         window = self.window(settings)
         window.show()
-        with patch("desktop_app.LibraryScanDialog") as scan_dialog, \
+        with patch("application_library_ui.LibraryScanDialog") as scan_dialog, \
              patch("desktop_app.QMessageBox.warning") as warning:
             self.wait_until(lambda: "could not be found" in window.library_panel.status_label.text())
         scan_dialog.assert_not_called()
