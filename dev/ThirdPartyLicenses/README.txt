@@ -1,13 +1,13 @@
-URV Beta 0.4.1 - Third-Party License and Notice Inventory
+URV Beta 0.4.2 - Third-Party License and Notice Inventory
 ========================================================
 
-Status: prepared for source-side packaging validation; Beta 0.4.1 has NOT been
+Status: prepared for source-side packaging validation; Beta 0.4.2 has NOT been
 built, signed, released, or distributed. This inventory does not by itself
 establish license compliance. The unresolved items at the end of this file are
 release blockers/questions that require review before distribution.
 
 This folder is the recipient-accessible license inventory for the proposed
-Windows Beta 0.4.1 distribution. The Windows packaging configuration selects the
+Windows Beta 0.4.2 distribution. The Windows packaging configuration selects the
 files in this folder, excluding internal files such as this project's working
 tracker workbook and placeholder .gitkeep files. Internal working records are
 not part of the recipient inventory.
@@ -204,7 +204,7 @@ license files. These are covered by the unresolved Qt/native-component review
 above and by the runtime provenance review. Do not treat this folder as a
 complete legal clearance.
 
-Unresolved release blockers/questions before Beta 0.4.1 distribution
+Unresolved release blockers/questions before Beta 0.4.2 distribution
 -----------------------------------------------------------------
 1. Qt/PySide6: full module/plugin/third-party notice dossier, LGPL relinking
    and source-availability obligations, and commercial/licensing entitlement.
@@ -223,7 +223,7 @@ Unresolved release blockers/questions before Beta 0.4.1 distribution
 Evidence conventions
 --------------------
 - Installed package evidence comes from the locked Python 3.15.2 x64 virtual
-  environment used for the Beta 0.4.1 build assessment.
+  environment used for the Beta 0.4.2 build assessment.
 - Upstream files are from the official tags/releases named above on 2026-12-26.
 - SHA-256 values are recorded for fetched upstream texts to make the copies
   traceable. Installed package copies are verified by their source paths and

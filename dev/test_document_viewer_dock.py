@@ -471,12 +471,12 @@ class DocumentViewerDockTests(unittest.TestCase):
             self.assertEqual(main(["example"]), 0)
             args = message_box.call_args.args
             self.assertEqual(args[0], message_box.Icon.Information)
-            self.assertEqual(args[1], "URV Beta 0.4.1")
+            self.assertEqual(args[1], "URV Beta 0.4.2")
             text = QTextDocument()
             text.setHtml(args[2])
             self.assertEqual(
                 text.toPlainText(),
-                "Welcome to URV Beta 0.4.1\n\n"
+                "Welcome to URV Beta 0.4.2\n\n"
                 "Built by a regulatory professional, for regulatory professionals.\n\n"
                 "URV (Universal Regulatory Viewer) helps users review regulatory records while preserving the original source content.\n\n"
                 "Key principles:\n\n"
@@ -622,7 +622,7 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertEqual(about.call_args.args[1], "About URV")
         self.assertEqual(
             about.call_args.args[2],
-            "Universal Regulatory Viewer (URV)\nVersion Beta 0.4.1\n\n"
+            "Universal Regulatory Viewer (URV)\nVersion Beta 0.4.2\n\n"
             "Copyright © 2026 Michael Matthews\n\n"
             "Third-party software notices available in the release package.",
         )
