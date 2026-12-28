@@ -3,6 +3,46 @@
 Historical measurements below include Suggested Related Records, which has
 since been removed. Its worker and timing stages are no longer present.
 
+## Indexed PDF/eSTAR inspection worker and detection cache (2026-12-28)
+
+The indexed PDF/eSTAR inspection worker is a persistent isolated QProcess per
+URV window. The parent waits up to 10 minutes (600 seconds) for each
+application's inspection batch. On timeout the worker is stopped and the
+request reports the existing timeout error; a later request can start a
+replacement worker. There is no automatic in-process fallback. Typical
+measured request times are far below this guard: on 2026-12-28 source-mode
+medians were 7.6 ms for 7 indexed PDFs, 43.9 ms for 48, and 33.9 ms for
+8 synthetic large PDFs (four 1500-page 0.9 MiB PDFs and four 8.4 MiB eSTAR
+PDFs); packaged medians were 7.1, 42.7, 31.1, and 23.3 ms respectively.
+
+An unsigned evaluation candidate was built from the current source in an
+isolated temporary environment (one-file GUI executable, 77,958,580 bytes,
+SHA-256 05e966539f098711c1d22a2ccc8bc74804447c9aa7658d16967abb078d1c880f).
+Three alternating runs each compared the packaged and source persistent
+workers. Packaged startup plus an empty request had an 8,941.1 ms median
+(4,237.0-9,395.5 ms) versus 1,000.4 ms (996.6-1,016.6 ms) for source;
+packaged shutdown was 510.0 ms versus 85.9 ms. After startup, packaged request
+latencies matched source. Packaged worker-tree working set was about 94 MiB
+after startup, 120 MiB after the first large synthetic batch, and 152 MiB
+after a second. These exploratory measurements used Qt offscreen on a shared
+machine with unrelated mock-server CPU load; they are not a guarantee, and
+packaged warm-cache worker-skip was not separately measured.
+
+A long-session source worker run sent 100 batches of the same 8 large synthetic
+PDFs (800 inspections) through one worker. Its child working set sawtoothed
+between about 150 and 408 MiB, with the recorded peak plateauing at about
+408 MiB from batch 66 through batch 100; request latency stayed at a 24.1 ms
+median (22.5-34.9 ms). The worker's 1 GiB Job Object limit remained in force.
+No recycle threshold was added because the observed peak stabilized and did
+not show continuous growth. Real large PDFs were not measured: the local
+reference PDFs were OneDrive cloud-only placeholders (ReparsePoint/Offline
+attributes), so they were not opened and no hydration was performed.
+
+Warm-restart reuse of content-validated eSTAR detection results can skip
+starting the inspection worker when every indexed PDF is already cached and
+validated. That skip is verified by source tests; packaged startup costs above
+do not include the skip path.
+
 ## Application loading investigation
 
 The previously reported 0.622 s and 3.534 s runs are not directly comparable:

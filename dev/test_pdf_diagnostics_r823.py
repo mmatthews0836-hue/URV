@@ -14,12 +14,14 @@ from PySide6.QtCore import QSettings
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QFormLayout, QLabel
 
+import metadata_cache
 from correspondence import CorrespondenceService
 from dataset_summary import human_size
 from desktop_app import (
     ApplicationLibraryPanel, DocumentViewerPane, EctdWindow, QPdfDocument,
     RecordMetadataTask,
 )
+from metadata_cache import MetadataCache
 from pdf_search import PdfDocumentProcessingError
 from pdf_test_fixtures import text_pdf
 from submission_model import load_submission
@@ -490,6 +492,84 @@ class RecordDetailsR823Tests(unittest.TestCase):
         self.assertIs(self.window.tree.currentItem(), current)
         self.wait_metadata()
         self.assertEqual(property_text(self.window, "Page Count"), "2")
+
+
+class EstarDetectionCacheTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name)
+        self.settings = QSettings(str(self.base / "settings.ini"), QSettings.Format.IniFormat)
+        self.settings.setFallbacksEnabled(False)
+        self.source_root = self.base / "nda123456"
+        self.source_root.mkdir()
+        self.pdf = self.source_root / "document.pdf"
+        self.pdf.write_bytes(b"%PDF-1.7 detection fixture one")
+
+    def open_cache(self):
+        return MetadataCache(self.settings, (self.source_root,))
+
+    def test_detection_cache_reuse_touch_corruption_and_version_change(self):
+        with self.open_cache() as cache:
+            detected, fingerprint = cache.read_detection(self.pdf)
+            self.assertIsNone(detected)
+            self.assertIsInstance(fingerprint[0], str)
+            cache.write_detection(self.pdf, True, fingerprint)
+        with self.open_cache() as cache:
+            detected, stored = cache.read_detection(self.pdf)
+            self.assertIs(detected, True)
+            self.assertEqual(stored, fingerprint)
+        original = self.pdf.stat()
+        touched_mtime = original.st_mtime_ns + 1_000_000_000
+        os.utime(self.pdf, ns=(original.st_atime_ns, touched_mtime))
+        with self.open_cache() as cache:
+            detected, touched = cache.read_detection(self.pdf)
+            self.assertIs(detected, True)
+            self.assertEqual(touched[0], fingerprint[0])
+            self.assertEqual(touched[2], touched_mtime)
+            cache.connection.execute("UPDATE detections SET detected=7")
+            cache.connection.commit()
+        with self.open_cache() as cache:
+            detected, corrupted = cache.read_detection(self.pdf)
+            self.assertIsNone(detected)
+            self.assertEqual(corrupted, touched)
+            cache.write_detection(self.pdf, False, corrupted)
+            self.assertIs(cache.read_detection(self.pdf)[0], False)
+        with patch.object(metadata_cache, "_parser_version", return_value="other-parser-version"):
+            with self.open_cache() as cache:
+                detected, _current = cache.read_detection(self.pdf)
+                self.assertIsNone(detected)
+
+    def test_detection_cache_rejects_same_size_same_timestamp_replacement(self):
+        original = self.pdf.stat()
+        with self.open_cache() as cache:
+            _detected, fingerprint = cache.read_detection(self.pdf)
+            cache.write_detection(self.pdf, True, fingerprint)
+        replacement = b"%PDF-1.7 detection fixture two"
+        self.assertEqual(len(replacement), len(self.pdf.read_bytes()))
+        self.pdf.write_bytes(replacement)
+        os.utime(self.pdf, ns=(original.st_atime_ns, original.st_mtime_ns))
+        current = self.pdf.stat()
+        self.assertEqual(current.st_size, original.st_size)
+        self.assertEqual(current.st_mtime_ns, original.st_mtime_ns)
+        with self.open_cache() as cache:
+            detected, changed = cache.read_detection(self.pdf)
+            self.assertIsNone(detected)
+            self.assertNotEqual(changed[0], fingerprint[0])
+            cache.write_detection(self.pdf, True, fingerprint)
+            self.assertIsNone(cache.read_detection(self.pdf)[0])
+            cache.write_detection(self.pdf, False, changed)
+        with self.open_cache() as cache:
+            self.assertIs(cache.read_detection(self.pdf)[0], False)
+        missing = self.source_root / "missing.pdf"
+        with self.open_cache() as cache:
+            self.assertEqual(cache.read_detection(missing), (None, None))
+            cache.write_detection(missing, True, changed)
+            row = cache.connection.execute(
+                "SELECT detected FROM detections WHERE key=?",
+                (metadata_cache._detection_key(missing),),
+            ).fetchone()
+            self.assertIsNone(row)
 
 
 if __name__ == "__main__":

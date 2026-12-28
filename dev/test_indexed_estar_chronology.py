@@ -293,7 +293,7 @@ class IndexedEStarChronologyTests(unittest.TestCase):
         cached = window._estar_index_cache[estar]
         self.assertEqual(cached, ((estar.stat().st_mtime_ns, estar.stat().st_size), True))
         with patch.object(desktop_app_module, "inspect_indexed_pdf_entries",
-                          wraps=desktop_app_module.inspect_indexed_pdf_entries) as inspect:
+                          side_effect=AssertionError("must not inspect")) as inspect:
             for _ in range(2):
                 window._refresh_lifecycle_tree(model)
                 events = self.events(window, model)
@@ -303,13 +303,8 @@ class IndexedEStarChronologyTests(unittest.TestCase):
                 state = self.state(window, model)
                 self.assertEqual(len(state.indexed_estar_sources), 1)
                 self.assertEqual(state.indexed_estar_errors, [])
-                entries = inspect.call_args[0][0]
-                estar_entries = [entry for entry in entries
-                                 if Path(entry["path"]).resolve() == estar.resolve()]
-                self.assertEqual(len(estar_entries), 1)
-                self.assertIsNotNone(estar_entries[0]["cached"])
-                self.assertTrue(estar_entries[0]["cached"][1])
-        self.assertEqual(inspect.call_count, 2)
+        self.assertEqual(inspect.call_count, 0)
+        self.assertEqual(window._estar_index_cache[estar], cached)
 
     def test_cache_invalidation_updates_chronology_after_pdf_change(self):
         plain, estar = self.build_single_estar_application()

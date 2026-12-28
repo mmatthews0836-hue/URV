@@ -608,6 +608,79 @@ class PersistentIndexedPdfInspectionIntegrationTests(unittest.TestCase):
         self.assertFalse(worker.is_running())
         self.assertIsNone(worker._process)
 
+    def test_warm_restart_skips_worker_when_persistent_cache_covers_indexed_pdfs(self):
+        app_root = self.make_application("nda900010", indexed_pdf="estar_warm.pdf")
+        settings = self.make_settings("warm-cache.ini", [app_root])
+        first = self.window(settings)
+        first.show()
+        worker = first._indexed_pdf_inspection_worker
+        self.wait_restored(first)
+        self.assertEqual(worker.worker_start_count, 1)
+        first.close()
+        QTest.qWait(50)
+
+        restarted = QSettings(str(self.root / "warm-cache.ini"), QSettings.Format.IniFormat)
+        restarted.setFallbacksEnabled(False)
+        second = self.window(restarted)
+        second.show()
+        second_worker = second._indexed_pdf_inspection_worker
+        self.wait_restored(second)
+        self.assertEqual(second_worker.worker_start_count, 0)
+        self.assertFalse(second_worker.is_running())
+        self.assertIsNone(second_worker._process)
+        model = load_submission(app_root)
+        state = second._loaded_applications[second._application_key(model)]
+        self.assertEqual([path.name for path, _sequence in state.indexed_estar_sources],
+                         ["estar_warm.pdf"])
+        self.assertEqual(state.indexed_estar_errors, [])
+
+    def test_same_size_same_timestamp_replacement_invalidates_persistent_cache(self):
+        app_root = self.make_application("nda900011", indexed_pdf="estar_replace.pdf")
+        estar = app_root / "0000" / "estar_replace.pdf"
+        original = estar.read_bytes()
+        original_stat = estar.stat()
+        settings = self.make_settings("replace-cache.ini", [app_root])
+        first = self.window(settings)
+        first.show()
+        self.wait_restored(first)
+        self.assertEqual(first._indexed_pdf_inspection_worker.worker_start_count, 1)
+        first.close()
+        QTest.qWait(50)
+
+        replacement = original.replace(b"Template And Resource)", b"Template And ResourcX)", 1)
+        self.assertEqual(len(replacement), len(original))
+        self.assertNotEqual(replacement, original)
+        estar.write_bytes(replacement)
+        os.utime(estar, ns=(original_stat.st_atime_ns, original_stat.st_mtime_ns))
+        current = estar.stat()
+        self.assertEqual(current.st_size, original_stat.st_size)
+        self.assertEqual(current.st_mtime_ns, original_stat.st_mtime_ns)
+
+        restarted = QSettings(str(self.root / "replace-cache.ini"), QSettings.Format.IniFormat)
+        restarted.setFallbacksEnabled(False)
+        second = self.window(restarted)
+        second.show()
+        second_worker = second._indexed_pdf_inspection_worker
+        self.wait_restored(second)
+        self.assertEqual(second_worker.worker_start_count, 1)
+        model = load_submission(app_root)
+        state = second._loaded_applications[second._application_key(model)]
+        self.assertEqual(state.indexed_estar_sources, [])
+        self.assertEqual(state.indexed_estar_errors, [])
+        second.close()
+        QTest.qWait(50)
+
+        third_settings = QSettings(str(self.root / "replace-cache.ini"),
+                                   QSettings.Format.IniFormat)
+        third_settings.setFallbacksEnabled(False)
+        third = self.window(third_settings)
+        third.show()
+        third_worker = third._indexed_pdf_inspection_worker
+        self.wait_restored(third)
+        self.assertEqual(third_worker.worker_start_count, 0)
+        model = load_submission(app_root)
+        self.assertEqual(third._loaded_applications[third._application_key(model)].indexed_estar_sources, [])
+
     def test_request_timeout_discards_worker_and_replacement_request_succeeds(self):
         worker = self.make_owner()
         with patch.object(desktop_app_module, "INDEXED_PDF_INSPECTION_REQUEST_TIMEOUT_MS", 80):

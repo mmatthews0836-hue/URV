@@ -1,7 +1,7 @@
 """PySide6 desktop browser for parsed eCTD applications."""
 
 import argparse
-from contextlib import ExitStack, nullcontext
+from contextlib import ExitStack, contextmanager, nullcontext
 from copy import deepcopy
 from html import escape
 import json
@@ -15781,6 +15781,30 @@ class EctdWindow(QMainWindow):
             item.setText(0, prefix[:-2] + " " + item.text(0)[len(prefix):])
         parent.addChild(item)
 
+    @contextmanager
+    def _estar_detection_cache(self, application: SubmissionModel):
+        from metadata_cache import MetadataCache
+        try:
+            cache = MetadataCache(self.settings, (local_path(application.folder_path),))
+        except (OSError, ValueError) as error:
+            logger.warning("Chronology cache unavailable; indexed PDFs will be reinspected: %s",
+                           type(error).__name__)
+            yield None
+            return
+        with cache:
+            yield cache if cache.connection is not None else None
+
+    @staticmethod
+    def _cached_estar_detection(cached, stamp) -> Optional[bool]:
+        if (isinstance(cached, (list, tuple)) and len(cached) == 2
+                and isinstance(cached[1], bool)
+                and isinstance(cached[0], (list, tuple)) and len(cached[0]) == 2
+                and all(isinstance(value, int) and not isinstance(value, bool)
+                        for value in cached[0])
+                and tuple(cached[0]) == stamp):
+            return cached[1]
+        return None
+
     def _add_indexed_estar_events_steps(
         self, application: SubmissionModel, parent: QTreeWidgetItem,
     ) -> Generator[object, None, None]:
@@ -15819,7 +15843,45 @@ class EctdWindow(QMainWindow):
         request = IndexedPdfInspectionRequest([
             (path, self._estar_index_cache.get(path)) for path, _sequence in candidates
         ])
-        yield request
+        pending: Dict[Path, Tuple[Path, Tuple[str, int, int]]] = {}
+        cached_results: List[Optional[dict]] = []
+        complete = True
+        with self._estar_detection_cache(application) as cache:
+            for path, _sequence in candidates:
+                try:
+                    resolved_path = local_path(path)
+                    stat = resolved_path.stat()
+                    if not resolved_path.is_file():
+                        raise FileNotFoundError(str(resolved_path))
+                except (OSError, ValueError):
+                    complete = False
+                    cached_results.append(None)
+                    yield None
+                    continue
+                stamp = (stat.st_mtime_ns, stat.st_size)
+                detected = self._cached_estar_detection(self._estar_index_cache.get(path), stamp)
+                if detected is None and cache is not None:
+                    detected, fingerprint = cache.read_detection(resolved_path)
+                    if detected is None and fingerprint is not None:
+                        pending[path] = (resolved_path, fingerprint)
+                    elif detected is not None:
+                        self._estar_index_cache[path] = (stamp, detected)
+                if detected is None:
+                    complete = False
+                    cached_results.append(None)
+                else:
+                    cached_results.append({
+                        "status": "checked", "stamp": [stamp[0], stamp[1]],
+                        "detected": detected,
+                    })
+                yield None
+        request = IndexedPdfInspectionRequest([
+            (path, self._estar_index_cache.get(path)) for path, _sequence in candidates
+        ])
+        if complete:
+            request.results = cached_results
+        else:
+            yield request
         if (request.error or not isinstance(request.results, list)
                 or len(request.results) != len(candidates)):
             message = "Indexed PDF inspection unavailable: {}".format(
@@ -15831,36 +15893,41 @@ class EctdWindow(QMainWindow):
             self.statusBar().showMessage(
                 "Some indexed PDFs could not be checked for eSTAR; see the report.", 10000)
             return
-        for (path, sequence), result in zip(candidates, request.results):
-            try:
-                status = result["status"]
-                if status == "missing":
-                    if self._restoring_workspace:
-                        message = "Indexed PDF is unavailable: {}".format(path)
-                        state.content_scan_errors.append(message)
-                        errors.append(message)
-                    continue
-                if status == "error":
-                    raise ValueError(result["error"])
-                if status != "checked":
-                    raise ValueError("Invalid PDF inspection result.")
-                stamp = tuple(result["stamp"])
-                if len(stamp) != 2 or not all(isinstance(value, int) for value in stamp):
-                    raise ValueError("Invalid PDF inspection timestamp.")
-                detected = result["detected"]
-                if not isinstance(detected, bool):
-                    raise ValueError("Invalid PDF inspection classification.")
-                self._estar_index_cache[path] = (stamp, detected)
-                if detected:
-                    self._add_indexed_estar_event(application, parent, service, path, sequence)
-                    state.indexed_estar_sources.append((path, sequence))
-            except (OSError, RuntimeError, ValueError, CorrespondenceError, ET.ParseError,
-                    KeyError, TypeError) as error:
-                message = "{}: Unable to inspect PDF for eSTAR: {}".format(path, error)
-                state.content_scan_errors.append(message)
-                errors.append(message)
-                logger.warning("%s", message)
-            yield None
+        with self._estar_detection_cache(application) as cache:
+            for (path, sequence), result in zip(candidates, request.results):
+                try:
+                    status = result["status"]
+                    if status == "missing":
+                        if self._restoring_workspace:
+                            message = "Indexed PDF is unavailable: {}".format(path)
+                            state.content_scan_errors.append(message)
+                            errors.append(message)
+                        continue
+                    if status == "error":
+                        raise ValueError(result["error"])
+                    if status != "checked":
+                        raise ValueError("Invalid PDF inspection result.")
+                    stamp = tuple(result["stamp"])
+                    if len(stamp) != 2 or not all(isinstance(value, int) for value in stamp):
+                        raise ValueError("Invalid PDF inspection timestamp.")
+                    detected = result["detected"]
+                    if not isinstance(detected, bool):
+                        raise ValueError("Invalid PDF inspection classification.")
+                    self._estar_index_cache[path] = (stamp, detected)
+                    if cache is not None and path in pending:
+                        resolved_path, fingerprint = pending[path]
+                        if stamp == (fingerprint[2], fingerprint[1]):
+                            cache.write_detection(resolved_path, detected, fingerprint)
+                    if detected:
+                        self._add_indexed_estar_event(application, parent, service, path, sequence)
+                        state.indexed_estar_sources.append((path, sequence))
+                except (OSError, RuntimeError, ValueError, CorrespondenceError, ET.ParseError,
+                        KeyError, TypeError) as error:
+                    message = "{}: Unable to inspect PDF for eSTAR: {}".format(path, error)
+                    state.content_scan_errors.append(message)
+                    errors.append(message)
+                    logger.warning("%s", message)
+                yield None
         state.indexed_estar_errors = errors
         if errors:
             self.statusBar().showMessage(

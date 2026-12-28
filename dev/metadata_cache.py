@@ -5,6 +5,7 @@ from datetime import date, datetime
 from functools import lru_cache
 import hashlib
 import importlib
+import importlib.metadata
 import json
 import logging
 import os
@@ -32,7 +33,7 @@ _MAX_ENTRIES = 10_000
 _MODULES = (
     "metadata_cache", "correspondence", "non_ectd_content", "application_identifiers",
     "container_records", "content_sources", "email_records", "estar", "icsr_reader",
-    "spl_reader", "input_limits", "file_security",
+    "spl_reader", "input_limits", "file_security", "pdf_search", "pdf_structural_data",
 )
 
 
@@ -53,6 +54,13 @@ def _parser_version() -> str:
             path = Path(module.__file__)
             digest.update(name.encode("utf-8"))
             _update_file_hash(digest, path)
+        for package in ("pypdf", "pypdfium2"):
+            try:
+                version = importlib.metadata.version(package)
+            except importlib.metadata.PackageNotFoundError:
+                version = ""
+            digest.update(package.encode("utf-8"))
+            digest.update(version.encode("utf-8"))
     digest.update(repr((sys.version, olefile.__version__,
                         defusedxml.__version__, time.tzname, time.timezone,
                         time.altzone, time.daylight)).encode("utf-8"))
@@ -85,6 +93,10 @@ def _fingerprint(path: Path) -> tuple[str, int, int]:
             or identity(after) != identity(current)):
         raise ValueError("Source changed during metadata cache validation.")
     return digest.hexdigest(), after.st_size, after.st_mtime_ns
+
+
+def _detection_key(path: Path) -> str:
+    return hashlib.sha256((str(path.absolute()) + "\0detection").encode("utf-8")).hexdigest()
 
 
 def _encode_event(event) -> str:
@@ -223,6 +235,11 @@ class MetadataCache:
                 "(key TEXT PRIMARY KEY, version TEXT NOT NULL, digest TEXT NOT NULL, "
                 "size INTEGER NOT NULL, mtime INTEGER NOT NULL, payload TEXT NOT NULL, accessed INTEGER NOT NULL)"
             )
+            self.connection.execute(
+                "CREATE TABLE IF NOT EXISTS detections "
+                "(key TEXT PRIMARY KEY, version TEXT NOT NULL, digest TEXT NOT NULL, "
+                "size INTEGER NOT NULL, mtime INTEGER NOT NULL, detected INTEGER NOT NULL, accessed INTEGER NOT NULL)"
+            )
         except (OSError, sqlite3.Error, ValueError) as error:
             logger.warning("Chronology cache unavailable; source metadata will be re-extracted: %s", type(error).__name__)
             if self.connection is not None:
@@ -236,19 +253,94 @@ class MetadataCache:
         try:
             if self.changed:
                 self.connection.execute("DELETE FROM events WHERE version != ?", (self.version,))
+                self.connection.execute("DELETE FROM detections WHERE version != ?", (self.version,))
                 while True:
-                    count, size = self.connection.execute(
-                        "SELECT COUNT(*), COALESCE(SUM(length(payload)), 0) FROM events").fetchone()
+                    count = 0
+                    size = 0
+                    for table, expression in (
+                        ("events", "length(payload)"),
+                        ("detections", "length(key) + length(version) + length(digest) + 64"),
+                    ):
+                        table_count, table_size = self.connection.execute(
+                            "SELECT COUNT(*), COALESCE(SUM({}), 0) FROM {}".format(expression, table)
+                        ).fetchone()
+                        count += table_count
+                        size += table_size
                     if count <= _MAX_ENTRIES and size <= _MAX_CACHE_BYTES:
                         break
-                    self.connection.execute(
-                        "DELETE FROM events WHERE key IN "
-                        "(SELECT key FROM events ORDER BY accessed LIMIT 100)")
+                    oldest = []
+                    for table in ("events", "detections"):
+                        oldest.extend(
+                            (accessed, table, key)
+                            for key, accessed in self.connection.execute(
+                                "SELECT key, accessed FROM {} ORDER BY accessed LIMIT 100".format(table)
+                            )
+                        )
+                    if not oldest:
+                        break
+                    oldest.sort()
+                    for _accessed, table, key in oldest[:100]:
+                        self.connection.execute(
+                            "DELETE FROM {} WHERE key = ?".format(table), (key,))
                 self.connection.commit()
         except sqlite3.Error as error:
             logger.warning("Chronology cache could not be saved: %s", type(error).__name__)
         finally:
             self.connection.close()
+
+    def read_detection(self, path: Path):
+        """Return (detected, fingerprint) for a content-validated cached detection."""
+        if self.connection is None:
+            return None, None
+        try:
+            with profile_step("scan cache reads"):
+                fingerprint = _fingerprint(path)
+                digest, size, mtime = fingerprint
+                key = _detection_key(path)
+                row = self.connection.execute(
+                    "SELECT detected FROM detections "
+                    "WHERE key=? AND version=? AND digest=? AND size=?",
+                    (key, self.version, digest, size),
+                ).fetchone()
+                if row is None:
+                    return None, fingerprint
+                if type(row[0]) is not int or row[0] not in (0, 1):
+                    logger.warning("Invalid chronology cache entry; source metadata will be re-extracted: %s",
+                                   "ValueError")
+                    self.connection.execute("DELETE FROM detections WHERE key=?", (key,))
+                    self.changed = True
+                    return None, fingerprint
+                self.connection.execute(
+                    "UPDATE detections SET mtime=?, accessed=? WHERE key=?",
+                    (mtime, time.time_ns(), key),
+                )
+                self.changed = True
+                return bool(row[0]), fingerprint
+        except (OSError, ValueError, sqlite3.Error) as error:
+            logger.warning("Chronology cache validation failed; source metadata will be re-extracted: %s",
+                           type(error).__name__)
+            return None, None
+
+    def write_detection(self, path: Path, detected: bool, fingerprint) -> None:
+        if self.connection is None or type(detected) is not bool or fingerprint is None:
+            return
+        try:
+            current = path.stat()
+            if (current.st_size, current.st_mtime_ns) != (fingerprint[1], fingerprint[2]):
+                logger.warning("Source changed during metadata extraction; its result was not cached.")
+                return
+            with profile_step("scan cache writes"):
+                if _fingerprint(path) != tuple(fingerprint):
+                    logger.warning("Source changed during metadata extraction; its result was not cached.")
+                    return
+                self.connection.execute(
+                    "INSERT OR REPLACE INTO detections VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (_detection_key(path), self.version, fingerprint[0], fingerprint[1],
+                     fingerprint[2], 1 if detected else 0, time.time_ns()),
+                )
+                self.changed = True
+        except (OSError, ValueError, TypeError, sqlite3.Error) as error:
+            logger.warning("Chronology metadata could not be cached: %s", type(error).__name__)
 
     def read(self, path: Path, metadata_only: bool, extract):
         if self.connection is None:
