@@ -1327,8 +1327,8 @@ class DmsIntegrationUiTests(unittest.TestCase):
             task.signals.completed.emit(task, b"not a PDF", None, (), "")
 
         with patch.object(connector, "download", return_value=Download(identity, b"word data", False, mime)), \
-                patch("desktop_app.DocxRenderTask.run", broken_render), \
-                patch("desktop_app.extract_word_preview", return_value=("Fallback text", ())):
+                patch("document_viewer.DocxRenderTask.run", broken_render), \
+                patch("document_viewer.extract_word_preview", return_value=("Fallback text", ())):
             dialog.retrieve_button.click()
             self._wait(dialog)
         pane = self.window.document_tabs.currentWidget()

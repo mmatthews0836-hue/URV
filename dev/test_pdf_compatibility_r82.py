@@ -521,8 +521,8 @@ class PdfPreviewCompatibilityTests(unittest.TestCase):
         self.assertIn("maximum supported page count of 10,000 pages", text)
         self.assertNotIn("Unable to determine", text)
         self.assertEqual(snapshot(self.pdf), before)
-        with patch.object(
-            desktop_app_module, "checked_file",
+        with patch(
+            "document_viewer.checked_file",
             side_effect=InputLimitError("File exceeds the safe processing size limit."),
         ):
             self.pane.set_document(self.pdf)

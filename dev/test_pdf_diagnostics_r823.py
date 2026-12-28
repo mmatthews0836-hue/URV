@@ -101,7 +101,7 @@ class PdfDiagnosticsR823Tests(unittest.TestCase):
     def test_inaccessible_pdf_reports_access_error_without_path_leak(self):
         pdf = self.root / "private-name.pdf"
         pdf.write_bytes(text_pdf("Protected access"))
-        with patch("desktop_app.checked_file", side_effect=PermissionError("denied")):
+        with patch("document_viewer.checked_file", side_effect=PermissionError("denied")):
             self.pane.set_document(pdf)
         self.assert_message(DocumentViewerPane.PDF_ACCESS_MESSAGE)
         self.assertNotIn("private-name", self.pane.message_label.text())
@@ -111,7 +111,7 @@ class PdfDiagnosticsR823Tests(unittest.TestCase):
         pdf = self.root / "oversized.pdf"
         pdf.write_bytes(text_pdf("Oversized fixture"))
         before = snapshot_files(self.root)
-        with patch("desktop_app.checked_file",
+        with patch("document_viewer.checked_file",
                    side_effect=pdf_search_module.InputLimitError(
                        "File exceeds the safe processing size limit.")):
             self.pane.set_document(pdf)
@@ -167,7 +167,7 @@ class PdfDiagnosticsR823Tests(unittest.TestCase):
     def test_unsupported_pdf_feature_reports_unsupported(self):
         pdf = self.root / "security.pdf"
         pdf.write_bytes(text_pdf("Unsupported security"))
-        with patch("desktop_app.inspect_pdf_structure",
+        with patch("document_viewer.inspect_pdf_structure",
                    side_effect=PdfDocumentProcessingError(
                        "PDF structure could not be read.",
                        reason="pdfium_unsupported_security", backend="pdfium")):
@@ -177,7 +177,7 @@ class PdfDiagnosticsR823Tests(unittest.TestCase):
     def test_unknown_inspection_failure_reports_unknown_without_leaking(self):
         pdf = self.root / "unknown.pdf"
         pdf.write_bytes(text_pdf("Unknown failure"))
-        with patch("desktop_app.inspect_pdf_structure",
+        with patch("document_viewer.inspect_pdf_structure",
                    side_effect=RuntimeError("confidential detail")):
             self.pane.set_document(pdf)
         self.assert_message(DocumentViewerPane.PDF_UNKNOWN_MESSAGE)

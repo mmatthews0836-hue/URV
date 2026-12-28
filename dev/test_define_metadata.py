@@ -423,7 +423,7 @@ class DefineMetadataTests(unittest.TestCase):
             return original(path)
         with patch.object(ApplicationLibraryPanel, "scan"), \
              patch.object(EctdWindow, "_schedule_document_index"), \
-             patch("desktop_app.read_define_metadata", side_effect=delayed):
+             patch("document_viewer.read_define_metadata", side_effect=delayed):
             window = EctdWindow(settings=settings)
             self.addCleanup(self.close_window, window)
             try:
@@ -454,7 +454,7 @@ class DefineMetadataTests(unittest.TestCase):
             return original(path)
         pane = DocumentViewerPane()
         self.addCleanup(self.close_pane, pane)
-        with patch("desktop_app.read_define_metadata", side_effect=delayed):
+        with patch("document_viewer.read_define_metadata", side_effect=delayed):
             try:
                 pane.set_document(self.path)
                 self.wait_for(started.is_set)
