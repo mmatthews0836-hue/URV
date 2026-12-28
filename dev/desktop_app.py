@@ -265,6 +265,14 @@ from task_contracts import (
     IndexedPdfInspectionRequest, LibraryScanSignals, RecordMetadataSignals, SearchCandidate,
     SearchHit, SearchTaskSignals, SubmissionParseSignals, UnindexedScanResult, ZipIndexSignals,
 )
+from startup import (
+    AUTO_SEARCH_COMMON_FOLDERS_SETTING,
+    _release_user_data_session,
+    _startup_recovery_choice,
+    _validate_runtime_resources,
+    _validate_startup_settings,
+)
+from ui_zoom import UI_ZOOM_SETTING, UiZoomController, _read_ui_zoom
 
 
 def _navigator_file_node(path: Optional[Path]) -> NavigatorNode:
@@ -298,7 +306,6 @@ def _limit_worker_lifetime(process: QProcess) -> None:
     process.finished.connect(timer.stop)
 
 
-AUTO_SEARCH_COMMON_FOLDERS_SETTING = "library/auto_search_common_folders"
 HIDDEN_RECORD_MESSAGE = "This record is hidden. Use Manage Hidden Records to restore it."
 DISABLED_CONTENT_AREA_MESSAGE = "This content area is disabled in Display."
 
@@ -7279,107 +7286,6 @@ class ApplicationLibraryPanel(QWidget):
             )
             return
         self.application_selected.emit(application)
-
-
-UI_ZOOM_SETTING = "display/ui_zoom"
-
-
-def _read_ui_zoom(settings: QSettings | PreferenceSettings) -> int:
-    value = str(settings.value(UI_ZOOM_SETTING, 100)).strip()
-    if value not in {str(level) for level in UI_ZOOM_LEVELS}:
-        raise ValueError("Invalid saved UI zoom level.")
-    return int(value)
-
-
-class UiZoomController(QObject):
-    def __init__(self, window: "EctdWindow", settings: QSettings, preferences: PreferenceSettings) -> None:
-        super().__init__(window)
-        self.window = window
-        self.settings = settings
-        self.preferences = preferences
-        self.level = _read_ui_zoom(preferences)
-        self._wheel_delta = 0
-        self._wheel_unit = None
-        self._base_stylesheet = window.styleSheet()
-        self._base_window_font = QFont("Tahoma", 8)
-        self._app = QApplication.instance()
-        baseline = self._app.property("urv_ui_base_font")
-        if not isinstance(baseline, QFont):
-            baseline = QFont(self._app.font())
-            self._app.setProperty("urv_ui_base_font", baseline)
-        self._base_app_font = QFont(baseline)
-        self._app.setProperty("urv_ui_zoom_controller", self)
-        self._apply()
-        self._app.installEventFilter(self)
-
-    @staticmethod
-    def _scaled_font(font: QFont, level: int) -> QFont:
-        result = QFont(font)
-        if font.pointSizeF() > 0:
-            result.setPointSizeF(font.pointSizeF() * level / 100)
-        elif font.pixelSize() > 0:
-            result.setPixelSize(max(1, round(font.pixelSize() * level / 100)))
-        return result
-
-    def _apply(self) -> None:
-        self._app.setFont(self._scaled_font(self._base_app_font, self.level))
-        font = self._scaled_font(self._base_window_font, self.level)
-        stylesheet = self._base_stylesheet.replace(
-            "font-size: 9pt;", "font-size: {:g}pt;".format(9 * self.level / 100),
-        )
-        self.window.setFont(font)
-        self.window.setStyleSheet(stylesheet)
-
-    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
-        if (self._app.property("urv_ui_zoom_controller") is not self
-                or not isinstance(watched, QWidget) or not isinstance(event, QWheelEvent)
-                or not event.modifiers() & Qt.KeyboardModifier.ControlModifier):
-            return False
-        widget = watched
-        belongs = False
-        while widget is not None:
-            if isinstance(widget, QPdfView):
-                return False
-            if widget is self.window:
-                belongs = True
-            widget = widget.parentWidget()
-        if not belongs:
-            return False
-        delta = event.angleDelta().y()
-        unit = 120
-        if not delta:
-            delta = event.pixelDelta().y()
-            unit = 40
-        if not delta:
-            return False
-        if self._wheel_unit != unit:
-            self._wheel_delta = 0
-            self._wheel_unit = unit
-        self._wheel_delta += delta
-        steps = abs(self._wheel_delta) // unit
-        if steps:
-            direction = 1 if self._wheel_delta > 0 else -1
-            self._wheel_delta -= direction * steps * unit
-            index = UI_ZOOM_LEVELS.index(self.level)
-            level = UI_ZOOM_LEVELS[max(0, min(len(UI_ZOOM_LEVELS) - 1, index + direction * steps))]
-            if level != self.level:
-                if not self.preferences.set_values({UI_ZOOM_SETTING: level}, rollback_on_failure=True):
-                    logger.error("Unable to save UI zoom preference.")
-                    self.window.statusBar().showMessage(
-                        "Unable to save UI zoom. Check permissions for your user settings.", 10000,
-                    )
-                else:
-                    self.level = level
-                    self._apply()
-                    self.window.statusBar().showMessage("UI Zoom: {}%".format(level), 3000)
-        event.accept()
-        return True
-
-    def stop(self) -> None:
-        self._app.removeEventFilter(self)
-        if self._app.property("urv_ui_zoom_controller") is self:
-            self._app.setProperty("urv_ui_zoom_controller", None)
-            self._app.setFont(self._base_app_font)
 
 
 class SeparateDocumentWindow(QMainWindow):
@@ -19899,63 +19805,6 @@ class EctdWindow(QMainWindow):
         )
 
 
-def _validate_startup_settings(
-    settings: QSettings, user_data_manager: Optional[UserDataManager] = None,
-) -> None:
-    settings.sync()
-    if settings.status() != QSettings.Status.NoError:
-        raise ValueError("The saved settings cannot be read or written.")
-    if settings.property("urv_temporary_defaults"):
-        user_data_manager = None
-    preferences = PreferenceSettings(settings, user_data_manager)
-    FeatureFlags.from_settings(settings)
-    LicenseManager(settings).get_license_tier()
-    for area in CONTENT_AREAS:
-        read_boolean_setting(settings, "display/" + area.key, area.default)
-    read_boolean_setting(settings, "display/folders", True)
-    read_boolean_setting(settings, "display/show_ectd_technical_files", False)
-    parse_boolean_setting(preferences.value("display/panel_expanded", True), "display/panel_expanded")
-    read_boolean_setting(settings, AUTO_SEARCH_COMMON_FOLDERS_SETTING, False)
-    _read_ui_zoom(preferences)
-    window_state, state_version, _ = preferences.window_state()
-    try:
-        int(state_version)
-    except (TypeError, ValueError) as error:
-        raise ValueError("Invalid saved window state version.") from error
-    for key, value in (
-        ("window/geometry", preferences.value("window/geometry")),
-        ("window/state", window_state),
-        ("window/document_viewer_state", preferences.value("window/document_viewer_state")),
-    ):
-        if value is not None and not isinstance(value, (QByteArray, bytes)):
-            raise ValueError("Invalid saved window setting: " + key)
-    HiddenRecordStore(settings, ReviewDataBridge(settings, user_data_manager, migrate=False))
-    read_session(settings)
-    WorkspaceApplications(settings).get()
-
-
-def _startup_recovery_choice(error: Exception) -> str:
-    dialog = QMessageBox(
-        QMessageBox.Icon.Warning, "Unable to Load URV Settings",
-        "URV could not load its saved settings:\n\n{}\n\n"
-        "Reset Settings permanently removes saved products and other URV settings; "
-        "review data already in the user store is retained. Source files are unchanged.\n\n"
-        "Continue with Defaults leaves saved settings unchanged, but uses a temporary "
-        "workspace: changes will be lost when URV closes and hidden records may be visible.".format(error),
-    )
-    dialog.setTextFormat(Qt.TextFormat.PlainText)
-    reset = dialog.addButton("Reset Settings", QMessageBox.ButtonRole.DestructiveRole)
-    defaults = dialog.addButton("Continue with Defaults", QMessageBox.ButtonRole.ActionRole)
-    exit_button = dialog.addButton("Exit", QMessageBox.ButtonRole.RejectRole)
-    dialog.setDefaultButton(exit_button)
-    dialog.exec()
-    if dialog.clickedButton() is reset:
-        return "reset"
-    if dialog.clickedButton() is defaults:
-        return "defaults"
-    return "exit"
-
-
 def _prepare_startup_settings(
     settings: QSettings, temporary_files: ExitStack, error: Exception | None = None,
     user_data_manager: Optional[UserDataManager] = None,
@@ -20010,17 +19859,6 @@ def _prepare_startup_settings(
         error = None
 
 
-def _validate_runtime_resources() -> None:
-    from ectd_v4 import _context_labels
-
-    icon = Path(__file__).with_name("assets") / "urv.ico"
-    if not icon.is_file():
-        raise OSError("The application icon is missing: {}".format(icon))
-    labels = _context_labels()
-    if not isinstance(labels, dict):
-        raise ValueError("The eCTD v4 context configuration is invalid.")
-
-
 class StartupSplash(QWidget):
     def __init__(self) -> None:
         super().__init__(None, Qt.WindowType.SplashScreen)
@@ -20058,13 +19896,6 @@ class StartupSplash(QWidget):
         self.status.setText(message)
         self.progress.repaint()
         self.status.repaint()
-
-
-def _release_user_data_session(manager: SessionManager) -> None:
-    try:
-        manager.release_session()
-    except SessionManagerError:
-        pass  # The session manager logs the failure and preserves the lease.
 
 
 def main(argv: Optional[List[str]] = None) -> int:

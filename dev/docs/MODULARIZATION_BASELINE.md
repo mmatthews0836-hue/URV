@@ -69,3 +69,12 @@ Moved without logic changes. `desktop_app.py` imports and re-exports every moved
 - `task_contracts.py`: `SearchHit`, `SearchCandidate`, `EStarFormSelection`, `EStarAttachmentSelection`, `UnindexedScanResult`, `IndexedPdfInspectionRequest`, and the task signal classes `RecordMetadataSignals`, `SubmissionParseSignals`, `DefineTaskSignals`, `IcsrTaskSignals`, `SearchTaskSignals`, `ContentReadSignals`, `ZipIndexSignals`, `ImageTaskSignals`, `DocxRenderSignals`, `ExtractedFormSignals`, `LibraryScanSignals`.
 - Tests `test_document_viewer_dock` and `test_identity_registry` now check the new module log channels (`navigator_display`, `identity_keys`).
 - Checks: `validate_code.py` PASS; `test_modularization_contracts` 2 tests OK; affected targeted tests pass (see Step 1 commit message).
+
+## Step 2 — startup helpers and UI zoom (completed 2026-12-28)
+
+Moved without logic changes. `desktop_app.py` imports and re-exports every moved name. `_prepare_startup_settings`, `StartupSplash`, `main` and `_run_gui` stay in `desktop_app.py`, so patch targets such as `desktop_app._startup_recovery_choice` and `desktop_app._validate_runtime_resources` keep working.
+
+- `startup.py`: `AUTO_SEARCH_COMMON_FOLDERS_SETTING`, `_validate_startup_settings`, `_startup_recovery_choice`, `_validate_runtime_resources`, `_release_user_data_session`.
+- `ui_zoom.py`: `UI_ZOOM_SETTING`, `_read_ui_zoom`, `UiZoomController`.
+- `UiZoomController` now annotates its window parameter as `QMainWindow` instead of the forward string `EctdWindow`, to satisfy the static undefined-name check without importing `desktop_app`.
+- Checks: `validate_code.py` PASS; `test_modularization_contracts` 2 tests OK; `test_user_preferences` (21), `test_user_review_data` (16), `test_user_data_manager` (12), `test_session_manager` (16, 1 skipped), `test_restore_transaction` (16), `test_document_viewer_dock` (46) and `test_progressive_startup` (17) all pass.

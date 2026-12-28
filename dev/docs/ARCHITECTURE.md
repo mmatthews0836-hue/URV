@@ -6,6 +6,7 @@ The application is a flat Python project at the repository root; it does not cur
 
 - `desktop_app.py` — main PySide6 UI, application orchestration, workers, navigation, document viewer integration, and dialogs. It re-exports moved helper and contract names during the incremental modularization.
 - `navigator_display.py`, `identity_keys.py`, `task_contracts.py` — pure navigator/application display and tooltip formatters, stable identity-key helpers, and data/signal contract classes shared by desktop tasks. These modules do not import `desktop_app`.
+- `startup.py`, `ui_zoom.py` — startup settings validation, recovery choice, runtime resource checks and session release, plus the saved UI zoom preference and application-wide `UiZoomController`. `main`, `_run_gui`, `StartupSplash` and the settings recovery loop stay in `desktop_app.py`; these modules do not import `desktop_app`.
 - `ectd_index.py`, `ectd_v4.py`, `submission_model.py`, `document_lifecycle.py`, `ectd_statistics.py` — version-specific eCTD parsing, shared models, lifecycle projection, and statistics.
 - `correspondence.py`, `non_ectd_content.py` — non-eCTD traversal, format/text extraction, classification, metadata, and persisted record overrides.
 - `dms_connector.py`, `universal_dms_connector.py`, `dms_integration_ui.py`, `dms_connection_management.py`, `dms_sessions.py`, `dms_sources.py` — generic DMS browsing, user-managed configuration, transient sessions and persistent product references. Standalone mock-validated connectors also remain available.
