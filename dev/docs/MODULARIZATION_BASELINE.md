@@ -78,3 +78,12 @@ Moved without logic changes. `desktop_app.py` imports and re-exports every moved
 - `ui_zoom.py`: `UI_ZOOM_SETTING`, `_read_ui_zoom`, `UiZoomController`.
 - `UiZoomController` now annotates its window parameter as `QMainWindow` instead of the forward string `EctdWindow`, to satisfy the static undefined-name check without importing `desktop_app`.
 - Checks: `validate_code.py` PASS; `test_modularization_contracts` 2 tests OK; `test_user_preferences` (21), `test_user_review_data` (16), `test_user_data_manager` (12), `test_session_manager` (16, 1 skipped), `test_restore_transaction` (16), `test_document_viewer_dock` (46) and `test_progressive_startup` (17) all pass.
+
+## Step 3 — Navigator model and view (completed 2026-12-28)
+
+Moved without logic changes. `desktop_app.py` imports and re-exports every moved name.
+
+- `navigator_ui.py`: `ProductNavigatorModel`, `NavigatorHeader`, `NavigatorItemDelegate`, `NavigatorOccurrence`, `HistoryFilters`, `HistoryRow`, `DmsHistoryEvent`, `_application_id_review_message`, `_DMS_ICON_INFO_ROLE`, and the tree payload dataclasses `LifecycleTreeItem`, `NonEctdFolder`, `UnavailableWorkspaceApplication` that the model checks with `isinstance`.
+- `HistoryFilterDialog`, `_REGIONAL_HIDDEN_ANCESTORS_ROLE`, `_DMS_UNDATED_GROUP_ROLE`, chronology and lifecycle tree building stay in `desktop_app.py`.
+- `test_core_workflows_r5.py` now checks the `identity_keys` log channel for its corrupt identity registry test (the logger moved in Step 1).
+- Checks: `validate_code.py` PASS; `test_modularization_contracts` 2 tests OK; `test_navigator_dock` (6), `test_current_cmc_view` (11), `test_node_icons` (6), `test_hidden_records` (7), `test_metadata_export` (7), `test_document_viewer_dock` (46), `test_indexed_estar_chronology` (12), `test_correspondence_scanning` (11), `test_core_workflows_r5` (8), `test_unindexed_classification` (8), `test_regional_generic_integration` (9), `test_feature_flags` (18) and `test_identity_registry` (14) all pass.

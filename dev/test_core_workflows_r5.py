@@ -404,7 +404,7 @@ class CoreWorkflowTests(unittest.TestCase):
         window = self.window()
         model = load_submission(self.application_root)
         with patch.object(QMessageBox, "warning") as warning:
-            with self.assertLogs("desktop_app", level="ERROR"):
+            with self.assertLogs("identity_keys", level="ERROR"):
                 window._load_library_application(model)
         self.assertIsNotNone(window.application)
         self.assertEqual(corrupt.read_bytes(), before)
