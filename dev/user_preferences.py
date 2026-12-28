@@ -8,6 +8,7 @@ from typing import Any, Callable
 
 from PySide6.QtCore import QByteArray, QSettings
 
+from skins import SKINS
 from user_data_manager import UserDataManager
 
 
@@ -24,6 +25,7 @@ NAVIGATOR_HEADERS = {
 PREFERENCE_KEYS = {
     "navigator/columns": ("navigator", "columns", "columns"),
     "display/panel_expanded": ("display", "panel_expanded", "boolean"),
+    "display/skin": ("display", "skin", "skin"),
     "search/scope": ("search", "scope", "scope"),
     "display/ui_zoom": ("view", "ui_zoom", "zoom"),
     "window/geometry": ("window", "geometry", "bytes"),
@@ -72,6 +74,10 @@ def _encode(kind: str, value: Any) -> Any:
         if not isinstance(value, str) or value not in SEARCH_SCOPES:
             raise ValueError("Invalid search scope.")
         return value
+    if kind == "skin":
+        if not isinstance(value, str) or value not in {skin.key for skin in SKINS}:
+            raise ValueError("Invalid display skin.")
+        return value
     if kind in {"zoom", "version", "width"}:
         if isinstance(value, bool):
             raise ValueError("Invalid numeric preference.")
@@ -93,6 +99,10 @@ def _decode(kind: str, value: Any) -> Any:
         return json.dumps(_encode(kind, value))
     if kind == "boolean" and not isinstance(value, bool):
         raise ValueError("Invalid stored boolean preference.")
+    if kind == "skin":
+        if not isinstance(value, str):
+            raise ValueError("Invalid stored display skin.")
+        return value
     if kind in {"zoom", "version", "width"} and type(value) is not int:
         raise ValueError("Invalid stored numeric preference.")
     return _encode(kind, value)

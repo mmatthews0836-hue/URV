@@ -1,8 +1,8 @@
 """UI zoom preference and application-wide zoom controller.
 
 This module does not import desktop_app. The window passes itself into
-UiZoomController, which scales application and window fonts and keeps the
-saved display/ui_zoom preference.
+UiZoomController, which owns the active skin, scales application and window
+fonts, and keeps the saved display/ui_zoom preference.
 """
 
 import logging
@@ -12,6 +12,7 @@ from PySide6.QtGui import QFont, QWheelEvent
 from PySide6.QtPdfWidgets import QPdfView
 from PySide6.QtWidgets import QApplication, QMainWindow, QWidget
 
+from skins import DEFAULT_SKIN_KEY, DISPLAY_SKIN_SETTING, Skin, get_skin
 from user_preferences import PreferenceSettings, UI_ZOOM_LEVELS
 
 logger = logging.getLogger(__name__)
@@ -26,8 +27,18 @@ def _read_ui_zoom(settings: QSettings | PreferenceSettings) -> int:
     return int(value)
 
 
+def _read_display_skin(settings: QSettings | PreferenceSettings) -> Skin:
+    return get_skin(settings.value(DISPLAY_SKIN_SETTING, DEFAULT_SKIN_KEY))
+
+
 class UiZoomController(QObject):
-    def __init__(self, window: QMainWindow, settings: QSettings, preferences: PreferenceSettings) -> None:
+    def __init__(
+        self,
+        window: QMainWindow,
+        settings: QSettings,
+        preferences: PreferenceSettings,
+        skin: Skin | str | None = None,
+    ) -> None:
         super().__init__(window)
         self.window = window
         self.settings = settings
@@ -35,8 +46,7 @@ class UiZoomController(QObject):
         self.level = _read_ui_zoom(preferences)
         self._wheel_delta = 0
         self._wheel_unit = None
-        self._base_stylesheet = window.styleSheet()
-        self._base_window_font = QFont("Tahoma", 8)
+        self.skin = self._resolve_skin(skin)
         self._app = QApplication.instance()
         baseline = self._app.property("urv_ui_base_font")
         if not isinstance(baseline, QFont):
@@ -46,6 +56,17 @@ class UiZoomController(QObject):
         self._app.setProperty("urv_ui_zoom_controller", self)
         self._apply()
         self._app.installEventFilter(self)
+
+    @staticmethod
+    def _resolve_skin(skin: Skin | str | None) -> Skin:
+        if isinstance(skin, Skin):
+            return get_skin(skin.key)
+        return get_skin(skin)
+
+    def set_skin(self, skin: Skin | str | None) -> None:
+        """Switch the active skin and keep the current zoom level."""
+        self.skin = self._resolve_skin(skin)
+        self._apply()
 
     @staticmethod
     def _scaled_font(font: QFont, level: int) -> QFont:
@@ -58,10 +79,9 @@ class UiZoomController(QObject):
 
     def _apply(self) -> None:
         self._app.setFont(self._scaled_font(self._base_app_font, self.level))
-        font = self._scaled_font(self._base_window_font, self.level)
-        stylesheet = self._base_stylesheet.replace(
-            "font-size: 9pt;", "font-size: {:g}pt;".format(9 * self.level / 100),
-        )
+        window_font = QFont(self.skin.window_font_family, self.skin.window_font_size)
+        font = self._scaled_font(window_font, self.level)
+        stylesheet = self.skin.render_stylesheet(self.skin.window_font_size * self.level / 100)
         self.window.setFont(font)
         self.window.setStyleSheet(stylesheet)
 

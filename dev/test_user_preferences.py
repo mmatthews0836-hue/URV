@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 from desktop_app import (
     ApplicationLibraryPanel, EctdWindow, _prepare_startup_settings, _validate_startup_settings,
 )
+from skins import DISPLAY_SKIN_SETTING
 from user_data_manager import UserDataManager
 from user_preferences import PreferenceSettings
 
@@ -236,6 +237,14 @@ class PreferenceCompatibilityTests(unittest.TestCase):
             self.assertEqual((self.manager.get_user_data_path() / "settings.json").read_bytes(), original)
         self.assertEqual(self.settings.value("features/enable_non_ectd"), "invalid")
 
+    def test_unknown_stored_skin_stays_readable_for_classic_fallback(self):
+        self.assertTrue(self.manager.update_preferences({"display": {"skin": "sepia"}}))
+        preferences = PreferenceSettings(self.settings, self.manager)
+        self.assertEqual(preferences.value(DISPLAY_SKIN_SETTING), "sepia")
+        self.assertTrue(preferences.set_values({DISPLAY_SKIN_SETTING: "dark"}))
+        self.assertEqual(self.settings.value(DISPLAY_SKIN_SETTING), "dark")
+        self.assertEqual(self.manager.load_settings()["display"]["skin"], "dark")
+
     def test_explicit_reset_removes_only_phase_two_store_preferences(self):
         self.assertTrue(self.manager.set_setting("future_data", {"keep": True}))
         self.assertTrue(self.manager.update_preferences({"view": {"ui_zoom": 125}}))
@@ -282,6 +291,90 @@ class PreferenceWindowTests(unittest.TestCase):
         self.app.processEvents()
         self.app.processEvents()
         return window
+
+    def test_skin_selector_lists_skins_and_saves_choice(self):
+        window = self.make_window(self.manager)
+        self.assertEqual(
+            [window.skin_combo.itemText(index) for index in range(window.skin_combo.count())],
+            ["Classic", "Light", "Dark"],
+        )
+        self.assertEqual(window.skin_combo.currentData(), "classic")
+        self.assertEqual(window._ui_zoom.skin.key, "classic")
+        self.assertIn("#d4d0c8", window.styleSheet())
+        window.skin_combo.setCurrentIndex(window.skin_combo.findData("dark"))
+        self.app.processEvents()
+        self.assertEqual(window._ui_zoom.skin.key, "dark")
+        self.assertIn("#1f2328", window.styleSheet())
+        self.assertEqual(window.font().family(), "Segoe UI")
+        self.assertEqual(self.settings.value(DISPLAY_SKIN_SETTING), "dark")
+        self.assertEqual(self.manager.load_settings()["display"]["skin"], "dark")
+        window.close()
+        self.settings.setValue(DISPLAY_SKIN_SETTING, "classic")
+        reopened = self.make_window(self.manager)
+        self.assertEqual(reopened._ui_zoom.skin.key, "dark")
+        self.assertEqual(reopened.skin_combo.currentData(), "dark")
+        self.assertIn("#1f2328", reopened.styleSheet())
+
+    def test_missing_or_unknown_saved_skin_uses_classic(self):
+        for saved in (None, "sepia", 7):
+            with self.subTest(saved=saved):
+                self.settings.remove(DISPLAY_SKIN_SETTING)
+                if saved is not None:
+                    self.settings.setValue(DISPLAY_SKIN_SETTING, saved)
+                window = self.make_window()
+                self.assertEqual(window._ui_zoom.skin.key, "classic")
+                self.assertEqual(window.skin_combo.currentData(), "classic")
+                self.assertIn("#d4d0c8", window.styleSheet())
+                window.close()
+        self.settings.setValue(DISPLAY_SKIN_SETTING, "sepia")
+        _validate_startup_settings(self.settings)
+        self.manager.update_preferences({"display": {"skin": "sepia"}})
+        window = self.make_window(self.manager)
+        self.assertEqual(window._ui_zoom.skin.key, "classic")
+        self.assertEqual(window.skin_combo.currentData(), "classic")
+
+    def test_skin_switch_preserves_zoom_and_reopen_restores_both(self):
+        window = self.make_window(self.manager)
+        for _ in range(2):
+            event = QWheelEvent(QPointF(1, 1), QPointF(1, 1), QPoint(), QPoint(0, 120),
+                                Qt.MouseButton.NoButton, Qt.KeyboardModifier.ControlModifier,
+                                Qt.ScrollPhase.NoScrollPhase, False)
+            QApplication.sendEvent(window.tree.viewport(), event)
+        self.app.processEvents()
+        self.assertEqual(window._ui_zoom.level, 125)
+        window.skin_combo.setCurrentIndex(window.skin_combo.findData("light"))
+        self.app.processEvents()
+        self.assertEqual(window._ui_zoom.level, 125)
+        self.assertEqual(int(self.settings.value("display/ui_zoom")), 125)
+        self.assertIn("font-size: 11.25pt;", window.styleSheet())
+        self.assertAlmostEqual(window.font().pointSizeF(), 11.25, delta=0.05)
+        window.skin_combo.setCurrentIndex(window.skin_combo.findData("dark"))
+        self.app.processEvents()
+        self.assertEqual(window._ui_zoom.level, 125)
+        self.assertIn("#1f2328", window.styleSheet())
+        self.assertIn("font-size: 11.25pt;", window.styleSheet())
+        window.close()
+        reopened = self.make_window(self.manager)
+        self.assertEqual(reopened._ui_zoom.level, 125)
+        self.assertEqual(reopened._ui_zoom.skin.key, "dark")
+        self.assertEqual(reopened.skin_combo.currentData(), "dark")
+        self.assertIn("font-size: 11.25pt;", reopened.styleSheet())
+
+    def test_skin_rolls_back_when_settings_cannot_save(self):
+        self.assertTrue(self.manager.update_preferences({"display": {"skin": "dark"}}))
+        self.settings.setValue(DISPLAY_SKIN_SETTING, "dark")
+        window = self.make_window(self.manager)
+        self.assertEqual(window._ui_zoom.skin.key, "dark")
+        with patch.object(self.settings, "status", return_value=QSettings.Status.AccessError), \
+             patch.object(QMessageBox, "warning") as warning:
+            window.skin_combo.setCurrentIndex(window.skin_combo.findData("light"))
+            self.app.processEvents()
+        self.assertEqual(window.skin_combo.currentData(), "dark")
+        self.assertEqual(window._ui_zoom.skin.key, "dark")
+        self.assertIn("#1f2328", window.styleSheet())
+        self.assertEqual(self.settings.value(DISPLAY_SKIN_SETTING), "dark")
+        self.assertEqual(self.manager.load_settings()["display"]["skin"], "dark")
+        warning.assert_called_once()
 
     def test_actual_ui_changes_survive_restart_and_update_both_stores(self):
         self.settings.setValue("display/panel_expanded", False)

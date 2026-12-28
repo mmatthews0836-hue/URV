@@ -272,7 +272,12 @@ from startup import (
     _validate_runtime_resources,
     _validate_startup_settings,
 )
-from ui_zoom import UI_ZOOM_SETTING, UiZoomController, _read_ui_zoom
+from skins import (
+    DEFAULT_SKIN_KEY, DISPLAY_SKIN_SETTING, Skin, available_skins, get_skin,
+)
+from ui_zoom import (
+    UI_ZOOM_SETTING, UiZoomController, _read_display_skin, _read_ui_zoom,
+)
 from navigator_ui import (
     DmsHistoryEvent, HistoryFilters, HistoryRow, LifecycleTreeItem, NavigatorHeader,
     NavigatorItemDelegate, NavigatorOccurrence, NonEctdFolder, ProductNavigatorModel,
@@ -2247,75 +2252,9 @@ class EctdWindow(QMainWindow):
         self._search_pool = QThreadPool.globalInstance()
         self.setWindowTitle("URV")
         self.resize(1100, 720)
-        self.setFont(QFont("Tahoma", 8))
-        self.setStyleSheet(
-            """
-            QMainWindow, QMenuBar, QMenu, QToolBar, QStatusBar {
-                background-color: #d4d0c8;
-                color: #000000;
-                font-family: Tahoma, "Segoe UI";
-                font-size: 9pt;
-            }
-            QMenuBar {
-                border-bottom: 1px solid #808080;
-            }
-            QMenuBar::item {
-                padding: 3px 7px;
-                background: transparent;
-            }
-            QMenuBar::item:selected, QMenu::item:selected {
-                background-color: #0a246a;
-                color: #ffffff;
-            }
-            QMenu {
-                border: 1px solid #808080;
-            }
-            QToolBar {
-                border: none;
-                border-bottom: 1px solid #808080;
-                spacing: 2px;
-                padding: 2px;
-            }
-            QToolButton, QPushButton {
-                background-color: #d4d0c8;
-                border-top: 1px solid #ffffff;
-                border-left: 1px solid #ffffff;
-                border-right: 1px solid #808080;
-                border-bottom: 1px solid #808080;
-                border-radius: 0;
-                padding: 3px 7px;
-            }
-            QToolButton:hover, QPushButton:hover {
-                background-color: #e4e0d8;
-            }
-            QTreeWidget, QTreeView, QLineEdit, QPlainTextEdit {
-                background-color: #ffffff;
-                color: #000000;
-                border: 1px solid #808080;
-                selection-background-color: #0a246a;
-                selection-color: #ffffff;
-            }
-            QTabWidget::pane {
-                border: 1px solid #808080;
-                top: -1px;
-            }
-            QSplitter::handle {
-                background-color: #c0c0c0;
-            }
-            QSplitter::handle:horizontal {
-                width: 4px;
-            }
-            QSplitter::handle:vertical {
-                height: 4px;
-            }
-            QStatusBar {
-                border-top: 1px solid #ffffff;
-            }
-            QStatusBar::item {
-                border: 1px inset #a0a0a0;
-            }
-            """
-        )
+        classic_skin = get_skin(DEFAULT_SKIN_KEY)
+        self.setFont(QFont(classic_skin.window_font_family, classic_skin.window_font_size))
+        self.setStyleSheet(classic_skin.render_stylesheet(9))
 
         configuration_started = time.perf_counter()
         self.settings = settings or QSettings("eCTD Viewer", "eCTD Viewer")
@@ -2334,6 +2273,7 @@ class EctdWindow(QMainWindow):
                              extra={"identity_event": "unavailable"})
         self.entity_data = EntityDataBridge(self.identity_registry, user_data_manager)
         _read_ui_zoom(self.preference_settings)
+        self._startup_skin = _read_display_skin(self.preference_settings)
         try:
             self.hidden_records = HiddenRecordStore(self.settings, self.review_data)
         except ValueError as error:
@@ -2660,7 +2600,9 @@ class EctdWindow(QMainWindow):
         if snapshot_restored:
             self._log_startup_checkpoint("T2")
             self._log_startup_checkpoint("T3")
-        self._ui_zoom = UiZoomController(self, self.settings, self.preference_settings)
+        self._ui_zoom = UiZoomController(
+            self, self.settings, self.preference_settings, skin=self._startup_skin
+        )
 
     def _log_startup_checkpoint(self, checkpoint: str) -> None:
         if self._startup_t0 is None:
@@ -4398,6 +4340,26 @@ class EctdWindow(QMainWindow):
                 )
             self._update_status_bar()
 
+    def _display_skin_changed(self, index: int) -> None:
+        skin_key = self.skin_combo.itemData(index)
+        if not isinstance(skin_key, str) or skin_key == self._ui_zoom.skin.key:
+            return
+        previous = self._ui_zoom.skin
+        if not self.preference_settings.set_values(
+            {DISPLAY_SKIN_SETTING: skin_key}, rollback_on_failure=True
+        ):
+            with QSignalBlocker(self.skin_combo):
+                self.skin_combo.setCurrentIndex(
+                    max(0, self.skin_combo.findData(previous.key))
+                )
+            logger.error("Unable to save Display skin.")
+            QMessageBox.warning(
+                self, "Unable to Save Skin",
+                "The display skin could not be saved. Check settings storage and try again.",
+            )
+            return
+        self._ui_zoom.set_skin(skin_key)
+
     def _display_panel_toggled(self, expanded: bool) -> None:
         key = "display/panel_expanded"
         if not self.preference_settings.set_values({key: expanded}, rollback_on_failure=True):
@@ -4463,6 +4425,18 @@ class EctdWindow(QMainWindow):
         self.add_product_button.clicked.connect(self._new_product)
         display_layout.addWidget(self.navigator_view_mode, 2, 0)
         display_layout.addWidget(self.add_product_button, 2, 1)
+        skin_label = QLabel("Skin:")
+        self.skin_combo = QComboBox()
+        self.skin_combo.setAccessibleName("Display skin")
+        for skin in available_skins():
+            self.skin_combo.addItem(skin.label, skin.key)
+        self.skin_combo.setCurrentIndex(
+            max(0, self.skin_combo.findData(self._startup_skin.key))
+        )
+        skin_label.setBuddy(self.skin_combo)
+        self.skin_combo.currentIndexChanged.connect(self._display_skin_changed)
+        display_layout.addWidget(skin_label, 3, 0)
+        display_layout.addWidget(self.skin_combo, 3, 1)
         display_group_layout.addWidget(self.display_content)
         expanded = parse_boolean_setting(
             self.preference_settings.value("display/panel_expanded", True), "display/panel_expanded"
@@ -14698,16 +14672,10 @@ def _prepare_startup_settings(
 
 
 class StartupSplash(QWidget):
-    def __init__(self) -> None:
+    def __init__(self, skin: Skin | str | None = None) -> None:
         super().__init__(None, Qt.WindowType.SplashScreen)
         self.setWindowTitle("URV")
-        self.setFont(QFont("Tahoma", 9))
-        self.setStyleSheet(
-            "QWidget { background-color: #d4d0c8; color: #000000; }"
-            "QProgressBar { background-color: #ffffff; border: 1px solid #808080; "
-            "text-align: center; }"
-            "QProgressBar::chunk { background-color: #0a246a; }"
-        )
+        self.skin = get_skin(DEFAULT_SKIN_KEY)
         self.setFixedWidth(380)
         layout = QVBoxLayout(self)
         heading = QHBoxLayout()
@@ -14715,9 +14683,8 @@ class StartupSplash(QWidget):
         logo.setPixmap(QIcon(str(Path(__file__).with_name("assets") / "urv.ico")).pixmap(48, 48))
         heading.addWidget(logo)
         names = QVBoxLayout()
-        title = QLabel("URV")
-        title.setFont(QFont("Tahoma", 14, QFont.Weight.Bold))
-        names.addWidget(title)
+        self.title = QLabel("URV")
+        names.addWidget(self.title)
         names.addWidget(QLabel("Universal Regulatory Viewer"))
         names.addWidget(QLabel("Version " + URV_VERSION))
         heading.addLayout(names, 1)
@@ -14727,7 +14694,17 @@ class StartupSplash(QWidget):
         layout.addWidget(self.progress)
         self.status = QLabel()
         layout.addWidget(self.status)
+        self.set_skin(skin)
         self.update_progress(0, "Starting URV...")
+
+    def set_skin(self, skin: Skin | str | None) -> None:
+        if isinstance(skin, Skin):
+            skin = skin.key
+        self.skin = get_skin(skin)
+        font_size = self.skin.window_font_size + 1
+        self.setFont(QFont(self.skin.window_font_family, font_size))
+        self.title.setFont(QFont(self.skin.window_font_family, 14, QFont.Weight.Bold))
+        self.setStyleSheet(self.skin.render_splash_stylesheet(font_size))
 
     def update_progress(self, value: int, message: str) -> None:
         self.progress.setValue(value)
@@ -14807,6 +14784,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         splash.close()
 
 
+def _display_skin_for_settings(
+    settings: QSettings, user_data_manager: Optional[UserDataManager] = None,
+) -> Skin:
+    preferences = PreferenceSettings(
+        settings, None if settings.property("urv_temporary_defaults") else user_data_manager
+    )
+    return _read_display_skin(preferences)
+
+
 def _run_gui(
     qt_application: QApplication, settings: QSettings, args: argparse.Namespace,
     temporary_files: ExitStack, splash: StartupSplash,
@@ -14817,6 +14803,7 @@ def _run_gui(
         startup_started = time.perf_counter()
     startup_origin = startup_started
     logger.info("URV test environment verification successful.", extra={"startup_event": "verification_successful"})
+    splash.set_skin(_display_skin_for_settings(settings, user_data_manager))
     splash.update_progress(25, "Waiting for startup confirmation...")
     startup_notice = QMessageBox(
         QMessageBox.Icon.Information,
@@ -14863,6 +14850,7 @@ def _run_gui(
             if recovered is None:
                 return 1
             settings = recovered
+            splash.set_skin(_display_skin_for_settings(settings, user_data_manager))
     if settings.property("urv_temporary_defaults"):
         window.setWindowTitle(window.windowTitle() + " [Temporary workspace]")
         window.statusBar().showMessage("Temporary workspace: changes will be lost when URV closes.")

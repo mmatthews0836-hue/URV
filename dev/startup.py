@@ -15,7 +15,7 @@ from feature_flags import FeatureFlags, parse_boolean_setting, read_boolean_sett
 from hidden_records import HiddenRecordStore
 from licensing import LicenseManager
 from session_manager import SessionManager, SessionManagerError
-from ui_zoom import _read_ui_zoom
+from ui_zoom import _read_display_skin, _read_ui_zoom
 from user_data_manager import UserDataManager
 from user_preferences import PreferenceSettings
 from user_review_data import ReviewDataBridge
@@ -42,6 +42,7 @@ def _validate_startup_settings(
     parse_boolean_setting(preferences.value("display/panel_expanded", True), "display/panel_expanded")
     read_boolean_setting(settings, AUTO_SEARCH_COMMON_FOLDERS_SETTING, False)
     _read_ui_zoom(preferences)
+    _read_display_skin(preferences)
     window_state, state_version, _ = preferences.window_state()
     try:
         int(state_version)

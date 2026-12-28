@@ -7,7 +7,7 @@ from argparse import Namespace
 from contextlib import ExitStack
 from datetime import date
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -20,6 +20,7 @@ from PySide6.QtWidgets import QApplication, QDialog, QDockWidget, QLabel, QMenu,
 
 from correspondence import LifecycleEvent
 from report_ui import RegulatorySubmissionsReportDialog
+from skins import DISPLAY_SKIN_SETTING
 from desktop_app import (
     AUTO_SEARCH_COMMON_FOLDERS_SETTING,
     ApplicationLibraryPanel,
@@ -495,6 +496,42 @@ class DocumentViewerDockTests(unittest.TestCase):
             self.assertTrue(self.settings.value(AUTO_SEARCH_COMMON_FOLDERS_SETTING, type=bool))
             window_class.return_value.show.assert_called_once()
             splash_class.return_value.close.assert_called()
+
+    def test_startup_splash_uses_selected_skin_and_falls_back_to_classic(self):
+        splash = StartupSplash()
+        self.addCleanup(splash.close)
+        self.assertEqual(splash.skin.key, "classic")
+        self.assertIn("#d4d0c8", splash.styleSheet())
+        self.assertEqual(splash.font().family(), "Tahoma")
+        self.assertEqual(splash.font().pointSize(), 9)
+        splash.set_skin("dark")
+        self.assertEqual(splash.skin.key, "dark")
+        self.assertIn("#1f2328", splash.styleSheet())
+        self.assertEqual(splash.font().family(), "Segoe UI")
+        self.assertIn("Segoe UI", splash.title.font().family())
+        splash.set_skin("unknown")
+        self.assertEqual(splash.skin.key, "classic")
+        self.assertIn("#d4d0c8", splash.styleSheet())
+
+    def test_run_gui_applies_saved_skin_to_splash(self):
+        self.settings.setValue(DISPLAY_SKIN_SETTING, "dark")
+        splash = StartupSplash()
+        self.addCleanup(splash.close)
+        window = MagicMock()
+        with ExitStack() as temporary_files, \
+             patch("desktop_app.EctdWindow", return_value=window), \
+             patch("desktop_app.QMessageBox") as message_box, \
+             patch.object(self.app, "exec", return_value=0):
+            message_box.StandardButton.Ok = object()
+            message_box.return_value.exec.return_value = 0
+            result = _run_gui(
+                self.app, self.settings, Namespace(library_roots=[], library_root=None),
+                temporary_files, splash,
+            )
+        self.assertEqual(result, 0)
+        self.assertEqual(splash.skin.key, "dark")
+        self.assertIn("#1f2328", splash.styleSheet())
+        self.assertEqual(splash.font().family(), "Segoe UI")
 
     def test_splash_tracks_window_initialization_and_closes_before_event_loop(self):
         splash = StartupSplash()

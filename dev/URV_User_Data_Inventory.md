@@ -140,6 +140,7 @@ Evidence: [record_links.py:22](../../../../Desktop/URV/dev/record_links.py#L22),
 | Search | Results, current hit, selection, progress | Model/list/index | M | Yes / derived | Derived data / session state | No | None / `cache` | Low | Re-run against current visible records. |
 | Display panel | eCTD / folders / eSTAR / planning selections | Booleans | Q `display/<area>` | Yes / availability-gated | User preferences | Required | `settings.json` | Medium | Folder subareas are coupled in `DisplayPreferences`; migration must preserve semantics and feature gating. |
 | Display panel | Panel expanded | Boolean | Q `display/panel_expanded` | Yes | User preference | Recommended | `layouts.json` | Low | |
+| Display panel | UI skin | String key (`classic`, `light`, `dark`) | Q `display/skin` and user store `display.skin` | Yes | User preference | Recommended | `settings.json` | Low | Classic is the default; missing, empty or unknown values use Classic. |
 | View menu | Show eCTD technical files | Boolean | Q `display/show_ectd_technical_files` | Yes | User preference | Recommended | `settings.json` | Medium | Impacts content visibility. |
 | View | UI zoom | Integer percent | Q `display/ui_zoom` | Yes | User preference | Recommended | `settings.json` | Low | Separate from PDF document zoom. |
 | Main window | Geometry | Qt byte array | Q `window/geometry` | Yes | User preference | Recommended | `layouts.json` | Low | Screen geometry should be validated on a different device. |
