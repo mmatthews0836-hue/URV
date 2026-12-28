@@ -241,7 +241,7 @@ logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 configure_logging()
 
-URV_VERSION = "0.4"
+URV_VERSION = "0.4.1"
 COMBINED_PDF_ACTION_LABEL = "Create Combined PDF"
 
 

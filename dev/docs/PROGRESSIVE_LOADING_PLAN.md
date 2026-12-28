@@ -15,7 +15,7 @@ Label key used below:
 Call chain: `main()` (`desktop_app.py`) -> `_run_gui()` -> `EctdWindow.__init__()` -> `window.show()` -> `qt_application.exec()`.
 
 1. `main()` creates `QApplication`, shows `StartupSplash`, validates runtime resources (`_validate_runtime_resources`), creates `UserDataManager(register_session=True)`, loads and validates settings (`_prepare_startup_settings`), then calls `_run_gui()`.
-2. `_run_gui()` shows the modal startup notice (`QMessageBox`, "Welcome to URV Beta 0.4") and waits in `startup_notice.exec()`. The moment it returns is **T0**.
+2. `_run_gui()` shows the modal startup notice (`QMessageBox`, "Welcome to URV Beta 0.4.1") and waits in `startup_notice.exec()`. The moment it returns is **T0**.
 3. `_run_gui()` then constructs `EctdWindow(...)` **completely** before calling `window.show()`.
 4. `EctdWindow.__init__()` order:
    - Window style, widget shell and state fields.

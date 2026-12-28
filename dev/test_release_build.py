@@ -72,7 +72,7 @@ class ReleaseBuildTests(unittest.TestCase):
             self.fail("URV_VERSION is missing from " + path)
 
         display_version = module_version("desktop_app.py")
-        self.assertEqual(display_version, "0.4")
+        self.assertEqual(display_version, "0.4.1")
         self.assertEqual(module_version("combined_pdf.py"), display_version)
         metadata = ast.parse((ROOT / "packaging" / "version_info.txt").read_text(encoding="utf-8"))
         root_call = metadata.body[0].value
@@ -80,24 +80,25 @@ class ReleaseBuildTests(unittest.TestCase):
         fixed_values = {
             keyword.arg: ast.literal_eval(keyword.value) for keyword in fixed.keywords
         }
-        self.assertEqual(fixed_values["filevers"], (0, 4, 0, 0))
-        self.assertEqual(fixed_values["prodvers"], (0, 4, 0, 0))
+        self.assertEqual(fixed_values["filevers"], (0, 4, 1, 0))
+        self.assertEqual(fixed_values["prodvers"], (0, 4, 1, 0))
         string_values = {}
         for node in ast.walk(root_call):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "StringStruct":
                 string_values[ast.literal_eval(node.args[0])] = ast.literal_eval(node.args[1])
-        self.assertEqual(string_values["FileVersion"], "0.4.0")
-        self.assertEqual(string_values["ProductVersion"], "0.4.0")
+        self.assertEqual(string_values["FileVersion"], "0.4.1")
+        self.assertEqual(string_values["ProductVersion"], "0.4.1")
         self.assertEqual(display_version.split(".")[0], str(fixed_values["filevers"][0]))
         self.assertEqual(display_version.split(".")[1], str(fixed_values["filevers"][1]))
+        self.assertEqual(display_version.split(".")[2], str(fixed_values["filevers"][2]))
 
     @unittest.skipUnless(HAS_PYINSTALLER, "PyInstaller build dependency is not installed")
     def test_windows_version_resource_matches_release_metadata(self):
         from PyInstaller.utils.win32.versioninfo import load_version_info_from_text_file
 
         info = load_version_info_from_text_file(str(ROOT / "packaging" / "version_info.txt"))
-        self.assertEqual((info.ffi.fileVersionMS, info.ffi.fileVersionLS), (4, 0))
-        self.assertEqual((info.ffi.productVersionMS, info.ffi.productVersionLS), (4, 0))
+        self.assertEqual((info.ffi.fileVersionMS, info.ffi.fileVersionLS), (4, 1 << 16))
+        self.assertEqual((info.ffi.productVersionMS, info.ffi.productVersionLS), (4, 1 << 16))
         values = {entry.name: entry.val for entry in info.kids[0].kids[0].kids}
         self.assertEqual({name: values[name] for name in (
             "CompanyName", "ProductName", "FileDescription", "ProductVersion",
@@ -106,8 +107,8 @@ class ReleaseBuildTests(unittest.TestCase):
             "CompanyName": "Michael Matthews",
             "ProductName": "Universal Regulatory Viewer",
             "FileDescription": "Universal Regulatory Viewer (URV)",
-            "ProductVersion": "0.4.0",
-            "FileVersion": "0.4.0",
+            "ProductVersion": "0.4.1",
+            "FileVersion": "0.4.1",
             "LegalCopyright": "Copyright © 2026 Michael Matthews",
         })
 

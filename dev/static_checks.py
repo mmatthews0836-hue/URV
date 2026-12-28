@@ -182,8 +182,8 @@ def check_version_and_packaging_metadata(trees):
     details["display"] = display
     if versions.get("combined_pdf.py") != display:
         errors.append("URV_VERSION differs between desktop_app.py and combined_pdf.py")
-    if display != "0.4":
-        errors.append("URV_VERSION is not 0.4 for Beta 0.4")
+    if display != "0.4.1":
+        errors.append("URV_VERSION is not 0.4.1 for Beta 0.4.1")
     metadata_path = ROOT / "packaging" / "version_info.txt"
     expected_tuple = None
     try:
@@ -200,9 +200,12 @@ def check_version_and_packaging_metadata(trees):
                 strings[ast.literal_eval(node.args[0])] = ast.literal_eval(node.args[1])
         details["numeric"] = strings.get("FileVersion")
         if display and "." in display:
-            major, minor = display.split(".")[:2]
-            expected_tuple = (int(major), int(minor), 0, 0)
-            expected_string = "{}.{}.0".format(major, minor)
+            parts = display.split(".")
+            major = int(parts[0])
+            minor = int(parts[1])
+            patch = int(parts[2]) if len(parts) > 2 else 0
+            expected_tuple = (major, minor, patch, 0)
+            expected_string = "{}.{}.{}".format(major, minor, patch)
             if fixed_values.get("filevers") != expected_tuple:
                 errors.append("version_info.txt filevers does not match display version")
             if fixed_values.get("prodvers") != expected_tuple:
@@ -211,8 +214,8 @@ def check_version_and_packaging_metadata(trees):
                 errors.append("version_info.txt FileVersion is not " + expected_string)
             if strings.get("ProductVersion") != expected_string:
                 errors.append("version_info.txt ProductVersion is not " + expected_string)
-        if expected_tuple is None or expected_tuple != (0, 4, 0, 0):
-            errors.append("Windows metadata does not specify 0.4.0.0")
+        if expected_tuple is None or expected_tuple != (0, 4, 1, 0):
+            errors.append("Windows metadata does not specify 0.4.1.0")
     except Exception as error:
         errors.append("packaging/version_info.txt: {}".format(error))
 

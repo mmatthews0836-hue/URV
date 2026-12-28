@@ -4,7 +4,7 @@
 
 - Application: [`dist/URV.exe`](../dist/URV.exe), a **single-file Windows GUI executable** (`console=False`), with an embedded multi-resolution URV icon.
 - Build inputs: [`urv.spec`](../urv.spec), [`build_release.bat`](../build_release.bat), and the SHA-256-locked [`requirements-build-win.lock`](../requirements-build-win.lock).
-- Windows version metadata: [`packaging/version_info.txt`](../packaging/version_info.txt), currently application/display version **Beta 0.4** (`URV_VERSION = "0.4"`), numeric version **0.4.0**, and Windows file/product version **0.4.0.0**. Updated in R8.1; no Beta 0.4 executable was built, so built-artifact metadata is unverified.
+- Windows version metadata: [`packaging/version_info.txt`](../packaging/version_info.txt), currently application/display version **Beta 0.4.1** (`URV_VERSION = "0.4.1"`), numeric version **0.4.1**, and Windows file/product version **0.4.1.0**. Updated for Beta 0.4.1; no Beta 0.4.1 executable was built, so built-artifact metadata is unverified.
 - Build machine: Windows x64, CPython **3.15 x64** on `PATH` (tested with 3.15.2), internet access to obtain the pinned wheels or an approved package mirror/cache.
 - End users do not need Python, Qt, or a separately installed application DLL folder.
 
