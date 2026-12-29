@@ -75,3 +75,5 @@ The full licence text is in [LICENSE](LICENSE). SPDX identifier: `GPL-3.0-or-lat
 Copyright (C) 2026 Michael Matthews.
 
 Third-party components keep their own licences. See `dev/ThirdPartyLicenses/` for their notices and licence texts.
+
+For Qt/PySide6/shiboken6 LGPL-3.0 notices, the written source offer, and rebuild/relinking instructions, see [dev/ThirdPartyLicenses/Qt/SOURCE-OFFER.md](dev/ThirdPartyLicenses/Qt/SOURCE-OFFER.md) and [dev/ThirdPartyLicenses/Qt/BUILD-AND-RELINK.md](dev/ThirdPartyLicenses/Qt/BUILD-AND-RELINK.md).

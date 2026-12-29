@@ -28,6 +28,8 @@ REQUIRED_THIRD_PARTY_LICENSES = (
     "Qt/LGPL-3.0-only.txt",
     "Qt/GPL-2.0-only.txt",
     "Qt/GPL-3.0-only.txt",
+    "Qt/SOURCE-OFFER.md",
+    "Qt/BUILD-AND-RELINK.md",
     "Qt/PySide6_Essentials/LicenseRef-Qt-Commercial.txt",
     "Qt/PySide6_Pdf/LicenseRef-Qt-Commercial.txt",
     "Qt/shiboken6/LicenseRef-Qt-Commercial.txt",

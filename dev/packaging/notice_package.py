@@ -46,14 +46,14 @@ UNRESOLVED = (
     {
         "id": "F-01",
         "finding": "Qt/PySide6/shiboken6 LGPLv3 compliance",
-        "status": "open",
-        "summary": "LGPL relinking, source-availability mechanism, notice wording, and commercial entitlement are not established. See licenses/Qt/third-party/LGPL-OBLIGATIONS.md. F-01 is out of scope for this remediation.",
+        "status": "partially resolved",
+        "summary": "Technical Qt compliance package complete: About and Third-Party Software dialogs state that Qt/PySide6/shiboken6 are used under LGPL-3.0 and give the Qt copyright and notice location; the LGPL-3.0/GPL-3.0 texts, 59 Qt third-party attributions, written source offer (licenses/Qt/SOURCE-OFFER.md), build/relinking instructions (licenses/Qt/BUILD-AND-RELINK.md), and notices are included. Remaining: counsel review of the Qt licence option and combined-work/relinking wording (D-3), counsel review of the MPL-2.0 source statement (D-4), and next-candidate build/artifact verification under F-08. See licenses/Qt/third-party/LGPL-OBLIGATIONS.md.",
     },
     {
         "id": "F-07",
         "finding": "URV licensing model and Qt route",
         "status": "partially resolved",
-        "summary": "The owner selected open source on 2026-12-29: URV is licensed under GPL-3.0-or-later (repository root LICENSE). The source notice package now includes URV's own LICENSE (F-06); candidate-001's frozen snapshot omitted it. Technical license inventory and publication-readiness review completed 2026-12-29: all locked runtime components have permissive, LGPL/GPLv3-option, or bootloader-exception license terms (Microsoft VC++ runtime remains under Microsoft terms, D-5), and candidate-001 contains no GPL-only Qt modules (QML, Quick, WebEngine, VirtualKeyboard, QtTest, QtSQL, QtDBus and other non-Essentials modules are absent). Public source publication is complete: the GitHub repository is public and main is at 1130ed6 with the source, LICENSE, README licence text, DECISIONS, build instructions, and F-02 to F-07 compliance records. Remaining: counsel review of GPL/LGPL compatibility and combined-work structure (D-3). F-01 Qt compliance is still open.",
+        "summary": "The owner selected open source on 2026-12-29: URV is licensed under GPL-3.0-or-later (repository root LICENSE). The source notice package now includes URV's own LICENSE (F-06); candidate-001's frozen snapshot omitted it. Technical license inventory and publication-readiness review completed 2026-12-29: all locked runtime components have permissive, LGPL/GPLv3-option, or bootloader-exception license terms (Microsoft VC++ runtime remains under Microsoft terms, D-5), and candidate-001 contains no GPL-only Qt modules (QML, Quick, WebEngine, VirtualKeyboard, QtTest, QtSQL, QtDBus and other non-Essentials modules are absent). Public source publication is complete: the GitHub repository is public and main is at 1130ed6 with the source, LICENSE, README licence text, DECISIONS, build instructions, and F-02 to F-07 compliance records. Remaining: counsel review of GPL/LGPL compatibility and combined-work structure (D-3). F-01 is partially resolved only for D-3/D-4 counsel review and next-candidate refresh under F-08.",
     },
     {
         "id": "F-02",
@@ -83,7 +83,7 @@ UNRESOLVED = (
         "id": "F-06",
         "finding": "Recipient notice package",
         "status": "partially resolved",
-        "summary": "Technical implementation complete. Assembly and verification include URV's own GPL-3.0-or-later LICENSE (an unchanged copy of repository root LICENSE, labelled in README.md, THIRD-PARTY-LICENSES.md, and manifest.json). Source verification: 259 components, 333 files, and 330 licence files. Candidate-001 verified with 255 components, 321 files, and 319 licence files, but its frozen snapshot predates F-08, lacks the root URV LICENSE, lists F-01 to F-07, and uses pre-build wording. Remaining: regenerate and verify the notice package for the next candidate under F-08.",
+        "summary": "Technical implementation complete. Assembly and verification include URV's own GPL-3.0-or-later LICENSE (an unchanged copy of repository root LICENSE, labelled in README.md, THIRD-PARTY-LICENSES.md, and manifest.json). Source verification: 259 components, 335 files, and 332 licence files. Candidate-001 verified with 255 components, 321 files, and 319 licence files, but its frozen snapshot predates F-08, lacks the root URV LICENSE, lists F-01 to F-07, and uses pre-build wording. Remaining: regenerate and verify the notice package for the next candidate under F-08.",
     },
     {
         "id": "F-08",
@@ -478,16 +478,16 @@ def render_readme(version, components, runtime_pins, source_file_count):
     lines.append("- Python runtime packages pinned in `requirements-win.lock` ({} runtime packages): {}.".format(
         len(runtime_pins), ", ".join("{} {}".format(name, version) for name, version in runtime_pins.items())))
     lines.append("- Runtime components: CPython 3.15.2, OpenSSL 3.5.9 (CPython runtime), SQLite 3.53.4, PyInstaller 6.22.3 bootloader, PyInstaller Community Hooks 2026.9, OpenSSL 4.1.1 (cryptography native extension), and the Microsoft Visual C++ runtime DLLs.")
-    lines.append("- Qt/PySide6/shiboken6 6.12.0: 59 third-party attribution files and two official Qt 6.12.0 CycloneDX SBOMs (Qt Core, GUI, Network, Image Formats, Qt PDF 6.140.0, and `opengl32sw.dll` Mesa 11.2.2 / LLVM 3.6.2 components), the GNU license texts, and separate MPL-2.0 and LGPLv3 statements under `licenses/Qt/third-party/`.")
+    lines.append("- Qt/PySide6/shiboken6 6.12.0: 59 third-party attribution files and two official Qt 6.12.0 CycloneDX SBOMs (Qt Core, GUI, Network, Image Formats, Qt PDF 6.140.0, and `opengl32sw.dll` Mesa 11.2.2 / LLVM 3.6.2 components), the GNU license texts, separate MPL-2.0 and LGPLv3 statements under `licenses/Qt/third-party/`, the written Qt source offer (`licenses/Qt/SOURCE-OFFER.md`), and rebuild/relinking instructions (`licenses/Qt/BUILD-AND-RELINK.md`).")
     lines.append("- mtdxpdf 0.4.0: SBOM, notices for all 130 declared Rust crates (including the Google WOFF2 license bundled in woofwoof 1.0.2), and Skia plus Expat, HarfBuzz, ICU, libjpeg-turbo, libpng, zlib, and Wuffs notices under `licenses/mtdxpdf/third-party/`. The FreeType FTL notice is retained conservatively; the Windows Skia prebuilt archive and binary contain no FreeType code.")
     lines.append("- cryptography 51.0.1: wheel SBOMs, OpenSSL 4.1.1 license/AUTHORS/ACKNOWLEDGEMENTS, and notices for all 40 declared Rust crates (including full Apache-2.0 text for the openssl 0.10.82 crate and pyo3-ffi 0.30.1 ACKNOWLEDGEMENTS) under `licenses/cryptography/third-party/`. The OpenSSL 4.1.1 source archive has no NOTICE file; external/perl/Text-Template is build-time only. Technical notice work is complete; legal review remains open (F-04).")
     lines.append("- Other locked packages and components: pypdfium2/PDFium (+34 build license files), pypdf, cffi, pycparser, openpyxl, et_xmlfile, defusedxml, olefile, Python license notices, OpenSSL 3.5.9, SQLite, PyInstaller, and the Microsoft runtime record (`licenses/Microsoft/MSVC-RUNTIME.md`).")
     lines.append("- Total component records in `manifest.json`: {}.".format(len(components)))
     lines.append("")
     lines.append("## Required source and modification notices\n")
-    lines.append("- **MPL-2.0 (Public Suffix List embedded in Qt Network):** see `licenses/Qt/third-party/attribution/qtnetwork-psl-data.txt` (MPL-2.0 license text and copyright notice) and `licenses/Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md` (source location: Qt 6.12.0 `qtbase` tree `src/3rdparty/libpsl`, https://code.qt.io/cgit/qt/qtbase.git/tree/src/3rdparty/libpsl?h=v6.12.0). Whether that source pointer satisfies MPL-2.0 section 3.2 for the distribution method requires counsel review (F-01). `libpsl` itself is BSD-3-Clause and is in `licenses/Qt/third-party/attribution/qtnetwork-libpsl.txt`.")
+    lines.append("- **MPL-2.0 (Public Suffix List embedded in Qt Network):** see `licenses/Qt/third-party/attribution/qtnetwork-psl-data.txt` (MPL-2.0 license text and copyright notice) and `licenses/Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md` (source location: Qt 6.12.0 `qtbase` tree `src/3rdparty/libpsl`, https://code.qt.io/cgit/qt/qtbase.git/tree/src/3rdparty/libpsl?h=v6.12.0). Whether that source pointer satisfies MPL-2.0 section 3.2 for the distribution method requires counsel review (D-4; F-02/F-01). `libpsl` itself is BSD-3-Clause and is in `licenses/Qt/third-party/attribution/qtnetwork-libpsl.txt`.")
     lines.append("- **URV licence:** URV is licensed under GPL-3.0-or-later (SPDX identifier `GPL-3.0-or-later`) by Michael Matthews; the full licence text is included unchanged at `LICENSE` in this notice package, copied from the repository root `LICENSE`. Candidate-001's frozen notice folder omitted this file; the next build must regenerate the package with it. Public source publication is complete (GitHub repository public at 1130ed6); counsel review of licence compatibility remains open (F-07 partially resolved; candidate refresh under F-08).")
-    lines.append("- **Qt/PySide6/shiboken6:** see `licenses/Qt/third-party/LGPL-OBLIGATIONS.md`. This package includes the GNU license texts and third-party attributions, but it does not implement the Qt source-availability and relinking package (F-01).")
+    lines.append("- **Qt/PySide6/shiboken6:** used under the GNU LGPL v3.0 (LGPL-3.0); Qt is Copyright (C) The Qt Company Ltd. and other contributors. Copies of the LGPL-3.0 and GPL-3.0 licence texts are in `licenses/Qt/`; Qt third-party notices are in `licenses/Qt/third-party/`; the written source offer is in `licenses/Qt/SOURCE-OFFER.md` and rebuild/relinking instructions are in `licenses/Qt/BUILD-AND-RELINK.md`. See `licenses/Qt/third-party/LGPL-OBLIGATIONS.md`. Counsel review of the Qt licence option and combined-work structure (D-3) remains open (F-01 partially resolved).")
     lines.append("- No modification notices were authored by URV for third-party source files in this package. No third-party source code was modified by this remediation.")
     lines.append("")
     lines.append("## Unresolved obligations (not satisfied)\n")
@@ -517,6 +517,8 @@ def render_index(components, excluded, unresolved):
     lines.append("Generated component index for the URV third-party notice package. Full license texts and attribution files are under `licenses/`. Machine-readable records with SHA-256 hashes are in `manifest.json`.\n")
     lines.append("## URV licence\n")
     lines.append("URV is licensed under GPL-3.0-or-later (SPDX identifier `GPL-3.0-or-later`), Copyright (C) 2026 Michael Matthews. The full, unchanged licence text is in `LICENSE` at the root of this notice package, copied from the repository root `LICENSE`. Candidate-001's frozen snapshot omitted it; the next build must regenerate the package. Public source publication is complete (GitHub repository public at 1130ed6); counsel review of licence compatibility remains open (F-07).\n")
+    lines.append("## Qt/PySide6/shiboken6 LGPLv3 notice\n")
+    lines.append("URV uses Qt 6.12.0 (PySide6_Essentials 6.12.0, PySide6_Pdf 6.12.0.140, shiboken6 6.12.0) under the GNU Lesser General Public License version 3 (LGPL-3.0). Qt is Copyright (C) The Qt Company Ltd. and other contributors. The LGPL-3.0 and GPL-3.0 licence texts are in `licenses/Qt/`; Qt third-party notices are in `licenses/Qt/third-party/`; the written source offer and rebuild/relinking instructions are in `licenses/Qt/SOURCE-OFFER.md` and `licenses/Qt/BUILD-AND-RELINK.md`. Counsel review of the Qt licence option and combined-work structure (D-3) remains open (F-01 partially resolved).\n")
     lines.append("## Python runtime packages\n")
     lines.append("| Package | Version | License | Key license materials |")
     lines.append("| --- | --- | --- | --- |")
@@ -658,7 +660,12 @@ def assemble_notice_package(destination, source_third_party=None, runtime_lock=N
                 "component": "The Public Suffix List (MPL-2.0, embedded in Qt Network)",
                 "statement": "licenses/Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md",
                 "source": "https://code.qt.io/cgit/qt/qtbase.git/tree/src/3rdparty/libpsl?h=v6.12.0",
-                "review_status": "counsel review pending (F-01)",
+                "review_status": "counsel review pending (D-4; F-02/F-01)",
+            }, {
+                "component": "Qt 6.12.0 / PySide6 6.12.0 / shiboken6 6.12.0 (LGPL-3.0 option) and URV GPL-3.0-or-later source",
+                "statement": "licenses/Qt/SOURCE-OFFER.md",
+                "source": "https://github.com/mmatthews0836-hue/URV",
+                "review_status": "technical source offer and build/relinking instructions present; counsel review pending (D-3/D-4; F-01 partially resolved)",
             }],
             "unresolved": list(UNRESOLVED),
             "files": file_entries,

@@ -712,6 +712,10 @@ class ReleaseBuildTests(unittest.TestCase):
             for relative in notice.REQUIRED_FILES:
                 self.assertTrue((dest / relative).is_file(), relative)
             self.assertTrue((dest / "licenses" / "Qt" / "third-party" / "MPL-2.0-SOURCE-STATEMENT.md").is_file())
+            self.assertTrue((dest / "licenses" / "Qt" / "SOURCE-OFFER.md").is_file())
+            self.assertTrue((dest / "licenses" / "Qt" / "BUILD-AND-RELINK.md").is_file())
+            self.assertIn("SOURCE-OFFER.md", (dest / "README.md").read_text(encoding="utf-8"))
+            self.assertIn("BUILD-AND-RELINK.md", (dest / "README.md").read_text(encoding="utf-8"))
             self.assertTrue((dest / "licenses" / "mtdxpdf" / "third-party" / "licenses" / "woofwoof-1.0.2" / "WOFF2-LICENSE.txt").is_file())
             self.assertTrue((dest / "licenses" / "cryptography" / "third-party" / "openssl" / "AUTHORS.md").is_file())
             self.assertTrue((dest / "licenses" / "cryptography" / "third-party" / "openssl" / "ACKNOWLEDGEMENTS.md").is_file())
@@ -921,7 +925,7 @@ class ReleaseBuildTests(unittest.TestCase):
                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=120,
             )
             self.assertEqual(verified.returncode, 0, verified.stderr)
-            self.assertEqual(json.loads(verified.stdout)["files"], 333)
+            self.assertEqual(json.loads(verified.stdout)["files"], 335)
             spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
             builder = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(builder)

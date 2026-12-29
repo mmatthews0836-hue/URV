@@ -18,7 +18,7 @@ The release build also assembles a recipient-facing THIRD-PARTY-NOTICES folder
 next to URV.exe (LICENSE, README.md, THIRD-PARTY-LICENSES.md, licenses/,
 manifest.json) from this folder and the repository root LICENSE with
 packaging/notice_package.py. The current source package verifies with 259
-components, 333 files, and 330 licence files, including URV's own
+components, 335 files, and 332 licence files, including URV's own
 GPL-3.0-or-later LICENSE copied unchanged from the repository root. See
 docs/RELEASE_BUILD.md.
 The unsigned Beta 0.4.2 candidate was built from commit 149e692 at
@@ -72,7 +72,9 @@ Components and evidence
      CycloneDX SBOMs; SPDX variant hashes are in components.json)
    - Qt/third-party/components.json  (sources, raw URLs/tags, SHA-256)
    - Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md  (Public Suffix List/libpsl)
-   - Qt/third-party/LGPL-OBLIGATIONS.md  (separate LGPLv3 obligation list)
+   - Qt/third-party/LGPL-OBLIGATIONS.md  (Qt LGPLv3 compliance status)
+   - Qt/SOURCE-OFFER.md  (Qt LGPLv3 notice, written source offer, upstream source locations)
+   - Qt/BUILD-AND-RELINK.md  (rebuild and relink with modified Qt/PySide6/shiboken6)
    - Qt/third-party/SHIPPED-INVENTORY.md  (expected files and notice mapping)
    License metadata: LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only. The wheels
    contain only the 470-byte commercial-reference notice, not the full GNU
@@ -113,9 +115,11 @@ Components and evidence
    attribution files and 319 ThirdPartyLicenses files; the next build will
    embed the complete set (59 attributions, 2 Qt SBOMs, the F-03 WOFF2
    license, the F-04 cryptography/OpenSSL notices, and URV's own LICENSE;
-   notice package 259 components, 333 files, 330 licence files).
-   Qt/PySide6 LGPLv3/open-source
-   obligations and commercial entitlement remain open (F-01). F-07 owner
+   notice package 259 components, 335 files, 332 licence files).
+   F-01 technical Qt
+   compliance package complete; F-01 remains partially resolved only for
+   D-3/D-4 counsel review and next-candidate build/artifact verification
+   under F-08. F-07 owner
    decision (2026-12-29): URV uses GPL-3.0-or-later (root LICENSE).
    Technical licence inventory, publication readiness, and public source
    publication are complete (2026-12-29; GitHub repository public at commit
@@ -396,8 +400,15 @@ complete legal clearance.
 
 Unresolved release blockers/questions before Beta 0.4.2 distribution
 -----------------------------------------------------------------
-1. Qt/PySide6/shiboken6: F-01 remains open (LGPLv3/open-source compliance,
-   source availability, commercial/licensing entitlement). F-07 remains
+1. Qt/PySide6/shiboken6: F-01 technical Qt compliance package is complete
+   (About/Help LGPLv3 statement and Qt copyright; LGPL-3.0/GPL-3.0 texts;
+   Qt/SOURCE-OFFER.md written source offer; Qt/BUILD-AND-RELINK.md
+   rebuild/relinking instructions; 59 third-party notices). F-01 remains
+   partially resolved only for counsel review of the Qt licence option and
+   combined-work/relinking wording (D-3), counsel review of the MPL-2.0
+   source statement (D-4), and next-candidate build/artifact verification
+   under F-08. URV relies on the LGPL-3.0 option and does not rely on a
+   commercial Qt entitlement. F-07 remains
    partially resolved only for D-3 counsel review: URV is GPL-3.0-or-later;
    all locked runtime components have permissive, LGPL/GPLv3-option, or
    bootloader-exception terms (Microsoft runtime under D-5); candidate-001
@@ -457,8 +468,9 @@ Unresolved release blockers/questions before Beta 0.4.2 distribution
    labels it in README.md, THIRD-PARTY-LICENSES.md, and manifest.json, and
    the verifier requires it to match root LICENSE byte-for-byte. The current
    source package (with the completed F-02 Qt set, F-03 WOFF2 license/Skia
-   evidence, F-04 OpenSSL/Rust notice additions, and URV LICENSE) verifies
-   with 259 components, 333 files, and 330 licence files. Candidate-001's
+   evidence, F-04 OpenSSL/Rust notice additions, URV LICENSE, and F-01 Qt
+   source-offer/relinking documents) verifies
+   with 259 components, 335 files, and 332 licence files. Candidate-001's
    frozen snapshot predates F-08, lacks the root URV LICENSE, lists F-01 to
    F-07, and uses pre-build wording; F-06 remains PARTIALLY RESOLVED only for
    the next candidate rebuild/refresh under F-08.
@@ -487,7 +499,7 @@ Open F-08 checks: (1) clean rebuild without non-locked OpenSSL x64 DLLs or
 lock/document them; (2) MSVC record and omitted-DLL runtime confirmation
 completed 2026-12-29 (F-05 technical work complete; D-5 remains); (3) refresh
 the notice package (source-side URV LICENSE and F-02/F-03/F-04/F-06 additions
-now verify at 259 components / 333 files / 330 licence files; frozen
+now verify at 259 components / 335 files / 332 licence files; frozen
 candidate-001 is 255/321/319 and lacks LICENSE); (4) sign/timestamp, verify Valid, and
 recompute hashes; (5) run packaged --release-smoke on a clean Windows machine
 without a system VC++ runtime and inspect all 15 checks (build-machine 15/15
@@ -547,6 +559,14 @@ Evidence conventions
   root LICENSE (35,147 bytes; SHA-256 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903),
   labelled in README.md, THIRD-PARTY-LICENSES.md, and manifest.json; the
   verifier requires it and checks byte equality with root LICENSE. Source
-  notice package verifies with 259 components, 333 files, 330 licence files;
+  notice package verifies with 259 components, 335 files, 332 licence files;
   candidate-001's frozen 255/321/319 snapshot is unchanged and lacks it.
   F-06 technical work is complete; next candidate refresh remains F-08.
+- F-01 completion update on 2026-12-29: added Qt/SOURCE-OFFER.md (LGPLv3
+  notice, written source offer through the public GitHub issue tracker, and
+  upstream source locations) and Qt/BUILD-AND-RELINK.md (rebuild/relink
+  procedure for a modified Qt/PySide6/shiboken6 build); About and
+  Third-Party Software dialogs now state the LGPLv3 use, Qt copyright, and
+  notice location. Source notice package verifies with 259 components,
+  335 files, 332 licence files. Counsel review (D-3/D-4) and next-candidate
+  verification under F-08 remain; no legal conclusion is given.

@@ -104,19 +104,21 @@ Also not included: Qt modules not shipped by URV (QML, Quick, WebEngine, Virtual
 ## Related documents
 
 - [MPL-2.0-SOURCE-STATEMENT.md](MPL-2.0-SOURCE-STATEMENT.md) - Public Suffix List / MPL-2.0 source information (counsel review pending).
-- [LGPL-OBLIGATIONS.md](LGPL-OBLIGATIONS.md) - separate list of Qt LGPLv3/open-source obligations and open items (F-01).
+- [LGPL-OBLIGATIONS.md](LGPL-OBLIGATIONS.md) - Qt LGPLv3 compliance status and open items (F-01).
+- [SOURCE-OFFER.md](../SOURCE-OFFER.md) - Qt/PySide6/shiboken6 LGPLv3 notice, written source offer, and upstream source locations.
+- [BUILD-AND-RELINK.md](../BUILD-AND-RELINK.md) - rebuild and relink URV with modified Qt/PySide6/shiboken6.
 - [SHIPPED-INVENTORY.md](SHIPPED-INVENTORY.md) - inspected candidate-001 Qt files/plugins and how they map to these notices.
 - `components.json` - machine-readable component, source, and hash evidence.
 
 ## Status and limitations
 
-The Qt third-party attribution content for F-02 is complete: 59 components cover Qt Core, Qt GUI, Qt Network, Qt Image Formats, Qt PDF 6.140.0, and the `opengl32sw.dll` fallback, with two official Qt 6.12.0 CycloneDX SBOMs and full license/copyright texts. F-02 remains PARTIALLY RESOLVED only because counsel review of the MPL-2.0 source-availability statement (D-4) remains open; this folder does not give a legal conclusion on MPL-2.0 section 3.2. It does not establish LGPLv3/open-source compliance for Qt/PySide6/shiboken6 (F-01 remains open and out of scope) and does not replace checking the actual built executable.
+The Qt third-party attribution content for F-02 is complete: 59 components cover Qt Core, Qt GUI, Qt Network, Qt Image Formats, Qt PDF 6.140.0, and the `opengl32sw.dll` fallback, with two official Qt 6.12.0 CycloneDX SBOMs and full license/copyright texts. F-02 remains PARTIALLY RESOLVED only because counsel review of the MPL-2.0 source-availability statement (D-4) remains open; this folder does not give a legal conclusion on MPL-2.0 section 3.2. The technical F-01 package (LGPLv3 statement in the About/Help dialogs, source offer, build/relinking instructions, and notices) is implemented; F-01 remains PARTIALLY RESOLVED only for counsel review of the Qt licence option and combined-work wording (D-3), counsel review of the MPL-2.0 source statement (D-4), and next-candidate build/artifact verification under F-08. This folder does not replace checking the actual built executable.
 
 The unsigned candidate-001 executable was statically inspected on 2026-12-29 (145 Qt entries matched the locked wheels; its frozen snapshot embeds 55 Qt attribution files and 319 `ThirdPartyLicenses/` files; see `docs/CANDIDATE_001_ARTIFACT_INSPECTION.md`). F-08 remains PARTIALLY RESOLVED for other open checks (clean rebuild, MSVC record, URV licence in recipient folder, signing, packaged smoke/clean-machine checks, final scans); the Qt PDF version/notice item is resolved (see `SHIPPED-INVENTORY.md`). The owner selected the open-source route on 2026-12-29: URV is licensed under GPL-3.0-or-later (repository root LICENSE). F-07 remains partially resolved until compatibility review is complete; public source publication is complete (GitHub repository public at 1130ed6).
 
 Open items recorded for follow-up:
 - D-4: counsel review of whether the MPL-2.0 source-availability statement (`MPL-2.0-SOURCE-STATEMENT.md`) is sufficient remains open (F-02 technical notices complete).
-- F-01: LGPLv3/open-source obligations for Qt/PySide6/shiboken6 remain open.
+- F-01: technical Qt compliance package complete; PARTIALLY RESOLVED only for D-3/D-4 counsel review and next-candidate build/artifact verification under F-08.
 - F-07: owner decision, technical licence-compatibility inventory/publication readiness, and public source publication complete (GitHub repository public at 1130ed6); D-3 counsel review remains pending.
-- F-08: the candidate snapshot predates the completed F-02 notice set (59 Qt attributions, 2 SBOMs); the next candidate build must regenerate and verify the notice package (259 components, 333 files, 330 licence files in the current source inventory).
+- F-08: the candidate snapshot predates the completed F-02 notice set (59 Qt attributions, 2 SBOMs); the next candidate build must regenerate and verify the notice package (259 components, 335 files, 332 licence files in the current source inventory).
 
