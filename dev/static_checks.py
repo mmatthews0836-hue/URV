@@ -24,6 +24,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 ALLOWED_MISSING_IMPORTS = {
     "PyInstaller": {"packaging/build_release.py", "test_release_build.py"},
+    "notice_package": {"packaging/build_release.py"},
     "pefile": {"packaging/build_release.py"},
     "resource": {"worker_security.py"},
 }

@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import io
 import json
@@ -691,6 +692,223 @@ class ReleaseBuildTests(unittest.TestCase):
                     builder.build(root, True)
             self.assertEqual(existing.read_bytes(), b"existing release")
             self.assertFalse((root / "build").exists())
+
+    def test_notice_package_assembles_and_verifies_from_repository_inventory(self):
+        notice = load_notice_package()
+        with tempfile.TemporaryDirectory() as name:
+            dest = Path(name) / "dist" / "THIRD-PARTY-NOTICES"
+            summary = notice.assemble_notice_package(
+                dest, source_third_party=ROOT / "ThirdPartyLicenses",
+                runtime_lock=ROOT / "requirements-win.lock", project_root=ROOT,
+            )
+            result = notice.verify_notice_package(
+                dest, source_third_party=ROOT / "ThirdPartyLicenses",
+                runtime_lock=ROOT / "requirements-win.lock",
+            )
+            self.assertEqual(result["status"], "ok")
+            self.assertEqual(summary["components"], result["components"])
+            self.assertEqual(summary["components"], 255)
+            self.assertEqual(result["licenses_files"], summary["licenses_files"])
+            for relative in notice.REQUIRED_FILES:
+                self.assertTrue((dest / relative).is_file(), relative)
+            self.assertTrue((dest / "licenses" / "Qt" / "third-party" / "MPL-2.0-SOURCE-STATEMENT.md").is_file())
+            self.assertTrue((dest / "licenses" / "Microsoft" / "MSVC-RUNTIME.md").is_file())
+            self.assertFalse((dest / "licenses" / "_Tracker.xlsx").exists())
+            self.assertFalse(any(path.name == ".gitkeep" for path in dest.rglob("*")))
+            manifest = json.loads((dest / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["schema"], "urv-third-party-notices/1")
+            self.assertEqual(manifest["application"]["executable"], "URV.exe")
+            self.assertEqual(manifest["application"]["version"], "0.4.2")
+            self.assertEqual(len(manifest["components"]), 255)
+            self.assertEqual(len({item["id"] for item in manifest["components"]}), 255)
+            pins = {
+                notice.normalize_name(package): version
+                for package, version in notice.parse_runtime_lock(ROOT / "requirements-win.lock").items()
+            }
+            manifest_packages = {
+                notice.normalize_name(item["name"]): item["version"]
+                for item in manifest["components"] if item["scope"] == "python-package"
+            }
+            self.assertEqual(manifest_packages, pins)
+            self.assertEqual(len(pins), 13)
+            self.assertNotIn("pyflakes", manifest_packages)
+            names = {notice.normalize_name(item["name"]) for item in manifest["components"]}
+            for excluded in ("PyMuPDF", "MuPDF", "ReadStat", "PyQt5", "PyQt6", "PySide2", "NumPy", "Narwhals"):
+                self.assertNotIn(notice.normalize_name(excluded), names)
+            index = (dest / "THIRD-PARTY-LICENSES.md").read_text(encoding="utf-8")
+            for term in ("Qt", "Public Suffix List", "mtdxpdf", "Skia", "cryptography", "OpenSSL", "Microsoft Visual C++"):
+                self.assertIn(term, index)
+            for entry in manifest["files"]:
+                path = dest / entry["path"]
+                self.assertEqual(path.stat().st_size, entry["bytes"], entry["path"])
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), entry["sha256"], entry["path"])
+            second = Path(name) / "second" / "THIRD-PARTY-NOTICES"
+            notice.assemble_notice_package(
+                second, source_third_party=ROOT / "ThirdPartyLicenses",
+                runtime_lock=ROOT / "requirements-win.lock", project_root=ROOT,
+            )
+            self.assertEqual((dest / "manifest.json").read_bytes(), (second / "manifest.json").read_bytes())
+            self.assertEqual((dest / "README.md").read_bytes(), (second / "README.md").read_bytes())
+            self.assertEqual((dest / "THIRD-PARTY-LICENSES.md").read_bytes(), (second / "THIRD-PARTY-LICENSES.md").read_bytes())
+
+    def test_notice_package_rejects_missing_tampered_invalid_and_duplicate_content(self):
+        notice = load_notice_package()
+        with tempfile.TemporaryDirectory() as name:
+            base = Path(name) / "THIRD-PARTY-NOTICES"
+            notice.assemble_notice_package(
+                base, source_third_party=ROOT / "ThirdPartyLicenses",
+                runtime_lock=ROOT / "requirements-win.lock", project_root=ROOT,
+            )
+            lock = ROOT / "requirements-win.lock"
+
+            def cloned(label):
+                target = Path(name) / label
+                shutil.copytree(base, target)
+                return target
+
+            tampered = cloned("tampered")
+            target = tampered / "licenses" / "Microsoft" / "MSVC-RUNTIME.md"
+            target.write_bytes(target.read_bytes() + b"X")
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                notice.verify_notice_package(tampered, runtime_lock=lock)
+
+            missing = cloned("missing")
+            (missing / "licenses" / "Qt" / "third-party" / "attribution" / "qtnetwork-psl-data.txt").unlink()
+            with self.assertRaisesRegex(ValueError, "missing"):
+                notice.verify_notice_package(missing, runtime_lock=lock)
+
+            bad_json = cloned("bad-json")
+            (bad_json / "manifest.json").write_text("{", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "manifest.json is invalid"):
+                notice.verify_notice_package(bad_json, runtime_lock=lock)
+
+            extra = cloned("extra")
+            (extra / "licenses" / "extra-license.txt").write_text("extra", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "not listed in manifest.json"):
+                notice.verify_notice_package(extra, runtime_lock=lock)
+
+            duplicate = cloned("duplicate")
+            manifest_path = duplicate / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            first = dict(manifest["components"][0])
+            manifest["components"].append(first)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate component id"):
+                notice.verify_notice_package(duplicate, runtime_lock=lock)
+            manifest["components"][-1]["id"] = first["id"] + ":copy"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate component entry"):
+                notice.verify_notice_package(duplicate, runtime_lock=lock)
+
+            excluded = cloned("excluded")
+            manifest_path = excluded / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["components"].append({
+                "id": "runtime:pymupdf", "scope": "runtime", "name": "PyMuPDF",
+                "version": "1.28.2", "license": "AGPL-3.0", "notices": ["licenses/README.txt"],
+            })
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Excluded component appears"):
+                notice.verify_notice_package(excluded, runtime_lock=lock)
+
+            missing_mandatory = cloned("missing-mandatory")
+            (missing_mandatory / "licenses" / "Microsoft" / "MSVC-RUNTIME.md").unlink()
+            with self.assertRaisesRegex(ValueError, "MSVC-RUNTIME.md"):
+                notice.verify_notice_package(missing_mandatory, runtime_lock=lock)
+
+    def test_notice_package_detects_component_inventory_mismatches(self):
+        notice = load_notice_package()
+        with tempfile.TemporaryDirectory() as name:
+            package = Path(name) / "THIRD-PARTY-NOTICES"
+            notice.assemble_notice_package(
+                package, source_third_party=ROOT / "ThirdPartyLicenses",
+                runtime_lock=ROOT / "requirements-win.lock", project_root=ROOT,
+            )
+            lock_text = (ROOT / "requirements-win.lock").read_text(encoding="utf-8")
+
+            def lock_without(package_name):
+                lines = lock_text.splitlines(keepends=True)
+                result, skip = [], False
+                for line in lines:
+                    if line.lower().startswith(package_name.lower() + "=="):
+                        skip = True
+                        continue
+                    if skip and "--hash" in line:
+                        continue
+                    skip = False
+                    result.append(line)
+                path = Path(name) / ("lock-" + package_name + ".txt")
+                path.write_text("".join(result), encoding="utf-8")
+                return path
+
+            missing = lock_without("mtdxpdf")
+            with self.assertRaisesRegex(ValueError, "Notice manifest python package is not pinned in the runtime lock: mtdxpdf 0.4.0"):
+                notice.verify_notice_package(package, runtime_lock=missing)
+
+            changed = Path(name) / "lock-changed.txt"
+            changed.write_text(lock_text.replace("pypdf[crypto]==7.3.1", "pypdf[crypto]==7.4.0"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "version mismatch for pypdf: manifest 7.3.1 vs lock 7.4.0"):
+                notice.verify_notice_package(package, runtime_lock=changed)
+
+            added = Path(name) / "lock-added.txt"
+            added.write_text(lock_text.rstrip() + "\nnumpy==2.0.0 \\\n    --hash=sha256:" + "0" * 64 + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Runtime package is missing from notice manifest: numpy 2.0.0"):
+                notice.verify_notice_package(package, runtime_lock=added)
+
+            metadata = Path(name) / "components.json"
+            pins = notice.parse_runtime_lock(ROOT / "requirements-win.lock")
+            installed = [{"name": package_name, "version": version} for package_name, version in pins.items()]
+            metadata.write_text(json.dumps(installed), encoding="utf-8")
+            result = notice.verify_notice_package(
+                package, runtime_lock=ROOT / "requirements-win.lock", metadata_components=metadata,
+            )
+            self.assertEqual(result["status"], "ok")
+            metadata.write_text(json.dumps([
+                item for item in installed if item["name"] != "cryptography"
+            ] + [{"name": "cryptography", "version": "51.0.2"}]), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Runtime package version mismatch for cryptography: build metadata 51.0.2 vs lock 51.0.1"):
+                notice.verify_notice_package(
+                    package, runtime_lock=ROOT / "requirements-win.lock", metadata_components=metadata,
+                )
+
+    def test_notice_package_cli_and_build_verifier_command(self):
+        with tempfile.TemporaryDirectory() as name:
+            dest = Path(name) / "THIRD-PARTY-NOTICES"
+            assembled = subprocess.run(
+                [sys.executable, "-B", str(ROOT / "packaging" / "notice_package.py"),
+                 "--assemble", str(dest)],
+                cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=120,
+            )
+            self.assertEqual(assembled.returncode, 0, assembled.stderr)
+            self.assertEqual(json.loads(assembled.stdout)["status"], "ok")
+            verified = subprocess.run(
+                [sys.executable, "-B", str(ROOT / "packaging" / "notice_package.py"),
+                 "--verify", str(dest)],
+                cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=120,
+            )
+            self.assertEqual(verified.returncode, 0, verified.stderr)
+            self.assertEqual(json.loads(verified.stdout)["files"], 321)
+            spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+            builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(builder)
+            with patch.object(sys, "argv", ["build_release.py", "--verify-notice-package", str(dest)]), \
+                 patch("builtins.print"):
+                self.assertEqual(builder.main(), 0)
+            with patch.object(sys, "argv", ["build_release.py", "--verify-notice-package", str(Path(name) / "absent")]), \
+                 patch("builtins.print"):
+                self.assertEqual(builder.main(), 1)
+
+
+def load_notice_package():
+    packaging_dir = str(ROOT / "packaging")
+    if packaging_dir not in sys.path:
+        sys.path.insert(0, packaging_dir)
+    spec = importlib.util.spec_from_file_location(
+        "urv_notice_package_tests", ROOT / "packaging" / "notice_package.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 if __name__ == "__main__":

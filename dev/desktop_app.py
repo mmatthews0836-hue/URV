@@ -5365,7 +5365,8 @@ class EctdWindow(QMainWindow):
             "About URV",
             "Universal Regulatory Viewer (URV)\nVersion Beta {}\n\n"
             "Copyright © 2026 Michael Matthews\n\n"
-            "Third-party software notices available in the release package.".format(URV_VERSION),
+            "Third-party license notices: see THIRD-PARTY-NOTICES\\README.md "
+            "and THIRD-PARTY-LICENSES.md beside URV.exe.".format(URV_VERSION),
         )
 
     def _show_third_party_software(self) -> None:
@@ -5373,7 +5374,8 @@ class EctdWindow(QMainWindow):
             self,
             "Third-Party Software",
             "URV uses third-party open-source and commercial software components.\n\n"
-            "See the ThirdPartyLicenses folder or bundled notice materials for license and attribution information.\n\n"
+            "See THIRD-PARTY-NOTICES\\README.md and THIRD-PARTY-LICENSES.md beside URV.exe "
+            "(or the ThirdPartyLicenses folder) for license and attribution information.\n\n"
             "Component inventory:\n\n"
             "- Python\n"
             "- PyInstaller\n"
@@ -5389,7 +5391,8 @@ class EctdWindow(QMainWindow):
             "- et_xmlfile\n"
             "- defusedxml\n"
             "- olefile\n"
-            "- mtdxpdf",
+            "- mtdxpdf\n"
+            "- Microsoft Visual C++ Runtime",
             QMessageBox.StandardButton.Close,
         )
 

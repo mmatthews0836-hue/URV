@@ -1,0 +1,39 @@
+Vulkan Memory Allocator, version 3.3.0
+======================================
+
+Vulkan Memory Allocator
+
+Qt module: qtgui
+Qt usage: Memory management for the Vulkan backend of QRhi.
+Homepage: https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
+License: MIT License (MIT)
+
+Copyright notice:
+Copyright (c) 2017-2025 Advanced Micro Devices, Inc. All rights reserved.
+
+License text:
+
+Copyright (c) 2017-2019 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Source evidence: qt/qtbase tag v6.12.0, src/3rdparty/VulkanMemoryAllocator/qt_attribution.json
+  qtbase@v6.12.0:src/3rdparty/VulkanMemoryAllocator/LICENSE.txt
+  Qt attribution metadata SHA-256: deb4ca4d20256ad17e59f466349c8466a634c9ea918d3b331cf608b9488351ea

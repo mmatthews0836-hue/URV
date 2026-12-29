@@ -14,6 +14,8 @@ import venv
 
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import notice_package  # noqa: E402  (local packaging helper, standard library only)
 
 # Recipient-accessible license materials selected by urv.spec from this folder.
 REQUIRED_THIRD_PARTY_LICENSES = (
@@ -50,6 +52,27 @@ REQUIRED_THIRD_PARTY_LICENSES = (
     "olefile/olefile/doc/License.md",
     "mtdxpdf/LICENSE",
     "mtdxpdf/fonts/README.md",
+    "Qt/third-party/README.md",
+    "Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md",
+    "Qt/third-party/LGPL-OBLIGATIONS.md",
+    "Qt/third-party/SHIPPED-INVENTORY.md",
+    "Qt/third-party/components.json",
+    "Qt/third-party/attribution/qtnetwork-psl-data.txt",
+    "Qt/third-party/attribution/qtnetwork-libpsl.txt",
+    "Qt/third-party/attribution/qtgui-libpng.txt",
+    "Qt/third-party/attribution/qtpdf-pdfium.txt",
+    "Qt/third-party/attribution/additional-llvmpipe.txt",
+    "mtdxpdf/sboms/dxpdf.cyclonedx.json",
+    "mtdxpdf/third-party/README.md",
+    "mtdxpdf/third-party/components.json",
+    "mtdxpdf/third-party/skia/NOTICE.md",
+    "mtdxpdf/third-party/skia/LICENSE.txt",
+    "cryptography/sboms/sbom.json",
+    "cryptography/sboms/cryptography-rust.cyclonedx.json",
+    "cryptography/third-party/README.md",
+    "cryptography/third-party/components.json",
+    "cryptography/third-party/openssl/LICENSE.txt",
+    "Microsoft/MSVC-RUNTIME.md",
 )
 
 REQUIRED_LICENSE_RESOURCES = (
@@ -204,6 +227,22 @@ def build(output_root: Path, allow_unsigned: bool) -> None:
     (metadata / "URV.exe.sha256").write_text(digest + "  URV.exe\n", encoding="ascii")
     signature = signature_status(executable)
     (metadata / "signature-status.txt").write_text(signature + "\n", encoding="utf-8")
+    notice_root = executable.parent / "THIRD-PARTY-NOTICES"
+    notice_summary = notice_package.assemble_notice_package(
+        notice_root,
+        source_third_party=ROOT / "ThirdPartyLicenses",
+        runtime_lock=ROOT / "requirements-win.lock",
+        metadata_components=metadata / "components.json",
+        project_root=ROOT,
+    )
+    notice_package.verify_notice_package(
+        notice_root,
+        source_third_party=ROOT / "ThirdPartyLicenses",
+        runtime_lock=ROOT / "requirements-win.lock",
+        metadata_components=metadata / "components.json",
+    )
+    print("Notices: {} ({} components, {} files)".format(
+        notice_root, notice_summary["components"], notice_summary["files"]))
     if signature != "Valid":
         if not allow_unsigned:
             raise ValueError(
@@ -221,9 +260,18 @@ def main() -> int:
     parser.add_argument("--output-root", type=Path, default=ROOT)
     parser.add_argument("--allow-unsigned-candidate", action="store_true")
     parser.add_argument("--verify-executable", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--verify-notice-package", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
-        if args.verify_executable is not None:
+        if args.verify_notice_package is not None:
+            source = ROOT / "ThirdPartyLicenses"
+            result = notice_package.verify_notice_package(
+                args.verify_notice_package,
+                source_third_party=source if source.is_dir() else None,
+                runtime_lock=ROOT / "requirements-win.lock",
+            )
+            print(json.dumps(result, indent=2))
+        elif args.verify_executable is not None:
             verify_executable(args.verify_executable)
         else:
             build(args.output_root, args.allow_unsigned_candidate)

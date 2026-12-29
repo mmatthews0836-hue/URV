@@ -624,7 +624,8 @@ class DocumentViewerDockTests(unittest.TestCase):
             about.call_args.args[2],
             "Universal Regulatory Viewer (URV)\nVersion Beta 0.4.2\n\n"
             "Copyright © 2026 Michael Matthews\n\n"
-            "Third-party software notices available in the release package.",
+            "Third-party license notices: see THIRD-PARTY-NOTICES\\README.md "
+            "and THIRD-PARTY-LICENSES.md beside URV.exe.",
         )
         document = Path(self.directory.name) / "record.txt"
         document.write_text("test", encoding="utf-8")
@@ -664,11 +665,12 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertEqual(
             text,
             "URV uses third-party open-source and commercial software components.\n\n"
-            "See the ThirdPartyLicenses folder or bundled notice materials for license and attribution information.\n\n"
+            "See THIRD-PARTY-NOTICES\\README.md and THIRD-PARTY-LICENSES.md beside URV.exe "
+            "(or the ThirdPartyLicenses folder) for license and attribution information.\n\n"
             "Component inventory:\n\n"
             "- Python\n- PyInstaller\n- PySide6 / Qt / shiboken6\n- OpenSSL\n"
             "- SQLite\n- pypdfium2 / PDFium\n- pypdf\n- cryptography\n- cffi\n- pycparser\n"
-            "- openpyxl\n- et_xmlfile\n- defusedxml\n- olefile\n- mtdxpdf",
+            "- openpyxl\n- et_xmlfile\n- defusedxml\n- olefile\n- mtdxpdf\n- Microsoft Visual C++ Runtime",
         )
         self.assertEqual(buttons, QMessageBox.StandardButton.Close)
 

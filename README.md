@@ -64,4 +64,14 @@ Use `dev\build_release.bat` (or `dev\build_release.ps1`) with the locked environ
 
 ## Licence
 
-No licence file is currently included in this repository. Add one before sharing or distributing the code.
+URV is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+URV is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with URV. If not, see <https://www.gnu.org/licenses/>.
+
+The full licence text is in [LICENSE](LICENSE). SPDX identifier: `GPL-3.0-or-later`.
+
+Copyright (C) 2026 Michael Matthews.
+
+Third-party components keep their own licences. See `dev/ThirdPartyLicenses/` for their notices and licence texts.

@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-29 — URV licence: GPL-3.0-or-later (open source)
+
+Decision: License URV under the GNU General Public License, version 3 or (at your option) any later version (`GPL-3.0-or-later`). The full licence text is in the repository root `LICENSE`. Copyright (C) 2026 Michael Matthews.
+
+Reason: The owner chose open source. A GPLv3-compatible copyleft licence supports the Qt/PySide6 open-source route and requires people who distribute modified URV to provide the source under the same terms.
+
+Impact: Resolves the owner decision in finding F-07 and selects the open-source route for the Qt/PySide6 work in F-01. This is a licence decision, not legal clearance: public source publication, counsel review of licence compatibility (D-3), and the rest of the F-01 Qt materials remain open. F-07 is partially resolved until those items are complete.
+
 ## 2026-11-24 - Metadata-only planning in the application lifecycle
 
 Historical decision (superseded): Store metadata-only planned activities locally with stable UUIDs and insert them into the application timeline. Submission Planning now uses a linked folder; legacy local data remains untouched.

@@ -1,0 +1,24 @@
+Secure Hash Algorithm SHA-1
+===========================
+
+Implements the Secure Hash Algorithms SHA 1
+
+Qt module: qtcore
+Qt usage: Used in Qt Core (QCryptographicHash).
+Homepage: http://www.dominik-reichl.de/projects/csha1/
+License: Public Domain (LicenseRef-SHA1-Public-Domain)
+
+Copyright notice:
+Copyright (C) Dominik Reichl <dominik.reichl@t-online.de>
+Copyright (C) 2016 The Qt Company Ltd
+
+License text:
+
+100% free public domain implementation of the SHA-1 algorithm
+by Dominik Reichl <dominik.reichl@t-online.de>
+Web: http://www.dominik-reichl.de/
+
+
+Source evidence: qt/qtbase tag v6.12.0, src/3rdparty/sha1/qt_attribution.json
+  qtbase@v6.12.0:LICENSES/LicenseRef-SHA1-Public-Domain.txt
+  Qt attribution metadata SHA-256: 15783b9d33900faf1a8581910d180b6ce1d94a846305fc09fc46443a7cedaa26
