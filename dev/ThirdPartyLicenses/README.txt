@@ -117,9 +117,9 @@ Components and evidence
    Qt/PySide6 LGPLv3/open-source
    obligations and commercial entitlement remain open (F-01). F-07 owner
    decision (2026-12-29): URV uses GPL-3.0-or-later (root LICENSE).
-   Technical licence inventory and publication readiness are complete
-   (2026-12-29); F-07 remains partially resolved only for D-3 counsel review
-   and public source publication.
+   Technical licence inventory, publication readiness, and public source
+   publication are complete (2026-12-29; GitHub repository public at commit
+   1130ed6); F-07 remains partially resolved only for D-3 counsel review.
 
 3. pypdfium2 / PDFium
    Version: pypdfium2 5.16.0
@@ -398,12 +398,12 @@ Unresolved release blockers/questions before Beta 0.4.2 distribution
 -----------------------------------------------------------------
 1. Qt/PySide6/shiboken6: F-01 remains open (LGPLv3/open-source compliance,
    source availability, commercial/licensing entitlement). F-07 remains
-   partially resolved only for D-3 counsel review and public source
-   publication: URV is GPL-3.0-or-later; all locked runtime components have
-   permissive, LGPL/GPLv3-option, or bootloader-exception terms (Microsoft
-   runtime under D-5); candidate-001 has no GPL-only Qt modules; repository main 149e692 has LICENSE, README licence text,
-   DECISIONS, and build instructions, but anonymous read is unavailable and
-   current uncommitted updates are not pushed. Candidate-001 matched 145 Qt entries to the
+   partially resolved only for D-3 counsel review: URV is GPL-3.0-or-later;
+   all locked runtime components have permissive, LGPL/GPLv3-option, or
+   bootloader-exception terms (Microsoft runtime under D-5); candidate-001
+   has no GPL-only Qt modules; the GitHub repository is public and main is at
+   1130ed6 (LICENSE, README licence text, DECISIONS, build instructions, and
+   the F-02 to F-07 compliance records). Candidate-001 matched 145 Qt entries to the
    locked wheels, 21 plugins, and 99 translations; QtSvg.pyd is absent.
    F-02 technical Qt third-party notices are complete (59 attributions,
    2 official Qt 6.12.0 SBOMs; Qt PDF 6.140.0 matches 6.140.0.0); F-02

@@ -1,6 +1,6 @@
 # Qt/PySide6/shiboken6 LGPLv3 obligations and open items
 
-This is a factual list of obligations to review for the Qt components distributed with URV. It is not legal advice and does not close finding F-01 or implement the Qt compliance package. On 2026-12-29 the owner selected the open-source route: URV is licensed under GPL-3.0-or-later (repository root LICENSE). Source publication, compatibility review, and the F-01 materials remain open (F-07 partially resolved).
+This is a factual list of obligations to review for the Qt components distributed with URV. It is not legal advice and does not close finding F-01 or implement the Qt compliance package. On 2026-12-29 the owner selected the open-source route: URV is licensed under GPL-3.0-or-later (repository root LICENSE). Public source publication is complete (GitHub repository public at 1130ed6); compatibility review (D-3) and the F-01 materials remain open (F-07 partially resolved).
 
 ## Components and license metadata
 
@@ -23,7 +23,7 @@ This is a factual list of obligations to review for the Qt components distribute
 
 ## Open decisions
 
-- F-07 (owner decision recorded 2026-12-29): URV uses GPL-3.0-or-later and the open-source route. Technical licence-compatibility inventory and publication readiness are complete; D-3 counsel compatibility review and public source publication remain open; F-07 is partially resolved.
+- F-07 (owner decision recorded 2026-12-29): URV uses GPL-3.0-or-later and the open-source route. Technical licence-compatibility inventory, publication readiness, and public source publication are complete (GitHub repository public at 1130ed6); D-3 counsel compatibility review remains open; F-07 is partially resolved.
 - D-3: counsel review of GPL-3.0-or-later compatibility with Qt/PySide6 and all bundled third-party licences, including which Qt licence option applies.
 - F-01: final Qt compliance package (legal mechanism, wording, source availability, build instructions, notices).
 - Candidate-001 unsigned executable was statically inspected on 2026-12-29: 145 Qt entries matched the locked wheels, 21 plugins and 99 translations are present, and QtSvg.pyd is absent. Qt6Pdf.dll/Qt6PdfWidgets.dll report 6.140.0.0, matching Qt PDF 6.140.0 (PySide6_Pdf 6.12.0.140). The Qt third-party notice set is complete for F-02 (59 attributions, 11 Qt PDF components, 2 official Qt 6.12.0 SBOMs; counsel review of the MPL-2.0 statement remains D-4). F-01 and the remaining F-08 checks (clean rebuild, MSVC record, URV licence file, signing, packaged smoke, clean-machine tests, final scans) remain open.

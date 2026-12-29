@@ -1428,7 +1428,7 @@
   ],
   "unresolved": [
     "F-02 technical notice set is complete for the shipped Qt modules (59 components: 46 from Qt 6.12.0 source tags, 11 Qt PDF 6.140.0 from qtwebengine v6.140.0, 2 opengl32sw.dll components). Counsel review of the MPL-2.0 source-availability statement remains open under D-4 (see MPL-2.0-SOURCE-STATEMENT.md).",
-    "LGPLv3/open-source obligations for Qt/PySide6/shiboken6 remain open under F-01; the F-07 owner decision is GPL-3.0-or-later (root LICENSE), with compatibility review and source publication pending."
+    "LGPLv3/open-source obligations for Qt/PySide6/shiboken6 remain open under F-01; the F-07 owner decision is GPL-3.0-or-later (root LICENSE), with public source publication complete (GitHub repository public at 1130ed6) and compatibility review pending."
   ],
   "sboms": [
     {
