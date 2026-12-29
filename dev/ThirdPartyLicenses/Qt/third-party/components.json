@@ -5,11 +5,12 @@
     "PySide6_Essentials": "6.12.0",
     "PySide6_Pdf": "6.12.0.140",
     "shiboken6": "6.12.0",
-    "Qt_binaries_PE_version": "6.12.0.0"
+    "Qt_PDF": "6.140.0 (Qt WebEngine 6.140.0; Chromium 140.0.7339.264)",
+    "Qt_binaries_PE_version": "6.12.0.0; Qt PDF 6.140.0.0"
   },
-  "generated_by": "Qt 6.12.0 source tag attribution metadata (qtbase, qtimageformats) plus Qt 6.12 online attribution pages (Qt PDF, Mesa llvmpipe, LLVM)",
-  "evidence_date": "2026-12-28",
-  "scope_note": "Components documented for the Qt modules shipped in the Windows URV bundle: Qt Core, Qt GUI, Qt Network (qtbase), Qt Image Formats, Qt PDF, and the opengl32sw.dll fallback. Non-Windows platform components are excluded with reasons in exclusions.",
+  "generated_by": "Qt 6.12.0 source tags and official Qt 6.12.0 SBOMs (qtbase, qtimageformats); Qt WebEngine 6.140.0 source tag + qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa for Qt PDF; Qt 6.12.0 installer package and opengl32sw.dll string evidence for Mesa llvmpipe 11.2.2 / LLVM 3.6.2",
+  "evidence_date": "2026-12-29",
+  "scope_note": "59 components documented for the Qt modules shipped in the Windows URV bundle: Qt Core (18), Qt GUI (24, including XSVG and WebGradients), Qt Network (2), Qt Image Formats (2) from qtbase/qtimageformats v6.12.0; Qt PDF 6.140.0 / Chromium 140.0.7339.264 (11) from qtwebengine v6.140.0; and opengl32sw.dll Mesa llvmpipe 11.2.2 / LLVM 3.6.2 (2). Non-Windows platform components are excluded with reasons in exclusions. Qt PDF has no published Qt-generated SBOM in the PySide6 wheel or open-source Qt 6.12.0 installer; exact source-tag evidence is recorded instead.",
   "components": [
     {
       "id": "blake2",
@@ -858,6 +859,29 @@
       "note": ""
     },
     {
+      "id": "webgradients",
+      "name": "WebGradients",
+      "module": "qtgui",
+      "version": "",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2017 itmeo",
+      "source": "qt/qtbase tag v6.12.0:util/gradientgen/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:util/gradientgen/LICENSE.WEBGRADIENTS.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:util/gradientgen/LICENSE.WEBGRADIENTS.txt",
+          "sha256": "9be732e45b638c74f9c0e5248541dd54dc7e8e9a5545df96b5c4b7c9ac0c68ba"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-webgradients.txt",
+      "text_sha256": "05442e16c61129f539e3c53f7bdb429057d59c5fe8b335e7090f18101ba9665b",
+      "text_bytes": 1816,
+      "note": "Listed in the official qtbase-6.12.0.cdx.json SBOM as Gui_Attribution_webgradients."
+    },
+    {
       "id": "wintab",
       "name": "Wintab API",
       "module": "qtgui",
@@ -900,6 +924,29 @@
       "attribution_file": "attribution/qtgui-xserverhelper.txt",
       "text_sha256": "d1b2fb13919d9aa06476b0688b5e1f2a9f169a8ebd0dee6064a0d9bdbdc6345f",
       "note": ""
+    },
+    {
+      "id": "xsvg",
+      "name": "XSVG",
+      "module": "qtgui",
+      "version": "",
+      "license": "Historical Permission Notice and Disclaimer - sell variant",
+      "license_id": "HPND-sell-variant",
+      "copyright": "Copyright 2002 USC/Information Sciences Institute",
+      "source": "qt/qtbase tag v6.12.0:src/gui/util/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/gui/util/LICENSE.XSVG.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/gui/util/LICENSE.XSVG.txt",
+          "sha256": "3a946598a9f674d44df764279ca0b85b5d6faba08f3bc75d8e0fcf6cd729a9bd"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-xsvg.txt",
+      "text_sha256": "082949d59f909557269133b54a187db337c5d060b33d89a276f96ca4e40e24e7",
+      "text_bytes": 2041,
+      "note": "Metadata sets QDocModule qtsvg; source file qguisvg.cpp is in qtbase src/gui/util and the official qtbase-6.12.0.cdx.json SBOM lists Gui_Attribution_xsvg (Qt GUI)."
     },
     {
       "id": "libtiff",
@@ -993,155 +1040,346 @@
       "id": "abseil",
       "name": "Abseil",
       "module": "Qt PDF",
-      "version": "",
+      "version": "revision 56945519b5d17dcec0982ac6cdf4b6420f03c9c3",
       "license": "Apache-2.0",
       "license_id": "Apache-2.0",
-      "usage": "Qt PDF (documented third-party component)",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qtpdf/qtpdf-3rdparty-abseil.html",
+      "usage": "Qt PDF / PDFium snapshot (Abseil C++ libraries)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/abseil-cpp/README.chromium, chromium/third_party/abseil-cpp/LICENSE",
       "attribution_file": "attribution/qtpdf-abseil.txt",
-      "text_sha256": "51f835ac21bbbc6b182e92fc674dfc1dc65d81d7586338e10c8fdb7c4e31e713",
-      "text_bytes": 11087,
-      "note": "Documentation page is currently labeled 6.12.1; exact Qt 6.12.0 SBOM not available in the wheel."
+      "text_sha256": "d83f730047acac493c0f4452ebd40cfc7525a865a0e91e97d80fb5788145c046",
+      "text_bytes": 12701,
+      "note": "README.chromium records Version: N/A and Revision 56945519b5d17dcec0982ac6cdf4b6420f03c9c3. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright 2017 The Abseil Authors (source file headers; the Apache-2.0 LICENSE has no separate copyright line).",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/abseil-cpp/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/abseil-cpp/README.chromium",
+          "sha256": "945a5fb40588730eb478cd175ada396db1013c0ad8d31d4fa746668b5e53df09"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/abseil-cpp/LICENSE",
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+        }
+      ]
+    },
+    {
+      "id": "anti-grain-geometry",
+      "name": "Anti-Grain Geometry",
+      "module": "Qt PDF",
+      "version": "2.3",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (C) 2002-2005 Maxim Shemanarev (McSeem)",
+      "usage": "Qt PDF / PDFium snapshot (Anti-Grain Geometry rasterizer)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/pdfium/third_party/agg23/README.pdfium, chromium/third_party/pdfium/third_party/agg23/copying",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/agg23/copying"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/agg23/README.pdfium",
+          "sha256": "d8a3f0347209a07fb1ed9fcc8a54a50628876fcd60a537a659851e8ba675d564"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/agg23/copying",
+          "sha256": "0e16f9c2285583269242e94c6f502de0c9910dfcbbc7b386e236cdf29ecd4333"
+        }
+      ],
+      "attribution_file": "attribution/qtpdf-anti-grain-geometry.txt",
+      "text_sha256": "b43cd4efc9010416723cdb94624e8b8d47b501898c6e9647221ef75743ff708e",
+      "text_bytes": 1534,
+      "note": "README.pdfium records Name: Anti-Grain Geometry, Version 2.3, License: MIT, and lists PDFium local modifications. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation."
     },
     {
       "id": "chromium",
       "name": "The Chromium Project",
       "module": "Qt PDF",
-      "version": "",
+      "version": "140.0.7339.264 (patched up to 157.0.8103.50)",
       "license": "BSD-3-Clause",
       "license_id": "BSD-3-Clause",
-      "usage": "Qt PDF (documented third-party component)",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qtpdf/qtpdf-3rdparty-the-chromium-project.html",
+      "usage": "Qt PDF / PDFium snapshot (Chromium base code)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: CHROMIUM_VERSION, chromium/LICENSE",
       "attribution_file": "attribution/qtpdf-chromium.txt",
-      "text_sha256": "b50b8da9d318db5fc7f88d071e0814e19bdc042d94de014ae539763712530f72",
-      "text_bytes": 1611,
-      "note": "Documentation page is currently labeled 6.12.1; exact Qt 6.12.0 SBOM not available in the wheel."
+      "text_sha256": "c44e224473888fec59cadf9c65b700354b60db752f5227f6a1a2d70f1aec228f",
+      "text_bytes": 2532,
+      "note": "Qt WebEngine 6.140.0 CHROMIUM_VERSION records 'Based on Chromium version: 140.0.7339.264; Patched with security patches up to Chromium version: 157.0.8103.50'. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright 2015 The Chromium Authors.",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine@v6.140.0:CHROMIUM_VERSION",
+          "sha256": "7317cf61336587a4ff1320a0eb093e1970d19d7e0d91b50251e8a6a81e80e854"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa::chromium/LICENSE",
+          "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b"
+        }
+      ]
     },
     {
       "id": "fast-float",
       "name": "fast_float",
       "module": "Qt PDF",
-      "version": "",
+      "version": "7.0.0",
       "license": "MIT",
       "license_id": "MIT",
-      "usage": "Qt PDF (documented third-party component)",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qtpdf/qtpdf-3rdparty-fast-float.html",
+      "usage": "Qt PDF / PDFium snapshot (fast_float number parsing)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/fast_float/README.chromium, chromium/third_party/fast_float/src/LICENSE-MIT",
       "attribution_file": "attribution/qtpdf-fast-float.txt",
-      "text_sha256": "76c28f95cd9d263aa0716ad84fe264b3390724585ceea6826c2acaa199be2b2e",
-      "text_bytes": 1144,
-      "note": "Documentation page is currently labeled 6.12.1; exact Qt 6.12.0 SBOM not available in the wheel."
+      "text_sha256": "8a99c1af7c13e857d416cabf5be77a5f466161774bab7d7500b8c5eea1c2819e",
+      "text_bytes": 2124,
+      "note": "README.chromium records Version 7.0.0 and Revision cb1d42aaa1e14b09e1452cfdef373d051b8c02a4. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright (c) 2021 The fast_float authors",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/fast_float/src/LICENSE-MIT"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/fast_float/README.chromium",
+          "sha256": "75547b8bbc94cf897b9e63a050ab531de39c29e0b0e86203ca58d06979dfe29a"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/fast_float/src/LICENSE-MIT",
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6"
+        }
+      ]
     },
     {
       "id": "freetype",
       "name": "FreeType",
       "module": "Qt PDF",
-      "version": "",
+      "version": "VER-2-13-3-307-g27c1cb10a (CPE 2.13.3)",
       "license": "FTL",
       "license_id": "FTL",
-      "usage": "Qt PDF (documented third-party component)",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qtpdf/qtpdf-3rdparty-freetype.html",
+      "usage": "Qt PDF / PDFium snapshot (FreeType font rasterizer)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/freetype/README.chromium, chromium/third_party/freetype/src/docs/FTL.TXT",
       "attribution_file": "attribution/qtpdf-freetype.txt",
-      "text_sha256": "46b517cd78e1e787850cfa454b1807b89d192a9292f4ef2baf9c529037097340",
-      "text_bytes": 6946,
-      "note": "Documentation page is currently labeled 6.12.1; exact Qt 6.12.0 SBOM not available in the wheel."
+      "text_sha256": "7940cdb8aa3bb0181d4819262083d065d9f637fd0246631470b5e556107f5e15",
+      "text_bytes": 8039,
+      "note": "README.chromium records Version VER-2-13-3-307-g27c1cb10a (CPE cpe:/a:freetype:freetype:2.13.3) and Revision 27c1cb10a52420515ce66729dfca897be21691b8. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright 1996-2002, 2006 by David Turner, Robert Wilhelm, and Werner Lemberg (see FTL.TXT for the complete notice).",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/freetype/src/docs/FTL.TXT"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/freetype/README.chromium",
+          "sha256": "963a83995afac6b176c9fca3428fd5950e0d2f8c648743b2948efd27125707cf"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/freetype/src/docs/FTL.TXT",
+          "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+        }
+      ]
     },
     {
       "id": "icu",
       "name": "ICU",
       "module": "Qt PDF",
-      "version": "",
-      "license": "MIT (Qt listing); Unicode License v3 text included",
-      "license_id": "MIT (Qt listing); Unicode License v3 text included",
-      "usage": "Qt PDF (documented third-party component)",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qtpdf/qtpdf-3rdparty-icu.html",
+      "version": "74.2 (74-2)",
+      "license": "MIT (Chromium README.chromium listing); full ICU LICENSE text included",
+      "license_id": "MIT (Chromium README.chromium listing); full Unicode/ICU LICENSE text included",
+      "usage": "Qt PDF / PDFium snapshot (ICU Unicode data and libraries)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/icu/README.chromium, chromium/third_party/icu/version.json, chromium/third_party/icu/LICENSE",
       "attribution_file": "attribution/qtpdf-icu.txt",
-      "text_sha256": "a8b4a9652ae3761015ea250f3c26c4747930ec46291409cfc8e04cec83d13d1b",
-      "text_bytes": 28324,
-      "note": "Documentation page is currently labeled 6.12.1; exact Qt 6.12.0 SBOM not available in the wheel."
+      "text_sha256": "1569ee661852d17400839ec81f1fe2d247eaf882d503b303443120da6254eacd",
+      "text_bytes": 26980,
+      "note": "README.chromium records Version 74-2; version.json records major_version 74. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright © 2016-2023 Unicode, Inc. and other copyright holders listed in LICENSE",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/README.chromium",
+          "sha256": "f9fceb0af677f4085bc1cd245f7af0a990773a8dd7382db627eae14251578ff4"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/version.json",
+          "sha256": "160a1864197fe8afa39b36d4cc6faae5a4ba28c58a23397236574bcce4ca43bd"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/LICENSE",
+          "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee"
+        }
+      ]
     },
     {
       "id": "libjpeg-turbo",
       "name": "libjpeg-turbo",
       "module": "Qt PDF",
-      "version": "",
+      "version": "3.1.0",
       "license": "IJG, BSD-3-Clause, Zlib",
       "license_id": "IJG, BSD-3-Clause, Zlib",
-      "usage": "Qt PDF (documented third-party component)",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qtpdf/qtpdf-3rdparty-libjpeg-turbo.html",
+      "usage": "Qt PDF / PDFium snapshot (JPEG codec)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/libjpeg_turbo/README.chromium, chromium/third_party/libjpeg_turbo/LICENSE.md, chromium/third_party/libjpeg_turbo/README.ijg",
       "attribution_file": "attribution/qtpdf-libjpeg-turbo.txt",
-      "text_sha256": "750f08203e3d6faf44bb5f84623098c82f6ddd2fe48f75687fa521404c684381",
-      "text_bytes": 5796,
-      "note": "Documentation page is currently labeled 6.12.1; exact Qt 6.12.0 SBOM not available in the wheel."
+      "text_sha256": "db2416e9e83c549c1d1efa24109a15b29ef10e9b36a2915376cc32faea416303",
+      "text_bytes": 20369,
+      "note": "README.chromium records Version 3.1.0 and License: IJG, BSD-3, Zlib. The notice includes both LICENSE.md and the full IJG README.ijg required by the IJG license for binary distributions. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright (C) 1991-2020 Thomas G. Lane, Guido Vollbeding (IJG); Copyright (C) 2009-2024 D. R. Commander; Copyright (C) 2015 Viktor Szathmáry (Modified BSD).",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/LICENSE.md",
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/README.ijg"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/README.chromium",
+          "sha256": "7c064a8163041cef3d41727794c4deb97bd23354f065b471b9634405c494ff27"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/LICENSE.md",
+          "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/README.ijg",
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+        }
+      ]
     },
     {
       "id": "libpng",
       "name": "libpng",
       "module": "Qt PDF",
-      "version": "",
-      "license": "libpng / libpng-2.0",
-      "license_id": "libpng / libpng-2.0",
-      "usage": "Qt PDF (documented third-party component)",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qt-6/qtpdf-3rdparty-libpng.html (unavailable; substituted qtbase v6.12.0 libpng notice)",
+      "version": "1.6.59",
+      "license": "libpng License and PNG Reference Library version 2 (Libpng AND libpng-2.0)",
+      "license_id": "libpng-2.0 AND Libpng",
+      "usage": "Qt PDF / PDFium snapshot (PNG codec)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/libpng/README.chromium, chromium/third_party/libpng/LICENSE",
       "attribution_file": "attribution/qtpdf-libpng.txt",
-      "text_sha256": "825d1e081d25d146adc8109ac09dce4dc2d025cbeb68b1b51fda0b294b3acae5",
-      "text_bytes": 7457,
-      "note": "Substituted from qtbase v6.12.0 libpng attribution; Qt PDF libpng page unavailable."
+      "text_sha256": "aaaab76869dbb6f628d8853ac6a18b4350f72d6e659e18d3b08264b00d4d474e",
+      "text_bytes": 6631,
+      "note": "README.chromium records Version 1.6.59. The libpng license text is the same as the 1.6.58 copy used by Qt GUI (qtgui-libpng.txt). PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright (c) 1995-2026 The PNG Reference Library Authors; Copyright (c) 2018-2026 Cosmin Truta; and other copyright holders listed in LICENSE.",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libpng/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libpng/README.chromium",
+          "sha256": "3619cb7f0ce582ac311764ebd499805fec7966714fb5c805bffcc9322780e79c"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libpng/LICENSE",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+        }
+      ]
+    },
+    {
+      "id": "little-cms",
+      "name": "Little CMS",
+      "module": "Qt PDF",
+      "version": "2.15",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2023 Marti Maria Saguer",
+      "usage": "Qt PDF / PDFium snapshot (Little CMS color management)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/pdfium/third_party/lcms/README.pdfium, chromium/third_party/pdfium/third_party/lcms/LICENSE",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/lcms/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/lcms/README.pdfium",
+          "sha256": "959c4a0ce2350d8c0d904ae4ba5dab635bd663ae70c60a486ce5b51a449a1ee0"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/lcms/LICENSE",
+          "sha256": "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31"
+        }
+      ],
+      "attribution_file": "attribution/qtpdf-little-cms.txt",
+      "text_sha256": "e93cdcc9289a7771b1466487b5f9cd71740a9c6999ad32763273c0fcefc68ea1",
+      "text_bytes": 2127,
+      "note": "README.pdfium records Version 2.15 and Revision d0752309ff93f62be246ee9bf18338107f30d485; PDFium local modifications are listed in README.pdfium. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation."
     },
     {
       "id": "pdfium",
       "name": "PDFium",
       "module": "Qt PDF",
-      "version": "",
+      "version": "Chromium 140 snapshot",
       "license": "BSD-3-Clause",
       "license_id": "BSD-3-Clause",
-      "usage": "Qt PDF (documented third-party component)",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qtpdf/qtpdf-3rdparty-pdfium.html",
+      "usage": "Qt PDF / PDFium snapshot",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/pdfium/README.md, chromium/third_party/pdfium/LICENSE",
       "attribution_file": "attribution/qtpdf-pdfium.txt",
-      "text_sha256": "e7648b979a1f3427d7c00feab5ec4dd7dee7c0b9964cd0eed9922e35770107c8",
-      "text_bytes": 13160,
-      "note": "Documentation page is currently labeled 6.12.1; exact Qt 6.12.0 SBOM not available in the wheel."
+      "text_sha256": "a1b90206a21aa7f6733d8e1c3e071f06b0af008e074122eee36949d9ef251ce8",
+      "text_bytes": 14107,
+      "note": "PDFium snapshot in the Chromium 140 source tree; the PDFium licensing page lists PDFium under BSD-3-Clause. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright 2014 The PDFium Authors",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/README.md",
+          "sha256": "8c2636bc31232704ac645ca708ed78e9500528a94fe3c82962891ad6b2186fa8"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/LICENSE",
+          "sha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9"
+        }
+      ]
     },
     {
       "id": "zlib",
       "name": "zlib",
       "module": "Qt PDF",
-      "version": "",
+      "version": "1.3.1",
       "license": "Zlib",
       "license_id": "Zlib",
-      "usage": "Qt PDF (documented third-party component)",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qtpdf/qtpdf-3rdparty-zlib.html",
+      "usage": "Qt PDF / PDFium snapshot (zlib compression)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/zlib/README.chromium, chromium/third_party/zlib/LICENSE",
       "attribution_file": "attribution/qtpdf-zlib.txt",
-      "text_sha256": "53698d825b06b38f9fc2825741eb2550df4484dd960075e05f607966755b5ea0",
-      "text_bytes": 961,
-      "note": "Documentation page is currently labeled 6.12.1; exact Qt 6.12.0 SBOM not available in the wheel."
-    },
-    {
-      "id": "llvmpipe",
-      "name": "Mesa llvmpipe",
-      "module": "Additional",
-      "version": "",
-      "license": "MIT and BSL-1.0",
-      "license_id": "MIT and BSL-1.0",
-      "usage": "opengl32sw.dll software OpenGL fallback (Mesa llvmpipe) shipped with Qt",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qt-6/qt-attribution-llvmpipe.html",
-      "attribution_file": "attribution/additional-llvmpipe.txt",
-      "text_sha256": "4141de57bf7b17fd717f77a971821667129d3de9ab8a7a0a6881916e550ff72e",
-      "text_bytes": 4054,
-      "note": "Documentation page is currently labeled 6.12.1; page does not state a component version."
+      "text_sha256": "195eae5567aea22c800e4ef9fa76cd1adf0d3e59189b4238d0d108b8c602bf44",
+      "text_bytes": 1882,
+      "note": "README.chromium records Version 1.3.1; the LICENSE file header identifies the zlib license text version 1.2.12 (same zlib license terms). PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright (C) 1995-2022 Jean-loup Gailly and Mark Adler",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/zlib/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/zlib/README.chromium",
+          "sha256": "3bf55fea0d3ace1f22ef1c94e78ac8aef1c69cd397a209949bf65cadb667525b"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/zlib/LICENSE",
+          "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c"
+        }
+      ]
     },
     {
       "id": "llvm",
       "name": "LLVM Attribution",
       "module": "Additional",
-      "version": "",
+      "version": "LLVM 3.6.2",
       "license": "NCSA and BSD",
       "license_id": "NCSA and BSD",
       "usage": "opengl32sw.dll software OpenGL fallback (Mesa llvmpipe) shipped with Qt",
-      "source": "Qt 6.12 online documentation: https://doc.qt.io/qt-6/qt-attribution-llvm.html",
+      "source": "https://doc.qt.io/qt-6/qt-attribution-llvm.html and embedded strings 'LLVM 3.6.2' / 'llvm-mc (based on LLVM 3.6.2)' in opengl32sw.dll (Qt 6.12.0 installer DLL SHA-256 b04de454...; wheel DLL SHA-256 18aedc7a...)",
       "attribution_file": "attribution/additional-llvm.txt",
-      "text_sha256": "7fc56501eb0a172ad21e499c3a36c812615f3a6508ec9773fd1fdf2a769cb0b7",
-      "text_bytes": 6319,
-      "note": "Documentation page is currently labeled 6.12.1; page does not state a component version."
+      "text_sha256": "aa50ab5887e7fc01023cbd8ba7ed949a390b2cbec51b9c3581dceec105b3ad19",
+      "text_bytes": 7242,
+      "note": "Version 3.6.2 from embedded strings in the official kit and wheel opengl32sw.dll; the online page is labelled 6.12.1 and describes qdoc/lupdate; in URV the shipped copy is inside opengl32sw.dll."
+    },
+    {
+      "id": "llvmpipe",
+      "name": "Mesa llvmpipe",
+      "module": "Additional",
+      "version": "Mesa 11.2.2",
+      "license": "MIT and BSL-1.0",
+      "license_id": "MIT and BSL-1.0",
+      "usage": "opengl32sw.dll software OpenGL fallback (Mesa llvmpipe) shipped with Qt",
+      "source": "Qt 6.12.0 online installer package 6.12.0-0-202609280346opengl32sw-64-mesa_11_2_2-signed_sha256.7z and https://doc.qt.io/qt-6/qt-attribution-llvmpipe.html",
+      "attribution_file": "attribution/additional-llvmpipe.txt",
+      "text_sha256": "37f5c82d1dccacec313146f5508c5ca2c6bbb4c6a32177207175f463d87b3cb2",
+      "text_bytes": 4900,
+      "note": "Version 11.2.2 from the 6.12.0 installer package filename and the embedded 'Mesa 11.2.2' string in both the official kit and wheel opengl32sw.dll; the online page is labelled 6.12.1."
     }
   ],
   "exclusions": [
@@ -1189,9 +1427,49 @@
     }
   ],
   "unresolved": [
-    "Qt PDF attribution pages are from Qt 6.12 online documentation (labeled 6.12.1); the PySide6 6.12.0 wheels contain no SBOM and no v6.12.0-tagged Qt PDF attribution JSON was found in the public qtwebengine mirror.",
-    "Qt PDF libpng attribution page did not resolve; qtbase v6.12.0 libpng notice used as a substitute.",
-    "Actual built-bundle Qt file list must be matched against this notice inventory after the first isolated build (F-08).",
+    "F-02 technical notice set is complete for the shipped Qt modules (59 components: 46 from Qt 6.12.0 source tags, 11 Qt PDF 6.140.0 from qtwebengine v6.140.0, 2 opengl32sw.dll components). Counsel review of the MPL-2.0 source-availability statement remains open under D-4 (see MPL-2.0-SOURCE-STATEMENT.md).",
     "LGPLv3/open-source obligations for Qt/PySide6/shiboken6 remain open under F-01; the F-07 owner decision is GPL-3.0-or-later (root LICENSE), with compatibility review and source publication pending."
-  ]
+  ],
+  "sboms": [
+    {
+      "name": "qtbase-6.12.0.cdx.json",
+      "path": "sboms/qtbase-6.12.0.cdx.json",
+      "bytes": 307029,
+      "sha256": "1a3fcf6b54e0062a01a5a48bd9022cf9308155aa0bb1d6dab1070d1ee7376366",
+      "source": "Official Qt 6.12.0 online-installer SBOM for qtbase"
+    },
+    {
+      "name": "qtimageformats-6.12.0.cdx.json",
+      "path": "sboms/qtimageformats-6.12.0.cdx.json",
+      "bytes": 24102,
+      "sha256": "51cdf1573ee9af0fa01ecc39d27506ef3a0ffcbf0f1ae9119307a2af142cc02c",
+      "source": "Official Qt 6.12.0 online-installer SBOM for qtimageformats"
+    }
+  ],
+  "other_sbom_file_hashes": {
+    "qtbase-6.12.0.spdx": {
+      "bytes": 2375572,
+      "sha256": "1cbd06d2949e86010d2a03893803b85664c074ae53f79f09af96daafdbc89ce2"
+    },
+    "qtbase-6.12.0.spdx.json": {
+      "bytes": 3908727,
+      "sha256": "ec627100f721386be2a72e904af13f2ef3d52e2714aee3e25db279fc9464884d"
+    },
+    "qtbase-6.12.0.source.spdx": {
+      "bytes": 10750856,
+      "sha256": "9c0252130605a6f21699d847552ea1d1a63c329273165c3021c2979eec366247"
+    },
+    "qtimageformats-6.12.0.spdx": {
+      "bytes": 116501,
+      "sha256": "f3b7f9e85160688d367d60370548557b1cc9e58c45828a1ef5ea4c34f4370693"
+    },
+    "qtimageformats-6.12.0.spdx.json": {
+      "bytes": 189204,
+      "sha256": "13da2710fab5436f59cd7141998df2c7adf19872feee5534bd4ceeae4b2a8737"
+    },
+    "qtimageformats-6.12.0.source.spdx": {
+      "bytes": 213807,
+      "sha256": "f896c4a66c446b25c5d046d7ba1e7deec6369ef4fa8690f89d80215c79bb03d8"
+    }
+  }
 }

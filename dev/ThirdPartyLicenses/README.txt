@@ -1,10 +1,12 @@
 URV Beta 0.4.2 - Third-Party License and Notice Inventory
 ========================================================
 
-Status: prepared for source-side packaging validation; Beta 0.4.2 has NOT been
-built, signed, released, or distributed. This inventory does not by itself
-establish license compliance. The unresolved items at the end of this file are
-release blockers/questions that require review before distribution.
+Status: source-side inventory updated for the unsigned Beta 0.4.2 evaluation
+candidate built and statically inspected on 2026-12-29 (F-08 partially
+resolved). The candidate is NOT signed, released, or distributed. This
+inventory does not by itself establish license compliance. The unresolved items
+at the end of this file are release blockers/questions that require review
+before distribution. See docs/CANDIDATE_001_ARTIFACT_INSPECTION.md.
 
 This folder is the recipient-accessible license inventory for the proposed
 Windows Beta 0.4.2 distribution. The Windows packaging configuration selects the
@@ -13,10 +15,19 @@ tracker workbook and placeholder .gitkeep files. Internal working records are
 not part of the recipient inventory.
 
 The release build also assembles a recipient-facing THIRD-PARTY-NOTICES folder
-next to URV.exe (README.md, THIRD-PARTY-LICENSES.md, licenses/, manifest.json)
-from this folder with packaging/notice_package.py. See docs/RELEASE_BUILD.md.
-The release manifest and verification are in place, but no executable has been
-built, so end-to-end release assembly is not yet verified.
+next to URV.exe (LICENSE, README.md, THIRD-PARTY-LICENSES.md, licenses/,
+manifest.json) from this folder and the repository root LICENSE with
+packaging/notice_package.py. The current source package verifies with 259
+components, 333 files, and 330 licence files, including URV's own
+GPL-3.0-or-later LICENSE copied unchanged from the repository root. See
+docs/RELEASE_BUILD.md.
+The unsigned Beta 0.4.2 candidate was built from commit 149e692 at
+C:\URV-builds\candidate-001\dist\URV.exe (78,268,468 bytes; SHA-256
+2a41efda00db040d344403f486ed39205f7ff38caad12f0d783e0839121474ea; FileVersion/
+ProductVersion 0.4.2; signature NotSigned). Its notice package verified with 255
+components, 321 files, and 319 licence files, and embedded and recipient
+licence files matched source hashes. Open F-08 checks and discrepancies are
+listed below and in docs/CANDIDATE_001_ARTIFACT_INSPECTION.md.
 
 How to read this inventory
 --------------------------
@@ -38,7 +49,10 @@ Components and evidence
    (Windows CPython 3.15.2 x64 used for the build assessment).
    Status: authentic runtime license and incorporated-software notice file
    available. Before release, verify the exact Python build and incorporated
-   library versions listed in the runtime provenance review.
+   library versions listed in the runtime provenance review. Candidate-001
+   inspection confirmed python315.dll, libcrypto-3.dll, libssl-3.dll,
+   sqlite3.dll, and extension modules match the installed CPython 3.15.2 x64
+   files.
 
 2. PySide6 / Qt / shiboken6
    Versions: PySide6_Essentials 6.12.0, PySide6_Pdf 6.12.0.140, shiboken6 6.12.0
@@ -50,9 +64,12 @@ Components and evidence
    - Qt/PySide6_Pdf/LicenseRef-Qt-Commercial.txt
    - Qt/shiboken6/LicenseRef-Qt-Commercial.txt
    - Qt/third-party/README.md  (Qt third-party attribution catalogue)
-   - Qt/third-party/attribution/*.txt  (55 attribution files: 44 Qt 6.12.0
-     source-tag entries for Qt Core/GUI/Network/Image Formats, 9 Qt PDF
-     entries, and 2 opengl32sw/Mesa llvmpipe/LLVM entries)
+   - Qt/third-party/attribution/*.txt  (59 attribution files: 46 Qt 6.12.0
+     source-tag entries for Qt Core/GUI/Network/Image Formats, 11 Qt PDF
+     6.140.0 entries, and 2 opengl32sw/Mesa llvmpipe/LLVM entries)
+   - Qt/third-party/sboms/qtbase-6.12.0.cdx.json,
+     Qt/third-party/sboms/qtimageformats-6.12.0.cdx.json  (official Qt 6.12.0
+     CycloneDX SBOMs; SPDX variant hashes are in components.json)
    - Qt/third-party/components.json  (sources, raw URLs/tags, SHA-256)
    - Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md  (Public Suffix List/libpsl)
    - Qt/third-party/LGPL-OBLIGATIONS.md  (separate LGPLv3 obligation list)
@@ -68,26 +85,41 @@ Components and evidence
    LGPL-3.0-only.txt da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768
    GPL-2.0-only.txt  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
    GPL-3.0-only.txt  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
-   Third-party notices (2026-12-28): Qt Core/GUI/Network/Image Formats entries
-   were generated from the exact Qt 6.12.0 source tags (qtbase, qtimageformats)
-   because the online Qt 6.12.1 documentation lists newer versions (for example
-   libpng 1.6.59 vs 1.6.58, libjpeg-turbo 3.2.1 vs 3.2.0, FreeType 2.15.0 vs
-   2.14.3, HarfBuzz 15.1.0 vs 14.5.0, PCRE2 10.49 vs 10.48, zlib 1.4 vs 1.3.2,
-   TinyCBOR 7.1 vs 7.0, MD4C 0.6.0 vs 0.5.3). Qt PDF, Mesa llvmpipe, and LLVM
-   entries use the Qt 6.12 online attribution pages (site label 6.12.1) because
-   the PySide6 6.12.0 wheels have no SBOM and no v6.12.0-tagged Qt PDF
-   attribution JSON was found in the public qtwebengine mirror. The Qt PDF
-   libpng page did not resolve (HTTP 404); the qtbase v6.12.0 libpng notice is
-   included as a substitute. Non-Windows Qt components (android-native-style,
+   Third-party notices (updated 2026-12-29): Qt Core/GUI/Network/Image Formats
+   entries were generated from the exact Qt 6.12.0 source tags (qtbase,
+   qtimageformats) and include WebGradients and XSVG; official Qt 6.12.0
+   CycloneDX SBOMs for qtbase and qtimageformats are copied under
+   Qt/third-party/sboms/ (SPDX variant hashes are in components.json). Qt PDF
+   entries (11: Abseil, Anti-Grain Geometry 2.3, Chromium 140.0.7339.264,
+   fast_float 7.0.0, FreeType, ICU 74.2, libjpeg-turbo 3.1.0 with README.ijg,
+   libpng 1.6.59, Little CMS 2.15, PDFium, zlib 1.3.1) come from qt/qtwebengine
+   tag v6.140.0 and qtwebengine-chromium commit e2b413ea... (Qt PDF 6.140.0).
+   The wheel contains no SBOM and the open-source Qt 6.12.0 installer has no
+   Qt PDF/WebEngine package/SBOM; exact source-tree README.chromium/README.pdfium
+   and license files are the evidence, with per-component versions/hashes in
+   components.json. opengl32sw.dll is Mesa llvmpipe 11.2.2 with embedded LLVM
+   3.6.2 (6.12.0 installer package filename plus binary strings; online pages
+   are 6.12.1-labelled). Non-Windows Qt components (android-native-style,
    forkfd, android-gradle-wrapper, dejayvu, xcb-xinput, qeventdispatcher_cf)
-   and Qt modules not shipped by URV are excluded with reasons in README.md.
-   Status: third-party attribution content is assembled (F-02 partially
-   resolved). UNRESOLVED: exact Qt 6.12.0 Qt PDF/opengl32sw versions need an
-   authoritative SBOM from a Qt Online Installer kit or configured build; the
-   actual built-binary Qt file list must be matched to the notice inventory;
-   Qt/PySide6 LGPLv3/open-source obligations and commercial entitlement remain
-   open (F-01). F-07 owner decision (2026-12-29): URV uses GPL-3.0-or-later
-   (root LICENSE); compatibility review and source publication remain pending.
+   are excluded with reasons in README.md.
+   Status: F-02 technical Qt third-party notice content is complete; F-02
+   remains partially resolved only for counsel review of the MPL-2.0
+   source-availability statement (D-4). Candidate-001 Qt files match the locked
+   wheels (145 entries: 140 PySide6, 5 shiboken6; 25 top-level files, 21
+   plugins, 99 translations); PySide6/QtSvg.pyd is absent and has no separate
+   third-party entry. Qt6Pdf.dll and Qt6PdfWidgets.dll report 6.140.0.0, which
+   matches Qt PDF 6.140.0 from Qt WebEngine 6.140.0 (pin
+   PySide6_Pdf==6.12.0.140). The candidate's frozen snapshot embeds 55 Qt
+   attribution files and 319 ThirdPartyLicenses files; the next build will
+   embed the complete set (59 attributions, 2 Qt SBOMs, the F-03 WOFF2
+   license, the F-04 cryptography/OpenSSL notices, and URV's own LICENSE;
+   notice package 259 components, 333 files, 330 licence files).
+   Qt/PySide6 LGPLv3/open-source
+   obligations and commercial entitlement remain open (F-01). F-07 owner
+   decision (2026-12-29): URV uses GPL-3.0-or-later (root LICENSE).
+   Technical licence inventory and publication readiness are complete
+   (2026-12-29); F-07 remains partially resolved only for D-3 counsel review
+   and public source publication.
 
 3. pypdfium2 / PDFium
    Version: pypdfium2 5.16.0
@@ -103,10 +135,10 @@ Components and evidence
    License metadata: BSD-3-Clause, Apache-2.0, dependency licenses.
    Evidence: all license files copied from installed
    pypdfium2-5.16.0.dist-info/licenses in the locked runtime environment.
-   Status: complete installed-wheel set copied. Verify that the bundled
-   pypdfium2_raw/pdfium.dll matches the locked wheel and that the build-license
-   list corresponds to that binary; PDFium third-party attribution must remain
-   available to recipients.
+   Status: complete installed-wheel set copied. Candidate-001 confirmed bundled
+   pypdfium2_raw/pdfium.dll SHA-256 8ce04d95... matches the locked wheel; the
+   build-license list still needs confirmation for that binary, and PDFium
+   third-party attribution must remain available to recipients.
 
 4. pypdf
    Version: pypdf 7.3.1
@@ -124,26 +156,45 @@ Components and evidence
    - cryptography/third-party/README.md  (Rust + OpenSSL notice catalogue)
    - cryptography/third-party/components.json
    - cryptography/third-party/openssl/LICENSE.txt  (OpenSSL 4.1.1 Apache-2.0)
-   - cryptography/third-party/licenses/<name>-<version>/  (40 component sets)
+   - cryptography/third-party/openssl/AUTHORS.md,
+     cryptography/third-party/openssl/ACKNOWLEDGEMENTS.md
+   - cryptography/third-party/licenses/<name>-<version>/  (40 component sets,
+     43 license/notice files)
    License metadata: Apache-2.0 OR BSD-3-Clause. Evidence: installed
    cryptography-51.0.1.dist-info/licenses, including the wheel sboms folder.
    Native component: cryptography/hazmat/bindings/_rust.pyd is present.
    The OpenSSL SBOM records OpenSSL 4.1.1 (statically linked, win64, no-shared;
    source SHA-256 cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62).
-   No NOTICE file exists in the openssl-4.1.1 tag (HTTP 404); LICENSE.txt is
-   included. All 40 declared Rust components have a selected license text and
-   author/copyright record (license selection rule in components.json).
-   self_cell 1.3.0 declares Apache-2.0 OR GPL-2.0-only; Apache-2.0 is selected.
-   Status: third-party notices assembled (F-04 partially resolved). UNRESOLVED:
-   built-artifact verification of _rust.pyd and legal review remain; the
-   seven cryptography-* workspace crates use the project LICENSE.APACHE because
-   they are not published separately on docs.rs.
+   The published openssl-4.1.1.tar.gz source archive (55,863,916 bytes; 6,387
+   entries) was verified: no NOTICE file exists. AUTHORS.md lists the OpenSSL
+   copyright authors and ACKNOWLEDGEMENTS.md links to the OpenSSL thanks page;
+   LICENSE.txt, AUTHORS.md, and ACKNOWLEDGEMENTS.md are included.
+   external/perl/Text-Template-1.56 is a build-time Perl module used by
+   Configure/dofile.pl and is not compiled into _rust.pyd. All 40 declared Rust
+   components have a selected license/notice set and author/copyright record
+   (license selection rule in components.json). The 33 published crate archives
+   were checked for NOTICE/acknowledgement files: only pyo3-ffi 0.30.1 has
+   ACKNOWLEDGEMENTS, which is included. The openssl 0.10.82 LICENSE-APACHE full
+   Apache-2.0 text was added because its LICENSE is only a 618-byte notice.
+   vcpkg 0.2.15 LICENSE-MIT and target-lexicon 0.13.6 LICENSE copies were
+   corrected to match their crate archives. self_cell 1.3.0 declares
+   Apache-2.0 OR GPL-2.0-only; Apache-2.0 is selected. The seven cryptography-*
+   workspace crates were checked in the cryptography 51.0.1 source tag; no
+   separate crate notice files exist and they use the project LICENSE.APACHE.
+   Status: F-04 technical notice/composition work complete; F-04 remains
+   partially resolved only for legal review. The installed _rust.pyd matches
+   candidate-001 SHA-256 2ae1a27c..., contains OpenSSL 4.1.1, and shows cargo
+   paths for 9 published crate versions plus all 7 workspace crates. Candidate
+   embedded SBOM/licence hashes match (cryptography Rust 07209067...). Open:
+   legal review of notices; candidate-001's frozen snapshot predates the four
+   new F-04 files and the F-02/F-03 additions; F-08 rebuild to refresh notices.
 
 6. cffi
    Version: cffi 2.1.1
    File: cffi/LICENSE
    License: MIT-0. Evidence: installed cffi-2.1.1.dist-info/licenses/LICENSE.
-   Native component: _cffi_backend.cp315-win_amd64.pyd. Status: available.
+   Native component: _cffi_backend.cp315-win_amd64.pyd. Candidate-001 confirmed
+   its SHA-256 41f528cd... matches the locked wheel. Status: available.
 
 7. pycparser
    Version: pycparser 3.12
@@ -185,8 +236,10 @@ Components and evidence
     - mtdxpdf/sboms/dxpdf.cyclonedx.json (CycloneDX 1.5, 130 components)
     - mtdxpdf/third-party/README.md  (Rust + Skia notice catalogue)
     - mtdxpdf/third-party/components.json
-    - mtdxpdf/third-party/licenses/<name>-<version>/  (130 component sets)
-    - mtdxpdf/third-party/skia/NOTICE.md, LICENSE.txt, licenses/* (10 files)
+    - mtdxpdf/third-party/licenses/<name>-<version>/  (130 component sets;
+      133 files, including woofwoof-1.0.2/WOFF2-LICENSE.txt)
+    - mtdxpdf/third-party/skia/NOTICE.md, LICENSE.txt, licenses/*
+      (11 files: LICENSE.txt, NOTICE.md, and 9 license files)
     License metadata: MIT. Native component: dxpdf/_native.pyd.
     Evidence: installed mtdxpdf-0.4.0.dist-info/licenses/LICENSE, installed
     dxpdf/fonts/licenses/README.md (states that no font files are bundled),
@@ -194,31 +247,53 @@ Components and evidence
     The SBOM lists 130 components for all targets/build dependencies; all 130
     declared components are included as a conservative superset (not every
     crate is necessarily linked into the Windows extension). License texts were
-    copied from the published crate archives via docs.rs for the exact SBOM
-    versions; where a crate archive omitted a license file, the project
-    repository text was used (recorded in components.json). Brotli-decompressor
-    4.0.3 declares BSD-3-Clause OR MIT but its archive contains only the
-    BSD-3-Clause text, so BSD-3-Clause is selected with a note.
+    copied from the published crate archives (docs.rs or crates.io) for the
+    exact SBOM versions; where a crate archive omitted a license file, the
+    project repository text was used (recorded in components.json).
+    Brotli-decompressor 4.0.3 declares BSD-3-Clause OR MIT but its archive
+    contains only the BSD-3-Clause text, so BSD-3-Clause is selected with a
+    note. woofwoof 1.0.2 (fontcull's default woff2 feature) bundles Google WOFF2
+    C++ under vendor/woff2; its license is included as
+    mtdxpdf/third-party/licenses/woofwoof-1.0.2/WOFF2-LICENSE.txt (1,090 bytes,
+    SHA-256 8cefe53dc80c1ac5ad0c3491da9999286433f1276044c85e3b4727f388d2619f).
     Skia C++ is not itemized in the SBOM. skia-bindings 0.93.1 metadata gives
     Skia m145-0.92.0 (rust-skia commit 319323662b1685a112f5459850463271d984b156,
     Skia branch m145); mtdxpdf 0.4.0 source (sdist; fork github.com/mtt-mtt/dxpdf-mt
     at commit 68fef23c0f564418c67805281ede7d3189f39bb4) enables skia features
-    embed-freetype, textlayout, and svg, plus gl on Windows (defaults
-    binary-cache, embed-icudtl, pdf). Skia BSD-3, FreeType, HarfBuzz, ICU,
-    Expat, libjpeg-turbo, libpng, zlib, and Wuffs notices are included under
-    mtdxpdf/third-party/skia with revisions from Skia's DEPS file; the
-    installed _native.pyd contains corroborating library strings.
+    embed-freetype, textlayout, svg, and gl on Windows (defaults binary-cache,
+    embed-icudtl, pdf). rust-skia strips embed-freetype on Windows MSVC
+    (uses_freetype() returns false; skia_use_freetype=false), so Windows uses
+    system DirectWrite font APIs. The exact Windows prebuilt archive key is
+    319323662b1685a112f5-x86_64-pc-windows-msvc-gl-jpegd-jpege-pdf-svg-textlayout
+    (rust-skia/skia-binaries release 0.93.1; SHA-256
+    a67adec68f5a140792f129a4619973ccc06f8b275b609e580f1939c1c6403fc3; 14 entries).
+    Its icudtl.dat (10,468,208 bytes; SHA-256 9ae98c06cbb0ea43c5cd6b5725310c008c65e46072421a1118cb88e1de9a8b92)
+    is embedded byte-for-byte in installed dxpdf/_native.pyd (SHA-256
+    aa66e2dc...; 42,271,744 bytes) at offset 0x1bee448; 2,812 strings match
+    prebuilt skia.lib. Prebuilt library members contain only Skia modules plus
+    Expat 2.7.1, HarfBuzz 12.2.0, ICU 74.2, libjpeg-turbo 3.1.0, libpng 1.6.53,
+    Wuffs 0.3.3, and zlib 1.3.0.1-motley; no FreeType, libwebp, ANGLE, Vulkan,
+    D3D, EGL, X11, fontconfig, Brotli, WOFF2, DNG SDK, or XPS objects are in the
+    Skia prebuilt archive, and no FreeType strings are in the binary. Skia
+    BSD-3, Expat, HarfBuzz, ICU, libjpeg-turbo, libpng, zlib, and Wuffs notices
+    are included under mtdxpdf/third-party/skia with DEPS revisions; the
+    FreeType FTL notice is retained conservatively although Windows does not
+    link FreeType.
     Provenance: mtdxpdf 0.4.0 is published by PyPI user MtRick from
     github.com/mtt-mtt/dxpdf-mt; it is a fork of nerdy.pro's dxpdf (LICENSE
     retains Copyright (c) 2026 nerdy.pro). nerdy.pro replied 2026-12-29 that
     mtdxpdf is not theirs and looks like a fork of dxpdf; that inquiry did not
-    reach the mtdxpdf publisher. The fork maintainer is the correct contact;
-    no request has been sent to the fork maintainer yet.
-    Status: notices assembled (F-03 partially resolved). UNRESOLVED RELEASE
-    BLOCKER: fork-maintainer confirmation of the exact Skia build/prebuilt
-    binary composition and any additional Skia third-party code is not
-    available; request to the fork maintainer not yet sent. Exact linked Rust
-    crate subset and Skia contents require built-artifact verification (F-08).
+    reach the mtdxpdf publisher. No request was sent to the fork maintainer;
+    technical verification was completed from public source, the prebuilt
+    archive, and the installed binary.
+    Status: notices assembled and technical Skia/prebuilt-binary composition
+    verified (F-03 partially resolved only for legal review). Candidate-001
+    confirmed dxpdf/_native.pyd SHA-256 aa66e2dc... matches the locked wheel and
+    embedded SBOM hash 8cba4249... matches; its frozen snapshot has 130 mtdxpdf
+    Rust sets (132 files) and 11 Skia files, and predates the WOFF2 license and
+    completed F-02 Qt set. The current source has 130 Rust sets (133 files) and
+    11 Skia files. UNRESOLVED RELEASE BLOCKER: legal review of the notices
+    remains; no fork-maintainer confirmation is pending.
 
 13. OpenSSL
     Version: OpenSSL 3.5.9 (as recorded in the runtime provenance review)
@@ -227,9 +302,14 @@ Components and evidence
     LICENSE.txt:
     https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.9/LICENSE.txt
     SHA-256: 7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a
-    Status: official LICENSE.txt available. UNRESOLVED QUESTION: verify the
-    exact OpenSSL copy shipped with the built CPython/PySide6 binaries and any
-    third-party code notice obligations not covered by the project LICENSE.txt.
+    Status: official LICENSE.txt available. Candidate-001 has two
+    libcrypto/libssl families: libcrypto-3.dll and libssl-3.dll (3.5.9,
+    PSF-signed) match the installed CPython 3.15.2 files; UNSOURCED
+    DISCREPANCY: libcrypto-3-x64.dll (SHA-256 f8839fd7...) and
+    libssl-3-x64.dll (6af55a4d...), both 3.5.9 and NotSigned, came from the
+    Freebuff Desktop Git ucrt64\bin directory outside locked inputs.
+    Rebuild with a clean PATH or lock/document their source and notices, and
+    check third-party notice obligations not covered by LICENSE.txt.
     Note: this CPython OpenSSL 3.5.9 copy is separate from the OpenSSL 4.1.1
     copy statically linked in cryptography's _rust.pyd, which is documented in
     item 5 and under cryptography/third-party/openssl/.
@@ -256,9 +336,9 @@ Components and evidence
       hooks found in _pyinstaller_hooks_contrib/rthooks.
     Bootloader licensing note: PyInstaller COPYING includes the bootloader
     exception; review the exact runtime hooks and embedded files used by the
-    eventual build. Status: available for source-side preparation; build-time
-    application to a built artifact remains unverified because no executable
-    was built.
+    eventual build. Candidate-001 ran build-time hook collection and embedded
+    licence checks passed (including hooks-contrib licence text); manual review
+    of the exact runtime hooks remains open.
 
 16. Microsoft Visual C++ runtime DLLs
     File: Microsoft/MSVC-RUNTIME.md (inventory, hashes, signers, Microsoft
@@ -275,69 +355,174 @@ Components and evidence
     distribution of the runtime package, merge modules, and individual binaries
     is limited to licensed Visual Studio users and subject to Microsoft
     Software License Terms.
-    Status: inventory and documentation complete for the installed inputs (F-05
-    partially resolved). UNRESOLVED: (a) owner confirmation that distribution
-    is covered by a licensed Visual Studio user with redistribution rights;
-    (b) legal review of the Qt-signed copies against the unmodified-file terms
-    (no local Visual Studio VC\redist or redist.txt was available for a
-    byte-for-byte comparison); (c) built-artifact verification of the actual
-    bundled DLL set.
+    Status: inventory, Microsoft terms review, official Microsoft
+    14.44.35211.0 payload comparison, and build-machine runtime confirmation
+    are complete (F-05 partially resolved only for D-5 entitlement/legal
+    review). Official VC_redist.x64.exe 14.44.35211.0 (25,635,768 bytes;
+    SHA-256 cc0ff0eb...; Valid Microsoft Corporation) was downloaded and its
+    x64 minimum runtime MSI payload extracted. All 8 bundled wheel DLLs match
+    the official Microsoft 14.44.35211.0 PE payload after removing the
+    checksum/security directory/signature table, including the two bundled
+    Qt-signed files PySide6/MSVCP140_1.dll and MSVCP140_2.dll; only the
+    signature block differs. Wheel copies of vcamp140.dll and vcomp140.dll
+    are older 14.24.28127.4 files that differ from the official payload and
+    are not bundled. The 2 root VCRUNTIME140 files are 14.51.36247.0 from
+    official PythonCore 3.15.2 with Valid Microsoft signatures. Candidate-001
+    bundles 10 of 22 inputs (5 PySide6, 3 shiboken6, 2 root); all hashes,
+    versions, and signatures match (8 Microsoft-signed, 2 Qt-signed, all
+    Valid). Omitted: PySide6/concrt140, msvcp140_codecvt_ids, vcamp140,
+    vccorlib140, vcomp140; shiboken6/concrt140, msvcp140_1, msvcp140_2,
+    msvcp140_codecvt_ids, vcamp140, vccorlib140, vcomp140. An import scan of
+    all 76 bundled PE entries found no import (normal or delay-load) of the
+    12 omitted DLL names; only msvcp140, msvcp140_1, msvcp140_2, vcruntime140,
+    and vcruntime140_1 are imported. Packaged candidate --release-smoke passed
+    15/15 from a non-project directory (exit 0; build machine). Open: (a)
+    owner confirmation that distribution is covered by a licensed Visual
+    Studio user with redistribution rights; (b) legal review of whether the
+    two bundled Qt-signed re-signed copies qualify as permitted unmodified
+    redistributables (D-5). Clean-machine smoke without a system VC++ runtime
+    remains an F-08 check.
 
 Additional bundled/compiled runtime components
 ----------------------------------------------
 The CPython LICENSE.txt includes notices for incorporated libraries such as
 libffi, bzip2, zlib/zlib-ng, liblzma, mpdecimal, Expat, and other components in
-the installed Python build. Qt third-party attribution for the expected Qt
-Core, GUI, Network, Image Formats, PDF, and opengl32sw components is now in
-Qt/third-party/; this attribution still requires built-binary matching and
-resolves only the attribution part of F-02. These items and the runtime
+the installed Python build. Qt third-party attribution for the Qt Core, GUI, Network, Image Formats, Qt PDF 6.140.0, and opengl32sw
+components is in Qt/third-party/ (59 attribution files and 2 official Qt 6.12.0 SBOMs).
+Candidate-001 matched the Qt file set to the locked wheels; Qt6Pdf.dll/Qt6PdfWidgets.dll
+6.140.0.0 match Qt PDF 6.140.0 (F-02 technical notices complete; the next build embeds the updated set). These items and the runtime
 provenance review remain open where noted below. Do not treat this folder as a
 complete legal clearance.
 
 Unresolved release blockers/questions before Beta 0.4.2 distribution
 -----------------------------------------------------------------
-1. Qt/PySide6/shiboken6: LGPLv3/open-source compliance and source
-   availability, and commercial/licensing entitlement (F-01). URV's own
-   licence is GPL-3.0-or-later (owner decision, 2026-12-29; root LICENSE), but
-   F-07 remains partially resolved until compatibility review and source
-   publication are complete. Third-party attribution content is present under
-   Qt/third-party/ (F-02 partially resolved); confirm the Qt 6.12.0 Qt PDF and
-   opengl32sw component versions against an authoritative SBOM, and match the
-   actual built-binary Qt file list to the notice inventory.
-2. mtdxpdf: F-03 partially resolved. SBOM, 130 Rust component notices, and
-   Skia third-party notices are present under mtdxpdf/third-party/. Open:
-   fork-maintainer confirmation of the exact Skia build/prebuilt binary
-   composition (upstream nerdy.pro replied 2026-12-29 that mtdxpdf is a fork,
-   not theirs; request to github.com/mtt-mtt/dxpdf-mt not yet sent),
-   built-artifact verification of the linked crate subset and Skia contents,
-   and legal review.
-3. Microsoft Visual C++ runtime: F-05 partially resolved. Inventory and terms
-   review are in Microsoft/MSVC-RUNTIME.md. Open: confirmation that
-   distribution is covered by a licensed Visual Studio user with
-   redistribution rights; review of the Qt-signed runtime copies against the
-   unmodified-file redistribution terms; built-artifact DLL verification.
-4. cryptography: F-04 partially resolved. Wheel SBOMs, OpenSSL 4.1.1 license
-   and NOTICE check, and 40 Rust component notices are under
-   cryptography/third-party/. Open: built-artifact verification of _rust.pyd
-   and legal review.
-5. Exact runtime provenance of OpenSSL, SQLite, and incorporated CPython/Qt
-   libraries against the eventual built executable; build-artifact inspection
-   is still required.
-6. Release notice package and build-time verification: packaging/notice_package.py
-   assembles THIRD-PARTY-NOTICES/ (README.md, THIRD-PARTY-LICENSES.md,
-   licenses/, manifest.json) during the release build and verifies required
-   files, manifest hashes, component pins, exclusions, and mandatory notices.
-   No executable has been built or inspected, so release assembly and
-   artifact inspection have not been run end-to-end (F-06 partially resolved).
+1. Qt/PySide6/shiboken6: F-01 remains open (LGPLv3/open-source compliance,
+   source availability, commercial/licensing entitlement). F-07 remains
+   partially resolved only for D-3 counsel review and public source
+   publication: URV is GPL-3.0-or-later; all locked runtime components have
+   permissive, LGPL/GPLv3-option, or bootloader-exception terms (Microsoft
+   runtime under D-5); candidate-001 has no GPL-only Qt modules; repository main 149e692 has LICENSE, README licence text,
+   DECISIONS, and build instructions, but anonymous read is unavailable and
+   current uncommitted updates are not pushed. Candidate-001 matched 145 Qt entries to the
+   locked wheels, 21 plugins, and 99 translations; QtSvg.pyd is absent.
+   F-02 technical Qt third-party notices are complete (59 attributions,
+   2 official Qt 6.12.0 SBOMs; Qt PDF 6.140.0 matches 6.140.0.0); F-02
+   remains partially resolved only for counsel review of the MPL-2.0
+   source-availability statement (D-4). Candidate-001's frozen snapshot still
+   embeds the earlier 55 Qt attributions and 319 files; rebuild to embed the
+   complete set.
+2. mtdxpdf: F-03 partially resolved only for legal review. Candidate-001
+   matched _native.pyd (`aa66e2dc...`) and embedded SBOM (`8cba4249...`) to
+   locked inputs. Technical notices and Windows Skia composition are complete:
+   the published rust-skia 0.93.1 prebuilt archive key
+   319323662b1685a112f5-x86_64-pc-windows-msvc-gl-jpegd-jpege-pdf-svg-textlayout
+   (SHA-256 a67adec6...) matches embedded icudtl.dat (9ae98c06...) at offset
+   0x1bee448; prebuilt libraries contain only Skia modules plus Expat 2.7.1,
+   HarfBuzz 12.2.0, ICU 74.2, libjpeg-turbo 3.1.0, libpng 1.6.53, Wuffs 0.3.3,
+   and zlib 1.3.0.1; FreeType is stripped on Windows MSVC. woofwoof 1.0.2's
+   bundled Google WOFF2 C++ license is included in the current source
+   (candidate-001's frozen snapshot predates it). Open: legal review; F-08
+   rebuild to refresh the candidate notice snapshot.
+3. Microsoft Visual C++ runtime: F-05 partially resolved only for legal
+   review (D-5). Technical work is complete. Candidate-001 bundles 10 of 22
+   inventoried DLLs (all present hashes, versions, and signatures match;
+   8 Microsoft-signed, 2 Qt-signed) and the 12 omitted DLLs are not imported
+   by any of the 76 bundled PE entries; packaged --release-smoke passed 15/15
+   on the build machine. All 8 bundled wheel DLLs match official Microsoft
+   14.44.35211.0 PE payloads after removing the signature block; the two
+   bundled Qt-signed copies (PySide6/MSVCP140_1.dll, MSVCP140_2.dll) differ
+   only in signature. Open: licensed Visual Studio entitlement confirmation;
+   legal review of the re-signed copies against the unmodified-file terms.
+   Clean-machine smoke without a system VC++ runtime remains an F-08 check.
+4. cryptography: F-04 partially resolved only for legal review. Technical
+   notice/composition work is complete: OpenSSL 4.1.1 source archive verified
+   (no NOTICE; AUTHORS.md and ACKNOWLEDGEMENTS.md included); 33 published
+   crate archives checked (no NOTICE; pyo3-ffi ACKNOWLEDGEMENTS added); full
+   Apache-2.0 text added for openssl 0.10.82; cryptography 51.0.1 workspace
+   source checked. Candidate-001 matched _rust.pyd (`2ae1a27c...`) and embedded
+   SBOM/licence hashes to locked inputs; its frozen snapshot predates the four
+   new F-04 files. Open: legal review of notices; F-08 rebuild to refresh
+   notices.
+5. OpenSSL x64 DLL discrepancy and runtime provenance: candidate-001 includes
+   unsigned libcrypto-3-x64.dll (`f8839fd7...`) and libssl-3-x64.dll
+   (`6af55a4d...`) from the Freebuff Git ucrt64@BS@bin directory outside
+   locked inputs (F-08). Rebuild cleanly or lock/document source/notices.
+   Other runtime files (python315.dll, libcrypto-3.dll, libssl-3.dll,
+   sqlite3.dll, extensions) matched the installed CPython 3.15.2 files.
+6. Release notice package: candidate-001 verified (255 components, 321 files,
+   319 licence files) and embedded/recipient licence files matched source.
+   F-06 technical notice-package work is complete. The source package now
+   copies URV's own GPL-3.0-or-later LICENSE unchanged from the repository
+   root to THIRD-PARTY-NOTICES/LICENSE (35,147 bytes; SHA-256 8ceb4b9e...),
+   labels it in README.md, THIRD-PARTY-LICENSES.md, and manifest.json, and
+   the verifier requires it to match root LICENSE byte-for-byte. The current
+   source package (with the completed F-02 Qt set, F-03 WOFF2 license/Skia
+   evidence, F-04 OpenSSL/Rust notice additions, and URV LICENSE) verifies
+   with 259 components, 333 files, and 330 licence files. Candidate-001's
+   frozen snapshot predates F-08, lacks the root URV LICENSE, lists F-01 to
+   F-07, and uses pre-build wording; F-06 remains PARTIALLY RESOLVED only for
+   the next candidate rebuild/refresh under F-08.
+
+Candidate-001 artifact inspection (2026-12-29, F-08)
+----------------------------------------------------
+Artifact: C:@BS@URV-builds@BS@candidate-001@BS@dist@BS@URV.exe, 78,268,468 bytes,
+SHA-256 2a41efda00db040d344403f486ed39205f7ff38caad12f0d783e0839121474ea,
+FileVersion/ProductVersion 0.4.2, NotSigned. Built from commit 149e692 with
+the isolated hash-locked pipeline; pip check, validate_code.py, executable
+verification, and notice verification passed. Full evidence is in
+docs/CANDIDATE_001_ARTIFACT_INSPECTION.md. F-08 is PARTIALLY RESOLVED.
+Passed checks: PE AMD64/GUI metadata; 592 archive entries; all 384 resources,
+76 binaries, 503 data entries, and 632 modules present; prohibited content
+absent; 319 embedded ThirdPartyLicenses files and 57 wheel licence files match;
+native hashes match locked wheels; CPython/SQLite/OpenSSL runtime files match.
+Discrepancies: unsourced OpenSSL x64 DLLs above; frozen candidate notice
+folder lacks the source-added root URV LICENSE; stale manifest/README (F-01
+to F-07 only). Qt PDF 6.140.0.0
+is now matched to Qt PDF 6.140.0 (not a discrepancy). The MSVC runtime item is
+resolved technically: the 10 bundled DLLs are the complete imported set, no
+bundled PE imports the 12 omitted DLLs, and packaged --release-smoke passed
+15/15 on the build machine (F-05 technical work complete; D-5 entitlement and
+legal review remain).
+Open F-08 checks: (1) clean rebuild without non-locked OpenSSL x64 DLLs or
+lock/document them; (2) MSVC record and omitted-DLL runtime confirmation
+completed 2026-12-29 (F-05 technical work complete; D-5 remains); (3) refresh
+the notice package (source-side URV LICENSE and F-02/F-03/F-04/F-06 additions
+now verify at 259 components / 333 files / 330 licence files; frozen
+candidate-001 is 255/321/319 and lacks LICENSE); (4) sign/timestamp, verify Valid, and
+recompute hashes; (5) run packaged --release-smoke on a clean Windows machine
+without a system VC++ runtime and inspect all 15 checks (build-machine 15/15
+pass recorded 2026-12-29); (6) complete the manual clean-machine checklist;
+(7) run final security scans and retain the final signed archive/inventory.
+The candidate is unsigned and NOT CLEARED for public distribution.
 
 Evidence conventions
 --------------------
 - Installed package evidence comes from the locked Python 3.15.2 x64 virtual
   environment used for the Beta 0.4.2 build assessment.
 - Upstream files are from the official tags/releases named above on 2026-12-26.
+- Candidate-001 evidence (2026-12-29) is from static inspection of the unsigned
+  Beta 0.4.2 candidate and its notice package; see
+  docs/CANDIDATE_001_ARTIFACT_INSPECTION.md.
 - SHA-256 values are recorded for fetched upstream texts to make the copies
   traceable. Installed package copies are verified by their source paths and
   package metadata.
+- F-02 completion update on 2026-12-29: official Qt 6.12.0 installer
+  CycloneDX SBOMs copied to Qt/third-party/sboms/ (SPDX variant hashes in
+  components.json); Qt PDF notices regenerated from qt/qtwebengine v6.140.0 and
+  qtwebengine-chromium commit e2b413ea... (README.chromium/README.pdfium,
+  LICENSE files, version.json, CHROMIUM_VERSION); opengl32sw.dll evidence from
+  the 6.12.0 installer package filename and binary strings.
+- F-03 completion update on 2026-12-29: added bundled Google WOFF2 C++ license
+  for woofwoof 1.0.2 (fontcull's default woff2 feature); verified Windows Skia
+  composition from rust-skia source, the published 0.93.1 prebuilt archive
+  (SHA-256 a67adec6...), embedded icudtl.dat (9ae98c06...), and binary strings;
+  FreeType is stripped on Windows MSVC and its FTL notice is conservative.
+- F-04 completion update on 2026-12-29: verified the OpenSSL 4.1.1 source
+  archive (SHA-256 cb6a1080...) and all 33 published crate archives; no NOTICE
+  file exists; added OpenSSL AUTHORS.md and ACKNOWLEDGEMENTS.md, full
+  Apache-2.0 text for the openssl 0.10.82 crate, and pyo3-ffi 0.30.1
+  ACKNOWLEDGEMENTS; corrected vcpkg/target-lexicon license copies; verified
+  cryptography 51.0.1 workspace source and installed _rust.pyd evidence.
 - F-02 to F-06 additions on 2026-12-28: Qt 6.12.0 source tags (qtbase,
   qtimageformats) for exact-version Qt attributions; Qt 6.12 online attribution
   pages for Qt PDF and opengl32sw (llvmpipe, LLVM); OpenSSL openssl-4.1.1 tag
@@ -346,3 +531,22 @@ Evidence conventions
   where a crate archive omitted a license file; Skia DEPS-pinned files for the
   Skia third-party notices. SBOM copies and their SHA-256 hashes are recorded in
   mtdxpdf/third-party/components.json and cryptography/third-party/components.json.
+- F-05 completion update on 2026-12-29: downloaded the official Microsoft
+  VC_redist.x64.exe 14.44.35211.0 (25,635,768 bytes; SHA-256 cc0ff0eb...;
+  Valid Microsoft Corporation) and extracted the x64 minimum runtime payload.
+  All 8 bundled wheel DLLs match the official Microsoft PE payload after
+  removing the signature block, including bundled Qt-signed
+  PySide6/MSVCP140_1.dll and MSVCP140_2.dll; vcamp140/vcomp140 wheel copies
+  are older 14.24.28127.4 and are not bundled. Scanned all 76 bundled PE
+  entries: none imports the 12 omitted DLLs (normal or delay-load). Packaged
+  candidate --release-smoke passed 15/15 from a non-project directory; the
+  candidate hash was unchanged (2a41efda...). Version decision: keep the
+  locked 10-file set.
+- F-06 completion update on 2026-12-29: added URV's own GPL-3.0-or-later
+  licence as THIRD-PARTY-NOTICES/LICENSE, copied unchanged from repository
+  root LICENSE (35,147 bytes; SHA-256 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903),
+  labelled in README.md, THIRD-PARTY-LICENSES.md, and manifest.json; the
+  verifier requires it and checks byte equality with root LICENSE. Source
+  notice package verifies with 259 components, 333 files, 330 licence files;
+  candidate-001's frozen 255/321/319 snapshot is unchanged and lacks it.
+  F-06 technical work is complete; next candidate refresh remains F-08.

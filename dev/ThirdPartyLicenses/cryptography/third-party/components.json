@@ -8,7 +8,7 @@
   "sbom_timestamp": "2026-12-04T04:01:05.944917700Z",
   "component_count": 40,
   "selection_rule": "For OR expressions, select one option in this preference order: MIT, Apache-2.0, BSD-3-Clause, BSD-2-Clause, ISC, Zlib, Unlicense, 0BSD, BSL-1.0, Unicode-3.0, then other. For AND expressions, include every required part (each OR part reduced by the same rule). A WITH exception is kept with its base license (Apache-2.0 WITH LLVM-exception).",
-  "method": "License texts copied from published crate archives via docs.rs source viewer for exact SBOM versions; project repository texts used where the crate archive omitted a license file; cryptography workspace crates use the wheel/project LICENSE.APACHE.",
+  "method": "License texts copied from published crate archives via docs.rs source viewer for exact SBOM versions; project repository texts used where the crate archive omitted a license file; cryptography workspace crates use the wheel/project LICENSE.APACHE. On 2026-12-29 the published crate archives (33 crates), the OpenSSL 4.1.1 source archive, and the cryptography 51.0.1 source tag were checked for NOTICE and acknowledgement files.",
   "components": [
     {
       "name": "asn1",
@@ -534,13 +534,16 @@
         "Copyright 2011-2017 Google Inc."
       ],
       "license_files": [
-        "licenses/openssl-0.10.82/LICENSE"
+        "licenses/openssl-0.10.82/LICENSE",
+        "licenses/openssl-0.10.82/LICENSE-APACHE"
       ],
       "license_sources": [
-        "crate archive via docs.rs: https://docs.rs/crate/openssl/0.10.82/source/LICENSE"
+        "crate archive via docs.rs: https://docs.rs/crate/openssl/0.10.82/source/LICENSE",
+        "crate archive via docs.rs: https://docs.rs/crate/openssl/0.10.82/source/LICENSE-APACHE",
+        "published crate archive openssl-0.10.82.crate (SHA-256 4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2), member LICENSE-APACHE"
       ],
       "vcs": "https://github.com/rust-openssl/rust-openssl",
-      "note": ""
+      "note": "Crate LICENSE (618 bytes) is a short Apache-2.0 notice; LICENSE-APACHE adds the full Apache-2.0 license text."
     },
     {
       "name": "openssl-macros",
@@ -739,13 +742,16 @@
         "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
       ],
       "license_files": [
-        "licenses/pyo3-ffi-0.30.1/LICENSE-MIT"
+        "licenses/pyo3-ffi-0.30.1/LICENSE-MIT",
+        "licenses/pyo3-ffi-0.30.1/ACKNOWLEDGEMENTS"
       ],
       "license_sources": [
-        "crate archive via docs.rs: https://docs.rs/crate/pyo3-ffi/0.30.1/source/LICENSE-MIT"
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-ffi/0.30.1/source/LICENSE-MIT",
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-ffi/0.30.1/source/ACKNOWLEDGEMENTS",
+        "published crate archive pyo3-ffi-0.30.1.crate (SHA-256 5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4), member ACKNOWLEDGEMENTS"
       ],
       "vcs": "https://github.com/pyo3/pyo3",
-      "note": ""
+      "note": "ACKNOWLEDGEMENTS states that pyo3-ffi is a Rust reimplementation of the CPython public headers with additional metadata for PyPy and points to CPython and PyPy; included with the MIT license file."
     },
     {
       "name": "pyo3-macros",
@@ -940,7 +946,7 @@
         "crate archive via docs.rs: https://docs.rs/crate/target-lexicon/0.13.6/source/LICENSE"
       ],
       "vcs": "https://github.com/bytecodealliance/target-lexicon",
-      "note": ""
+      "note": "Copied from published crate archive target-lexicon-0.13.6.crate (SHA-256 8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da); missing trailing blank line corrected 2026-12-29."
     },
     {
       "name": "unicode-ident",
@@ -995,9 +1001,77 @@
         "crate archive via docs.rs: https://docs.rs/crate/vcpkg/0.2.15/source/LICENSE-MIT"
       ],
       "vcs": "https://github.com/mcgoo/vcpkg-rs",
-      "note": ""
+      "note": "Copied from published crate archive vcpkg-0.2.15.crate (SHA-256 accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426); doubled blank-line formatting artifact corrected 2026-12-29."
     }
   ],
+  "notice_verification": {
+    "date": "2026-12-29",
+    "openssl_source": {
+      "archive": "openssl-4.1.1.tar.gz",
+      "bytes": 55863916,
+      "sha256": "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62",
+      "entries": 6387,
+      "license_file": "openssl/LICENSE.txt",
+      "license_bytes": 10175,
+      "license_sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "notice_file_present": false,
+      "acknowledgements_file": "openssl/ACKNOWLEDGEMENTS.md",
+      "acknowledgements_bytes": 159,
+      "acknowledgements_sha256": "58dee45791f007ced048114717f86672778fe75c551827c57e760861446ce3c3",
+      "authors_file": "openssl/AUTHORS.md",
+      "authors_bytes": 1022,
+      "authors_sha256": "b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e",
+      "build_only_external": "external/perl/Text-Template-1.56 (Text::Template 1.56 build-time Perl module used by Configure/dofile.pl; not compiled into _rust.pyd)",
+      "note": "No NOTICE file exists in the source archive. ACKNOWLEDGEMENTS.md only links to https://www.openssl.org/community/thanks.html and is included conservatively; AUTHORS.md lists the OpenSSL copyright authors and is included. The only other license-like file is external/perl/Text-Template-1.56/LICENSE for the build-time Perl module."
+    },
+    "rust_crates": {
+      "checked_published_archives": 33,
+      "notice_files_found": [
+        "pyo3-ffi-0.30.1/ACKNOWLEDGEMENTS"
+      ],
+      "notice_file_present_in_other_crates": false,
+      "added_full_license": "openssl-0.10.82/LICENSE-APACHE (full Apache-2.0 text; the crate LICENSE is a 618-byte notice)",
+      "corrected_copies": [
+        "vcpkg-0.2.15/LICENSE-MIT (removed doubled blank lines)",
+        "target-lexicon-0.13.6/LICENSE (restored trailing blank line)"
+      ],
+      "archive_sha256": {
+        "openssl-0.10.82": "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2",
+        "pyo3-ffi-0.30.1": "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4",
+        "vcpkg-0.2.15": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+        "target-lexicon-0.13.6": "8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+      },
+      "workspace_crates": "Seven cryptography-* 0.51.1 workspace crates are not published separately; checked in the pyca/cryptography tag 51.0.1 source archive (SHA-256 3fe395796769dbccd432fd17ef95c6771e2c089776359e21ade55243a85170d0). Root Cargo.toml declares license Apache-2.0 OR BSD-3-Clause and authors The cryptography developers <cryptography-dev@python.org>; no separate crate NOTICE or acknowledgement files exist; root LICENSE, LICENSE.APACHE, and LICENSE.BSD match the locked wheel. vectors/LICENSE* duplicate the root license files as test data."
+    },
+    "binary_evidence": {
+      "file": "cryptography/hazmat/bindings/_rust.pyd",
+      "bytes": 10275328,
+      "sha256": "2ae1a27cbab160132751b03aea62b83a397ba1c050e17e786204c1061dc3468b",
+      "openssl_version_string": "OpenSSL 4.1.1 1 Dec 2026",
+      "external_openssl_dll_name_strings": [],
+      "observed_published_crate_paths": [
+        "asn1 0.25.1",
+        "base64 0.23.1",
+        "itoa 1.0.19",
+        "once_cell 1.21.4",
+        "openssl-sys 0.9.118",
+        "openssl 0.10.82",
+        "pem 4.0.0",
+        "pyo3-ffi 0.30.1",
+        "pyo3 0.30.1"
+      ],
+      "observed_workspace_crate_paths": [
+        "cryptography-cffi",
+        "cryptography-crypto",
+        "cryptography-keepalive",
+        "cryptography-key-parsing",
+        "cryptography-openssl",
+        "cryptography-x509",
+        "cryptography-x509-verification"
+      ],
+      "note": "The 40-component set is documented as a conservative target-all/build-dependency superset; this is not a full reproducible-build proof."
+    }
+  },
   "unresolved": [],
   "openssl": {
     "component": "OpenSSL",
@@ -1011,12 +1085,24 @@
     "license_file": "openssl/LICENSE.txt",
     "license_file_sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
     "license_source": "https://raw.githubusercontent.com/openssl/openssl/openssl-4.1.1/LICENSE.txt",
-    "notice_check": "No NOTICE file exists in the openssl-4.1.1 tag (HTTP 404 for NOTICE). Apache-2.0 section 4(d) NOTICE propagation therefore has no upstream NOTICE text; LICENSE.txt retained.",
+    "notice_check": "Verified from the published openssl-4.1.1.tar.gz source archive (55,863,916 bytes; SHA-256 cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62; 6,387 entries): no NOTICE file exists. ACKNOWLEDGEMENTS.md (159 bytes; SHA-256 58dee45791f007ced048114717f86672778fe75c551827c57e760861446ce3c3) only links to https://www.openssl.org/community/thanks.html and is included conservatively. AUTHORS.md (1,022 bytes; SHA-256 b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e) lists the OpenSSL copyright authors and is included. external/perl/Text-Template-1.56 is a build-time Perl module used by Configure/dofile.pl and is not compiled into _rust.pyd. No upstream NOTICE text exists.",
     "notice_probe": {
       "license_http": "200",
       "notice_http": "404",
-      "notice_file_present": false
+      "notice_file_present": false,
+      "source_archive_checked": true
     },
-    "separate_from": "CPython's OpenSSL 3.5.9 copy (see ../../OpenSSL/LICENSE.txt); this SBOM documents the statically linked OpenSSL 4.1.1 inside cryptography's _rust.pyd."
+    "separate_from": "CPython's OpenSSL 3.5.9 copy (see ../../OpenSSL/LICENSE.txt); this SBOM documents the statically linked OpenSSL 4.1.1 inside cryptography's _rust.pyd.",
+    "notice_file_present": false,
+    "source_archive_bytes": 55863916,
+    "source_archive_entries": 6387,
+    "source_archive_verified": true,
+    "authors_file": "openssl/AUTHORS.md",
+    "authors_bytes": 1022,
+    "authors_sha256": "b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e",
+    "acknowledgements_file": "openssl/ACKNOWLEDGEMENTS.md",
+    "acknowledgements_bytes": 159,
+    "acknowledgements_sha256": "58dee45791f007ced048114717f86672778fe75c551827c57e760861446ce3c3",
+    "build_only_external": "external/perl/Text-Template-1.56/LICENSE (Text::Template 1.56; build-time Perl module used by Configure/dofile.pl; not compiled into _rust.pyd)"
   }
 }

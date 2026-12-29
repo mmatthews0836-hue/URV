@@ -1,0 +1,44 @@
+WebGradients
+============
+
+WebGradients is a free collection of 180 linear gradients.
+
+Qt module: qtgui
+Qt usage: Used in Qt GUI to provide presets for QGradient.
+Homepage: https://webgradients.com/
+Files: webgradients.css
+License: MIT License
+
+Copyright notice:
+Copyright (c) 2017 itmeo
+
+License text:
+
+MIT License
+
+Copyright (c) 2017 itmeo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Source evidence: qt/qtbase tag v6.12.0, util/gradientgen/qt_attribution.json
+  qtbase@v6.12.0:LICENSE.WEBGRADIENTS.txt
+  Qt attribution metadata SHA-256: 6e87ac5d79ab92110e6e517b2c74e4f4fd15878540e93eea0300e529d3318572
+  Qt attribution license SHA-256: 9be732e45b638c74f9c0e5248541dd54dc7e8e9a5545df96b5c4b7c9ac0c68ba
+  Listed in the official qtbase-6.12.0.cdx.json SBOM as Gui_Attribution_webgradients.

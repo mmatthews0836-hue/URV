@@ -57,9 +57,17 @@ REQUIRED_THIRD_PARTY_LICENSES = (
     "Qt/third-party/LGPL-OBLIGATIONS.md",
     "Qt/third-party/SHIPPED-INVENTORY.md",
     "Qt/third-party/components.json",
+    "Qt/third-party/sboms/qtbase-6.12.0.cdx.json",
+    "Qt/third-party/sboms/qtimageformats-6.12.0.cdx.json",
     "Qt/third-party/attribution/qtnetwork-psl-data.txt",
     "Qt/third-party/attribution/qtnetwork-libpsl.txt",
     "Qt/third-party/attribution/qtgui-libpng.txt",
+    "Qt/third-party/attribution/qtgui-webgradients.txt",
+    "Qt/third-party/attribution/qtgui-xsvg.txt",
+    "Qt/third-party/attribution/qtpdf-anti-grain-geometry.txt",
+    "Qt/third-party/attribution/qtpdf-libjpeg-turbo.txt",
+    "Qt/third-party/attribution/qtpdf-libpng.txt",
+    "Qt/third-party/attribution/qtpdf-little-cms.txt",
     "Qt/third-party/attribution/qtpdf-pdfium.txt",
     "Qt/third-party/attribution/additional-llvmpipe.txt",
     "mtdxpdf/sboms/dxpdf.cyclonedx.json",
@@ -67,11 +75,16 @@ REQUIRED_THIRD_PARTY_LICENSES = (
     "mtdxpdf/third-party/components.json",
     "mtdxpdf/third-party/skia/NOTICE.md",
     "mtdxpdf/third-party/skia/LICENSE.txt",
+    "mtdxpdf/third-party/licenses/woofwoof-1.0.2/WOFF2-LICENSE.txt",
     "cryptography/sboms/sbom.json",
     "cryptography/sboms/cryptography-rust.cyclonedx.json",
     "cryptography/third-party/README.md",
     "cryptography/third-party/components.json",
     "cryptography/third-party/openssl/LICENSE.txt",
+    "cryptography/third-party/openssl/AUTHORS.md",
+    "cryptography/third-party/openssl/ACKNOWLEDGEMENTS.md",
+    "cryptography/third-party/licenses/openssl-0.10.82/LICENSE-APACHE",
+    "cryptography/third-party/licenses/pyo3-ffi-0.30.1/ACKNOWLEDGEMENTS",
     "Microsoft/MSVC-RUNTIME.md",
 )
 
@@ -240,6 +253,7 @@ def build(output_root: Path, allow_unsigned: bool) -> None:
         source_third_party=ROOT / "ThirdPartyLicenses",
         runtime_lock=ROOT / "requirements-win.lock",
         metadata_components=metadata / "components.json",
+        project_root=ROOT,
     )
     print("Notices: {} ({} components, {} files)".format(
         notice_root, notice_summary["components"], notice_summary["files"]))
@@ -269,6 +283,7 @@ def main() -> int:
                 args.verify_notice_package,
                 source_third_party=source if source.is_dir() else None,
                 runtime_lock=ROOT / "requirements-win.lock",
+                project_root=ROOT,
             )
             print(json.dumps(result, indent=2))
         elif args.verify_executable is not None:

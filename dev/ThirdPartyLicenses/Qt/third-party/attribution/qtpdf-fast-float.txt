@@ -1,8 +1,17 @@
-fast_float
+fast_float, version 7.0.0
+=========================
 
+fast_float is a header-only implementation of char* to float/double conversions.
 
-Project Homepage
+Qt module: Qt PDF (PDFium third-party component)
+Qt usage: Qt PDF / PDFium snapshot (fast_float number parsing)
+Homepage: https://github.com/fastfloat/fast_float
+License: MIT
 
+Copyright notice:
+Copyright (c) 2021 The fast_float authors
+
+License text:
 
 MIT License
 
@@ -31,3 +40,12 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+
+Source evidence: qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264),
+  qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa
+  qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/fast_float/README.chromium
+  SHA-256: 75547b8bbc94cf897b9e63a050ab531de39c29e0b0e86203ca58d06979dfe29a
+  qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/fast_float/src/LICENSE-MIT
+  SHA-256: e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6
+  Qt PDF licensing page: https://doc.qt.io/qtpdf/qtpdf-licensing.html

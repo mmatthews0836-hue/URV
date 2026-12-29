@@ -23,7 +23,7 @@ This is a factual list of obligations to review for the Qt components distribute
 
 ## Open decisions
 
-- F-07 (owner decision recorded 2026-12-29): URV uses GPL-3.0-or-later and the open-source route. Public source publication and counsel compatibility review remain open; F-07 is partially resolved.
+- F-07 (owner decision recorded 2026-12-29): URV uses GPL-3.0-or-later and the open-source route. Technical licence-compatibility inventory and publication readiness are complete; D-3 counsel compatibility review and public source publication remain open; F-07 is partially resolved.
 - D-3: counsel review of GPL-3.0-or-later compatibility with Qt/PySide6 and all bundled third-party licences, including which Qt licence option applies.
 - F-01: final Qt compliance package (legal mechanism, wording, source availability, build instructions, notices).
-- No executable has been built or inspected; the actual Qt file list and any notices in the built artifact are not verified.
+- Candidate-001 unsigned executable was statically inspected on 2026-12-29: 145 Qt entries matched the locked wheels, 21 plugins and 99 translations are present, and QtSvg.pyd is absent. Qt6Pdf.dll/Qt6PdfWidgets.dll report 6.140.0.0, matching Qt PDF 6.140.0 (PySide6_Pdf 6.12.0.140). The Qt third-party notice set is complete for F-02 (59 attributions, 11 Qt PDF components, 2 official Qt 6.12.0 SBOMs; counsel review of the MPL-2.0 statement remains D-4). F-01 and the remaining F-08 checks (clean rebuild, MSVC record, URV licence file, signing, packaged smoke, clean-machine tests, final scans) remain open.

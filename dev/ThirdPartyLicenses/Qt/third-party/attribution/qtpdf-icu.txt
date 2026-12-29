@@ -1,14 +1,23 @@
-icu
+ICU, version 74.2 (74-2)
+========================
 
+ICU (International Components for Unicode) used by the PDFium snapshot in Qt PDF.
 
-Project Homepage
+Qt module: Qt PDF (PDFium third-party component)
+Qt usage: Qt PDF / PDFium snapshot (ICU Unicode data and libraries)
+Homepage: https://github.com/unicode-org/icu
+License: MIT (Chromium README.chromium listing); full ICU LICENSE text included
 
+Copyright notice:
+Copyright © 2016-2023 Unicode, Inc. and other copyright holders listed in LICENSE
+
+License text:
 
 UNICODE LICENSE V3
 
 COPYRIGHT AND PERMISSION NOTICE
 
-Copyright © 2016-2025 Unicode, Inc.
+Copyright © 2016-2023 Unicode, Inc.
 
 NOTICE TO USER: Carefully read the following legal agreement. BY
 DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
@@ -43,8 +52,6 @@ Except as contained in this notice, the name of a copyright holder shall
 not be used in advertising or otherwise to promote the sale, use or other
 dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
-
-SPDX-License-Identifier: Unicode-3.0
 
 ----------------------------------------------------------------------
 
@@ -179,7 +186,7 @@ Chinese/Japanese Word Break Dictionary Data (cjdict.txt)
  #   * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
  #   * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
  #   * OF THE POSSIBILITY OF SUCH DAMAGE.
- #   * /
+ #   */
  #
  #  /*
  #   * Copyright (c) 1999 Computer Systems and Communication Lab,
@@ -213,7 +220,7 @@ Chinese/Japanese Word Break Dictionary Data (cjdict.txt)
  #   * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
  #   * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
  #   * OF THE POSSIBILITY OF SUCH DAMAGE.
- #   * /
+ #   */
  #
  #  Copyright 1996 Chih-Hao Tsai @ Beckman Institute,
  #      University of Illinois
@@ -311,7 +318,7 @@ Lao Word Break Dictionary Data (laodict.txt)
  # License: https://github.com/rober42539/lao-dictionary/LICENSE.txt
  #          (copied below)
  #
- #      This file is derived from the above dictionary version of Nov 22, 2020
+ #	This file is derived from the above dictionary version of Nov 22, 2020
  #  ----------------------------------------------------------------------
  #  Copyright (C) 2013 Brian Eugene Wilson, Robert Martin Campbell.
  #  All rights reserved.
@@ -439,34 +446,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ----------------------------------------------------------------------
 
-JSON parsing library (nlohmann/json)
-
-File: vendor/json/upstream/single_include/nlohmann/json.hpp (only for ICU4C)
-
-MIT License
-
-Copyright (c) 2013-2022 Niels Lohmann
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-----------------------------------------------------------------------
-
 File: aclocal.m4 (only for ICU4C)
 Section: pkg.m4 - Macros to locate and utilise pkg-config.
 
@@ -507,7 +486,7 @@ File: config.guess (only for ICU4C)
 
 This file is free software; you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
+the Free Software Foundation; either version 3 of the License, or
 (at your option) any later version.
 
 This program is distributed in the hope that it will be useful, but
@@ -547,28 +526,13 @@ written prior permission.  M.I.T. makes no representations about the
 suitability of this software for any purpose.  It is provided "as is"
 without express or implied warranty.
 
-----------------------------------------------------------------------
 
-File: sorttable.js (only for ICU4J)
-
-The MIT Licence, for code from kryogenix.org
-
-Code downloaded from the Browser Experiments section of kryogenix.org is
-licenced under the so-called MIT licence. The licence is below.
-
-Copyright (c) 1997-date Stuart Langridge
-
-Permission is hereby granted, free of charge, to any person obtaining a
-copy of this software and associated documentation files (the "Software"),
-to deal in the Software without restriction, including without limitation
-the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following conditions:
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Source evidence: qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264),
+  qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa
+  qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/README.chromium
+  SHA-256: f9fceb0af677f4085bc1cd245f7af0a990773a8dd7382db627eae14251578ff4
+  qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/version.json
+  SHA-256: 160a1864197fe8afa39b36d4cc6faae5a4ba28c58a23397236574bcce4ca43bd
+  qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/LICENSE
+  SHA-256: 17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee
+  Qt PDF licensing page: https://doc.qt.io/qtpdf/qtpdf-licensing.html

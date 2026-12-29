@@ -1,10 +1,14 @@
-Mesa llvmpipe
+Mesa llvmpipe, version 11.2.2
+==============================
 
 
 Mesa is a 3-D graphics library with an API which is very similar to that of OpenGL. The llvmpipe software renderer allows running of OpenGL applications without any hardware / driver support.
 
 
-Shipped as part of the binary packages for Windows (opengl32sw.dll).
+Qt module: Additional (opengl32sw.dll software OpenGL fallback)
+Qt usage: Shipped as part of the binary packages for Windows (opengl32sw.dll).
+Version: Mesa 11.2.2
+License: MIT License and Boost Software License 1.0
 
 
 Copyright (C) 1999-2007  Brian Paul.
@@ -82,6 +86,5 @@ FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-
-Macros for Building with CMake
-LLVM Attribution
+Source evidence: Qt 6.12.0 online installer package 6.12.0-0-202609280346opengl32sw-64-mesa_11_2_2-signed_sha256.7z (qt.qt6.6120.win64_msvc2022_64) and https://doc.qt.io/qt-6/qt-attribution-llvmpipe.html
+  Version evidence: package filename mesa_11_2_2 and embedded string "Mesa 11.2.2" in the official kit opengl32sw.dll (20,639,888 bytes; SHA-256 b04de4541863bc7d8879040a78889c4849c1b1da2784c4630f734c146c2998ce) and the wheel opengl32sw.dll (20,639,544 bytes; SHA-256 18aedc7a4b610f53bcc7b7a5c5ed9293c7e86f030e3273ad54ed3bb1ebd36702); both DLLs have a valid Qt Company signature. The online page is labelled 6.12.1, but Mesa 11.2.2 is recorded by the 6.12.0 installer package and both binaries.

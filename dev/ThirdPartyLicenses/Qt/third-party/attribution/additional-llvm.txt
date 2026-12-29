@@ -1,7 +1,13 @@
-LLVM Attribution
+LLVM Attribution, version 3.6.2
+===============================
 
 
-The provided binaries of Qt include a static copy of LLVM inside the qdoc and lupdate binaries.
+Qt's attribution page states that the provided binaries include a static copy of LLVM inside the qdoc and lupdate binaries. In URV, the shipped LLVM copy is embedded inside opengl32sw.dll (Mesa llvmpipe 11.2.2), which contains the strings "LLVM 3.6.2" and "llvm-mc (based on LLVM 3.6.2)".
+
+Qt module: Additional (opengl32sw.dll software OpenGL fallback)
+Qt usage: LLVM static copy embedded in opengl32sw.dll (Mesa llvmpipe).
+Version: LLVM 3.6.2
+License: NCSA and BSD (full text below)
 
 
 Most of LLVM is under the University of Illinois/NCSA Open Source License:
@@ -144,6 +150,4 @@ It is meant to be fast, but not as fast as possible.  Some known
 optimizations are not included to reduce source code size and avoid
 compile-time configuration.
 
-
-Mesa llvmpipe
-License Changes
+Source evidence: https://doc.qt.io/qt-6/qt-attribution-llvm.html and binary strings "LLVM 3.6.2" and "llvm-mc (based on LLVM 3.6.2)" in the official kit opengl32sw.dll (20,639,888 bytes; SHA-256 b04de4541863bc7d8879040a78889c4849c1b1da2784c4630f734c146c2998ce) and the wheel opengl32sw.dll (20,639,544 bytes; SHA-256 18aedc7a4b610f53bcc7b7a5c5ed9293c7e86f030e3273ad54ed3bb1ebd36702). The online page is labelled 6.12.1 and describes qdoc/lupdate; the shipped URV copy is the LLVM 3.6.2 copy inside opengl32sw.dll.

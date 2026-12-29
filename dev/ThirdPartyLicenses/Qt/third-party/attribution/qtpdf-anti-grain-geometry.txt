@@ -1,0 +1,35 @@
+Anti-Grain Geometry, version 2.3
+================================
+
+Anti-Grain Geometry (AGG) 2D vector graphics library used by the PDFium snapshot in Qt PDF.
+
+Qt module: Qt PDF (PDFium third-party component)
+Qt usage: Qt PDF / PDFium snapshot (Anti-Grain Geometry rasterizer)
+Homepage: https://sourceforge.net/projects/agg/
+License: MIT License
+
+Copyright notice:
+Copyright (C) 2002-2005 Maxim Shemanarev (McSeem)
+
+License text:
+
+The Anti-Grain Geometry Project
+A high quality rendering engine for C++
+http://antigrain.com
+
+Anti-Grain Geometry - Version 2.3 
+Copyright (C) 2002-2005 Maxim Shemanarev (McSeem) 
+
+Permission to copy, use, modify, sell and distribute this software 
+is granted provided this copyright notice appears in all copies. 
+This software is provided "as is" without express or implied
+warranty, and with no claim as to its suitability for any purpose.
+
+
+Source evidence: qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264),
+  qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa
+  qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/agg23/README.pdfium
+  SHA-256: d8a3f0347209a07fb1ed9fcc8a54a50628876fcd60a537a659851e8ba675d564
+  qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/agg23/copying
+  SHA-256: 0e16f9c2285583269242e94c6f502de0c9910dfcbbc7b386e236cdf29ecd4333
+  Qt PDF licensing page: https://doc.qt.io/qtpdf/qtpdf-licensing.html

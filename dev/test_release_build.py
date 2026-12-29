@@ -707,20 +707,29 @@ class ReleaseBuildTests(unittest.TestCase):
             )
             self.assertEqual(result["status"], "ok")
             self.assertEqual(summary["components"], result["components"])
-            self.assertEqual(summary["components"], 255)
+            self.assertEqual(summary["components"], 259)
             self.assertEqual(result["licenses_files"], summary["licenses_files"])
             for relative in notice.REQUIRED_FILES:
                 self.assertTrue((dest / relative).is_file(), relative)
             self.assertTrue((dest / "licenses" / "Qt" / "third-party" / "MPL-2.0-SOURCE-STATEMENT.md").is_file())
+            self.assertTrue((dest / "licenses" / "mtdxpdf" / "third-party" / "licenses" / "woofwoof-1.0.2" / "WOFF2-LICENSE.txt").is_file())
+            self.assertTrue((dest / "licenses" / "cryptography" / "third-party" / "openssl" / "AUTHORS.md").is_file())
+            self.assertTrue((dest / "licenses" / "cryptography" / "third-party" / "openssl" / "ACKNOWLEDGEMENTS.md").is_file())
+            self.assertTrue((dest / "licenses" / "cryptography" / "third-party" / "licenses" / "openssl-0.10.82" / "LICENSE-APACHE").is_file())
+            self.assertTrue((dest / "licenses" / "cryptography" / "third-party" / "licenses" / "pyo3-ffi-0.30.1" / "ACKNOWLEDGEMENTS").is_file())
             self.assertTrue((dest / "licenses" / "Microsoft" / "MSVC-RUNTIME.md").is_file())
+            self.assertTrue((dest / "LICENSE").is_file())
+            self.assertEqual((dest / "LICENSE").read_bytes(), (ROOT.parent / "LICENSE").read_bytes())
             self.assertFalse((dest / "licenses" / "_Tracker.xlsx").exists())
             self.assertFalse(any(path.name == ".gitkeep" for path in dest.rglob("*")))
             manifest = json.loads((dest / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["schema"], "urv-third-party-notices/1")
             self.assertEqual(manifest["application"]["executable"], "URV.exe")
             self.assertEqual(manifest["application"]["version"], "0.4.2")
-            self.assertEqual(len(manifest["components"]), 255)
-            self.assertEqual(len({item["id"] for item in manifest["components"]}), 255)
+            self.assertEqual(manifest["application"]["license"], "GPL-3.0-or-later")
+            self.assertEqual(manifest["application"]["license_file"], "LICENSE")
+            self.assertEqual(len(manifest["components"]), 259)
+            self.assertEqual(len({item["id"] for item in manifest["components"]}), 259)
             pins = {
                 notice.normalize_name(package): version
                 for package, version in notice.parse_runtime_lock(ROOT / "requirements-win.lock").items()
@@ -736,7 +745,7 @@ class ReleaseBuildTests(unittest.TestCase):
             for excluded in ("PyMuPDF", "MuPDF", "ReadStat", "PyQt5", "PyQt6", "PySide2", "NumPy", "Narwhals"):
                 self.assertNotIn(notice.normalize_name(excluded), names)
             index = (dest / "THIRD-PARTY-LICENSES.md").read_text(encoding="utf-8")
-            for term in ("Qt", "Public Suffix List", "mtdxpdf", "Skia", "cryptography", "OpenSSL", "Microsoft Visual C++"):
+            for term in ("Qt", "Public Suffix List", "mtdxpdf", "Skia", "cryptography", "OpenSSL", "Microsoft Visual C++", "GPL-3.0-or-later"):
                 self.assertIn(term, index)
             for entry in manifest["files"]:
                 path = dest / entry["path"]
@@ -816,6 +825,31 @@ class ReleaseBuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "MSVC-RUNTIME.md"):
                 notice.verify_notice_package(missing_mandatory, runtime_lock=lock)
 
+            missing_own_license = cloned("missing-own-license")
+            (missing_own_license / "LICENSE").unlink()
+            with self.assertRaisesRegex(ValueError, "Required notice file is missing: LICENSE"):
+                notice.verify_notice_package(missing_own_license, runtime_lock=lock)
+
+            changed_own_license = cloned("changed-own-license")
+            changed_path = changed_own_license / "LICENSE"
+            changed_path.write_bytes(changed_path.read_bytes() + b"X")
+            manifest_path = changed_own_license / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for entry in manifest["files"]:
+                if entry["path"] == "LICENSE":
+                    entry["bytes"] = changed_path.stat().st_size
+                    entry["sha256"] = hashlib.sha256(changed_path.read_bytes()).hexdigest()
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "URV LICENSE differs from repository root LICENSE"):
+                notice.verify_notice_package(changed_own_license, runtime_lock=lock)
+
+            with tempfile.TemporaryDirectory() as missing_root:
+                with self.assertRaisesRegex(ValueError, "Project LICENSE is missing"):
+                    notice.assemble_notice_package(
+                        Path(missing_root) / "out", source_third_party=ROOT / "ThirdPartyLicenses",
+                        runtime_lock=ROOT / "requirements-win.lock", project_root=Path(missing_root),
+                    )
+
     def test_notice_package_detects_component_inventory_mismatches(self):
         notice = load_notice_package()
         with tempfile.TemporaryDirectory() as name:
@@ -887,7 +921,7 @@ class ReleaseBuildTests(unittest.TestCase):
                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=120,
             )
             self.assertEqual(verified.returncode, 0, verified.stderr)
-            self.assertEqual(json.loads(verified.stdout)["files"], 321)
+            self.assertEqual(json.loads(verified.stdout)["files"], 333)
             spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
             builder = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(builder)

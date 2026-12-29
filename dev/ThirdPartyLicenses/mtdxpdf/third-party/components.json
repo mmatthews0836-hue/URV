@@ -8,7 +8,7 @@
   "sbom_timestamp": "2026-08-20T16:11:33.791495500Z",
   "component_count": 130,
   "selection_rule": "For OR expressions, select one option in this preference order: MIT, Apache-2.0, BSD-3-Clause, BSD-2-Clause, ISC, Zlib, Unlicense, 0BSD, BSL-1.0, Unicode-3.0, then other. For AND expressions, include every required part (each OR part reduced by the same rule). A WITH exception is kept with its base license (Apache-2.0 WITH LLVM-exception).",
-  "method": "License texts copied from published crate archives via docs.rs source viewer for exact SBOM versions; project repository texts used where the crate archive omitted a license file; cryptography workspace crates use the wheel/project LICENSE.APACHE.",
+  "method": "License texts copied from published crate archives (docs.rs source viewer or crates.io archive) for exact SBOM versions; project repository texts used where the crate archive omitted a license file; bundled third-party code found in crate sources is covered (woofwoof 1.0.2 bundles Google WOFF2 C++, license included under its license set).",
   "components": [
     {
       "name": "adler2",
@@ -2933,16 +2933,19 @@
       "copyright_lines": [
         "Copyright (c) 2024 Amos Wenger",
         "The above copyright notice and this permission notice shall be included in all",
-        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
+        "Copyright (c) 2013-2017 by the WOFF2 Authors."
       ],
       "license_files": [
-        "licenses/woofwoof-1.0.2/LICENSE-MIT"
+        "licenses/woofwoof-1.0.2/LICENSE-MIT",
+        "licenses/woofwoof-1.0.2/WOFF2-LICENSE.txt"
       ],
       "license_sources": [
-        "crate archive via docs.rs: https://docs.rs/crate/woofwoof/1.0.2/source/LICENSE-MIT"
+        "crate archive via docs.rs: https://docs.rs/crate/woofwoof/1.0.2/source/LICENSE-MIT",
+        "published crate archive woofwoof-1.0.2.crate (SHA-256 6b724d1c19ed8a369027b646cedc4542cb9f6237190d400f75106c06627507a0), member vendor/woff2/LICENSE"
       ],
       "vcs": "https://github.com/fasterthanlime/woofwoof",
-      "note": ""
+      "note": "Bundles Google WOFF2 C++ in vendor/woff2 (compiled by build.rs; license included as WOFF2-LICENSE.txt). Uses the Rust brotli crate; brotli notices are listed under brotli and brotli-decompressor."
     },
     {
       "name": "zip",
@@ -3040,67 +3043,146 @@
         "file": "LICENSE.txt",
         "sha256": "5f787c1dee3c56547f09ccc2906ab5f5293c4d8dd6c8654e573216c38e908dbd",
         "bytes": 1507,
-        "source": "Skia BSD-3-Clause license; source https://raw.githubusercontent.com/rust-skia/skia/m145-0.92.0/LICENSE (rust-skia Skia branch m145-0.92.0)"
+        "source": "Skia BSD-3-Clause license; source https://raw.githubusercontent.com/rust-skia/skia/m145-0.92.0/LICENSE; normalized-equal to LICENSE_SKIA in the rust-skia 0.93.1 Windows prebuilt archive"
       },
       {
         "file": "licenses/freetype-FTL.txt",
         "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
         "bytes": 6743,
-        "source": "FreeType FTL; source chromium freetype2 at Skia DEPS revision b91f75bd02db43b06d634591eb286d3eb0ce3b65 (docs/FTL.TXT)"
+        "source": "FreeType FTL; source chromium freetype2 at Skia DEPS revision b91f75bd02db43b06d634591eb286d3eb0ce3b65 (docs/FTL.TXT); not present in the Windows prebuilt archive (skia_use_freetype=false); notice retained conservatively"
       },
       {
         "file": "licenses/harfbuzz-COPYING.txt",
         "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
         "bytes": 1971,
-        "source": "HarfBuzz COPYING; source harfbuzz at Skia DEPS revision 31695252eb6ed25096893aec7f848889dad874bc"
+        "source": "HarfBuzz 12.2.0 COPYING; source harfbuzz at Skia DEPS revision 31695252eb6ed25096893aec7f848889dad874bc"
       },
       {
         "file": "licenses/icu-LICENSE.txt",
         "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee",
         "bytes": 25185,
-        "source": "ICU LICENSE; source chromium deps/icu at Skia DEPS revision 364118a1d9da24bb5b770ac3d762ac144d6da5a4"
+        "source": "ICU 74.2 LICENSE; source chromium deps/icu at Skia DEPS revision 364118a1d9da24bb5b770ac3d762ac144d6da5a4"
       },
       {
         "file": "licenses/expat-COPYING.txt",
         "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
         "bytes": 1144,
-        "source": "Expat COPYING; source libexpat at Skia DEPS revision 8e49998f003d693213b538ef765814c7d21abada"
+        "source": "Expat 2.7.1 COPYING; source libexpat at Skia DEPS revision 8e49998f003d693213b538ef765814c7d21abada"
       },
       {
         "file": "licenses/libjpeg-turbo-LICENSE.md",
         "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
         "bytes": 5620,
-        "source": "libjpeg-turbo LICENSE.md; source chromium deps/libjpeg_turbo at Skia DEPS revision e14cbfaa85529d47f9f55b0f104a579c1061f9ad"
+        "source": "libjpeg-turbo 3.1.0 LICENSE.md; source chromium deps/libjpeg_turbo at Skia DEPS revision e14cbfaa85529d47f9f55b0f104a579c1061f9ad"
       },
       {
         "file": "licenses/libjpeg-turbo-README.ijg",
         "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
         "bytes": 12799,
-        "source": "libjpeg-turbo README.ijg (IJG license); source chromium deps/libjpeg_turbo at Skia DEPS revision e14cbfaa85529d47f9f55b0f104a579c1061f9ad"
+        "source": "libjpeg-turbo 3.1.0 README.ijg (IJG license); source chromium deps/libjpeg_turbo at Skia DEPS revision e14cbfaa85529d47f9f55b0f104a579c1061f9ad"
       },
       {
         "file": "licenses/libpng-LICENSE.txt",
         "sha256": "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a",
         "bytes": 5345,
-        "source": "libpng LICENSE; source skia.googlesource third_party/libpng at Skia DEPS revision 4e3f57d50f552841550a36eabbb3fbcecacb7750"
+        "source": "libpng 1.6.53 LICENSE; source skia.googlesource third_party/libpng at Skia DEPS revision 4e3f57d50f552841550a36eabbb3fbcecacb7750"
       },
       {
         "file": "licenses/zlib-LICENSE.txt",
         "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
         "bytes": 910,
-        "source": "zlib LICENSE; source chromium src/third_party/zlib at Skia DEPS revision 646b7f569718921d7d4b5b8e22572ff6c76f2596"
+        "source": "zlib 1.3.0.1-motley LICENSE; source chromium src/third_party/zlib at Skia DEPS revision 646b7f569718921d7d4b5b8e22572ff6c76f2596"
       },
       {
         "file": "licenses/wuffs-LICENSE.txt",
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
         "bytes": 11358,
-        "source": "Wuffs LICENSE (Apache-2.0); source skia.googlesource wuffs at Skia DEPS revision e3f919ccfe3ef542cfc983a82146070258fb57f8"
+        "source": "Wuffs 0.3.3 LICENSE (Apache-2.0); source skia.googlesource wuffs at Skia DEPS revision e3f919ccfe3ef542cfc983a82146070258fb57f8"
       }
     ],
-    "unresolved": [
-      "Fork-maintainer confirmation of the exact Skia build/prebuilt binary contents is pending. Upstream nerdy.pro replied 2026-12-29 that mtdxpdf is a fork of dxpdf, not theirs. PyPI owner MtRick and the sdist identify github.com/mtt-mtt/dxpdf-mt commit 68fef23c0f564418c67805281ede7d3189f39bb4; no request has been sent to the fork maintainer yet.",
-      "Brotli C++ under Skia was not identified as compiled (no skia_use_brotli flag; Rust brotli crate notices are in ../licenses).",
-      "Exact linked Rust crate subset cannot be proven from the SBOM (all 130 declared crate notices are included)."
-    ]
+    "unresolved": [],
+    "windows_note": "rust-skia strips embed-freetype on Windows MSVC because uses_freetype() is false; skia_use_freetype=false and Windows uses system DirectWrite font APIs.",
+    "prebuilt_archive": {
+      "key": "319323662b1685a112f5-x86_64-pc-windows-msvc-gl-jpegd-jpege-pdf-svg-textlayout",
+      "tag": "0.93.1",
+      "url": "https://github.com/rust-skia/skia-binaries/releases/download/0.93.1/skia-binaries-319323662b1685a112f5-x86_64-pc-windows-msvc-gl-jpegd-jpege-pdf-svg-textlayout.tar.gz",
+      "sha256": "a67adec68f5a140792f129a4619973ccc06f8b275b609e580f1939c1c6403fc3",
+      "bytes": 23635629,
+      "entries": 14,
+      "license_sha256": "138ca93b23032de20f9ec3838e3bec7120bbb16a791b2bf02e4ba469e0bab558",
+      "license_note": "LICENSE_SKIA is CRLF and normalized-equal to local LICENSE.txt (LF, SHA-256 5f787c1d...).",
+      "icudtl_dat_bytes": 10468208,
+      "icudtl_dat_sha256": "9ae98c06cbb0ea43c5cd6b5725310c008c65e46072421a1118cb88e1de9a8b92",
+      "icudtl_dat_embedded_in_pyd": true,
+      "icudtl_dat_embedded_offset": "0x1bee448"
+    },
+    "windows_build_config": {
+      "source": "rust-skia commit 319323662b1685a112f5459850463271d984b156 (skia-bindings 0.93.1): config.rs and platform/windows.rs; mtdxpdf Cargo.toml commit 68fef23c...",
+      "skia_use_freetype": false,
+      "windows_font_backend": "system DirectWrite/DirectWrite font APIs (SkFontMgr_win_dw.cpp paths in binary); FreeType is not bundled",
+      "skia_use_expat": true,
+      "skia_use_harfbuzz": true,
+      "skia_use_icu": true,
+      "skia_enable_skshaper": true,
+      "skia_enable_skparagraph": true,
+      "skia_enable_svg": true,
+      "skia_enable_ganesh": true,
+      "skia_use_gl": true,
+      "pdf": true,
+      "libjpeg_turbo_encode_decode": true,
+      "libpng": true,
+      "zlib": true,
+      "wuffs": true,
+      "not_bundled_in_skia": [
+        "FreeType",
+        "libwebp",
+        "Brotli C++",
+        "ANGLE",
+        "Vulkan",
+        "D3D",
+        "EGL",
+        "X11",
+        "fontconfig",
+        "WOFF2 (Skia C++)",
+        "DNG SDK",
+        "XPS"
+      ]
+    },
+    "binary_evidence": {
+      "pyd_sha256": "aa66e2dc75d17b2655bbc649c3073fe0c9577323e6901440b71d7ddd20feb6cf",
+      "pyd_bytes": 42271744,
+      "skia_dlls_imported": false,
+      "imports_summary": "System/runtime DLLs only (KERNEL32, MSVCP140, USER32, VCRUNTIME140, api-ms-win CRT/core-synch, bcryptprimitives, ntdll, python3); Skia is statically linked.",
+      "prebuilt_archive_icudtl_embedded": true,
+      "shared_strings_with_prebuilt_skia_lib": 2812,
+      "third_party_externals_in_prebuilt": [
+        "expat",
+        "harfbuzz",
+        "icu",
+        "libjpeg-turbo",
+        "libpng",
+        "wuffs",
+        "zlib"
+      ],
+      "version_markers": {
+        "expat": "2.7.1",
+        "harfbuzz": "12.2.0",
+        "icu": "74.2 (icudt74l)",
+        "libjpeg-turbo": "3.1.0",
+        "libpng": "1.6.53",
+        "wuffs": "0.3.3",
+        "zlib": "1.3.0.1-motley"
+      },
+      "freetype_strings": 0,
+      "rtti_namespaces": [
+        "icu",
+        "std",
+        "woff2"
+      ],
+      "woff2_bundled_by": "woofwoof 1.0.2 (fontcull default woff2 feature), not Skia; license at licenses/woofwoof-1.0.2/WOFF2-LICENSE.txt"
+    },
+    "supplier_confirmation": "No request was sent to the fork maintainer. Technical verification uses public mtdxpdf source, rust-skia source, the published Windows prebuilt archive, and the installed binary.",
+    "technical_status": "complete for notice and composition evidence; legal review remains open",
+    "legal_review": "open (F-03)"
   }
 }
