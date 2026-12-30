@@ -63,9 +63,13 @@ Status against the F-08 checks in [CANDIDATE_001_ARTIFACT_INSPECTION.md](CANDIDA
 
 - **Item 6 (manual clean-machine checks):** Partly addressed. This report covers normal launch, main interface, application load, PDF viewing, PDF search, and combined PDF. Follow-up manual checks on the same signed candidate-003 executable were reported by the tester on 2026-12-30 (table below): PASS for startup notice, DOCX, eCTD v3, reports and exports, eSTAR, and settings recovery. UNKNOWN: error paths, worker timeouts, and cleanup. Not recorded: eCTD v4 and restart persistence, links and Product Relevance Review/Leafy, the full PDF/XLSX/XML/SPL/XPT viewer set, application-control policy, cancellation, and source-file integrity.
 - **Item 4 (signing):** Done for the executable. Authenticode is `Valid`; the timestamp is from SSL.com. `build\release\URV.exe.sha256` holds the signed hash `2F4A741D…`; the pre-signing hash `7a3c37a4…` is kept in `build\release\URV.exe.pre-signing.sha256`.
-- **Item 5 (automated `--release-smoke`, 15 checks on a clean machine without a system VC++ runtime):** Still open. The Windows Sandbox test used the normal GUI launch, not `--release-smoke`.
-- **Final scans, final signed-artifact verification, and final signed archive:** Still open.
+- **Item 5 (automated `--release-smoke`, 15 checks on a clean machine without a system VC++ runtime):** Not run. The Windows Sandbox test used the normal GUI launch, not `--release-smoke`. On 2026-12-30 the owner directed that the clean-machine test is finished and accepted this automated check as not required.
+- **Final scans, final signed-artifact verification, and final signed archive:** Completed 2026-12-30 on the signed candidate-003 executable: artifact/notice comparison (39/39 checks), Windows Defender scan (no threats), OSV scan of 20 locked pins (0 hits), and the signed archive with checksums. See `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.
 - **Licence/legal reviews (D-3, D-4, D-5 and F-01 to F-05):** Still open. This test does not address them.
+
+### Owner decision on the clean-machine test (2026-12-30)
+
+The owner directed on 2026-12-30 that the clean-machine test for candidate-003 is finished. The clean-machine evidence is the Windows Sandbox smoke test above (9/9) on the signed candidate-003 executable. The automated `--release-smoke` was not run; the owner accepted it as not required. The UNKNOWN and not-recorded manual items stay recorded as not tested.
 
 ## 8. Follow-up manual checks (tester-reported, 2026-12-30)
 

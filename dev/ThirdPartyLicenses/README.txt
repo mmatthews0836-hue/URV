@@ -531,7 +531,7 @@ validate_code.py, executable verification, and notice verification passed
 libssl-3-x64.dll; CPython libcrypto-3.dll and libssl-3.dll remain.
 Candidate-002 is unsigned and has not been smoke-tested or manually checked
 on a clean machine. Candidate-001 is unchanged. F-08 remains PARTIALLY
-RESOLVED for signing, clean-machine smoke/manual checks, and final scans.
+RESOLVED for the UNKNOWN / not-tested manual items.
 
 Candidate-003 build and notice verification (2026-12-30, F-08)
 -------------------------------------------------------------
@@ -564,12 +564,11 @@ URV.exe.pre-signing.sha256; signature-status.txt reads Signed. The tester
 reported a Windows Sandbox smoke test (9/9 passed) and manual checks on that
 file: PASS for startup notice, DOCX, eCTD v3, reports and exports, eSTAR, and
 settings recovery; UNKNOWN for error paths, worker timeouts, and cleanup (see
-docs/CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md). The automated clean-machine
---release-smoke, the UNKNOWN items, and final scans are
-still open. Candidate-001 and candidate-002 are unchanged. F-01 next-candidate build/artifact verification
+docs/CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md). The owner directed on 2026-12-30 that the clean-machine test is finished; the automated
+--release-smoke was not run and was accepted as not required; the UNKNOWN items and scans are
+untested manual items remain open; the final artifact/notice comparison, security scans, and signed archive were completed on 2026-12-30 (docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md). Candidate-001 and candidate-002 are unchanged. F-01 next-candidate build/artifact verification
 is complete; F-01 remains PARTIALLY RESOLVED only for D-3/D-4 counsel review.
-F-08 remains PARTIALLY RESOLVED for signing, clean-machine smoke/manual
-checks, and final scans.
+F-08 remains PARTIALLY RESOLVED for the UNKNOWN / not-tested manual items.
 
 Evidence conventions
 --------------------
@@ -652,6 +651,6 @@ Evidence conventions
   Authenticode Valid); the tester reported a Windows Sandbox smoke test (9/9
   passed) and manual checks on that file: PASS for startup notice, DOCX, eCTD
   v3, reports and exports, eSTAR, settings recovery; UNKNOWN for error paths,
-  worker timeouts, cleanup. The automated --release-smoke, the UNKNOWN items,
-  and final scans remain open. Candidate-001 and
+  worker timeouts, cleanup. The owner directed on 2026-12-30 that the clean-machine test is finished; the automated --release-smoke was not run and was accepted as not required; the UNKNOWN items,
+  and manual items not tested remain open. The final artifact/notice comparison, security scans, and signed archive were completed on 2026-12-30 (docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md). Candidate-001 and
   candidate-002 are unchanged.

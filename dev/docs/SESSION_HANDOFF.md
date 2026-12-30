@@ -1,5 +1,19 @@
 # Session Handoff
 
+## 2026-12-30 - Final artifact comparison, security scans, and signed archive (candidate-003)
+
+- Compared the signed candidate-003 executable with its build manifest and recipient notice package: 39/39 checks passed (PyInstaller archive opens, 603 entries; all 397 resources, 74 binaries, 516 data entries, and 632 modules present; 332 embedded `ThirdPartyLicenses/` files equal the recipient `licenses/` files and manifest hashes; 335/335 manifest files match on disk). The certificate table starts at offset 75,872,896 (2 padding bytes + 11,056 bytes) to the file end; the size increase is 11,058 bytes.
+- Security scans on the signed executable: Windows Defender `MpCmdRun -Scan -ScanType 3` found no threats (signature 1.469.40.0), hash unchanged; OSV querybatch for 20 locked pins returned 0 vulnerabilities. An online multi-engine scan (e.g. VirusTotal) was not run; it uploads the exe to a third party and needs owner approval.
+- Built the signed archive `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\release\URV-Beta-0.4.2-candidate-003-signed-20261230.zip` (76,106,039 bytes, SHA-256 `D206BB4209A49311EB0815064F5566F75ED16E7CC742994E8EDB7357984957C8`) with the exe, notice package, build manifest, and verification records; zip integrity checked.
+- Recorded results in `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md` and updated F-08 status lines. Still open: UNKNOWN / not-tested manual items, Beta 0.4.2 release notes and source archive, final release package, legal reviews D-3, D-4, D-5 and F-01 to F-05. Not a legal or release approval.
+
+## 2026-12-30 - Owner decision: clean-machine test finished (candidate-003)
+
+- The owner directed that the clean-machine test for the signed candidate-003 executable is finished. The evidence is the tester-reported Windows Sandbox smoke test (9/9) on that file.
+- The automated clean-machine `--release-smoke` (15 checks) was not run. The owner accepted it as not required.
+- Still open under F-08: the UNKNOWN / not-tested manual items (error paths, worker timeouts, cleanup, and the checklist items not named by the tester), the final artifact/notice comparison for the signed executable, final scans, and the final signed archive. Legal reviews D-3, D-4, D-5 remain open. F-08 stays PARTIALLY RESOLVED.
+- The decision is recorded in the release records. No code or executable was changed. Not a legal or release approval.
+
 ## 2026-12-30 - Signed hash recorded; documentation updates committed
 
 - Updated `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\build\release\URV.exe.sha256` to the signed hash `2F4A741D48A6EFD89E8DB6629F438DC1AF55B79D31C9200A17F01F61BD7510EE`; the pre-signing hash `7a3c37a4d0dba6ae1c8da151c70084ee3b45c7295eb6e9264e417a84ac5a4194` is kept in `URV.exe.pre-signing.sha256` in the same folder.
