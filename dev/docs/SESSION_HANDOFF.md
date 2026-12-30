@@ -1,5 +1,26 @@
 # Session Handoff
 
+## 2026-12-30 - Signed hash recorded; documentation updates committed
+
+- Updated `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\build\release\URV.exe.sha256` to the signed hash `2F4A741D48A6EFD89E8DB6629F438DC1AF55B79D31C9200A17F01F61BD7510EE`; the pre-signing hash `7a3c37a4d0dba6ae1c8da151c70084ee3b45c7295eb6e9264e417a84ac5a4194` is kept in `URV.exe.pre-signing.sha256` in the same folder.
+- Updated the signed-hash status in the release records and committed the documentation updates (report, F-08 records, session handoff). No push.
+- Still open under F-08: automated clean-machine `--release-smoke`, UNKNOWN manual items (error paths, worker timeouts, cleanup) and checklist items not named by the tester, final scans, final signed archive. Legal reviews D-3, D-4, D-5 remain open. No code or executable was changed.
+
+## 2026-12-30 - Signed candidate-003 and manual checks recorded (Beta 0.4.2)
+
+- The tester confirmed the smoke-test file was candidate-003: `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\dist\URV.exe`, 75,883,958 bytes, SHA-256 `2F4A741D48A6EFD89E8DB6629F438DC1AF55B79D31C9200A17F01F61BD7510EE`, FileVersion/ProductVersion `0.4.2`. I checked it on this machine: Authenticode `Valid`, signed for Michael Matthews by SSL.com Code Signing Intermediate CA RSA R1, timestamped by SSL.com. This differs from the recorded unsigned pipeline build (`C:\URV-builds\candidate-003`, 75,872,894 bytes, SHA-256 `7a3c37a4…`, `NotSigned`); the size difference is consistent with the added signature.
+- Its `THIRD-PARTY-NOTICES` folder matches its manifest (335 listed files, 336 files on disk, root `LICENSE` 35,147 bytes, SHA-256 `8ceb4b9e…`). `notice_package.py --verify` against the current source fails on 4 files because the current source has later status-wording edits; the package is internally consistent.
+- Tester-reported manual checks on the signed candidate-003: PASS for startup notice, DOCX, eCTD v3, reports and exports, eSTAR, settings recovery; UNKNOWN for error paths, worker timeouts, cleanup. These are recorded in `docs/CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md` and `docs/RELEASE_BUILD.md` ("Candidate-003 signed executable").
+- Still open under F-08: automated clean-machine `--release-smoke` (15 checks, no system VC++ runtime); the UNKNOWN manual items and checklist items not named by the tester; final scans; final signed archive. Legal reviews D-3, D-4, D-5 remain open.
+- No code, executable, build, commit, or push was made. Not a legal or release approval.
+
+## 2026-12-30 - Clean-environment smoke test recorded (Beta 0.4.2)
+
+- Recorded the tester's Windows Sandbox smoke-test report in [CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md](CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md): 9/9 checks passed on the unsigned Beta 0.4.2 executable with synthetic eCTD application IND 731415 (launch without a development environment, main interface, application load, history/eCTD hierarchy, PDF render, Dark skin, PDF text search, chronology navigation, combined PDF).
+- The report did not record the executable's build identifier, version, or SHA-256. Confirm which candidate was tested (candidate-003 is the latest) before using the report as candidate evidence.
+- Updated F-08 status in `docs/RELEASE_BUILD.md`, `docs/CANDIDATE_001_ARTIFACT_INSPECTION.md`, `docs/LICENSE_REMEDIATION_PLAN.md`, `docs/MANUAL_TESTING_REPORT_BETA_0.4.md`, `docs/CURRENT_STATE.md`, and `ThirdPartyLicenses/README.txt`. The manual checklist is partly addressed; the automated clean-machine `--release-smoke`, remaining manual checks, signing, final scans, and legal review (D-3, D-4, D-5) remain open.
+- No code, executable, build, commit, or push was made. Not a legal or release approval.
+
 ## 2026-12-27 - Beta 0.4 initial manual testing recorded
 
 - Recorded the Beta 0.4 manual testing report for Windows build `cc08eb0` in [MANUAL_TESTING_REPORT_BETA_0.4.md](MANUAL_TESTING_REPORT_BETA_0.4.md). Six areas passed: combined PDF generation, PDF viewing, PDF search, application search, Current CMC View, and Navigator detachment.

@@ -112,14 +112,14 @@ Components and evidence
    third-party entry. Qt6Pdf.dll and Qt6PdfWidgets.dll report 6.140.0.0, which
    matches Qt PDF 6.140.0 from Qt WebEngine 6.140.0 (pin
    PySide6_Pdf==6.12.0.140). The candidate's frozen snapshot embeds 55 Qt
-   attribution files and 319 ThirdPartyLicenses files; the next build will
-   embed the complete set (59 attributions, 2 Qt SBOMs, the F-03 WOFF2
+   attribution files and 319 ThirdPartyLicenses files; candidate-003
+   embeds the complete set (59 attributions, 2 Qt SBOMs, the F-03 WOFF2
    license, the F-04 cryptography/OpenSSL notices, and URV's own LICENSE;
    notice package 259 components, 335 files, 332 licence files).
    F-01 technical Qt
-   compliance package complete; F-01 remains partially resolved only for
-   D-3/D-4 counsel review and next-candidate build/artifact verification
-   under F-08. F-07 owner
+   compliance package complete; candidate-003 completed next-candidate
+   build/artifact verification on 2026-12-30; F-01 remains partially
+   resolved only for D-3/D-4 counsel review. F-07 owner
    decision (2026-12-29): URV uses GPL-3.0-or-later (root LICENSE).
    Technical licence inventory, publication readiness, and public source
    publication are complete (2026-12-29; GitHub repository public at commit
@@ -312,8 +312,8 @@ Components and evidence
     DISCREPANCY: libcrypto-3-x64.dll (SHA-256 f8839fd7...) and
     libssl-3-x64.dll (6af55a4d...), both 3.5.9 and NotSigned, came from the
     Freebuff Desktop Git ucrt64in directory outside locked inputs.
-    Candidate-002 (2026-12-30) rebuilt with the build PATH cleanup and
-    contains neither x64 DLL; only the CPython libcrypto-3.dll and
+    Candidate-002 and candidate-003 (2026-12-30) rebuilt with the build PATH
+    cleanup and contain neither x64 DLL; only the CPython libcrypto-3.dll and
     libssl-3.dll remain. Check third-party notice obligations not covered
     by LICENSE.txt.
     Note: this CPython OpenSSL 3.5.9 copy is separate from the OpenSSL 4.1.1
@@ -396,7 +396,7 @@ libffi, bzip2, zlib/zlib-ng, liblzma, mpdecimal, Expat, and other components in
 the installed Python build. Qt third-party attribution for the Qt Core, GUI, Network, Image Formats, Qt PDF 6.140.0, and opengl32sw
 components is in Qt/third-party/ (59 attribution files and 2 official Qt 6.12.0 SBOMs).
 Candidate-001 matched the Qt file set to the locked wheels; Qt6Pdf.dll/Qt6PdfWidgets.dll
-6.140.0.0 match Qt PDF 6.140.0 (F-02 technical notices complete; the next build embeds the updated set). These items and the runtime
+6.140.0.0 match Qt PDF 6.140.0 (F-02 technical notices complete; candidate-003 embeds the updated set). These items and the runtime
 provenance review remain open where noted below. Do not treat this folder as a
 complete legal clearance.
 
@@ -408,8 +408,9 @@ Unresolved release blockers/questions before Beta 0.4.2 distribution
    rebuild/relinking instructions; 59 third-party notices). F-01 remains
    partially resolved only for counsel review of the Qt licence option and
    combined-work/relinking wording (D-3), counsel review of the MPL-2.0
-   source statement (D-4), and next-candidate build/artifact verification
-   under F-08. URV relies on the LGPL-3.0 option and does not rely on a
+   source statement (D-4). Candidate-003 completed next-candidate
+   build/artifact verification on 2026-12-30. URV relies on the LGPL-3.0
+   option and does not rely on a
    commercial Qt entitlement. F-07 remains
    partially resolved only for D-3 counsel review: URV is GPL-3.0-or-later;
    all locked runtime components have permissive, LGPL/GPLv3-option, or
@@ -459,10 +460,11 @@ Unresolved release blockers/questions before Beta 0.4.2 distribution
 5. OpenSSL x64 DLL discrepancy and runtime provenance: candidate-001 included
    unsigned libcrypto-3-x64.dll (`f8839fd7...`) and libssl-3-x64.dll
    (`6af55a4d...`) from the Freebuff Git ucrt64in directory outside
-   locked inputs (F-08). Candidate-002 (2026-12-30) rebuilt with the build
-   PATH cleanup; its 74 bundled binaries contain neither DLL, and only the
-   CPython libcrypto-3.dll and libssl-3.dll remain. Other runtime files
-   (python315.dll, sqlite3.dll, extensions) matched installed CPython 3.15.2.
+   locked inputs (F-08). Candidate-002 and candidate-003 (2026-12-30) rebuilt
+   with the build PATH cleanup; their 74 bundled binaries contain neither
+   DLL, and only the CPython libcrypto-3.dll and libssl-3.dll remain. Other
+   runtime files (python315.dll, sqlite3.dll, extensions) matched installed
+   CPython 3.15.2.
 6. Release notice package: candidate-001 verified (255 components, 321 files,
    319 licence files) and embedded/recipient licence files matched source.
    F-06 technical notice-package work is complete. The source package now
@@ -477,8 +479,10 @@ Unresolved release blockers/questions before Beta 0.4.2 distribution
    frozen snapshot predates F-08, lacks the root URV LICENSE, lists F-01 to
    F-07, and uses pre-build wording. Candidate-002 (2026-12-30) regenerated
    and verified the notice package at 259 components, 335 files, 332 licence
-   files, including URV LICENSE and the F-01 Qt documents; F-06 candidate
-   refresh is complete.
+   files, including URV LICENSE and the F-01 Qt documents; candidate-003
+   (2026-12-30) verified the same package with all 332 embedded files matching
+   the recipient mirror and source byte for byte. F-06 technical work and
+   candidate verification are complete.
 
 Candidate-001 artifact inspection (2026-12-29, F-08)
 ----------------------------------------------------
@@ -501,11 +505,12 @@ bundled PE imports the 12 omitted DLLs, and packaged --release-smoke passed
 15/15 on the build machine (F-05 technical work complete; D-5 entitlement and
 legal review remain).
 Open F-08 checks: (1) clean rebuild completed 2026-12-30 by candidate-002
-(build PATH cleanup; no unsourced OpenSSL x64 DLLs); (2) MSVC record and
-omitted-DLL runtime confirmation completed 2026-12-29 (F-05 technical work
-complete; D-5 remains); (3) notice package refresh completed by candidate-002
-(259 components / 335 files / 332 licence files; includes URV LICENSE and F-01
-Qt documents); (4) sign/timestamp, verify Valid, and recompute hashes;
+and candidate-003 (build PATH cleanup; no unsourced OpenSSL x64 DLLs);
+(2) MSVC record and omitted-DLL runtime confirmation completed 2026-12-29
+(F-05 technical work complete; D-5 remains); (3) notice package refresh
+completed by candidate-002 and candidate-003 (259 components / 335 files /
+332 licence files; includes URV LICENSE and F-01 Qt documents);
+(4) sign/timestamp, verify Valid, and recompute hashes;
 (5) run packaged --release-smoke on a clean Windows machine without a system
 VC++ runtime and inspect all 15 checks (build-machine 15/15 pass recorded
 2026-12-29); (6) complete the manual clean-machine checklist; (7) run final
@@ -527,6 +532,44 @@ libssl-3-x64.dll; CPython libcrypto-3.dll and libssl-3.dll remain.
 Candidate-002 is unsigned and has not been smoke-tested or manually checked
 on a clean machine. Candidate-001 is unchanged. F-08 remains PARTIALLY
 RESOLVED for signing, clean-machine smoke/manual checks, and final scans.
+
+Candidate-003 build and notice verification (2026-12-30, F-08)
+-------------------------------------------------------------
+Artifact: C:\URV-builds\candidate-003\dist\URV.exe, 75,872,894 bytes,
+SHA-256 7a3c37a4d0dba6ae1c8da151c70084ee3b45c7295eb6e9264e417a84ac5a4194,
+FileVersion/ProductVersion 0.4.2, NotSigned. Built from commit 126a65f with
+the isolated hash-locked pipeline. pip check, validate_code.py, executable
+verification, and notice verification passed (259 components, 335 files,
+332 licence files). THIRD-PARTY-NOTICES/LICENSE matches root LICENSE
+(35,147 bytes; SHA-256 8ceb4b9e...), and licenses/Qt/SOURCE-OFFER.md and
+licenses/Qt/BUILD-AND-RELINK.md are present and match the source files.
+Independent inspection passed all 20 checks: PE AMD64/GUI with icon/version
+resources; 603 archive entries; all 397 resources, 74 binaries, 516 data
+entries, and 632 modules present; 332 embedded ThirdPartyLicenses files match
+the recipient mirror and source byte for byte; 57 wheel licence files match;
+native, Qt, and MSVC hashes match; no binary came from outside locked inputs;
+no libcrypto-3-x64.dll or libssl-3-x64.dll; CPython libcrypto-3.dll and
+libssl-3.dll remain; prohibited content absent; no pre-build wording. The
+executable does not embed root LICENSE as its own file; the recipient folder
+supplies it, and the GPL-3.0 text is embedded at
+ThirdPartyLicenses/Qt/GPL-3.0-only.txt. The recorded pipeline build at
+C:\URV-builds\candidate-003 is unsigned. A signed candidate-003 executable was
+produced on 2026-12-30 at
+C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\dist\URV.exe
+(75,883,958 bytes; SHA-256 2F4A741D48A6EFD89E8DB6629F438DC1AF55B79D31C9200A17F01F61BD7510EE;
+FileVersion/ProductVersion 0.4.2; Authenticode Valid, SSL.com code-signing
+certificate and timestamp). Its build/release/URV.exe.sha256 holds the signed hash
+2F4A741D...; the pre-signing hash 7a3c37a4... is kept in
+URV.exe.pre-signing.sha256; signature-status.txt reads Signed. The tester
+reported a Windows Sandbox smoke test (9/9 passed) and manual checks on that
+file: PASS for startup notice, DOCX, eCTD v3, reports and exports, eSTAR, and
+settings recovery; UNKNOWN for error paths, worker timeouts, and cleanup (see
+docs/CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md). The automated clean-machine
+--release-smoke, the UNKNOWN items, and final scans are
+still open. Candidate-001 and candidate-002 are unchanged. F-01 next-candidate build/artifact verification
+is complete; F-01 remains PARTIALLY RESOLVED only for D-3/D-4 counsel review.
+F-08 remains PARTIALLY RESOLVED for signing, clean-machine smoke/manual
+checks, and final scans.
 
 Evidence conventions
 --------------------
@@ -583,17 +626,32 @@ Evidence conventions
   notice package verifies with 259 components, 335 files, 332 licence files;
   candidate-001's frozen 255/321/319 snapshot is unchanged and lacks it.
   F-06 technical work is complete; next candidate refresh was completed by
-  candidate-002 on 2026-12-30.
+  candidate-002 on 2026-12-30 and verified by candidate-003 with matching
+  embedded notices on 2026-12-30.
 - F-01 completion update on 2026-12-29: added Qt/SOURCE-OFFER.md (LGPLv3
   notice, written source offer through the public GitHub issue tracker, and
   upstream source locations) and Qt/BUILD-AND-RELINK.md (rebuild/relink
   procedure for a modified Qt/PySide6/shiboken6 build); About and
   Third-Party Software dialogs now state the LGPLv3 use, Qt copyright, and
   notice location. Source notice package verifies with 259 components,
-  335 files, 332 licence files. Counsel review (D-3/D-4) and next-candidate
-  verification under F-08 remain; no legal conclusion is given.
+  335 files, 332 licence files. Next-candidate build/artifact verification was
+  completed by candidate-003 on 2026-12-30; counsel review (D-3/D-4) remains;
+  no legal conclusion is given.
 - Candidate-002 clean rebuild on 2026-12-30: added build PATH cleanup and
   DLL rejection in packaging/build_release.py and urv.spec; rebuilt to
   C:/URV-builds/candidate-002 (SHA-256 2159b2d9...), no libcrypto-3-x64.dll
   or libssl-3-x64.dll, notice package 259 components / 335 files / 332
   licence files. Candidate-001 is unchanged.
+- Candidate-003 build and inspection on 2026-12-30: rebuilt from commit
+  126a65f to C:/URV-builds/candidate-003 (SHA-256 7a3c37a4...); verified the
+  259/335/332 notice package with URV LICENSE and F-01 Qt documents, and
+  passed the 20-check artifact inspection (603 archive entries; all 332
+  embedded ThirdPartyLicenses files match the recipient mirror and source;
+  57 wheel licence files match; no unsourced OpenSSL x64 DLLs). A signed
+  candidate-003 executable was produced on 2026-12-30 (SHA-256 2F4A741D...,
+  Authenticode Valid); the tester reported a Windows Sandbox smoke test (9/9
+  passed) and manual checks on that file: PASS for startup notice, DOCX, eCTD
+  v3, reports and exports, eSTAR, settings recovery; UNKNOWN for error paths,
+  worker timeouts, cleanup. The automated --release-smoke, the UNKNOWN items,
+  and final scans remain open. Candidate-001 and
+  candidate-002 are unchanged.

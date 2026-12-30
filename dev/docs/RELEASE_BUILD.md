@@ -3,9 +3,9 @@
 ## Outputs and prerequisites
 
 - Application: [`dist/URV.exe`](../dist/URV.exe), a **single-file Windows GUI executable** (`console=False`), with an embedded multi-resolution URV icon.
-- Recipient notices: `dist/THIRD-PARTY-NOTICES/` (`README.md`, `THIRD-PARTY-LICENSES.md`, `licenses/`, `manifest.json`), assembled from `ThirdPartyLicenses/` and the runtime lock by `packaging/notice_package.py` next to `URV.exe`. An unsigned Beta 0.4.2 evaluation candidate was built on 2026-12-29 at `C:\URV-builds\candidate-001\dist\URV.exe` with a verified `THIRD-PARTY-NOTICES/` folder (255 components, 321 files, 319 licence files). The candidate is not signed or production-approved; see "Candidate-001 build record" below.
+- Recipient notices: `dist/THIRD-PARTY-NOTICES/` (`README.md`, `THIRD-PARTY-LICENSES.md`, `licenses/`, `manifest.json`), assembled from `ThirdPartyLicenses/` and the runtime lock by `packaging/notice_package.py` next to `URV.exe`. An unsigned Beta 0.4.2 evaluation candidate was built on 2026-12-29 at `C:\URV-builds\candidate-001\dist\URV.exe` with a verified `THIRD-PARTY-NOTICES/` folder (255 components, 321 files, 319 licence files). The candidate is not signed or production-approved; see "Candidate-001 build record" below. The latest unsigned candidate is candidate-003 (2026-12-30), built from commit `126a65f` with a verified notice package; see "Candidate-003 build record" below.
 - Build inputs: [`urv.spec`](../urv.spec), [`build_release.bat`](../build_release.bat), and the SHA-256-locked [`requirements-build-win.lock`](../requirements-build-win.lock).
-- Windows version metadata: [`packaging/version_info.txt`](../packaging/version_info.txt), currently application/display version **Beta 0.4.2** (`URV_VERSION = "0.4.2"`), numeric version **0.4.2**, and Windows file/product version **0.4.2.0**. Updated for Beta 0.4.2. The unsigned candidate-001 executable reports FileVersion/ProductVersion `0.4.2`; Windows version metadata remains `0.4.2.0`.
+- Windows version metadata: [`packaging/version_info.txt`](../packaging/version_info.txt), currently application/display version **Beta 0.4.2** (`URV_VERSION = "0.4.2"`), numeric version **0.4.2**, and Windows file/product version **0.4.2.0**. Updated for Beta 0.4.2. The unsigned candidate-001 and candidate-003 executables report FileVersion/ProductVersion `0.4.2`; Windows version metadata remains `0.4.2.0`.
 - Build machine: Windows x64, CPython **3.15 x64** on `PATH` (tested with 3.15.2), internet access to obtain the pinned wheels or an approved package mirror/cache.
 - End users do not need Python, Qt, or a separately installed application DLL folder.
 
@@ -18,7 +18,7 @@ The BAT entry point creates a short-lived isolated virtual environment, verifies
 - **Validation:** Hash-locked `pip check` passed; `validate_code.py` passed (208 files, 127 modules); PyInstaller 6.22.3 produced the executable; the source executable verifier passed; notice-package verification passed (255 components, 321 files, 319 licence files). Headless packaged `--release-smoke` passed 15/15 from a non-project directory on 2026-12-29 (F-05/F-08; build machine); the candidate SHA-256 was unchanged.
 - **Static inspection:** PE AMD64/GUI subsystem with icon/version resources; 592 archive entries; all 384 resources, 76 binaries, 503 data entries, and 632 modules present; prohibited/development content absent; embedded and recipient licence files match source hashes; native modules match the locked wheel inputs. Full evidence is in [CANDIDATE_001_ARTIFACT_INSPECTION.md](CANDIDATE_001_ARTIFACT_INSPECTION.md).
 - **Discrepancies to resolve before release:** unsigned `libcrypto-3-x64.dll` and `libssl-3-x64.dll` came from the Freebuff Git `ucrt64` `bin` directory outside the locked inputs; MSVC runtime payload/import work is complete (10 bundled DLLs are the full imported set; F-05/D-5 entitlement and legal review remain); the frozen candidate notice folder has no root `LICENSE`, and its build-time notice manifest/README predate this record (seven unresolved findings plus F-08; F-06 source-side URV `LICENSE` addition completed 2026-12-29, next build refresh required). The `Qt6Pdf.dll`/`Qt6PdfWidgets.dll` `6.140.0.0` versions are resolved: they match Qt PDF 6.140.0 from Qt WebEngine 6.140.0 (`PySide6_Pdf==6.12.0.140`). Candidate-002 (2026-12-30) resolves the unsourced OpenSSL DLL and stale-notice discrepancies for new builds; candidate-001 remains unchanged (see the next section).
-- **Open F-08 checks:** clean rebuild completed 2026-12-30 by candidate-002 (build-input PATH cleanup; no unsourced OpenSSL x64 DLLs); MSVC record and omitted-DLL runtime confirmation completed 2026-12-29 (F-05/D-5 entitlement and legal review remain); notice package refreshed and verified by candidate-002 (259 components / 335 files / 332 licence files; includes URV `LICENSE`, F-01 Qt `SOURCE-OFFER.md`/`BUILD-AND-RELINK.md`, and F-02/F-03/F-04/F-06 additions); sign/timestamp and recompute the hash/status; run packaged `--release-smoke` on a clean Windows machine without a system VC++ runtime (build-machine 15/15 pass recorded 2026-12-29) and the manual clean-machine checklist; run final security scans and retain the final signed archive and inventory. The Qt PDF version/notice item is resolved (F-02 technical notices complete; D-4 counsel review open).
+- **Open F-08 checks:** clean rebuild completed 2026-12-30 by candidate-002 and candidate-003 (build-input PATH cleanup; no unsourced OpenSSL x64 DLLs); MSVC record and omitted-DLL runtime confirmation completed 2026-12-29 (F-05/D-5 entitlement and legal review remain); notice package refreshed and verified by candidate-002 and candidate-003 (259 components / 335 files / 332 licence files; includes URV `LICENSE`, F-01 Qt `SOURCE-OFFER.md`/`BUILD-AND-RELINK.md`, and F-02/F-03/F-04/F-06 additions); sign/timestamp and recompute the hash/status; run packaged `--release-smoke` on a clean Windows machine without a system VC++ runtime (build-machine 15/15 pass recorded 2026-12-29) and the manual clean-machine checklist; run final security scans and retain the final signed archive and inventory. The Qt PDF version/notice item is resolved (F-02 technical notices complete; D-4 counsel review open).
 - This is an evaluation candidate only. It is not signed and is **NOT CLEARED for public distribution**.
 
 ## Candidate-002 build record (2026-12-30, F-08)
@@ -28,6 +28,24 @@ The BAT entry point creates a short-lived isolated virtual environment, verifies
 - **Artifact:** `C:\URV-builds\candidate-002\dist\URV.exe`, 75,870,983 bytes, SHA-256 `2159b2d91f305e4f6b8ac5ab7977e8e1c8d6dee71ae7ead597bcc47720410ac8`; signature `NotSigned`. Metadata: `C:\URV-builds\candidate-002\build\release`.
 - **Validation and inventory:** Hash-locked `pip check` passed; `validate_code.py` passed; PyInstaller 6.22.3 produced the executable; the source executable verifier passed; notice-package assembly and verification passed (259 components, 335 files, 332 licence files). The 74 bundled binaries contain no `libcrypto-3-x64.dll` or `libssl-3-x64.dll`; the CPython `libcrypto-3.dll` and `libssl-3.dll` remain. The recipient `THIRD-PARTY-NOTICES/licenses/` mirror matches all 332 source files; `LICENSE`, `README.md`, `licenses/Qt/SOURCE-OFFER.md`, and `licenses/Qt/BUILD-AND-RELINK.md` are present.
 - **Follow-up:** Candidate-002 is unsigned and has not been smoke-tested or manually checked on a clean machine. Signing, clean-machine smoke/manual checks, and final security scans remain open under F-08. Candidate-001 is unchanged.
+
+## Candidate-003 build record (2026-12-30, F-08)
+
+- **Build:** Unsigned Beta 0.4.2 evaluation candidate from commit `126a65f`, built with the isolated hash-locked pipeline: `python -B dev/packaging/build_release.py --allow-unsigned-candidate --output-root "C:/URV-builds/candidate-003"`.
+- **Artifact:** `C:\URV-builds\candidate-003\dist\URV.exe`, 75,872,894 bytes, SHA-256 `7a3c37a4d0dba6ae1c8da151c70084ee3b45c7295eb6e9264e417a84ac5a4194`; FileVersion/ProductVersion `0.4.2`; signature `NotSigned`. Metadata: `C:\URV-builds\candidate-003\build\release`.
+- **Validation and notice package:** Hash-locked `pip check` passed; `validate_code.py` passed; PyInstaller 6.22.3 produced the executable; the source executable verifier passed; notice-package assembly and verification passed (259 components, 335 files, 332 licence files). `THIRD-PARTY-NOTICES/LICENSE` matches repository root `LICENSE` (35,147 bytes; SHA-256 `8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903`). `licenses/Qt/SOURCE-OFFER.md` and `licenses/Qt/BUILD-AND-RELINK.md` are present and match the source files; the 59 Qt attributions and 2 Qt 6.12.0 CycloneDX SBOMs are included.
+- **Static inspection:** PE AMD64/GUI subsystem with icon/version resources; 603 archive entries; all 397 resources, 74 binaries, 516 data entries, and 632 modules present (631 in `PYZ.pyz` plus root `struct`); prohibited/development content absent; all 332 source `ThirdPartyLicenses/` files are embedded in the executable and match the recipient mirror and source byte for byte; 57 embedded wheel licence files match the locked packages; native modules match the locked wheel inputs; no binary came from outside the locked inputs; the 74 bundled binaries contain no `libcrypto-3-x64.dll` or `libssl-3-x64.dll`; CPython `libcrypto-3.dll` and `libssl-3.dll` 3.5.9 remain. All 20 inspection checks passed; the generated notice README has no pre-build wording. The executable does not embed URV's root `LICENSE` as its own file; the recipient `THIRD-PARTY-NOTICES/` folder supplies it, and the GPL-3.0 text is also embedded at `ThirdPartyLicenses/Qt/GPL-3.0-only.txt`.
+- **Frozen snapshot note:** The candidate-003 executable and recipient notice folder are the frozen build-time snapshot from commit `126a65f`. Later source-side record updates to `ThirdPartyLicenses/README.txt`, `ThirdPartyLicenses/Qt/SOURCE-OFFER.md`, `ThirdPartyLicenses/Qt/third-party/README.md`, and `ThirdPartyLicenses/Qt/third-party/LGPL-OBLIGATIONS.md` are not in that snapshot; its manifest and 332 embedded/recipient files still match each other byte for byte.
+- **Manual clean-environment smoke test (2026-12-30, tester-reported):** PASS, 9/9, in Windows Sandbox on a Windows 11 Pro host with the synthetic eCTD application IND 731415; no failures. It covered launch without a development environment, the main interface, application load, regulatory history/eCTD hierarchy, PDF render, Dark skin, PDF text search, chronology navigation, and combined PDF. The report did not record the executable's build identifier, version, or SHA-256, so the tested file is not yet tied to the candidate-003 hash. See `docs/CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md`.
+- **Follow-up:** The build at `C:\URV-builds\candidate-003` is unsigned. A signed candidate-003 executable was produced on 2026-12-30 at the OneDrive path below. Open under F-08: the automated clean-machine `--release-smoke`, remaining manual checklist items, final scans, and the final signed-archive record. Candidate-001 and candidate-002 are unchanged.
+
+## Candidate-003 signed executable (2026-12-30, F-08)
+
+- **Signed artifact:** `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\dist\URV.exe`, 75,883,958 bytes, SHA-256 `2F4A741D48A6EFD89E8DB6629F438DC1AF55B79D31C9200A17F01F61BD7510EE`; FileVersion/ProductVersion `0.4.2`. Authenticode: `Valid` ("Signature verified."). Signer: `CN=Michael Matthews, O=Michael Matthews, L=Frederick, S=Maryland, C=US`; issuer `CN=SSL.com Code Signing Intermediate CA RSA R1, O=SSL Corp, L=Houston, S=Texas, C=US`; certificate thumbprint `538662B3EC70FF4D8B010C445314339D5C0EDEB2`, valid 2026-12-07 to 2027-12-07. Timestamp signer: `CN=SSL.com Timestamping Unit 2026 E1, O=SSL Corp`.
+- **Relation to the unsigned build:** the size is 11,064 bytes larger than the recorded unsigned candidate-003 (75,872,894 bytes), consistent with the added signature. `build\release\URV.exe.sha256` holds the signed hash `2F4A741D…`; the pre-signing hash `7a3c37a4…` is kept in `build\release\URV.exe.pre-signing.sha256`. `build\release\signature-status.txt` reads `Signed` (written 08:42, after the 08:20 build). These metadata files are in `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\build\release`.
+- **Recipient notice folder:** `dist\THIRD-PARTY-NOTICES\` has 336 files (335 listed in `manifest.json` plus the manifest). All listed sizes and SHA-256 hashes match the files on disk. Root `LICENSE` is 35,147 bytes, SHA-256 `8ceb4b9e…`. The manifest lists unresolved items F-01 to F-08. `packaging/notice_package.py --verify` against the current source fails on 4 files (`licenses/Qt/SOURCE-OFFER.md`, `licenses/Qt/third-party/LGPL-OBLIGATIONS.md`, `licenses/Qt/third-party/README.md`, `licenses/README.txt`); the differences are later status-wording edits in the current source (see the frozen snapshot note above), not internal inconsistencies of the package.
+- **Manual checks (tester-reported, 2026-12-30):** PASS for startup notice, DOCX, eCTD v3, reports and exports, eSTAR, and settings recovery, in addition to the Windows Sandbox smoke test (9/9). UNKNOWN / NOT EVALUATED: error paths, worker timeouts, and cleanup. The tester did not name: eCTD v4 and restart persistence, links and Product Relevance Review/Leafy, the full PDF/XLSX/XML/SPL/XPT viewer set, application-control policy, cancellation, and source-file integrity.
+- **Open under F-08:** automated clean-machine `--release-smoke` (15 checks, without a system VC++ runtime); the UNKNOWN manual items above; final artifact/notice comparison for the signed executable; final security scans; retain the final signed archive. Signing does not clear the other release gates. Legal reviews (D-3, D-4, D-5; F-01 to F-05) remain open.
 
 ## Pre-build validation
 
@@ -104,7 +122,7 @@ dist\
         manifest.json             schema urv-third-party-notices/1: components, exclusions, unresolved items, files with size/SHA-256
 ```
 
-The current manifest contains 259 component records derived from the runtime lock, `Qt/third-party/components.json`, `mtdxpdf/third-party/components.json`, the Skia notice set, and `cryptography/third-party/components.json` (candidate-001's frozen manifest contains 255 components, 321 files, 319 licence files and has no root LICENSE); every file in the folder except `manifest.json` is listed with its byte size and SHA-256 hash. Unresolved or partially resolved obligations (F-01 to F-08 after the F-08 update; the frozen candidate-001 manifest still lists F-01 to F-07 because it predates that update) are recorded in the manifest and in `README.md` and are not presented as satisfied. URV's own licence is GPL-3.0-or-later: `THIRD-PARTY-NOTICES/LICENSE` is an unchanged copy of the repository root `LICENSE` (35,147 bytes; SHA-256 `8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903`), labelled in `README.md`, `THIRD-PARTY-LICENSES.md`, and `manifest.json`; the current source package verifies with 259 components, 335 files, and 332 licence files. `licenses/Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md` gives the Public Suffix List source location and marks counsel review as pending (D-4); `licenses/Qt/third-party/LGPL-OBLIGATIONS.md` records Qt LGPLv3 compliance status: the technical package is complete, including `licenses/Qt/SOURCE-OFFER.md` (written source offer) and `licenses/Qt/BUILD-AND-RELINK.md` (rebuild/relink instructions), with F-01 partially resolved only for D-3/D-4 counsel review and next-candidate build/artifact verification under F-08.
+The current manifest contains 259 component records derived from the runtime lock, `Qt/third-party/components.json`, `mtdxpdf/third-party/components.json`, the Skia notice set, and `cryptography/third-party/components.json` (candidate-001's frozen manifest contains 255 components, 321 files, 319 licence files and has no root LICENSE); every file in the folder except `manifest.json` is listed with its byte size and SHA-256 hash. Unresolved or partially resolved obligations (F-01 to F-08 after the F-08 update; the frozen candidate-001 manifest still lists F-01 to F-07 because it predates that update) are recorded in the manifest and in `README.md` and are not presented as satisfied. URV's own licence is GPL-3.0-or-later: `THIRD-PARTY-NOTICES/LICENSE` is an unchanged copy of the repository root `LICENSE` (35,147 bytes; SHA-256 `8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903`), labelled in `README.md`, `THIRD-PARTY-LICENSES.md`, and `manifest.json`; the current source package verifies with 259 components, 335 files, and 332 licence files; candidate-003 verified the same package and its 332 embedded copies on 2026-12-30. `licenses/Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md` gives the Public Suffix List source location and marks counsel review as pending (D-4); `licenses/Qt/third-party/LGPL-OBLIGATIONS.md` records Qt LGPLv3 compliance status: the technical package is complete, including `licenses/Qt/SOURCE-OFFER.md` (written source offer) and `licenses/Qt/BUILD-AND-RELINK.md` (rebuild/relink instructions), with F-01 partially resolved only for D-3/D-4 counsel review; candidate-003 completed next-candidate build/artifact verification on 2026-12-30.
 
 `assemble_notice_package` and `verify_notice_package` are reproducible without a build environment. After a build (or in a source checkout to test the package), run:
 
@@ -114,9 +132,9 @@ python -B packaging\notice_package.py --assemble C:\temp\notice-test\THIRD-PARTY
 python -B packaging\build_release.py --verify-notice-package dist\THIRD-PARTY-NOTICES
 ```
 
-Verification checks that the notice directory and required files exist, the manifest parses and uses schema `urv-third-party-notices/1`, every listed file exists with the recorded size and SHA-256, no extra or internal files are present, component ids/entries are unique, every component notice exists and is non-empty, the runtime packages and versions match `requirements-win.lock` (and `build/release/components.json` when supplied by the build), no development-only package or excluded component (PyMuPDF, MuPDF, ReadStat, PyQt5/6, PySide2, NumPy, Narwhals) appears, mandatory notices are present and non-empty, URV's root `LICENSE` is present, labelled, contains GPLv3 text, and matches repository root `LICENSE` byte-for-byte, and the `licenses\` mirror matches `ThirdPartyLicenses\`. It does not inspect `URV.exe` itself and is not legal approval. For candidate-001 the build-time call path ran end to end and the notice package verified (255 components, 321 files, 319 licence files); static inspection of the executable and package was completed on 2026-12-29 and is recorded in `docs/CANDIDATE_001_ARTIFACT_INSPECTION.md`. The frozen candidate manifest and README predate the F-08 update and the F-06 URV `LICENSE` addition (seven unresolved findings, no F-08, pre-build wording, and no root `LICENSE`), so the next build must regenerate and verify the package. F-06 technical work is complete; open F-08 checks remain.
+Verification checks that the notice directory and required files exist, the manifest parses and uses schema `urv-third-party-notices/1`, every listed file exists with the recorded size and SHA-256, no extra or internal files are present, component ids/entries are unique, every component notice exists and is non-empty, the runtime packages and versions match `requirements-win.lock` (and `build/release/components.json` when supplied by the build), no development-only package or excluded component (PyMuPDF, MuPDF, ReadStat, PyQt5/6, PySide2, NumPy, Narwhals) appears, mandatory notices are present and non-empty, URV's root `LICENSE` is present, labelled, contains GPLv3 text, and matches repository root `LICENSE` byte-for-byte, and the `licenses\` mirror matches `ThirdPartyLicenses\`. It does not inspect `URV.exe` itself and is not legal approval. For candidate-001 the build-time call path ran end to end and the notice package verified (255 components, 321 files, 319 licence files); static inspection of the executable and package was completed on 2026-12-29 and is recorded in `docs/CANDIDATE_001_ARTIFACT_INSPECTION.md`. The frozen candidate-001 manifest and README predate the F-08 update and the F-06 URV `LICENSE` addition (seven unresolved findings, no F-08, pre-build wording, and no root `LICENSE`); candidate-002 and candidate-003 regenerated and verified the refreshed package on 2026-12-30. F-06 technical work and candidate verification are complete; open F-08 checks remain.
 
-Qt/PySide6/shiboken6 LGPLv3 (F-01): the technical package is complete. The About and Third-Party Software dialogs state the LGPL-3.0 use, Qt copyright, and notice location; `licenses/Qt/SOURCE-OFFER.md` gives the URV-controlled written source offer and upstream source locations; `licenses/Qt/BUILD-AND-RELINK.md` gives the rebuild/relink procedure for a modified Qt/PySide6/shiboken6 build. A modified-Qt rebuild was not executed. F-01 remains PARTIALLY RESOLVED only for D-3/D-4 counsel review and next-candidate build/artifact verification under F-08. This document is not legal approval.
+Qt/PySide6/shiboken6 LGPLv3 (F-01): the technical package is complete. The About and Third-Party Software dialogs state the LGPL-3.0 use, Qt copyright, and notice location; `licenses/Qt/SOURCE-OFFER.md` gives the URV-controlled written source offer and upstream source locations; `licenses/Qt/BUILD-AND-RELINK.md` gives the rebuild/relink procedure for a modified Qt/PySide6/shiboken6 build. A modified-Qt rebuild was not executed. Candidate-003 completed next-candidate build/artifact verification on 2026-12-30. F-01 remains PARTIALLY RESOLVED only for D-3/D-4 counsel review. This document is not legal approval.
 
 All required current application assets are bundled; no files from `Mock submissions`, `Mock_Correspondence`, `Archive`, `Reference materials` (all kept outside the repository in OneDrive), tests, session logs, or repository documents are recursively copied. No root-wide `collect_all` is used.
 
@@ -287,6 +305,8 @@ The configuration is production-oriented; **an unsigned build is not production 
 
 On 2026-12-29, unsigned Beta 0.4.2 candidate-001 was built by the isolated hash-locked pipeline from commit `149e692`. It passed `pip check`, `validate_code.py`, executable verification, notice-package verification, and static licence/native comparisons; it was not signed or executed. The discrepancies and open F-08 checks are recorded in `docs/CANDIDATE_001_ARTIFACT_INSPECTION.md`; the candidate does not clear any release gate.
 
+On 2026-12-30, the signed Beta 0.4.2 candidate-003 executable was produced: `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\dist\URV.exe`, 75,883,958 bytes, SHA-256 `2F4A741D…`, Authenticode `Valid` (SSL.com code-signing certificate for Michael Matthews, timestamped). The tester confirmed it as the file used for the Windows Sandbox smoke test (9/9 passed) and for manual checks: startup notice, DOCX, eCTD v3, reports and exports, eSTAR, and settings recovery passed; error paths, worker timeouts, and cleanup are unknown. This does not clear the remaining release gates: the automated clean-machine `--release-smoke`, the UNKNOWN manual items, the final scans, and the legal reviews are still open. See `docs/RELEASE_BUILD.md` and `docs/CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md`.
+
 On 2026-11-26, a temporary current-source build from the installed environment
 passed static verification and all 14 synthetic frozen smoke checks using Qt
 offscreen on the development machine. It was removed, was not built by the
@@ -367,9 +387,26 @@ python -m unittest test_release_build
   unsourced OpenSSL x64 DLLs) and refreshed notice package (259 components, 335
   files, 332 licence files); see "Candidate-002 build record" above. This is an
   evaluation candidate only and was not smoke-tested.
-- [ ] Address the remaining open F-08 checks (signing, clean-machine smoke and
-  manual checks, final security scans), then sign and timestamp the final
-  executable and record its final signature and post-signing hash.
+- [x] Candidate-003 (2026-12-30): build from commit `126a65f`; notice package
+  verification (259 components, 335 files, 332 licence files) and independent
+  20-check artifact inspection passed, including matching embedded notices and
+  the URV `LICENSE` and F-01 Qt documents; see "Candidate-003 build record"
+  above. This is an evaluation candidate only. The tester confirmed the tested
+  file was the signed candidate-003 executable (SHA-256 `2F4A741D…`,
+  Authenticode `Valid`): a manual clean-environment smoke test passed 9/9 in
+  Windows Sandbox on 2026-12-30, and manual checks passed for startup notice,
+  DOCX, eCTD v3, reports and exports, eSTAR, and settings recovery. Error
+  paths, worker timeouts, and cleanup are unknown. The automated clean-machine
+  `--release-smoke` was not run.
+- [x] Sign and timestamp the Beta 0.4.2 executable: the signed candidate-003
+  executable was produced and verified on 2026-12-30 (SHA-256 `2F4A741D…`,
+  Authenticode `Valid`, SSL.com timestamp; see "Candidate-003 signed
+  executable" above). `URV.exe.sha256` now holds the signed hash and the
+  pre-signing hash is kept in `URV.exe.pre-signing.sha256`. Still open: record
+  the final signature and post-signing hash for the release package.
+- [ ] Address the remaining open F-08 checks (automated clean-machine
+  `--release-smoke`, the UNKNOWN manual items, final security scans), then
+  retain the final signed archive and inventory.
 - [x] Candidate-001: verify `dist\THIRD-PARTY-NOTICES` (`python -B
   packaging\notice_package.py --verify dist\THIRD-PARTY-NOTICES`) and compare
   the executable's `bundled-resources.json` and Qt/native file list with the
@@ -377,29 +414,37 @@ python -m unittest test_release_build
   321 files, 319 licence files; discrepancies are recorded in
   `docs/CANDIDATE_001_ARTIFACT_INSPECTION.md`.
 - [ ] Repeat the notice verification and artifact comparison for the final signed
-  executable, and confirm the refreshed notice package includes F-08 and the URV
-  licence file.
+  executable. Candidate-003 (2026-12-30) already passed the refreshed notice
+  verification and artifact comparison (259 components, 335 files, 332 licence
+  files; URV `LICENSE` and F-01 Qt documents included).
 - [ ] Run the executable smoke test above from a non-project directory on a
   clean Windows machine with neither Python nor mtdxpdf installed, and retain
   its report. Confirm `docx_viewing` passes; this requires the rendered PDF
   viewer and expected text, not the fallback.
-- [ ] Launch normally; check the startup notice, icon, window layout and exit.
+- [x] Launch normally; check the startup notice, icon, window layout and exit.
+  (2026-12-30, tester-reported: startup notice PASS; main interface, panels and
+  Dark skin shown in Windows Sandbox.)
 - [ ] Open representative PDF, XLSX, XML, SPL and supported XPT records; check
   navigation and viewer errors. Test eSTAR PDF attachments and document the
   XFA/non-PDF attachment limitations.
-- [ ] Open a representative DOCX in the installed or extracted release; confirm
+- [x] Open a representative DOCX in the installed or extracted release; confirm
   it appears in the PDF viewer without a rendering-failure warning.
+  (2026-12-30, tester-reported: DOCX PASS.)
 - [ ] Load eCTD v3 and v4 submissions and mixed product sources; refresh after a
   source change. Restart and confirm products, metadata and hidden records
-  persist.
+  persist. (2026-12-30, tester-reported: eCTD v3 PASS; v4 and restart
+  persistence not recorded.)
 - [ ] Search all scopes; compare PDFs; create and inspect CSV, XLSX and PDF
   reports outside source roots. Confirm Create Combined PDF generates a
   bookmarked package with cover and contents from PDF and preview records.
+  (2026-12-30, tester-reported: reports and exports PASS; combined PDF and PDF
+  search PASS in Windows Sandbox; other items here not recorded.)
 - [ ] Create and follow a record link after restart; exercise Product Relevance
   Review and Leafy.
-- [ ] Exercise malformed settings in a disposable Windows user profile: verify
+- [x] Exercise malformed settings in a disposable Windows user profile: verify
   Exit preserves settings, Continue with Defaults uses a temporary workspace,
   and Reset Settings only acts after explicit selection.
+  (2026-12-30, tester-reported: settings recovery PASS.)
 - [ ] Test unavailable source folders, unwritable output and temporary
   locations, application-control policy, long local paths and expected network
   path restrictions. Confirm errors are actionable.

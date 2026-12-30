@@ -58,3 +58,7 @@ Initial manual testing is encouraging. Six functional areas passed initial user 
 5. Do not make unrelated code changes.
 6. Do not commit, push, or generate another executable based solely on this report.
 7. Await further manual testing results or specific implementation instructions.
+
+## 6. Clean-environment smoke test and manual checks (2026-12-30, Beta 0.4.2)
+
+The tester reported a Windows Sandbox smoke test of the signed Beta 0.4.2 candidate-003 executable (SHA-256 `2F4A741D…`, Authenticode `Valid`) with the synthetic eCTD application IND 731415. Nine checks passed with no failures: launch without a development environment, main interface, application load, regulatory history/eCTD hierarchy, PDF render, Dark skin, PDF text search, chronology navigation, and combined PDF. The tester also reported manual checks on the same file: PASS for startup notice, DOCX, eCTD v3, reports and exports, eSTAR, and settings recovery; UNKNOWN for error paths, worker timeouts, and cleanup. Full report and open items: [CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md](CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md).
