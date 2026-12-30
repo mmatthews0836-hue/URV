@@ -1,10 +1,16 @@
 # Session Handoff
 
+## 2026-12-30 - VirusTotal scan of the signed candidate-003 executable
+
+- The owner approved the upload and supplied a VirusTotal API key. `dist\URV.exe` (SHA-256 `2F4A741D…`) was not on VirusTotal before the upload. Uploaded 2026-12-30; report dated 2026-12-30 18:30 UTC.
+- Result: 74 engines; 0 malicious, 0 suspicious, 67 undetected, 1 confirmed timeout (Tamiza), 6 type unsupported (mobile/non-PE engines), 0 failure. VirusTotal shows the signature as `Signed` (Universal Regulatory Viewer 0.4.2). No false-positive report was needed. The API key is not in the repo or the records.
+- The raw report was added to the signed archive (`verification/virustotal-result.json`), and the archive was rebuilt: 76,113,817 bytes, SHA-256 `3D50AD78208F85F67A29DBED087BF5ED407534144390C7F3BAD0C3F057AB039D`, 567 entries, `SHA256SUMS.txt` with 348 files. The zip, checksum file, and archive record were updated.
+
 ## 2026-12-30 - Final artifact comparison, security scans, and signed archive (candidate-003)
 
 - Compared the signed candidate-003 executable with its build manifest and recipient notice package: 39/39 checks passed (PyInstaller archive opens, 603 entries; all 397 resources, 74 binaries, 516 data entries, and 632 modules present; 332 embedded `ThirdPartyLicenses/` files equal the recipient `licenses/` files and manifest hashes; 335/335 manifest files match on disk). The certificate table starts at offset 75,872,896 (2 padding bytes + 11,056 bytes) to the file end; the size increase is 11,058 bytes.
 - Security scans on the signed executable: Windows Defender `MpCmdRun -Scan -ScanType 3` found no threats (signature 1.469.40.0), hash unchanged; OSV querybatch for 20 locked pins returned 0 vulnerabilities. An online multi-engine scan (e.g. VirusTotal) was not run; it uploads the exe to a third party and needs owner approval.
-- Built the signed archive `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\release\URV-Beta-0.4.2-candidate-003-signed-20261230.zip` (76,106,039 bytes, SHA-256 `D206BB4209A49311EB0815064F5566F75ED16E7CC742994E8EDB7357984957C8`) with the exe, notice package, build manifest, and verification records; zip integrity checked.
+- Built the signed archive `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\release\URV-Beta-0.4.2-candidate-003-signed-20261230.zip` (rebuilt after the VirusTotal scan: 76,113,817 bytes, SHA-256 `3D50AD78208F85F67A29DBED087BF5ED407534144390C7F3BAD0C3F057AB039D`; the first build was 76,106,039 bytes, SHA-256 `D206BB42…`) with the exe, notice package, build manifest, and verification records; zip integrity checked.
 - Recorded results in `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md` and updated F-08 status lines. Still open: UNKNOWN / not-tested manual items, Beta 0.4.2 release notes and source archive, final release package, legal reviews D-3, D-4, D-5 and F-01 to F-05. Not a legal or release approval.
 
 ## 2026-12-30 - Owner decision: clean-machine test finished (candidate-003)

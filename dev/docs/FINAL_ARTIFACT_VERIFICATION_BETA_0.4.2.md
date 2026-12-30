@@ -28,18 +28,18 @@ Limits: this is a static comparison. It does not run the executable and does not
 
 - Windows Defender: `MpCmdRun.exe -Scan -ScanType 3 -File dist\URV.exe -DisableRemediation` on 2026-12-30, signature 1.469.40.0 (2026-12-30 01:54:23). Result: "found no threats", exit code 0. The SHA-256 after the scan was unchanged. Real-time protection was on; `Get-MpThreat` and candidate-003 detections were 0. Record: `verification/defender-scan.txt` in the archive.
 - OSV API (`querybatch`, PyPI ecosystem) for the 20 pinned packages in `requirements-win.lock` and `requirements-build-win.lock`: 0 vulnerabilities. Record and package list: `verification/osv_scan.json` in the archive.
-- Not done: an online multi-engine scan (for example VirusTotal). It uploads the executable to a third party and needs the owner's approval.
+- VirusTotal multi-engine scan (owner-approved upload of `dist\URV.exe`, 2026-12-30 18:30 UTC): the SHA-256 was not on VirusTotal before this upload. Result: 74 engines; 0 malicious, 0 suspicious, 67 undetected, 1 confirmed timeout (Tamiza), 6 type unsupported (mobile or non-PE engines), 0 failure. VirusTotal shows the signature as `Signed` (Universal Regulatory Viewer 0.4.2). No vendor reported a detection, so no false-positive report was needed. Raw report: `verification/virustotal-result.json` in the archive. The archive was rebuilt after the scan, so its size and SHA-256 changed (section 4).
 - Limits: OSV PyPI data does not cover native libraries bundled inside wheels (for example Qt 6.12.0, PDFium, Skia, the Rust OpenSSL build, and the Microsoft runtime) unless an advisory exists for the package. Scans are not proof of safety and are not legal approval.
 
 ## 4. Final signed archive
 
-- Archive: `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\release\URV-Beta-0.4.2-candidate-003-signed-20261230.zip`, 76,106,039 bytes, SHA-256 `D206BB4209A49311EB0815064F5566F75ED16E7CC742994E8EDB7357984957C8`. The checksum file `URV-Beta-0.4.2-candidate-003-signed-20261230.zip.sha256` is beside it.
+- Archive: `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\release\URV-Beta-0.4.2-candidate-003-signed-20261230.zip`, 76,113,817 bytes, SHA-256 `3D50AD78208F85F67A29DBED087BF5ED407534144390C7F3BAD0C3F057AB039D`. The checksum file `URV-Beta-0.4.2-candidate-003-signed-20261230.zip.sha256` is beside it.
 - Contents (root folder `URV-Beta-0.4.2/`):
   - `URV.exe` (the signed executable; hash `2F4A741D…`).
   - `THIRD-PARTY-NOTICES/` (336 files).
   - `build-manifest/` (`URV.exe.sha256`, `URV.exe.pre-signing.sha256`, `signature-status.txt`, `bundled-resources.json`, `components.json`).
-  - `verification/` (`ARCHIVE_RECORD.md`, `SHA256SUMS.txt` with 347 file hashes, `artifact_check.json`, `osv_scan.json`, `defender-scan.txt`, `authenticode.txt`).
-- Checked: the zip integrity test passed (566 entries); the executable inside the zip has the recorded signed SHA-256; the zip SHA-256 matches its `.sha256` file.
+  - `verification/` (`ARCHIVE_RECORD.md`, `SHA256SUMS.txt` with 348 file hashes, `artifact_check.json`, `osv_scan.json`, `virustotal-result.json`, `defender-scan.txt`, `authenticode.txt`).
+- Checked: the zip integrity test passed (567 entries); the executable inside the zip has the recorded signed SHA-256; the zip SHA-256 matches its `.sha256` file.
 - The staging folder `release\URV-Beta-0.4.2\` is kept next to the zip. `dist\` and `build\` were not changed.
 
 ## 5. Still open
