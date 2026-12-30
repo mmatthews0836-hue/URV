@@ -12,6 +12,26 @@ import sys
 import tempfile
 import venv
 
+UNSOURCED_OPENSSL_DLLS = ("libcrypto-3-x64.dll", "libssl-3-x64.dll")
+
+
+def sanitized_build_path(path_text: str) -> str:
+    kept = []
+    for entry in path_text.split(os.pathsep):
+        if not entry:
+            continue
+        folder = Path(entry.strip('"'))
+        if any((folder / name).is_file() for name in UNSOURCED_OPENSSL_DLLS):
+            continue
+        kept.append(entry)
+    return os.pathsep.join(kept)
+
+
+def build_process_environment() -> dict:
+    environment = os.environ.copy()
+    environment["PATH"] = sanitized_build_path(environment.get("PATH", ""))
+    return environment
+
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -161,6 +181,10 @@ def verify_executable(path: Path) -> None:
             raise ValueError("The executable is missing its application icon.")
     archive = CArchiveReader(str(path))
     names = {name.replace("\\", "/").casefold() for name in archive.toc}
+    unsourced_openssl = {item.casefold() for item in UNSOURCED_OPENSSL_DLLS}
+    for name in names:
+        if name.rsplit("/", 1)[-1] in unsourced_openssl:
+            raise ValueError("Unsourced OpenSSL x64 DLL was bundled: " + name)
     if any(any(part.startswith(("pyreadstat", "_readstat")) for part in name.split("/"))
            for name in names):
         raise ValueError("Unexpected ReadStat component in the bundle.")
@@ -210,6 +234,7 @@ def build(output_root: Path, allow_unsigned: bool) -> None:
     if metadata.exists():
         raise FileExistsError("Build metadata already exists; archive it or choose a new --output-root.")
     metadata.mkdir(parents=True)
+    build_environment = build_process_environment()
     work = output_root / "build" / "pyinstaller"
     with tempfile.TemporaryDirectory(prefix="urv-build-") as directory:
         environment = Path(directory)
@@ -218,16 +243,16 @@ def build(output_root: Path, allow_unsigned: bool) -> None:
         subprocess.run([
             str(python), "-m", "pip", "--disable-pip-version-check", "install",
             "--require-hashes", "--only-binary=:all:", "-r", str(ROOT / "requirements-build-win.lock"),
-        ], cwd=ROOT, check=True)
-        subprocess.run([str(python), "-m", "pip", "check"], cwd=ROOT, check=True)
-        subprocess.run([str(python), str(ROOT / "validate_code.py")], cwd=ROOT, check=True)
+        ], cwd=ROOT, check=True, env=build_environment)
+        subprocess.run([str(python), "-m", "pip", "check"], cwd=ROOT, check=True, env=build_environment)
+        subprocess.run([str(python), str(ROOT / "validate_code.py")], cwd=ROOT, check=True, env=build_environment)
         subprocess.run([
             str(python), "-m", "PyInstaller", "--clean", "--noconfirm",
             "--distpath", str(executable.parent), "--workpath", str(work), str(ROOT / "urv.spec"),
-        ], cwd=ROOT, check=True)
+        ], cwd=ROOT, check=True, env=build_environment)
         packages = subprocess.check_output(
             [str(python), "-m", "pip", "--disable-pip-version-check", "list", "--format=json"],
-            cwd=ROOT, text=True, encoding="utf-8",
+            cwd=ROOT, text=True, encoding="utf-8", env=build_environment,
         )
         (metadata / "components.json").write_text(
             json.dumps(json.loads(packages), indent=2), encoding="utf-8",
@@ -236,7 +261,7 @@ def build(output_root: Path, allow_unsigned: bool) -> None:
         # Inspect without executing an unsigned artifact or changing Application Control.
         subprocess.run([
             str(python), str(Path(__file__)), "--verify-executable", str(executable),
-        ], cwd=ROOT, check=True)
+        ], cwd=ROOT, check=True, env=build_environment)
     with executable.open("rb") as source:
         digest = hashlib.file_digest(source, "sha256").hexdigest()
     (metadata / "URV.exe.sha256").write_text(digest + "  URV.exe\n", encoding="ascii")

@@ -17,9 +17,17 @@ The BAT entry point creates a short-lived isolated virtual environment, verifies
 - **Artifact:** `C:\URV-builds\candidate-001\dist\URV.exe`, 78,268,468 bytes, SHA-256 `2a41efda00db040d344403f486ed39205f7ff38caad12f0d783e0839121474ea`; FileVersion/ProductVersion `0.4.2`; signature `NotSigned`. Metadata: `C:\URV-builds\candidate-001\build\release`.
 - **Validation:** Hash-locked `pip check` passed; `validate_code.py` passed (208 files, 127 modules); PyInstaller 6.22.3 produced the executable; the source executable verifier passed; notice-package verification passed (255 components, 321 files, 319 licence files). Headless packaged `--release-smoke` passed 15/15 from a non-project directory on 2026-12-29 (F-05/F-08; build machine); the candidate SHA-256 was unchanged.
 - **Static inspection:** PE AMD64/GUI subsystem with icon/version resources; 592 archive entries; all 384 resources, 76 binaries, 503 data entries, and 632 modules present; prohibited/development content absent; embedded and recipient licence files match source hashes; native modules match the locked wheel inputs. Full evidence is in [CANDIDATE_001_ARTIFACT_INSPECTION.md](CANDIDATE_001_ARTIFACT_INSPECTION.md).
-- **Discrepancies to resolve before release:** unsigned `libcrypto-3-x64.dll` and `libssl-3-x64.dll` came from the Freebuff Git `ucrt64` `bin` directory outside the locked inputs; MSVC runtime payload/import work is complete (10 bundled DLLs are the full imported set; F-05/D-5 entitlement and legal review remain); the frozen candidate notice folder has no root `LICENSE`, and its build-time notice manifest/README predate this record (seven unresolved findings plus F-08; F-06 source-side URV `LICENSE` addition completed 2026-12-29, next build refresh required). The `Qt6Pdf.dll`/`Qt6PdfWidgets.dll` `6.140.0.0` versions are resolved: they match Qt PDF 6.140.0 from Qt WebEngine 6.140.0 (`PySide6_Pdf==6.12.0.140`).
-- **Open F-08 checks:** clean rebuild without non-locked OpenSSL x64 DLLs (or lock/document them); MSVC record and omitted-DLL runtime confirmation completed 2026-12-29 (F-05/D-5 entitlement and legal review remain); refresh the notice package (source-side URV root `LICENSE`, F-01 Qt source-offer/build-relink documents, and F-02/F-03/F-04/F-06 additions now verify at 259 components / 335 files / 332 licence files; frozen candidate-001 is 255/321/319 and lacks `LICENSE`); sign/timestamp and recompute the hash/status; run packaged `--release-smoke` on a clean Windows machine without a system VC++ runtime (build-machine 15/15 pass recorded 2026-12-29) and the manual clean-machine checklist; run final security scans and retain the final signed archive and inventory. The Qt PDF version/notice item is resolved (F-02 technical notices complete; D-4 counsel review open).
+- **Discrepancies to resolve before release:** unsigned `libcrypto-3-x64.dll` and `libssl-3-x64.dll` came from the Freebuff Git `ucrt64` `bin` directory outside the locked inputs; MSVC runtime payload/import work is complete (10 bundled DLLs are the full imported set; F-05/D-5 entitlement and legal review remain); the frozen candidate notice folder has no root `LICENSE`, and its build-time notice manifest/README predate this record (seven unresolved findings plus F-08; F-06 source-side URV `LICENSE` addition completed 2026-12-29, next build refresh required). The `Qt6Pdf.dll`/`Qt6PdfWidgets.dll` `6.140.0.0` versions are resolved: they match Qt PDF 6.140.0 from Qt WebEngine 6.140.0 (`PySide6_Pdf==6.12.0.140`). Candidate-002 (2026-12-30) resolves the unsourced OpenSSL DLL and stale-notice discrepancies for new builds; candidate-001 remains unchanged (see the next section).
+- **Open F-08 checks:** clean rebuild completed 2026-12-30 by candidate-002 (build-input PATH cleanup; no unsourced OpenSSL x64 DLLs); MSVC record and omitted-DLL runtime confirmation completed 2026-12-29 (F-05/D-5 entitlement and legal review remain); notice package refreshed and verified by candidate-002 (259 components / 335 files / 332 licence files; includes URV `LICENSE`, F-01 Qt `SOURCE-OFFER.md`/`BUILD-AND-RELINK.md`, and F-02/F-03/F-04/F-06 additions); sign/timestamp and recompute the hash/status; run packaged `--release-smoke` on a clean Windows machine without a system VC++ runtime (build-machine 15/15 pass recorded 2026-12-29) and the manual clean-machine checklist; run final security scans and retain the final signed archive and inventory. The Qt PDF version/notice item is resolved (F-02 technical notices complete; D-4 counsel review open).
 - This is an evaluation candidate only. It is not signed and is **NOT CLEARED for public distribution**.
+
+## Candidate-002 build record (2026-12-30, F-08)
+
+- **Build-input fix:** `packaging/build_release.py` removes any `PATH` entry that contains `libcrypto-3-x64.dll` or `libssl-3-x64.dll` before running pip, validation, and PyInstaller; `urv.spec` and `verify_executable` reject those DLLs if collected. Candidate-002 was built from the local `main` tree after `fb06eda` with this fix, while the caller's `PATH` still contained the Freebuff Git `ucrt64\bin` entry; the build script removed it.
+- **Build:** Unsigned Beta 0.4.2 evaluation candidate: `python -B dev/packaging/build_release.py --allow-unsigned-candidate --output-root "C:/URV-builds/candidate-002"`.
+- **Artifact:** `C:\URV-builds\candidate-002\dist\URV.exe`, 75,870,983 bytes, SHA-256 `2159b2d91f305e4f6b8ac5ab7977e8e1c8d6dee71ae7ead597bcc47720410ac8`; signature `NotSigned`. Metadata: `C:\URV-builds\candidate-002\build\release`.
+- **Validation and inventory:** Hash-locked `pip check` passed; `validate_code.py` passed; PyInstaller 6.22.3 produced the executable; the source executable verifier passed; notice-package assembly and verification passed (259 components, 335 files, 332 licence files). The 74 bundled binaries contain no `libcrypto-3-x64.dll` or `libssl-3-x64.dll`; the CPython `libcrypto-3.dll` and `libssl-3.dll` remain. The recipient `THIRD-PARTY-NOTICES/licenses/` mirror matches all 332 source files; `LICENSE`, `README.md`, `licenses/Qt/SOURCE-OFFER.md`, and `licenses/Qt/BUILD-AND-RELINK.md` are present.
+- **Follow-up:** Candidate-002 is unsigned and has not been smoke-tested or manually checked on a clean machine. Signing, clean-machine smoke/manual checks, and final security scans remain open under F-08. Candidate-001 is unchanged.
 
 ## Pre-build validation
 
@@ -355,11 +363,13 @@ python -m unittest test_release_build
   in the isolated locked environment, retain the inventory, verify the artifact,
   and statically inspect the executable and notice package; see "Candidate-001
   build record" above. This is an evaluation candidate only.
-- [ ] Address the open F-08 checks (clean rebuild without non-locked OpenSSL x64
-  DLLs, MSVC record/runtime check, refreshed notice package with source-side URV
-  licence), then rebuild, sign and
-  timestamp the final executable, and record its final signature and post-signing
-  hash.
+- [x] Candidate-002 (2026-12-30): clean rebuild with the build-input fix (no
+  unsourced OpenSSL x64 DLLs) and refreshed notice package (259 components, 335
+  files, 332 licence files); see "Candidate-002 build record" above. This is an
+  evaluation candidate only and was not smoke-tested.
+- [ ] Address the remaining open F-08 checks (signing, clean-machine smoke and
+  manual checks, final security scans), then sign and timestamp the final
+  executable and record its final signature and post-signing hash.
 - [x] Candidate-001: verify `dist\THIRD-PARTY-NOTICES` (`python -B
   packaging\notice_package.py --verify dist\THIRD-PARTY-NOTICES`) and compare
   the executable's `bundled-resources.json` and Qt/native file list with the

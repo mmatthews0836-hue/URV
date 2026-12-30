@@ -164,6 +164,12 @@ a.binaries = [
     entry for entry in a.binaries
     if Path(entry[0]).name.casefold() not in excluded_qt_binaries
 ]
+unexpected_openssl = {"libcrypto-3-x64.dll", "libssl-3-x64.dll"}
+for name, source, kind in a.binaries:
+    if Path(name).name.casefold() in unexpected_openssl:
+        raise SystemExit(
+            "Unexpected unbundled OpenSSL x64 DLL in bundle: " + name + " from " + source
+        )
 for entries in (a.pure, a.binaries, a.datas):
     for name, source, kind in entries:
         parts = name.replace("\\", "/").split("/")

@@ -648,7 +648,7 @@ An unsigned Beta 0.4.2 evaluation candidate was built from commit `149e692` with
 
 **Discrepancies and open F-08 checks:**
 
-1. Rebuild without the Freebuff Desktop Git `ucrt64\bin` directory on `PATH`, or lock/document their source: the candidate includes unsigned `libcrypto-3-x64.dll` and `libssl-3-x64.dll` (3.5.9) from that directory, outside the locked inputs.
+1. Completed 2026-12-30 by candidate-002: build PATH cleanup and DLL rejection were added, and candidate-002 contains no `libcrypto-3-x64.dll` or `libssl-3-x64.dll` (SHA-256 `2159b2d9...`; refreshed notice package 259 components / 335 files / 332 licence files). Candidate-001 is unchanged.
 2. Update the MSVC runtime record: 10 of 22 inventoried DLLs are bundled (all present hashes/versions/signatures match; 8 Microsoft-signed, 2 Qt-signed; 12 omitted). Confirm omitted DLLs are not needed at runtime; keep entitlement (D-5) and Qt-signed-copy review open (F-05).
 3. Add URV's root GPL-3.0-or-later licence to the recipient folder (currently absent; equivalent GPLv3 text exists under `licenses/Qt/GPL-3.0-only.txt`), regenerate the notice package from the updated template (candidate manifest/README omit F-08 and say no executable was built; the source set now has the completed 59-attribution and 2-SBOM Qt notices), and verify the next candidate.
 4. Sign and timestamp `URV.exe`, verify Authenticode `Valid`, and recompute `URV.exe.sha256` and `signature-status.txt` after signing.

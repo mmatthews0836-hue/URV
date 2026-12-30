@@ -113,6 +113,23 @@ class ReleaseBuildTests(unittest.TestCase):
             "LegalCopyright": "Copyright © 2026 Michael Matthews",
         })
 
+    def test_build_environment_removes_paths_with_unsourced_openssl_x64_dlls(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            clean = root / "clean"
+            clean.mkdir()
+            crypto = root / "crypto"
+            crypto.mkdir()
+            (crypto / "libcrypto-3-x64.dll").write_bytes(b"fixture")
+            ssl = root / "ssl"
+            ssl.mkdir()
+            (ssl / "libssl-3-x64.dll").write_bytes(b"fixture")
+            path_text = os.pathsep.join([str(crypto), str(clean), str(ssl)])
+            self.assertEqual(builder.sanitized_build_path(path_text), str(clean))
+
     def test_windowed_spec_is_onefile_and_bundles_only_designated_resources(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -605,6 +622,26 @@ class ReleaseBuildTests(unittest.TestCase):
              patch("PyInstaller.archive.readers.CArchiveReader", return_value=archive):
             pe.return_value.__enter__.return_value = executable
             with self.assertRaisesRegex(ValueError, "ReadStat module"):
+                builder.verify_executable(ROOT / "candidate.exe")
+
+    @unittest.skipUnless(HAS_WINDOWS_BUILD_TOOLS, "PyInstaller and pefile build dependencies are not installed")
+    def test_executable_verifier_rejects_unsourced_openssl_x64_dll(self):
+        spec = importlib.util.spec_from_file_location("urv_release_builder", ROOT / "packaging" / "build_release.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        executable = SimpleNamespace(
+            OPTIONAL_HEADER=SimpleNamespace(Subsystem=2),
+            DIRECTORY_ENTRY_RESOURCE=SimpleNamespace(
+                entries=[SimpleNamespace(id=3), SimpleNamespace(id=14)]
+            ),
+        )
+        archive = SimpleNamespace(
+            toc={"libcrypto-3-x64.dll": ()},
+            open_embedded_archive=lambda name: SimpleNamespace(toc={}),
+        )
+        with patch("pefile.PE") as pe,              patch("PyInstaller.archive.readers.CArchiveReader", return_value=archive):
+            pe.return_value.__enter__.return_value = executable
+            with self.assertRaisesRegex(ValueError, "Unsourced OpenSSL x64 DLL"):
                 builder.verify_executable(ROOT / "candidate.exe")
 
     @unittest.skipUnless(HAS_WINDOWS_BUILD_TOOLS, "PyInstaller and pefile build dependencies are not installed")

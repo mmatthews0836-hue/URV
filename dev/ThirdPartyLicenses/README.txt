@@ -306,14 +306,16 @@ Components and evidence
     LICENSE.txt:
     https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.9/LICENSE.txt
     SHA-256: 7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a
-    Status: official LICENSE.txt available. Candidate-001 has two
+    Status: official LICENSE.txt available. Candidate-001 had two
     libcrypto/libssl families: libcrypto-3.dll and libssl-3.dll (3.5.9,
     PSF-signed) match the installed CPython 3.15.2 files; UNSOURCED
     DISCREPANCY: libcrypto-3-x64.dll (SHA-256 f8839fd7...) and
     libssl-3-x64.dll (6af55a4d...), both 3.5.9 and NotSigned, came from the
-    Freebuff Desktop Git ucrt64\bin directory outside locked inputs.
-    Rebuild with a clean PATH or lock/document their source and notices, and
-    check third-party notice obligations not covered by LICENSE.txt.
+    Freebuff Desktop Git ucrt64in directory outside locked inputs.
+    Candidate-002 (2026-12-30) rebuilt with the build PATH cleanup and
+    contains neither x64 DLL; only the CPython libcrypto-3.dll and
+    libssl-3.dll remain. Check third-party notice obligations not covered
+    by LICENSE.txt.
     Note: this CPython OpenSSL 3.5.9 copy is separate from the OpenSSL 4.1.1
     copy statically linked in cryptography's _rust.pyd, which is documented in
     item 5 and under cryptography/third-party/openssl/.
@@ -454,12 +456,13 @@ Unresolved release blockers/questions before Beta 0.4.2 distribution
    SBOM/licence hashes to locked inputs; its frozen snapshot predates the four
    new F-04 files. Open: legal review of notices; F-08 rebuild to refresh
    notices.
-5. OpenSSL x64 DLL discrepancy and runtime provenance: candidate-001 includes
+5. OpenSSL x64 DLL discrepancy and runtime provenance: candidate-001 included
    unsigned libcrypto-3-x64.dll (`f8839fd7...`) and libssl-3-x64.dll
-   (`6af55a4d...`) from the Freebuff Git ucrt64@BS@bin directory outside
-   locked inputs (F-08). Rebuild cleanly or lock/document source/notices.
-   Other runtime files (python315.dll, libcrypto-3.dll, libssl-3.dll,
-   sqlite3.dll, extensions) matched the installed CPython 3.15.2 files.
+   (`6af55a4d...`) from the Freebuff Git ucrt64in directory outside
+   locked inputs (F-08). Candidate-002 (2026-12-30) rebuilt with the build
+   PATH cleanup; its 74 bundled binaries contain neither DLL, and only the
+   CPython libcrypto-3.dll and libssl-3.dll remain. Other runtime files
+   (python315.dll, sqlite3.dll, extensions) matched installed CPython 3.15.2.
 6. Release notice package: candidate-001 verified (255 components, 321 files,
    319 licence files) and embedded/recipient licence files matched source.
    F-06 technical notice-package work is complete. The source package now
@@ -472,8 +475,10 @@ Unresolved release blockers/questions before Beta 0.4.2 distribution
    source-offer/relinking documents) verifies
    with 259 components, 335 files, and 332 licence files. Candidate-001's
    frozen snapshot predates F-08, lacks the root URV LICENSE, lists F-01 to
-   F-07, and uses pre-build wording; F-06 remains PARTIALLY RESOLVED only for
-   the next candidate rebuild/refresh under F-08.
+   F-07, and uses pre-build wording. Candidate-002 (2026-12-30) regenerated
+   and verified the notice package at 259 components, 335 files, 332 licence
+   files, including URV LICENSE and the F-01 Qt documents; F-06 candidate
+   refresh is complete.
 
 Candidate-001 artifact inspection (2026-12-29, F-08)
 ----------------------------------------------------
@@ -495,17 +500,33 @@ resolved technically: the 10 bundled DLLs are the complete imported set, no
 bundled PE imports the 12 omitted DLLs, and packaged --release-smoke passed
 15/15 on the build machine (F-05 technical work complete; D-5 entitlement and
 legal review remain).
-Open F-08 checks: (1) clean rebuild without non-locked OpenSSL x64 DLLs or
-lock/document them; (2) MSVC record and omitted-DLL runtime confirmation
-completed 2026-12-29 (F-05 technical work complete; D-5 remains); (3) refresh
-the notice package (source-side URV LICENSE and F-02/F-03/F-04/F-06 additions
-now verify at 259 components / 335 files / 332 licence files; frozen
-candidate-001 is 255/321/319 and lacks LICENSE); (4) sign/timestamp, verify Valid, and
-recompute hashes; (5) run packaged --release-smoke on a clean Windows machine
-without a system VC++ runtime and inspect all 15 checks (build-machine 15/15
-pass recorded 2026-12-29); (6) complete the manual clean-machine checklist;
-(7) run final security scans and retain the final signed archive/inventory.
+Open F-08 checks: (1) clean rebuild completed 2026-12-30 by candidate-002
+(build PATH cleanup; no unsourced OpenSSL x64 DLLs); (2) MSVC record and
+omitted-DLL runtime confirmation completed 2026-12-29 (F-05 technical work
+complete; D-5 remains); (3) notice package refresh completed by candidate-002
+(259 components / 335 files / 332 licence files; includes URV LICENSE and F-01
+Qt documents); (4) sign/timestamp, verify Valid, and recompute hashes;
+(5) run packaged --release-smoke on a clean Windows machine without a system
+VC++ runtime and inspect all 15 checks (build-machine 15/15 pass recorded
+2026-12-29); (6) complete the manual clean-machine checklist; (7) run final
+security scans and retain the final signed archive/inventory.
 The candidate is unsigned and NOT CLEARED for public distribution.
+The candidate is unsigned and NOT CLEARED for public distribution.
+
+Candidate-002 clean rebuild (2026-12-30, F-08)
+-----------------------------------------------
+Artifact: C:\URV-builds\candidate-002\dist\URV.exe, 75,870,983 bytes,
+SHA-256 2159b2d91f305e4f6b8ac5ab7977e8e1c8d6dee71ae7ead597bcc47720410ac8,
+NotSigned. Built from local main after fb06eda with the build-input fix
+(build PATH cleanup and DLL rejection); the caller PATH still contained
+Freebuff Git ucrt64\bin and the build script removed it. pip check,
+validate_code.py, executable verification, and notice verification passed
+(259 components, 335 files, 332 licence files; recipient mirror matches all
+332 source files). The 74 bundled binaries contain no libcrypto-3-x64.dll or
+libssl-3-x64.dll; CPython libcrypto-3.dll and libssl-3.dll remain.
+Candidate-002 is unsigned and has not been smoke-tested or manually checked
+on a clean machine. Candidate-001 is unchanged. F-08 remains PARTIALLY
+RESOLVED for signing, clean-machine smoke/manual checks, and final scans.
 
 Evidence conventions
 --------------------
@@ -561,7 +582,8 @@ Evidence conventions
   verifier requires it and checks byte equality with root LICENSE. Source
   notice package verifies with 259 components, 335 files, 332 licence files;
   candidate-001's frozen 255/321/319 snapshot is unchanged and lacks it.
-  F-06 technical work is complete; next candidate refresh remains F-08.
+  F-06 technical work is complete; next candidate refresh was completed by
+  candidate-002 on 2026-12-30.
 - F-01 completion update on 2026-12-29: added Qt/SOURCE-OFFER.md (LGPLv3
   notice, written source offer through the public GitHub issue tracker, and
   upstream source locations) and Qt/BUILD-AND-RELINK.md (rebuild/relink
@@ -570,3 +592,8 @@ Evidence conventions
   notice location. Source notice package verifies with 259 components,
   335 files, 332 licence files. Counsel review (D-3/D-4) and next-candidate
   verification under F-08 remain; no legal conclusion is given.
+- Candidate-002 clean rebuild on 2026-12-30: added build PATH cleanup and
+  DLL rejection in packaging/build_release.py and urv.spec; rebuilt to
+  C:/URV-builds/candidate-002 (SHA-256 2159b2d9...), no libcrypto-3-x64.dll
+  or libssl-3-x64.dll, notice package 259 components / 335 files / 332
+  licence files. Candidate-001 is unchanged.

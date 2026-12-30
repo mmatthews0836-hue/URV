@@ -562,7 +562,7 @@ An unsigned Beta 0.4.2 evaluation candidate was built from commit `149e692` with
 
 The Qt PDF `6.140.0.0` version/notice check (formerly item 2) was resolved on 2026-12-29 (F-02, section 15). Open checks:
 
-1. Rebuild with a clean `PATH` without the Freebuff Git `ucrt64\bin` directory, or lock and document the OpenSSL x64 DLL source and notices; record the new candidate hash and inventory.
+1. Clean rebuild completed 2026-12-30 by candidate-002 (build PATH cleanup and DLL rejection; no `libcrypto-3-x64.dll` or `libssl-3-x64.dll`; SHA-256 `2159b2d9...`; 75,870,983 bytes; refreshed notice package 259 components / 335 files / 332 licence files). Candidate-001 is unchanged.
 2. Update the MSVC runtime record for the 10 bundled files and 12 omitted inputs; confirm omitted DLLs are not required; complete D-5 entitlement and Qt-signed-copy legal review (F-05).
 3. Add URV's root licence file to the recipient package, regenerate the notice package from the updated template (including the completed 59-attribution Qt set and 2 Qt SBOMs), and verify the next manifest/hashes/unresolved list.
 4. Sign and timestamp `URV.exe`, verify Authenticode `Valid`, recompute `URV.exe.sha256` and `signature-status.txt` after signing, and record the final hash.
