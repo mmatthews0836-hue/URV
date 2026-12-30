@@ -1,0 +1,162 @@
+{
+  "schema": "urv-license-review-snapshot/1",
+  "description": "Byte-for-byte copies of existing URV licensing records, decisions, plans, SBOMs, and notice package sources. Original repository files were not changed.",
+  "source_commit": "126a65f9b4bf8167b1d601018e0726ad34331b5f",
+  "files": [
+    {
+      "source": "README.md",
+      "copy": "existing_compliance_materials/documents/README.md",
+      "bytes": 4064,
+      "sha256": "be39d6d40e24ee66d0efac8f57d149076e0499792a4d9ae5227665642a8392e0"
+    },
+    {
+      "source": "LICENSE",
+      "copy": "existing_compliance_materials/documents/LICENSE",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "source": "dev/docs/DECISIONS.md",
+      "copy": "existing_compliance_materials/documents/dev/docs/DECISIONS.md",
+      "bytes": 13337,
+      "sha256": "b1571aeac5fbc3852dabc03deca9abacf55745c2c3fa4c642e2a2deac1cc1758"
+    },
+    {
+      "source": "dev/docs/RELEASE_BUILD.md",
+      "copy": "existing_compliance_materials/documents/dev/docs/RELEASE_BUILD.md",
+      "bytes": 42935,
+      "sha256": "e762df346c6c8e6e72eb551f30612c4fe50509a7444b26af41e14048a90a8cfe"
+    },
+    {
+      "source": "dev/docs/CANDIDATE_001_ARTIFACT_INSPECTION.md",
+      "copy": "existing_compliance_materials/documents/dev/docs/CANDIDATE_001_ARTIFACT_INSPECTION.md",
+      "bytes": 26977,
+      "sha256": "31482425f03bf45247f8de270c2159d5f6354ae7fbd615c24fe682a9b502b173"
+    },
+    {
+      "source": "dev/docs/LICENSE_AUDIT_SUMMARY.md",
+      "copy": "existing_compliance_materials/documents/dev/docs/LICENSE_AUDIT_SUMMARY.md",
+      "bytes": 56193,
+      "sha256": "073d115249ba2e8de2c1e34940a9fe1362921d0fde2068f27037f1472e80d623"
+    },
+    {
+      "source": "dev/docs/LICENSE_COMPLIANCE_GAPS.md",
+      "copy": "existing_compliance_materials/documents/dev/docs/LICENSE_COMPLIANCE_GAPS.md",
+      "bytes": 100795,
+      "sha256": "093875500f4d664f849c5d3166c6214290973ec48ae3dad591ec17e0a743f835"
+    },
+    {
+      "source": "dev/docs/LICENSE_REMEDIATION_PLAN.md",
+      "copy": "existing_compliance_materials/documents/dev/docs/LICENSE_REMEDIATION_PLAN.md",
+      "bytes": 115137,
+      "sha256": "b46b3a6f989d5992e1cb3cfa26c84d0e317f1119e83a3043e8c40782e1f5121f"
+    },
+    {
+      "source": "dev/docs/THIRD_PARTY_LICENSE_AUDIT.md",
+      "copy": "existing_compliance_materials/documents/dev/docs/THIRD_PARTY_LICENSE_AUDIT.md",
+      "bytes": 97621,
+      "sha256": "92e3c2a49e09025981efb115d632fa31dd32cf32e53f096c81062cce319fb2cf"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/README.txt",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/README.txt",
+      "bytes": 41859,
+      "sha256": "5a7cc59df911f286580f7a7d5bb60163a18e252bf9c82ff2cb1930f6fb1cc9b7"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Qt/SOURCE-OFFER.md",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/Qt/SOURCE-OFFER.md",
+      "bytes": 5185,
+      "sha256": "983baa6fa85863590b0d8dc7f6495017d1907aa676732f90cdd38a43f08f50df"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Qt/BUILD-AND-RELINK.md",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/Qt/BUILD-AND-RELINK.md",
+      "bytes": 4924,
+      "sha256": "0b4d344f9470993153e5b6529dff60561511747ebb2986588ae8f0e2895d3214"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Qt/third-party/README.md",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/Qt/third-party/README.md",
+      "bytes": 17473,
+      "sha256": "18a32620b5fc9af8ca0d963c1f45484e7001000e9f18a166bc7343055f53bdbe"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md",
+      "bytes": 1960,
+      "sha256": "21f7c99e6df30822b3f77c2f2fbf1dd7751dee14502f449c3b760a9bca7f890b"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Qt/third-party/LGPL-OBLIGATIONS.md",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/Qt/third-party/LGPL-OBLIGATIONS.md",
+      "bytes": 5129,
+      "sha256": "e637f05d7a158e6956f111bacc1523e900012114f3b5742293646d542e17a078"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "bytes": 6754,
+      "sha256": "354fabd5ac777689d3f416c0f507c3eb70bdaba9a3164acfb0382fab214afc55"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Qt/third-party/components.json",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/Qt/third-party/components.json",
+      "bytes": 74268,
+      "sha256": "e07b5161c11417f854fe02a35782c19462b7597f526b9b578b28439256b87b02"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/mtdxpdf/third-party/components.json",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/mtdxpdf/third-party/components.json",
+      "bytes": 121470,
+      "sha256": "535bbf18e7b7ab0dfdff93dbaf872a9650591a9c875005ba751f9b4441841d7a"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/cryptography/third-party/components.json",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/cryptography/third-party/components.json",
+      "bytes": 47762,
+      "sha256": "884e96a7656352f47e21fc0418c1488751a630a6e24c3a51d25089a03d73db9a"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md",
+      "copy": "existing_compliance_materials/documents/dev/ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md",
+      "bytes": 21505,
+      "sha256": "b66286efb29d4af1cb20aafa9636fed58faef4d96622d935f629d7ca64022a19"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Qt/third-party/sboms/qtbase-6.12.0.cdx.json",
+      "copy": "existing_compliance_materials/sboms/Qt/third-party/sboms/qtbase-6.12.0.cdx.json",
+      "bytes": 307029,
+      "sha256": "1a3fcf6b54e0062a01a5a48bd9022cf9308155aa0bb1d6dab1070d1ee7376366"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/Qt/third-party/sboms/qtimageformats-6.12.0.cdx.json",
+      "copy": "existing_compliance_materials/sboms/Qt/third-party/sboms/qtimageformats-6.12.0.cdx.json",
+      "bytes": 24102,
+      "sha256": "51cdf1573ee9af0fa01ecc39d27506ef3a0ffcbf0f1ae9119307a2af142cc02c"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/mtdxpdf/sboms/dxpdf.cyclonedx.json",
+      "copy": "existing_compliance_materials/sboms/mtdxpdf/sboms/dxpdf.cyclonedx.json",
+      "bytes": 151438,
+      "sha256": "8cba424927a72ca8120804be428ad5f0d405d7f27824206dade5adacd2850e7b"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/cryptography/sboms/sbom.json",
+      "copy": "existing_compliance_materials/sboms/cryptography/sboms/sbom.json",
+      "bytes": 1223,
+      "sha256": "1e43e96d167e985cabccdd7fd6dd5f50b02075a4f9758ef7f4b244d0622e90e1"
+    },
+    {
+      "source": "dev/ThirdPartyLicenses/cryptography/sboms/cryptography-rust.cyclonedx.json",
+      "copy": "existing_compliance_materials/sboms/cryptography/sboms/cryptography-rust.cyclonedx.json",
+      "bytes": 46715,
+      "sha256": "07209067e21905b499e4767ae9b5b4e8088dcca66839f41803a02fa5c6f8f079"
+    }
+  ],
+  "not_copied_but_referenced": [
+    "dev/ThirdPartyLicenses/_Tracker.xlsx (internal workbook; stale rows; excluded from packaging; not copied)",
+    "dev/ThirdPartyLicenses/**/*.txt and other license texts (existing originals remain in place; source manifest hashes cover every tracked file)",
+    "dev/license_review/** (this review package; see PACKAGE_MANIFEST.json)"
+  ]
+}

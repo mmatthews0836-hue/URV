@@ -1,0 +1,600 @@
+{
+  "schema": "urv-license-review-snapshot/1",
+  "candidate": "candidate-003",
+  "source": "candidate-003 build/release/bundled-resources.json",
+  "count": 74,
+  "binaries": [
+    {
+      "archive_path": "pypdfium2_raw/pdfium.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "PDFium (via pypdfium2)",
+      "version": "pypdfium2 5.16.0",
+      "evidence": "ThirdPartyLicenses/pypdfium2/",
+      "license_status": "BSD-3-Clause and bundled component notices; F-12 open"
+    },
+    {
+      "archive_path": "python315.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/styles/qmodernwindowsstyle.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qmodernwindowsstyle.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/opengl32sw.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt graphics fallback: Mesa llvmpipe / LLVM",
+      "version": "Mesa 11.2.2 / LLVM 3.6.2",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Notices present; F-02 technical record"
+    },
+    {
+      "archive_path": "PySide6/plugins/tls/qschannelbackend.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qschannelbackend.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/tls/qopensslbackend.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qopensslbackend.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/tls/qcertonlybackend.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qcertonlybackend.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/networkinformation/qnetworklistmanager.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qnetworklistmanager.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/platforms/qoffscreen.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qoffscreen.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qico.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qico.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/iconengines/qsvgicon.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qsvgicon.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qgif.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qgif.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qpdf.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qpdf.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qwbmp.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qwbmp.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/platforms/qminimal.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qminimal.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qjpeg.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt imageformat plugin (qjpeg; libjpeg-turbo)",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/platforms/qwindows.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qwindows.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qicns.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qicns.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qwebp.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt imageformat plugin (qwebp; libwebp)",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qtiff.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt imageformat plugin (qtiff; libtiff)",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qtga.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qtga.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/generic/qtuiotouchplugin.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qtuiotouchplugin.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/imageformats/qsvg.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qsvg.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/plugins/platforms/qdirect2d.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt plugin: qdirect2d.dll",
+      "version": "Qt 6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "Covered by Qt notice set; D-3/D-4 open"
+    },
+    {
+      "archive_path": "select.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_socket.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_decimal.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_hashlib.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_zstd.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_ctypes.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_lzma.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_bz2.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_wmi.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_uuid.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "dxpdf/_native.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "mtdxpdf / dxpdf native engine (Rust + Skia)",
+      "version": "mtdxpdf 0.4.0",
+      "evidence": "ThirdPartyLicenses/mtdxpdf/",
+      "license_status": "MIT plus SBOM/Skia notices; legal review open (F-03)"
+    },
+    {
+      "archive_path": "unicodedata.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_ssl.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "cryptography/hazmat/bindings/_rust.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "cryptography native extension (OpenSSL 4.1.1 + Rust crates)",
+      "version": "cryptography 51.0.1",
+      "evidence": "ThirdPartyLicenses/cryptography/",
+      "license_status": "Apache-2.0 OR BSD-3-Clause plus notices; legal review open (F-04/D-7)"
+    },
+    {
+      "archive_path": "_cffi_backend.cp315-win_amd64.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "cffi native extension",
+      "version": "cffi 2.1.1",
+      "evidence": "ThirdPartyLicenses/cffi/",
+      "license_status": "MIT-0"
+    },
+    {
+      "archive_path": "_sqlite3.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "PySide6/QtWidgets.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt / PySide6 (Essentials 6.12.0)",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option plus Qt third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "shiboken6/Shiboken.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "shiboken6 / Qt bindings support",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option; D-3 open"
+    },
+    {
+      "archive_path": "PySide6/QtNetwork.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt / PySide6 (Essentials 6.12.0)",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option plus Qt third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/QtPdfWidgets.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt PDF 6.140.0 (PySide6_Pdf 6.12.0.140)",
+      "version": "6.140.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/README.md; candidate inspection record",
+      "license_status": "LGPL-3.0 option plus Qt PDF third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/QtPdf.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt PDF 6.140.0 (PySide6_Pdf 6.12.0.140)",
+      "version": "6.140.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/README.md; candidate inspection record",
+      "license_status": "LGPL-3.0 option plus Qt PDF third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/QtGui.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt / PySide6 (Essentials 6.12.0)",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option plus Qt third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/QtCore.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt / PySide6 (Essentials 6.12.0)",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option plus Qt third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "pyexpat.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_queue.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "_elementtree.pyd",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "VCRUNTIME140.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (PythonCore copy)",
+      "version": "14.51.36247.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    },
+    {
+      "archive_path": "PySide6/Qt6Core.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt / PySide6 (Essentials 6.12.0)",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option plus Qt third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "shiboken6/MSVCP140.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (wheel copy)",
+      "version": "14.44.35211.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    },
+    {
+      "archive_path": "PySide6/Qt6Widgets.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt / PySide6 (Essentials 6.12.0)",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option plus Qt third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/Qt6Gui.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt / PySide6 (Essentials 6.12.0)",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option plus Qt third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/Qt6Network.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt / PySide6 (Essentials 6.12.0)",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option plus Qt third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "VCRUNTIME140_1.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (PythonCore copy)",
+      "version": "14.51.36247.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    },
+    {
+      "archive_path": "PySide6/Qt6Svg.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt / PySide6 (Essentials 6.12.0)",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option plus Qt third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/Qt6Pdf.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt PDF 6.140.0 (PySide6_Pdf 6.12.0.140)",
+      "version": "6.140.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/README.md; candidate inspection record",
+      "license_status": "LGPL-3.0 option plus Qt PDF third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "libcrypto-3.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "OpenSSL (CPython runtime copy)",
+      "version": "3.5.9",
+      "evidence": "ThirdPartyLicenses/OpenSSL/LICENSE.txt; F-09 open",
+      "license_status": "Apache-2.0; exact build/NOTICE verification open (F-09)"
+    },
+    {
+      "archive_path": "libffi-8.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "python3.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "CPython runtime or standard-library extension",
+      "version": "CPython 3.15.2 (individual incorporated library versions partly open under F-10)",
+      "evidence": "ThirdPartyLicenses/Python/LICENSE.txt",
+      "license_status": "PSF-2.0 plus incorporated notices; F-10 open"
+    },
+    {
+      "archive_path": "libssl-3.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "OpenSSL (CPython runtime copy)",
+      "version": "3.5.9",
+      "evidence": "ThirdPartyLicenses/OpenSSL/LICENSE.txt; F-09 open",
+      "license_status": "Apache-2.0; exact build/NOTICE verification open (F-09)"
+    },
+    {
+      "archive_path": "sqlite3.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "SQLite (CPython runtime)",
+      "version": "3.53.4",
+      "evidence": "ThirdPartyLicenses/SQLite/NOTICE.txt",
+      "license_status": "Public domain"
+    },
+    {
+      "archive_path": "PySide6/pyside6.abi3.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "PySide6 bindings support library",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option; D-3 open"
+    },
+    {
+      "archive_path": "PySide6/VCRUNTIME140_1.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (wheel copy)",
+      "version": "14.44.35211.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md; F-05 technical record",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    },
+    {
+      "archive_path": "PySide6/MSVCP140.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (wheel copy)",
+      "version": "14.44.35211.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md; F-05 technical record",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    },
+    {
+      "archive_path": "PySide6/VCRUNTIME140.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (wheel copy)",
+      "version": "14.44.35211.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md; F-05 technical record",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    },
+    {
+      "archive_path": "shiboken6/shiboken6.abi3.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "shiboken6 / Qt bindings support",
+      "version": "6.12.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "license_status": "LGPL-3.0 option; D-3 open"
+    },
+    {
+      "archive_path": "shiboken6/VCRUNTIME140_1.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (wheel copy)",
+      "version": "14.44.35211.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    },
+    {
+      "archive_path": "shiboken6/VCRUNTIME140.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (wheel copy)",
+      "version": "14.44.35211.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    },
+    {
+      "archive_path": "PySide6/Qt6PdfWidgets.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Qt PDF 6.140.0 (PySide6_Pdf 6.12.0.140)",
+      "version": "6.140.0",
+      "evidence": "ThirdPartyLicenses/Qt/third-party/README.md; candidate inspection record",
+      "license_status": "LGPL-3.0 option plus Qt PDF third-party notices; D-3/D-4 open"
+    },
+    {
+      "archive_path": "PySide6/MSVCP140_2.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (wheel copy)",
+      "version": "14.44.35211.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md; F-05 technical record",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    },
+    {
+      "archive_path": "PySide6/MSVCP140_1.dll",
+      "distribution_status": "Bundled in URV.exe",
+      "component": "Microsoft Visual C++ runtime (wheel copy)",
+      "version": "14.44.35211.0",
+      "evidence": "ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md; F-05 technical record",
+      "license_status": "Microsoft Software License Terms; D-5 open"
+    }
+  ]
+}

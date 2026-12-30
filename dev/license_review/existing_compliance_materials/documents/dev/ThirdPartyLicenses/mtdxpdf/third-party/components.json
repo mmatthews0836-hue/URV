@@ -1,0 +1,3188 @@
+{
+  "schema": "urv-rust-notices/1",
+  "package": "mtdxpdf",
+  "version": "0.4.0",
+  "sbom_file": "sboms/dxpdf.cyclonedx.json",
+  "sbom_sha256": "8cba424927a72ca8120804be428ad5f0d405d7f27824206dade5adacd2850e7b",
+  "sbom_format": "CycloneDX 1.5",
+  "sbom_timestamp": "2026-08-20T16:11:33.791495500Z",
+  "component_count": 130,
+  "selection_rule": "For OR expressions, select one option in this preference order: MIT, Apache-2.0, BSD-3-Clause, BSD-2-Clause, ISC, Zlib, Unlicense, 0BSD, BSL-1.0, Unicode-3.0, then other. For AND expressions, include every required part (each OR part reduced by the same rule). A WITH exception is kept with its base license (Apache-2.0 WITH LLVM-exception).",
+  "method": "License texts copied from published crate archives (docs.rs source viewer or crates.io archive) for exact SBOM versions; project repository texts used where the crate archive omitted a license file; bundled third-party code found in crate sources is covered (woofwoof 1.0.2 bundles Google WOFF2 C++, license included under its license set).",
+  "components": [
+    {
+      "name": "adler2",
+      "version": "2.0.1",
+      "declared_license": "0BSD OR MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Jonas Schievink <jonasschievink@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/adler2-2.0.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/adler2/2.0.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/oyvindln/adler2",
+      "note": ""
+    },
+    {
+      "name": "aho-corasick",
+      "version": "1.1.4",
+      "declared_license": "Unlicense OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Andrew Gallant <jamslam@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2015 Andrew Gallant",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/aho-corasick-1.1.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/aho-corasick/1.1.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/BurntSushi/aho-corasick",
+      "note": ""
+    },
+    {
+      "name": "alloc-no-stdlib",
+      "version": "2.0.4",
+      "declared_license": "BSD-3-Clause",
+      "selected_license": "BSD-3-Clause",
+      "selected_license_parts": [
+        "BSD-3-Clause"
+      ],
+      "authors": "Daniel Reiter Horn <danielrh@dropbox.com>",
+      "copyright_lines": [
+        "Copyright (c) 2016 Dropbox, Inc.",
+        "1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.",
+        "2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.",
+        "3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission."
+      ],
+      "license_files": [
+        "licenses/alloc-no-stdlib-2.0.4/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/alloc-no-stdlib/2.0.4/source/LICENSE"
+      ],
+      "vcs": "https://github.com/dropbox/rust-alloc-no-stdlib",
+      "note": ""
+    },
+    {
+      "name": "alloc-stdlib",
+      "version": "0.2.4",
+      "declared_license": "BSD-3-Clause",
+      "selected_license": "BSD-3-Clause",
+      "selected_license_parts": [
+        "BSD-3-Clause"
+      ],
+      "authors": "Daniel Reiter Horn <danielrh@dropbox.com>",
+      "copyright_lines": [
+        "Copyright (c) 2016 Dropbox, Inc.",
+        "1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.",
+        "2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.",
+        "3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission."
+      ],
+      "license_files": [
+        "licenses/alloc-stdlib-0.2.4/LICENSE"
+      ],
+      "license_sources": [
+        "project repository https://github.com/dropbox/rust-alloc-no-stdlib (crate archive omitted a license file)"
+      ],
+      "vcs": "https://github.com/dropbox/rust-alloc-no-stdlib",
+      "note": ""
+    },
+    {
+      "name": "allocator-api2",
+      "version": "0.2.21",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Zakarum <zaq.dev@icloud.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/allocator-api2-0.2.21/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/allocator-api2/0.2.21/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/zakarumych/allocator-api2",
+      "note": ""
+    },
+    {
+      "name": "anstream",
+      "version": "1.0.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/anstream-1.0.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/anstream/1.0.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-cli/anstyle.git",
+      "note": ""
+    },
+    {
+      "name": "anstyle",
+      "version": "1.0.14",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/anstyle-1.0.14/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/anstyle/1.0.14/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-cli/anstyle.git",
+      "note": ""
+    },
+    {
+      "name": "anstyle-parse",
+      "version": "1.0.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/anstyle-parse-1.0.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/anstyle-parse/1.0.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-cli/anstyle.git",
+      "note": ""
+    },
+    {
+      "name": "anstyle-query",
+      "version": "1.1.5",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/anstyle-query-1.1.5/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/anstyle-query/1.1.5/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-cli/anstyle.git",
+      "note": ""
+    },
+    {
+      "name": "anstyle-wincon",
+      "version": "3.0.11",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/anstyle-wincon-3.0.11/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/anstyle-wincon/3.0.11/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-cli/anstyle.git",
+      "note": ""
+    },
+    {
+      "name": "arrayvec",
+      "version": "0.7.8",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "bluss",
+      "copyright_lines": [
+        "Copyright (c) Ulrik Sverdrup \"bluss\" 2015-2023",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/arrayvec-0.7.8/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/arrayvec/0.7.8/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/bluss/arrayvec",
+      "note": ""
+    },
+    {
+      "name": "autocfg",
+      "version": "1.5.1",
+      "declared_license": "Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Josh Stone <cuviper@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2018 Josh Stone",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/autocfg-1.5.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/autocfg/1.5.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/cuviper/autocfg",
+      "note": ""
+    },
+    {
+      "name": "base64",
+      "version": "0.22.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Marshall Pierce <marshall@mpierce.org>",
+      "copyright_lines": [
+        "Copyright (c) 2015 Alice Maz",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/base64-0.22.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/base64/0.22.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/marshallpierce/rust-base64",
+      "note": ""
+    },
+    {
+      "name": "bindgen",
+      "version": "0.72.1",
+      "declared_license": "BSD-3-Clause",
+      "selected_license": "BSD-3-Clause",
+      "selected_license_parts": [
+        "BSD-3-Clause"
+      ],
+      "authors": "Jyun-Yan You <jyyou.tw@gmail.com>, Emilio Cobos Álvarez <emilio@crisal.io>, Nick Fitzgerald <fitzgen@gmail.com>, The Servo project developers",
+      "copyright_lines": [
+        "Copyright (c) 2013, Jyun-Yan You",
+        "* Redistributions of source code must retain the above copyright notice, this",
+        "* Redistributions in binary form must reproduce the above copyright notice,",
+        "* Neither the name of the copyright holder nor the names of its",
+        "THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"",
+        "DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE"
+      ],
+      "license_files": [
+        "licenses/bindgen-0.72.1/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/bindgen/0.72.1/source/LICENSE"
+      ],
+      "vcs": "https://github.com/rust-lang/rust-bindgen",
+      "note": ""
+    },
+    {
+      "name": "bitflags",
+      "version": "1.3.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers",
+      "copyright_lines": [
+        "Copyright (c) 2014 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/bitflags-1.3.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/bitflags/1.3.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/bitflags/bitflags",
+      "note": ""
+    },
+    {
+      "name": "bitflags",
+      "version": "2.13.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers",
+      "copyright_lines": [
+        "Copyright (c) 2014 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/bitflags-2.13.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/bitflags/2.13.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/bitflags/bitflags",
+      "note": ""
+    },
+    {
+      "name": "brotli",
+      "version": "7.0.0",
+      "declared_license": "BSD-3-Clause AND MIT",
+      "selected_license": "BSD-3-Clause AND MIT",
+      "selected_license_parts": [
+        "BSD-3-Clause",
+        "MIT"
+      ],
+      "authors": "Daniel Reiter Horn <danielrh@dropbox.com>, The Brotli Authors",
+      "copyright_lines": [
+        "Copyright (c) 2016 Dropbox, Inc.",
+        "1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.",
+        "2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.",
+        "3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.",
+        "Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/brotli-7.0.0/LICENSE.BSD-3-Clause",
+        "licenses/brotli-7.0.0/LICENSE.MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/brotli/7.0.0/source/LICENSE.BSD-3-Clause",
+        "crate archive via docs.rs: https://docs.rs/crate/brotli/7.0.0/source/LICENSE.MIT"
+      ],
+      "vcs": "https://github.com/dropbox/rust-brotli",
+      "note": ""
+    },
+    {
+      "name": "brotli-decompressor",
+      "version": "4.0.3",
+      "declared_license": "BSD-3-Clause OR MIT",
+      "selected_license": "BSD-3-Clause",
+      "selected_license_parts": [
+        "BSD-3-Clause"
+      ],
+      "authors": "Daniel Reiter Horn <danielrh@dropbox.com>, The Brotli Authors",
+      "copyright_lines": [
+        "Copyright (c) 2016 Dropbox, Inc.",
+        "1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.",
+        "2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.",
+        "3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission."
+      ],
+      "license_files": [
+        "licenses/brotli-decompressor-4.0.3/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/brotli-decompressor/4.0.3/source/LICENSE"
+      ],
+      "vcs": "https://github.com/dropbox/rust-brotli-decompressor",
+      "note": "Declared expression BSD-3-Clause OR MIT; the crate archive has no license text for the first-ranked choice (MIT), so BSD-3-Clause was selected using the included license text."
+    },
+    {
+      "name": "bumpalo",
+      "version": "3.20.3",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Nick Fitzgerald <fitzgen@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2019 Nick Fitzgerald",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/bumpalo-3.20.3/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/bumpalo/3.20.3/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/fitzgen/bumpalo",
+      "note": ""
+    },
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "declared_license": "Zlib OR Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Lokathor <zefria@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2019 Daniel \"Lokathor\" Gee.",
+        "The above copyright notice and this permission notice (including the next paragraph) shall be included in all copies or substantial portions of the Software."
+      ],
+      "license_files": [
+        "licenses/bytemuck-1.25.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/bytemuck/1.25.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/Lokathor/bytemuck",
+      "note": ""
+    },
+    {
+      "name": "bytemuck_derive",
+      "version": "1.11.0",
+      "declared_license": "Zlib OR Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Lokathor <zefria@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2019 Daniel \"Lokathor\" Gee.",
+        "The above copyright notice and this permission notice (including the next paragraph) shall be included in all copies or substantial portions of the Software."
+      ],
+      "license_files": [
+        "licenses/bytemuck_derive-1.11.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/bytemuck_derive/1.11.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/Lokathor/bytemuck",
+      "note": ""
+    },
+    {
+      "name": "cc",
+      "version": "1.4.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/cc-1.4.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/cc/1.4.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/cc-rs",
+      "note": ""
+    },
+    {
+      "name": "cexpr",
+      "version": "0.6.0",
+      "declared_license": "Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Jethro Beekman <jethro@jbeekman.nl>",
+      "copyright_lines": [
+        "(C) Copyright 2016 Jethro G. Beekman",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/cexpr-0.6.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/cexpr/0.6.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/jethrogb/rust-cexpr",
+      "note": ""
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.4",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/cfg-if-1.0.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/cfg-if/1.0.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/cfg-if",
+      "note": ""
+    },
+    {
+      "name": "clang-sys",
+      "version": "1.8.1",
+      "declared_license": "Apache-2.0",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "Kyle Mayes <kyle@mayeses.com>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/clang-sys-1.8.1/LICENSE.txt"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/clang-sys/1.8.1/source/LICENSE.txt"
+      ],
+      "vcs": "https://github.com/KyleMayes/clang-sys",
+      "note": ""
+    },
+    {
+      "name": "clap",
+      "version": "4.6.4",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/clap-4.6.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/clap/4.6.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/clap-rs/clap",
+      "note": ""
+    },
+    {
+      "name": "clap_builder",
+      "version": "4.6.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/clap_builder-4.6.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/clap_builder/4.6.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/clap-rs/clap",
+      "note": ""
+    },
+    {
+      "name": "clap_derive",
+      "version": "4.6.4",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/clap_derive-4.6.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/clap_derive/4.6.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/clap-rs/clap",
+      "note": ""
+    },
+    {
+      "name": "clap_lex",
+      "version": "1.1.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/clap_lex-1.1.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/clap_lex/1.1.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/clap-rs/clap",
+      "note": ""
+    },
+    {
+      "name": "colorchoice",
+      "version": "1.0.5",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/colorchoice-1.0.5/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/colorchoice/1.0.5/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-cli/anstyle.git",
+      "note": ""
+    },
+    {
+      "name": "crc32fast",
+      "version": "1.5.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Sam Rijs <srijs@airpost.net>, Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "Copyright (c) 2018 Sam Rijs, Alex Crichton and contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/crc32fast-1.5.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/crc32fast/1.5.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/srijs/rust-crc32fast",
+      "note": ""
+    },
+    {
+      "name": "defmt",
+      "version": "1.1.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Knurling-rs developers",
+      "copyright_lines": [
+        "Copyright (c) Ferrous Systems",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/defmt-1.1.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/defmt/1.1.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/knurling-rs/defmt",
+      "note": ""
+    },
+    {
+      "name": "defmt-macros",
+      "version": "1.1.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Knurling-rs developers",
+      "copyright_lines": [
+        "Copyright (c) Ferrous Systems",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/defmt-macros-1.1.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/defmt-macros/1.1.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/knurling-rs/defmt",
+      "note": ""
+    },
+    {
+      "name": "defmt-parser",
+      "version": "1.0.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Knurling-rs developers",
+      "copyright_lines": [
+        "Copyright (c) Ferrous Systems",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/defmt-parser-1.0.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "project repository https://github.com/knurling-rs/defmt (crate archive omitted a license file)"
+      ],
+      "vcs": "https://github.com/knurling-rs/defmt",
+      "note": ""
+    },
+    {
+      "name": "displaydoc",
+      "version": "0.2.6",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Jane Lusby <jlusby@yaah.dev>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/displaydoc-0.2.6/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/displaydoc/0.2.6/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/yaahc/displaydoc",
+      "note": ""
+    },
+    {
+      "name": "either",
+      "version": "1.17.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2015; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2015",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/either-1.17.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/either/1.17.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rayon-rs/either",
+      "note": ""
+    },
+    {
+      "name": "env_filter",
+      "version": "2.0.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/env_filter-2.0.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/env_filter/2.0.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-cli/env_logger",
+      "note": ""
+    },
+    {
+      "name": "env_logger",
+      "version": "0.11.11",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/env_logger-0.11.11/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/env_logger/0.11.11/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-cli/env_logger",
+      "note": ""
+    },
+    {
+      "name": "equivalent",
+      "version": "1.0.2",
+      "declared_license": "Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2016--2023; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2016--2023",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/equivalent-1.0.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/equivalent/1.0.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/indexmap-rs/equivalent",
+      "note": ""
+    },
+    {
+      "name": "euclid",
+      "version": "0.22.14",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Servo Project Developers",
+      "copyright_lines": [
+        "Copyright (c) 2012-2013 Mozilla Foundation",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/euclid-0.22.14/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/euclid/0.22.14/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/servo/euclid",
+      "note": ""
+    },
+    {
+      "name": "filetime",
+      "version": "0.2.29",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/filetime-0.2.29/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/filetime/0.2.29/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/alexcrichton/filetime",
+      "note": ""
+    },
+    {
+      "name": "find-msvc-tools",
+      "version": "0.1.9",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2014 Alex Crichton; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/find-msvc-tools-0.1.9/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/find-msvc-tools/0.1.9/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/cc-rs",
+      "note": ""
+    },
+    {
+      "name": "flate2",
+      "version": "1.1.9",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>, Josh Triplett <josh@joshtriplett.org>",
+      "copyright_lines": [
+        "Copyright (c) 2014-2026 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/flate2-1.1.9/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/flate2/1.1.9/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/flate2-rs",
+      "note": ""
+    },
+    {
+      "name": "fnv",
+      "version": "1.0.7",
+      "declared_license": "Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "Copyright (c) 2017 Contributors",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/fnv-1.0.7/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/fnv/1.0.7/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/servo/rust-fnv",
+      "note": ""
+    },
+    {
+      "name": "foldhash",
+      "version": "0.1.5",
+      "declared_license": "Zlib",
+      "selected_license": "Zlib",
+      "selected_license_parts": [
+        "Zlib"
+      ],
+      "authors": "Orson Peters <orsonpeters@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2024 Orson Peters"
+      ],
+      "license_files": [
+        "licenses/foldhash-0.1.5/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/foldhash/0.1.5/source/LICENSE"
+      ],
+      "vcs": "https://github.com/orlp/foldhash",
+      "note": ""
+    },
+    {
+      "name": "fontcull",
+      "version": "2.0.1",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Amos Wenger <amos@bearcove.eu>",
+      "copyright_lines": [
+        "Copyright (c) 2024 Amos Wenger",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/fontcull-2.0.1/LICENSE"
+      ],
+      "license_sources": [
+        "project repository https://github.com/bearcove/fontcull (crate archive omitted a license file)"
+      ],
+      "vcs": "https://github.com/bearcove/fontcull",
+      "note": ""
+    },
+    {
+      "name": "fontcull-font-types",
+      "version": "0.10.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2019 Colin Rothfels; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2019 Colin Rothfels",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/fontcull-font-types-0.10.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/fontcull-font-types/0.10.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/bearcove/fontcull",
+      "note": ""
+    },
+    {
+      "name": "fontcull-klippa",
+      "version": "0.1.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2024 Amos Wenger; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) 2024 Amos Wenger",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/fontcull-klippa-0.1.2/LICENSE"
+      ],
+      "license_sources": [
+        "project repository https://github.com/bearcove/fontcull (crate archive omitted a license file)"
+      ],
+      "vcs": "https://github.com/bearcove/fontcull",
+      "note": ""
+    },
+    {
+      "name": "fontcull-read-fonts",
+      "version": "0.38.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2019 Colin Rothfels; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2019 Colin Rothfels",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/fontcull-read-fonts-0.38.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/fontcull-read-fonts/0.38.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/bearcove/fontcull",
+      "note": ""
+    },
+    {
+      "name": "fontcull-skrifa",
+      "version": "0.39.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2019 Colin Rothfels; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2019 Colin Rothfels",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/fontcull-skrifa-0.39.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/fontcull-skrifa/0.39.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/bearcove/fontcull",
+      "note": ""
+    },
+    {
+      "name": "fontcull-write-fonts",
+      "version": "0.44.3",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2019 Colin Rothfels; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2019 Colin Rothfels",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/fontcull-write-fonts-0.44.3/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/fontcull-write-fonts/0.44.3/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/bearcove/fontcull",
+      "note": ""
+    },
+    {
+      "name": "glob",
+      "version": "0.3.4",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers",
+      "copyright_lines": [
+        "Copyright (c) 2014 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/glob-0.3.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/glob/0.3.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/glob",
+      "note": ""
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.15.5",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Amanieu d'Antras <amanieu@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2016 Amanieu d'Antras",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/hashbrown-0.15.5/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/hashbrown/0.15.5/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/hashbrown",
+      "note": ""
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.17.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2016 Amanieu d'Antras; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2016 Amanieu d'Antras",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/hashbrown-0.17.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/hashbrown/0.17.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/hashbrown",
+      "note": ""
+    },
+    {
+      "name": "heck",
+      "version": "0.5.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2015 The Rust Project Developers; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2015 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/heck-0.5.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/heck/0.5.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/withoutboats/heck",
+      "note": ""
+    },
+    {
+      "name": "indexmap",
+      "version": "2.14.0",
+      "declared_license": "Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2016--2017; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2016--2017",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/indexmap-2.14.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/indexmap/2.14.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/indexmap-rs/indexmap",
+      "note": ""
+    },
+    {
+      "name": "indoc",
+      "version": "2.0.7",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/indoc-2.0.7/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/indoc/2.0.7/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/indoc",
+      "note": ""
+    },
+    {
+      "name": "is_terminal_polyfill",
+      "version": "1.70.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/is_terminal_polyfill-1.70.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/is_terminal_polyfill/1.70.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/polyfill-rs/is_terminal_polyfill",
+      "note": ""
+    },
+    {
+      "name": "itertools",
+      "version": "0.13.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "bluss",
+      "copyright_lines": [
+        "Copyright (c) 2015",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/itertools-0.13.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/itertools/0.13.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-itertools/itertools",
+      "note": ""
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.18",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/itoa-1.0.18/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/itoa/1.0.18/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/itoa",
+      "note": ""
+    },
+    {
+      "name": "jiff",
+      "version": "0.2.34",
+      "declared_license": "Unlicense OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Andrew Gallant <jamslam@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2015 Andrew Gallant",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/jiff-0.2.34/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/jiff/0.2.34/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/BurntSushi/jiff",
+      "note": ""
+    },
+    {
+      "name": "jiff-core",
+      "version": "0.1.0",
+      "declared_license": "Unlicense OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Andrew Gallant <jamslam@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2015 Andrew Gallant",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/jiff-core-0.1.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/jiff-core/0.1.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/BurntSushi/jiff",
+      "note": ""
+    },
+    {
+      "name": "kurbo",
+      "version": "0.12.0",
+      "declared_license": "Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Raph Levien <raph.levien@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2018 Raph Levien",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/kurbo-0.12.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/kurbo/0.12.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/linebender/kurbo",
+      "note": ""
+    },
+    {
+      "name": "libc",
+      "version": "0.2.189",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) The Rust Project Developers; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/libc-0.2.189/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/libc/0.2.189/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/libc",
+      "note": ""
+    },
+    {
+      "name": "libloading",
+      "version": "0.8.9",
+      "declared_license": "ISC",
+      "selected_license": "ISC",
+      "selected_license_parts": [
+        "ISC"
+      ],
+      "authors": "Simonas Kazlauskas <libloading@kazlauskas.me>",
+      "copyright_lines": [
+        "Copyright © 2015, Simonas Kazlauskas",
+        "fee is hereby granted, provided that the above copyright notice and this permission notice appear"
+      ],
+      "license_files": [
+        "licenses/libloading-0.8.9/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/libloading/0.8.9/source/LICENSE"
+      ],
+      "vcs": "https://github.com/nagisa/rust_libloading/",
+      "note": ""
+    },
+    {
+      "name": "log",
+      "version": "0.4.33",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers",
+      "copyright_lines": [
+        "Copyright (c) 2014 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/log-0.4.33/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/log/0.4.33/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/log",
+      "note": ""
+    },
+    {
+      "name": "memchr",
+      "version": "2.8.3",
+      "declared_license": "Unlicense OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Andrew Gallant <jamslam@gmail.com>, bluss",
+      "copyright_lines": [
+        "Copyright (c) 2015 Andrew Gallant",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/memchr-2.8.3/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/memchr/2.8.3/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/BurntSushi/memchr",
+      "note": ""
+    },
+    {
+      "name": "memoffset",
+      "version": "0.9.1",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Gilad Naaman <gilad.naaman@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2017 Gilad Naaman",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/memoffset-0.9.1/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/memoffset/0.9.1/source/LICENSE"
+      ],
+      "vcs": "https://github.com/Gilnaa/memoffset",
+      "note": ""
+    },
+    {
+      "name": "minimal-lexical",
+      "version": "0.2.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Huszagh <ahuszagh@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/minimal-lexical-0.2.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/minimal-lexical/0.2.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/Alexhuszagh/minimal-lexical",
+      "note": ""
+    },
+    {
+      "name": "miniz_oxide",
+      "version": "0.8.9",
+      "declared_license": "MIT OR Zlib OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Frommi <daniil.liferenko@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>, Rich Geldreich richgel99@gmail.com",
+      "copyright_lines": [
+        "Copyright 2013-2014 RAD Game Tools and Valve Software",
+        "Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC",
+        "Copyright (c) 2017 Frommi",
+        "Copyright (c) 2017-2024 oyvindln",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/miniz_oxide-0.8.9/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/miniz_oxide/0.8.9/source/LICENSE"
+      ],
+      "vcs": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+      "note": ""
+    },
+    {
+      "name": "nom",
+      "version": "7.1.3",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "contact@geoffroycouprie.com",
+      "copyright_lines": [
+        "Copyright (c) 2014-2019 Geoffroy Couprie",
+        "The above copyright notice and this permission notice shall be",
+        "NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE"
+      ],
+      "license_files": [
+        "licenses/nom-7.1.3/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/nom/7.1.3/source/LICENSE"
+      ],
+      "vcs": "https://github.com/Geal/nom",
+      "note": ""
+    },
+    {
+      "name": "num-traits",
+      "version": "0.2.19",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers",
+      "copyright_lines": [
+        "Copyright (c) 2014 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/num-traits-0.2.19/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/num-traits/0.2.19/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-num/num-traits",
+      "note": ""
+    },
+    {
+      "name": "once_cell",
+      "version": "1.21.4",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Aleksey Kladov <aleksey.kladov@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/once_cell-1.21.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/once_cell/1.21.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/matklad/once_cell",
+      "note": ""
+    },
+    {
+      "name": "once_cell_polyfill",
+      "version": "1.70.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/once_cell_polyfill-1.70.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/once_cell_polyfill/1.70.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/polyfill-rs/once_cell_polyfill",
+      "note": ""
+    },
+    {
+      "name": "percent-encoding",
+      "version": "2.3.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The rust-url developers",
+      "copyright_lines": [
+        "Copyright (c) 2013-2025 The rust-url developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/percent-encoding-2.3.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/percent-encoding/2.3.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/servo/rust-url/",
+      "note": ""
+    },
+    {
+      "name": "pkg-config",
+      "version": "0.3.33",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pkg-config-0.3.33/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pkg-config/0.3.33/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/pkg-config-rs",
+      "note": ""
+    },
+    {
+      "name": "prettyplease",
+      "version": "0.2.37",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/prettyplease-0.2.37/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/prettyplease/0.2.37/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/prettyplease",
+      "note": ""
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>, Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/proc-macro2-1.0.107/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/proc-macro2/1.0.107/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/proc-macro2",
+      "note": ""
+    },
+    {
+      "name": "pyo3",
+      "version": "0.24.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-0.24.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3/0.24.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": ""
+    },
+    {
+      "name": "pyo3-build-config",
+      "version": "0.24.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-build-config-0.24.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-build-config/0.24.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": ""
+    },
+    {
+      "name": "pyo3-ffi",
+      "version": "0.24.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-ffi-0.24.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-ffi/0.24.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": ""
+    },
+    {
+      "name": "pyo3-macros",
+      "version": "0.24.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-macros-0.24.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-macros/0.24.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": ""
+    },
+    {
+      "name": "pyo3-macros-backend",
+      "version": "0.24.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-macros-backend-0.24.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-macros-backend/0.24.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": ""
+    },
+    {
+      "name": "quick-xml",
+      "version": "0.39.4",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2016 Johann Tuffe; The above copyright notice and this permission notice shall be included in",
+      "copyright_lines": [
+        "Copyright (c) 2016 Johann Tuffe",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/quick-xml-0.39.4/LICENSE-MIT.md"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/quick-xml/0.39.4/source/LICENSE-MIT.md"
+      ],
+      "vcs": "https://github.com/tafia/quick-xml",
+      "note": ""
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/quote-1.0.47/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/quote/1.0.47/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/quote",
+      "note": ""
+    },
+    {
+      "name": "regex",
+      "version": "1.13.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/regex-1.13.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/regex/1.13.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/regex",
+      "note": ""
+    },
+    {
+      "name": "regex-automata",
+      "version": "0.4.16",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/regex-automata-0.4.16/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/regex-automata/0.4.16/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/regex",
+      "note": ""
+    },
+    {
+      "name": "regex-syntax",
+      "version": "0.8.11",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/regex-syntax-0.8.11/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/regex-syntax/0.8.11/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/regex",
+      "note": ""
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.3",
+      "declared_license": "Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/rustc-hash-2.1.3/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/rustc-hash/2.1.3/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/rustc-hash",
+      "note": ""
+    },
+    {
+      "name": "rustversion",
+      "version": "1.0.23",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/rustversion-1.0.23/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/rustversion/1.0.23/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/rustversion",
+      "note": ""
+    },
+    {
+      "name": "serde",
+      "version": "1.0.229",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/serde-1.0.229/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/serde/1.0.229/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/serde-rs/serde",
+      "note": ""
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.229",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/serde_core-1.0.229/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/serde_core/1.0.229/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/serde-rs/serde",
+      "note": ""
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.229",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/serde_derive-1.0.229/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/serde_derive/1.0.229/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/serde-rs/serde",
+      "note": ""
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.151",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/serde_json-1.0.151/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/serde_json/1.0.151/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/serde-rs/json",
+      "note": ""
+    },
+    {
+      "name": "serde_spanned",
+      "version": "1.1.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/serde_spanned-1.1.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/serde_spanned/1.1.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/toml-rs/toml",
+      "note": ""
+    },
+    {
+      "name": "shlex",
+      "version": "1.3.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "comex <comexk@gmail.com>, Fenhl <fenhl@fenhl.net>, Adrian Taylor <adetaylor@chromium.org>, Alex Touchet <alextouchet@outlook.com>, Daniel Parks <dp+git@oxidized.org>, Garrett Berg <googberg@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2015 Nicholas Allegra (comex).",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/shlex-1.3.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/shlex/1.3.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/comex/rust-shlex",
+      "note": ""
+    },
+    {
+      "name": "shlex",
+      "version": "2.0.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "comex <comexk@gmail.com>, Fenhl <fenhl@fenhl.net>, Adrian Taylor <adetaylor@chromium.org>, Alex Touchet <alextouchet@outlook.com>, Daniel Parks <dp+git@oxidized.org>, Garrett Berg <googberg@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2015 Nicholas Allegra (comex).",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/shlex-2.0.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/shlex/2.0.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/comex/rust-shlex",
+      "note": ""
+    },
+    {
+      "name": "simd-adler32",
+      "version": "0.3.10",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Marvin Countryman <me@maar.vin>",
+      "copyright_lines": [
+        "Copyright (c) [2021] [Marvin Countryman]",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/simd-adler32-0.3.10/LICENSE.md"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/simd-adler32/0.3.10/source/LICENSE.md"
+      ],
+      "vcs": "https://github.com/mcountryman/simd-adler32",
+      "note": ""
+    },
+    {
+      "name": "skia-bindings",
+      "version": "0.93.1",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "LongYinan <lynweklm@gmail.com>, Armin Sander <armin@replicator.org>",
+      "copyright_lines": [
+        "Copyright (c) 2019 LongYinan & Armin Sander",
+        "Copyright (c) 2019 rust-skia Contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/skia-bindings-0.93.1/LICENSE"
+      ],
+      "license_sources": [
+        "project repository https://github.com/rust-skia/rust-skia at commit 319323662b1685a112f5459850463271d984b156 (crate archive omitted a license file)"
+      ],
+      "vcs": "https://github.com/rust-skia/rust-skia",
+      "note": ""
+    },
+    {
+      "name": "skia-safe",
+      "version": "0.93.1",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Armin Sander <armin@replicator.org>",
+      "copyright_lines": [
+        "Copyright (c) 2019 LongYinan & Armin Sander",
+        "Copyright (c) 2019 rust-skia Contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/skia-safe-0.93.1/LICENSE"
+      ],
+      "license_sources": [
+        "project repository https://github.com/rust-skia/rust-skia at commit 319323662b1685a112f5459850463271d984b156 (crate archive omitted a license file)"
+      ],
+      "vcs": "https://github.com/rust-skia/rust-skia",
+      "note": ""
+    },
+    {
+      "name": "skia-svg-macros",
+      "version": "0.1.0",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2019 LongYinan & Armin Sander; Copyright (c) 2019 rust-skia Contributors",
+      "copyright_lines": [
+        "Copyright (c) 2019 LongYinan & Armin Sander",
+        "Copyright (c) 2019 rust-skia Contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/skia-svg-macros-0.1.0/LICENSE"
+      ],
+      "license_sources": [
+        "project repository https://github.com/rust-skia/rust-skia at commit 319323662b1685a112f5459850463271d984b156 (crate archive omitted a license file)"
+      ],
+      "vcs": "https://github.com/rust-skia/rust-skia",
+      "note": ""
+    },
+    {
+      "name": "smallvec",
+      "version": "1.15.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Servo Project Developers",
+      "copyright_lines": [
+        "Copyright (c) 2018 The Servo Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/smallvec-1.15.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/smallvec/1.15.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/servo/rust-smallvec",
+      "note": ""
+    },
+    {
+      "name": "strsim",
+      "version": "0.11.1",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Danny Guo <danny@dannyguo.com>, maxbachmann <oss@maxbachmann.de>",
+      "copyright_lines": [
+        "Copyright (c) 2015 Danny Guo",
+        "Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>",
+        "Copyright (c) 2018 Akash Kurdekar",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/strsim-0.11.1/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/strsim/0.11.1/source/LICENSE"
+      ],
+      "vcs": "https://github.com/rapidfuzz/strsim-rs",
+      "note": ""
+    },
+    {
+      "name": "syn",
+      "version": "2.0.119",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/syn-2.0.119/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/syn/2.0.119/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/syn",
+      "note": ""
+    },
+    {
+      "name": "syn",
+      "version": "3.0.3",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/syn-3.0.3/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/syn/3.0.3/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/syn",
+      "note": ""
+    },
+    {
+      "name": "tar",
+      "version": "0.4.46",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "Copyright (c) The tar-rs Project Contributors",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/tar-0.4.46/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/tar/0.4.46/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/composefs/tar-rs",
+      "note": ""
+    },
+    {
+      "name": "target-lexicon",
+      "version": "0.13.5",
+      "declared_license": "Apache-2.0 WITH LLVM-exception",
+      "selected_license": "Apache-2.0 WITH LLVM-exception",
+      "selected_license_parts": [
+        "Apache-2.0 WITH LLVM-exception"
+      ],
+      "authors": "Dan Gohman <sunfish@mozilla.com>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/target-lexicon-0.13.5/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/target-lexicon/0.13.5/source/LICENSE"
+      ],
+      "vcs": "https://github.com/bytecodealliance/target-lexicon",
+      "note": ""
+    },
+    {
+      "name": "thiserror",
+      "version": "1.0.69",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/thiserror-1.0.69/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/thiserror/1.0.69/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/thiserror",
+      "note": ""
+    },
+    {
+      "name": "thiserror",
+      "version": "2.0.19",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/thiserror-2.0.19/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/thiserror/2.0.19/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/thiserror",
+      "note": ""
+    },
+    {
+      "name": "thiserror-impl",
+      "version": "1.0.69",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/thiserror-impl-1.0.69/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/thiserror-impl/1.0.69/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/thiserror",
+      "note": ""
+    },
+    {
+      "name": "thiserror-impl",
+      "version": "2.0.19",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/thiserror-impl-2.0.19/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/thiserror-impl/2.0.19/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/thiserror",
+      "note": ""
+    },
+    {
+      "name": "tinyvec",
+      "version": "1.12.0",
+      "declared_license": "Zlib OR Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Lokathor <zefria@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."
+      ],
+      "license_files": [
+        "licenses/tinyvec-1.12.0/LICENSE-MIT.md"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/tinyvec/1.12.0/source/LICENSE-MIT.md"
+      ],
+      "vcs": "https://github.com/Lokathor/tinyvec",
+      "note": ""
+    },
+    {
+      "name": "tinyvec_macros",
+      "version": "0.1.1",
+      "declared_license": "MIT OR Apache-2.0 OR Zlib",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Soveu <marx.tomasz@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2020 Soveu",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/tinyvec_macros-0.1.1/LICENSE-MIT.md"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/tinyvec_macros/0.1.1/source/LICENSE-MIT.md"
+      ],
+      "vcs": "https://github.com/Soveu/tinyvec_macros",
+      "note": ""
+    },
+    {
+      "name": "toml",
+      "version": "1.1.3+spec-1.1.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/toml-1.1.3+spec-1.1.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/toml/1.1.3+spec-1.1.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/toml-rs/toml",
+      "note": ""
+    },
+    {
+      "name": "toml_datetime",
+      "version": "1.1.1+spec-1.1.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/toml_datetime-1.1.1+spec-1.1.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/toml_datetime/1.1.1+spec-1.1.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/toml-rs/toml",
+      "note": ""
+    },
+    {
+      "name": "toml_parser",
+      "version": "1.1.2+spec-1.1.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/toml_parser-1.1.2+spec-1.1.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/toml_parser/1.1.2+spec-1.1.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/toml-rs/toml",
+      "note": ""
+    },
+    {
+      "name": "toml_writer",
+      "version": "1.1.2+spec-1.1.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Individual contributors; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Individual contributors",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/toml_writer-1.1.2+spec-1.1.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/toml_writer/1.1.2+spec-1.1.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/toml-rs/toml",
+      "note": ""
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.24",
+      "declared_license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "selected_license": "MIT AND Unicode-3.0",
+      "selected_license_parts": [
+        "MIT",
+        "Unicode-3.0"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY",
+        "COPYRIGHT AND PERMISSION NOTICE",
+        "Copyright © 1991-2023 Unicode, Inc.",
+        "this copyright and permission notice appear with all copies of the Data",
+        "Files or Software, or (b) this copyright and permission notice appear in",
+        "IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE",
+        "Except as contained in this notice, the name of a copyright holder shall",
+        "authorization of the copyright holder."
+      ],
+      "license_files": [
+        "licenses/unicode-ident-1.0.24/LICENSE-MIT",
+        "licenses/unicode-ident-1.0.24/LICENSE-UNICODE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/unicode-ident/1.0.24/source/LICENSE-MIT",
+        "crate archive via docs.rs: https://docs.rs/crate/unicode-ident/1.0.24/source/LICENSE-UNICODE"
+      ],
+      "vcs": "https://github.com/dtolnay/unicode-ident",
+      "note": ""
+    },
+    {
+      "name": "unicode-normalization",
+      "version": "0.1.25",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "kwantam <kwantam@gmail.com>, Manish Goregaokar <manishsmail@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2015 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/unicode-normalization-0.1.25/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/unicode-normalization/0.1.25/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/unicode-rs/unicode-normalization",
+      "note": ""
+    },
+    {
+      "name": "unicode-properties",
+      "version": "0.1.4",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Charles Lew <crlf0710@gmail.com>, Manish Goregaokar <manishsmail@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2015 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/unicode-properties-0.1.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/unicode-properties/0.1.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/unicode-rs/unicode-properties",
+      "note": ""
+    },
+    {
+      "name": "unicode-segmentation",
+      "version": "1.13.3",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "kwantam <kwantam@gmail.com>, Manish Goregaokar <manishsmail@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2015 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/unicode-segmentation-1.13.3/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/unicode-segmentation/1.13.3/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/unicode-rs/unicode-segmentation",
+      "note": ""
+    },
+    {
+      "name": "unindent",
+      "version": "0.2.4",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/unindent-0.2.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/unindent/0.2.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/indoc",
+      "note": ""
+    },
+    {
+      "name": "utf8parse",
+      "version": "0.2.2",
+      "declared_license": "Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Joe Wilm <joe@jwilm.com>, Christian Duerr <contact@christianduerr.com>",
+      "copyright_lines": [
+        "Copyright (c) 2016 Joe Wilm",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/utf8parse-0.2.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/utf8parse/0.2.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/alacritty/vte",
+      "note": ""
+    },
+    {
+      "name": "windows-link",
+      "version": "0.2.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Microsoft Corporation.; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Microsoft Corporation.",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/windows-link-0.2.1/license-mit"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/windows-link/0.2.1/source/license-mit"
+      ],
+      "vcs": "https://github.com/microsoft/windows-rs",
+      "note": ""
+    },
+    {
+      "name": "windows-sys",
+      "version": "0.61.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) Microsoft Corporation.; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) Microsoft Corporation.",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/windows-sys-0.61.2/license-mit"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/windows-sys/0.61.2/source/license-mit"
+      ],
+      "vcs": "https://github.com/microsoft/windows-rs",
+      "note": ""
+    },
+    {
+      "name": "winnow",
+      "version": "1.0.4",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The above copyright notice and this permission notice shall be; NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice shall be",
+        "NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE"
+      ],
+      "license_files": [
+        "licenses/winnow-1.0.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/winnow/1.0.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/winnow-rs/winnow",
+      "note": ""
+    },
+    {
+      "name": "woofwoof",
+      "version": "1.0.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2024 Amos Wenger; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) 2024 Amos Wenger",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
+        "Copyright (c) 2013-2017 by the WOFF2 Authors."
+      ],
+      "license_files": [
+        "licenses/woofwoof-1.0.2/LICENSE-MIT",
+        "licenses/woofwoof-1.0.2/WOFF2-LICENSE.txt"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/woofwoof/1.0.2/source/LICENSE-MIT",
+        "published crate archive woofwoof-1.0.2.crate (SHA-256 6b724d1c19ed8a369027b646cedc4542cb9f6237190d400f75106c06627507a0), member vendor/woff2/LICENSE"
+      ],
+      "vcs": "https://github.com/fasterthanlime/woofwoof",
+      "note": "Bundles Google WOFF2 C++ in vendor/woff2 (compiled by build.rs; license included as WOFF2-LICENSE.txt). Uses the Rust brotli crate; brotli notices are listed under brotli and brotli-decompressor."
+    },
+    {
+      "name": "zip",
+      "version": "2.4.2",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Mathijs van de Nes <git@mathijs.vd-nes.nl>, Marli Frost <marli@frost.red>, Ryan Levick <ryan.levick@gmail.com>, Chris Hennick <hennickc@amazon.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 Mathijs van de Nes",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/zip-2.4.2/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/zip/2.4.2/source/LICENSE"
+      ],
+      "vcs": "https://github.com/zip-rs/zip2.git",
+      "note": ""
+    },
+    {
+      "name": "zmij",
+      "version": "1.0.23",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/zmij-1.0.23/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/zmij/1.0.23/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/zmij",
+      "note": ""
+    },
+    {
+      "name": "zopfli",
+      "version": "0.8.3",
+      "declared_license": "Apache-2.0",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "\"Licensor\" shall mean the copyright owner or entity authorized by; the copyright owner that is granting the License.",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/zopfli-0.8.3/COPYING"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/zopfli/0.8.3/source/COPYING"
+      ],
+      "vcs": "https://github.com/zopfli-rs/zopfli",
+      "note": ""
+    }
+  ],
+  "unresolved": [],
+  "skia": {
+    "skia_metadata_version": "m145-0.92.0",
+    "rust_skia_commit": "319323662b1685a112f5459850463271d984b156",
+    "dxpdf_features": [
+      "embed-freetype",
+      "textlayout",
+      "svg",
+      "Windows target: gl",
+      "skia-safe defaults: binary-cache, embed-icudtl, pdf"
+    ],
+    "mtdxpdf_source": "PyPI mtdxpdf 0.4.0; publisher MtRick; github.com/mtt-mtt/dxpdf-mt commit 68fef23c0f564418c67805281ede7d3189f39bb4; fork of nerdy.pro dxpdf; sdist SHA-256 961878866e6c1b905d896903200b77fb1c5fee25e749f925768949ca9f496068",
+    "skia_revision_branch": "m145-0.92.0 (upstream chrome/m145)",
+    "pyd_sha256": "aa66e2dc75d17b2655bbc649c3073fe0c9577323e6901440b71d7ddd20feb6cf",
+    "notice": "skia/NOTICE.md",
+    "license_files": [
+      {
+        "file": "LICENSE.txt",
+        "sha256": "5f787c1dee3c56547f09ccc2906ab5f5293c4d8dd6c8654e573216c38e908dbd",
+        "bytes": 1507,
+        "source": "Skia BSD-3-Clause license; source https://raw.githubusercontent.com/rust-skia/skia/m145-0.92.0/LICENSE; normalized-equal to LICENSE_SKIA in the rust-skia 0.93.1 Windows prebuilt archive"
+      },
+      {
+        "file": "licenses/freetype-FTL.txt",
+        "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+        "bytes": 6743,
+        "source": "FreeType FTL; source chromium freetype2 at Skia DEPS revision b91f75bd02db43b06d634591eb286d3eb0ce3b65 (docs/FTL.TXT); not present in the Windows prebuilt archive (skia_use_freetype=false); notice retained conservatively"
+      },
+      {
+        "file": "licenses/harfbuzz-COPYING.txt",
+        "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+        "bytes": 1971,
+        "source": "HarfBuzz 12.2.0 COPYING; source harfbuzz at Skia DEPS revision 31695252eb6ed25096893aec7f848889dad874bc"
+      },
+      {
+        "file": "licenses/icu-LICENSE.txt",
+        "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee",
+        "bytes": 25185,
+        "source": "ICU 74.2 LICENSE; source chromium deps/icu at Skia DEPS revision 364118a1d9da24bb5b770ac3d762ac144d6da5a4"
+      },
+      {
+        "file": "licenses/expat-COPYING.txt",
+        "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+        "bytes": 1144,
+        "source": "Expat 2.7.1 COPYING; source libexpat at Skia DEPS revision 8e49998f003d693213b538ef765814c7d21abada"
+      },
+      {
+        "file": "licenses/libjpeg-turbo-LICENSE.md",
+        "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+        "bytes": 5620,
+        "source": "libjpeg-turbo 3.1.0 LICENSE.md; source chromium deps/libjpeg_turbo at Skia DEPS revision e14cbfaa85529d47f9f55b0f104a579c1061f9ad"
+      },
+      {
+        "file": "licenses/libjpeg-turbo-README.ijg",
+        "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+        "bytes": 12799,
+        "source": "libjpeg-turbo 3.1.0 README.ijg (IJG license); source chromium deps/libjpeg_turbo at Skia DEPS revision e14cbfaa85529d47f9f55b0f104a579c1061f9ad"
+      },
+      {
+        "file": "licenses/libpng-LICENSE.txt",
+        "sha256": "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a",
+        "bytes": 5345,
+        "source": "libpng 1.6.53 LICENSE; source skia.googlesource third_party/libpng at Skia DEPS revision 4e3f57d50f552841550a36eabbb3fbcecacb7750"
+      },
+      {
+        "file": "licenses/zlib-LICENSE.txt",
+        "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+        "bytes": 910,
+        "source": "zlib 1.3.0.1-motley LICENSE; source chromium src/third_party/zlib at Skia DEPS revision 646b7f569718921d7d4b5b8e22572ff6c76f2596"
+      },
+      {
+        "file": "licenses/wuffs-LICENSE.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bytes": 11358,
+        "source": "Wuffs 0.3.3 LICENSE (Apache-2.0); source skia.googlesource wuffs at Skia DEPS revision e3f919ccfe3ef542cfc983a82146070258fb57f8"
+      }
+    ],
+    "unresolved": [],
+    "windows_note": "rust-skia strips embed-freetype on Windows MSVC because uses_freetype() is false; skia_use_freetype=false and Windows uses system DirectWrite font APIs.",
+    "prebuilt_archive": {
+      "key": "319323662b1685a112f5-x86_64-pc-windows-msvc-gl-jpegd-jpege-pdf-svg-textlayout",
+      "tag": "0.93.1",
+      "url": "https://github.com/rust-skia/skia-binaries/releases/download/0.93.1/skia-binaries-319323662b1685a112f5-x86_64-pc-windows-msvc-gl-jpegd-jpege-pdf-svg-textlayout.tar.gz",
+      "sha256": "a67adec68f5a140792f129a4619973ccc06f8b275b609e580f1939c1c6403fc3",
+      "bytes": 23635629,
+      "entries": 14,
+      "license_sha256": "138ca93b23032de20f9ec3838e3bec7120bbb16a791b2bf02e4ba469e0bab558",
+      "license_note": "LICENSE_SKIA is CRLF and normalized-equal to local LICENSE.txt (LF, SHA-256 5f787c1d...).",
+      "icudtl_dat_bytes": 10468208,
+      "icudtl_dat_sha256": "9ae98c06cbb0ea43c5cd6b5725310c008c65e46072421a1118cb88e1de9a8b92",
+      "icudtl_dat_embedded_in_pyd": true,
+      "icudtl_dat_embedded_offset": "0x1bee448"
+    },
+    "windows_build_config": {
+      "source": "rust-skia commit 319323662b1685a112f5459850463271d984b156 (skia-bindings 0.93.1): config.rs and platform/windows.rs; mtdxpdf Cargo.toml commit 68fef23c...",
+      "skia_use_freetype": false,
+      "windows_font_backend": "system DirectWrite/DirectWrite font APIs (SkFontMgr_win_dw.cpp paths in binary); FreeType is not bundled",
+      "skia_use_expat": true,
+      "skia_use_harfbuzz": true,
+      "skia_use_icu": true,
+      "skia_enable_skshaper": true,
+      "skia_enable_skparagraph": true,
+      "skia_enable_svg": true,
+      "skia_enable_ganesh": true,
+      "skia_use_gl": true,
+      "pdf": true,
+      "libjpeg_turbo_encode_decode": true,
+      "libpng": true,
+      "zlib": true,
+      "wuffs": true,
+      "not_bundled_in_skia": [
+        "FreeType",
+        "libwebp",
+        "Brotli C++",
+        "ANGLE",
+        "Vulkan",
+        "D3D",
+        "EGL",
+        "X11",
+        "fontconfig",
+        "WOFF2 (Skia C++)",
+        "DNG SDK",
+        "XPS"
+      ]
+    },
+    "binary_evidence": {
+      "pyd_sha256": "aa66e2dc75d17b2655bbc649c3073fe0c9577323e6901440b71d7ddd20feb6cf",
+      "pyd_bytes": 42271744,
+      "skia_dlls_imported": false,
+      "imports_summary": "System/runtime DLLs only (KERNEL32, MSVCP140, USER32, VCRUNTIME140, api-ms-win CRT/core-synch, bcryptprimitives, ntdll, python3); Skia is statically linked.",
+      "prebuilt_archive_icudtl_embedded": true,
+      "shared_strings_with_prebuilt_skia_lib": 2812,
+      "third_party_externals_in_prebuilt": [
+        "expat",
+        "harfbuzz",
+        "icu",
+        "libjpeg-turbo",
+        "libpng",
+        "wuffs",
+        "zlib"
+      ],
+      "version_markers": {
+        "expat": "2.7.1",
+        "harfbuzz": "12.2.0",
+        "icu": "74.2 (icudt74l)",
+        "libjpeg-turbo": "3.1.0",
+        "libpng": "1.6.53",
+        "wuffs": "0.3.3",
+        "zlib": "1.3.0.1-motley"
+      },
+      "freetype_strings": 0,
+      "rtti_namespaces": [
+        "icu",
+        "std",
+        "woff2"
+      ],
+      "woff2_bundled_by": "woofwoof 1.0.2 (fontcull default woff2 feature), not Skia; license at licenses/woofwoof-1.0.2/WOFF2-LICENSE.txt"
+    },
+    "supplier_confirmation": "No request was sent to the fork maintainer. Technical verification uses public mtdxpdf source, rust-skia source, the published Windows prebuilt archive, and the installed binary.",
+    "technical_status": "complete for notice and composition evidence; legal review remains open",
+    "legal_review": "open (F-03)"
+  }
+}

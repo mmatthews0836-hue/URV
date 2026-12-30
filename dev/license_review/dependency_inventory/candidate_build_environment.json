@@ -1,0 +1,205 @@
+{
+  "schema": "urv-license-review-snapshot/1",
+  "source": "candidate-003 build/release/components.json",
+  "note": "Build-environment inventory; not all listed packages are shipped as Python packages.",
+  "packages": [
+    {
+      "name": "altgraph",
+      "normalized_name": "altgraph",
+      "version": "0.17.5",
+      "runtime_package_in_requirements_win_lock": false,
+      "dev_validation_only": false,
+      "build_tooling": true,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "cffi",
+      "normalized_name": "cffi",
+      "version": "2.1.1",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "cryptography",
+      "normalized_name": "cryptography",
+      "version": "51.0.1",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "defusedxml",
+      "normalized_name": "defusedxml",
+      "version": "0.7.1",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "et_xmlfile",
+      "normalized_name": "et-xmlfile",
+      "version": "2.0.0",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "mtdxpdf",
+      "normalized_name": "mtdxpdf",
+      "version": "0.4.0",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "olefile",
+      "normalized_name": "olefile",
+      "version": "0.47",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "openpyxl",
+      "normalized_name": "openpyxl",
+      "version": "3.1.5",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "packaging",
+      "normalized_name": "packaging",
+      "version": "26.3",
+      "runtime_package_in_requirements_win_lock": false,
+      "dev_validation_only": false,
+      "build_tooling": true,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "pefile",
+      "normalized_name": "pefile",
+      "version": "2024.8.26",
+      "runtime_package_in_requirements_win_lock": false,
+      "dev_validation_only": false,
+      "build_tooling": true,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "pip",
+      "normalized_name": "pip",
+      "version": "26.2.2",
+      "runtime_package_in_requirements_win_lock": false,
+      "dev_validation_only": false,
+      "build_tooling": true,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "pycparser",
+      "normalized_name": "pycparser",
+      "version": "3.12",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "pyflakes",
+      "normalized_name": "pyflakes",
+      "version": "4.1.0",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": true,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "pyinstaller",
+      "normalized_name": "pyinstaller",
+      "version": "6.22.3",
+      "runtime_package_in_requirements_win_lock": false,
+      "dev_validation_only": false,
+      "build_tooling": true,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "normalized_name": "pyinstaller-hooks-contrib",
+      "version": "2026.9",
+      "runtime_package_in_requirements_win_lock": false,
+      "dev_validation_only": false,
+      "build_tooling": true,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "pypdf",
+      "normalized_name": "pypdf",
+      "version": "7.3.1",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "pypdfium2",
+      "normalized_name": "pypdfium2",
+      "version": "5.16.0",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "PySide6_Essentials",
+      "normalized_name": "pyside6-essentials",
+      "version": "6.12.0",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "PySide6_Pdf",
+      "normalized_name": "pyside6-pdf",
+      "version": "6.12.0.140",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "pywin32-ctypes",
+      "normalized_name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "runtime_package_in_requirements_win_lock": false,
+      "dev_validation_only": false,
+      "build_tooling": true,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "setuptools",
+      "normalized_name": "setuptools",
+      "version": "84.2.1",
+      "runtime_package_in_requirements_win_lock": false,
+      "dev_validation_only": false,
+      "build_tooling": true,
+      "evidence": "candidate-003 build/release/components.json"
+    },
+    {
+      "name": "shiboken6",
+      "normalized_name": "shiboken6",
+      "version": "6.12.0",
+      "runtime_package_in_requirements_win_lock": true,
+      "dev_validation_only": false,
+      "build_tooling": false,
+      "evidence": "candidate-003 build/release/components.json"
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "schema": "urv-license-review-snapshot/1",
+  "files": {
+    "requirements-win.lock": {
+      "purpose": "Windows x64 runtime and validation closure used for the release build",
+      "packages": [
+        {
+          "name": "PySide6_Essentials",
+          "normalized_name": "pyside6-essentials",
+          "version": "6.12.0",
+          "extras": "",
+          "hashes": [
+            "c9a95102aa23c1f86516a30d5a9be37552d324eee7e567eb7508973f1218cb42"
+          ],
+          "line": 2
+        },
+        {
+          "name": "PySide6_Pdf",
+          "normalized_name": "pyside6-pdf",
+          "version": "6.12.0.140",
+          "extras": "",
+          "hashes": [
+            "4971ba1a0ca15e7c29cfd808e9600aeb46b2305dad01456eb09fa3197166268e"
+          ],
+          "line": 4
+        },
+        {
+          "name": "shiboken6",
+          "normalized_name": "shiboken6",
+          "version": "6.12.0",
+          "extras": "",
+          "hashes": [
+            "a1906cb8116869178c64b6bab52623bbc8b4ceed7b30bfc3c9aa0f6e67f6438e"
+          ],
+          "line": 6
+        },
+        {
+          "name": "pypdfium2",
+          "normalized_name": "pypdfium2",
+          "version": "5.16.0",
+          "extras": "",
+          "hashes": [
+            "20b6c37a2e88c2f8a446f4c64fa782fb55851202026bff743583be7ea7be47dc"
+          ],
+          "line": 8
+        },
+        {
+          "name": "pypdf",
+          "normalized_name": "pypdf",
+          "version": "7.3.1",
+          "extras": "crypto",
+          "hashes": [
+            "2068a8b29c28e498eb1c1fe531c53ef8f9be323252cb42fb9b3d1d3190ea91c3"
+          ],
+          "line": 10
+        },
+        {
+          "name": "cryptography",
+          "normalized_name": "cryptography",
+          "version": "51.0.1",
+          "extras": "",
+          "hashes": [
+            "4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854"
+          ],
+          "line": 12
+        },
+        {
+          "name": "cffi",
+          "normalized_name": "cffi",
+          "version": "2.1.1",
+          "extras": "",
+          "hashes": [
+            "e6e8cff14d6fb0be70a09c0bdc58096f501952d04624ebf867e0e56da2df8960"
+          ],
+          "line": 14
+        },
+        {
+          "name": "pycparser",
+          "normalized_name": "pycparser",
+          "version": "3.12",
+          "extras": "",
+          "hashes": [
+            "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+          ],
+          "line": 16
+        },
+        {
+          "name": "openpyxl",
+          "normalized_name": "openpyxl",
+          "version": "3.1.5",
+          "extras": "",
+          "hashes": [
+            "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+          ],
+          "line": 18
+        },
+        {
+          "name": "et-xmlfile",
+          "normalized_name": "et-xmlfile",
+          "version": "2.0.0",
+          "extras": "",
+          "hashes": [
+            "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+          ],
+          "line": 20
+        },
+        {
+          "name": "defusedxml",
+          "normalized_name": "defusedxml",
+          "version": "0.7.1",
+          "extras": "",
+          "hashes": [
+            "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
+          ],
+          "line": 22
+        },
+        {
+          "name": "olefile",
+          "normalized_name": "olefile",
+          "version": "0.47",
+          "extras": "",
+          "hashes": [
+            "543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f"
+          ],
+          "line": 24
+        },
+        {
+          "name": "mtdxpdf",
+          "normalized_name": "mtdxpdf",
+          "version": "0.4.0",
+          "extras": "",
+          "hashes": [
+            "beebe69a79dc8bd58b9eef5b227956c50add2342b2aa0ca79f410839ddb3c33a"
+          ],
+          "line": 26
+        },
+        {
+          "name": "pyflakes",
+          "normalized_name": "pyflakes",
+          "version": "4.1.0",
+          "extras": "",
+          "hashes": [
+            "b2e05e6bac8e49b67be2a6ffa63422c60f7193fc72e8180255907b41ec997dc1"
+          ],
+          "line": 28
+        }
+      ]
+    },
+    "requirements-build-win.lock": {
+      "purpose": "Windows build and packaging toolchain; includes requirements-win.lock via -r",
+      "packages": [
+        {
+          "name": "PyInstaller",
+          "normalized_name": "pyinstaller",
+          "version": "6.22.3",
+          "extras": "",
+          "hashes": [
+            "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b"
+          ],
+          "line": 2
+        },
+        {
+          "name": "altgraph",
+          "normalized_name": "altgraph",
+          "version": "0.17.5",
+          "extras": "",
+          "hashes": [
+            "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597"
+          ],
+          "line": 4
+        },
+        {
+          "name": "packaging",
+          "normalized_name": "packaging",
+          "version": "26.3",
+          "extras": "",
+          "hashes": [
+            "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+          ],
+          "line": 6
+        },
+        {
+          "name": "pefile",
+          "normalized_name": "pefile",
+          "version": "2024.8.26",
+          "extras": "",
+          "hashes": [
+            "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f"
+          ],
+          "line": 8
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "normalized_name": "pyinstaller-hooks-contrib",
+          "version": "2026.9",
+          "extras": "",
+          "hashes": [
+            "fb3e67dd64122561724c48ad0366ac9e8c16e638b63bf7d85de03bf3fdbf06c3"
+          ],
+          "line": 10
+        },
+        {
+          "name": "pywin32-ctypes",
+          "normalized_name": "pywin32-ctypes",
+          "version": "0.2.3",
+          "extras": "",
+          "hashes": [
+            "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8"
+          ],
+          "line": 12
+        },
+        {
+          "name": "setuptools",
+          "normalized_name": "setuptools",
+          "version": "84.2.1",
+          "extras": "",
+          "hashes": [
+            "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
+          ],
+          "line": 14
+        },
+        {
+          "name": "pyflakes",
+          "normalized_name": "pyflakes",
+          "version": "4.1.0",
+          "extras": "",
+          "hashes": [
+            "b2e05e6bac8e49b67be2a6ffa63422c60f7193fc72e8180255907b41ec997dc1"
+          ],
+          "line": 16
+        }
+      ],
+      "additional_build_only_packages": [
+        "altgraph",
+        "packaging",
+        "pefile",
+        "pyinstaller",
+        "pyinstaller-hooks-contrib",
+        "pywin32-ctypes",
+        "setuptools"
+      ]
+    },
+    "requirements-build-macos.lock": {
+      "purpose": "Development-only macOS build lock; not used for the Windows release",
+      "packages": [
+        {
+          "name": "PySide6_Essentials",
+          "normalized_name": "pyside6-essentials",
+          "version": "6.12.0",
+          "extras": "",
+          "hashes": [
+            "0867b709a724db28b161227c7d6ecb5ed10cc09226a53542417ac6dee1308239"
+          ],
+          "line": 2
+        },
+        {
+          "name": "PySide6_Pdf",
+          "normalized_name": "pyside6-pdf",
+          "version": "6.12.0.140",
+          "extras": "",
+          "hashes": [
+            "74287989dd24a82ac1604e27a2d4530a0ab71ff03cdf878c16fdbcf5144373fb"
+          ],
+          "line": 4
+        },
+        {
+          "name": "shiboken6",
+          "normalized_name": "shiboken6",
+          "version": "6.12.0",
+          "extras": "",
+          "hashes": [
+            "47105e05baf57d35453e07d240bbe59cb4b8d9565377ea5134ff9fb37d4f5c02"
+          ],
+          "line": 6
+        },
+        {
+          "name": "pypdfium2",
+          "normalized_name": "pypdfium2",
+          "version": "5.16.0",
+          "extras": "",
+          "hashes": [
+            "c5da8b7dda11331208dc5678f06184ed87444078dd3cdc9830aa56c4f9c427cc",
+            "65aeda7bb1baa9b445b4a5e0312ad2e753f0d0b54f3a44628f7fdbf7c2b1cdd1"
+          ],
+          "line": 8
+        },
+        {
+          "name": "pypdf",
+          "normalized_name": "pypdf",
+          "version": "7.3.1",
+          "extras": "crypto",
+          "hashes": [
+            "2068a8b29c28e498eb1c1fe531c53ef8f9be323252cb42fb9b3d1d3190ea91c3"
+          ],
+          "line": 11
+        },
+        {
+          "name": "cryptography",
+          "normalized_name": "cryptography",
+          "version": "51.0.1",
+          "extras": "",
+          "hashes": [
+            "bd30acaa76c9f3a0037cb2a9250558bf207b98b9fc97dc1322654986f8a789c2",
+            "1f763c5bcb70bd3edcf94ba085ea576de3e1f4ca77703b7c06838a67762d7483"
+          ],
+          "line": 13
+        },
+        {
+          "name": "cffi",
+          "normalized_name": "cffi",
+          "version": "2.1.1",
+          "extras": "",
+          "hashes": [
+            "2ae64be792b8966f2c69538199728b290e34726562896df1e5dc8ffd8d8188e8",
+            "fb92203a88b3d3053034db775110081c49d28be6551923805e039924093761e4"
+          ],
+          "line": 16
+        },
+        {
+          "name": "pycparser",
+          "normalized_name": "pycparser",
+          "version": "3.12",
+          "extras": "",
+          "hashes": [
+            "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+          ],
+          "line": 19
+        },
+        {
+          "name": "openpyxl",
+          "normalized_name": "openpyxl",
+          "version": "3.1.5",
+          "extras": "",
+          "hashes": [
+            "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+          ],
+          "line": 21
+        },
+        {
+          "name": "et-xmlfile",
+          "normalized_name": "et-xmlfile",
+          "version": "2.0.0",
+          "extras": "",
+          "hashes": [
+            "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+          ],
+          "line": 23
+        },
+        {
+          "name": "defusedxml",
+          "normalized_name": "defusedxml",
+          "version": "0.7.1",
+          "extras": "",
+          "hashes": [
+            "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
+          ],
+          "line": 25
+        },
+        {
+          "name": "olefile",
+          "normalized_name": "olefile",
+          "version": "0.47",
+          "extras": "",
+          "hashes": [
+            "543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f"
+          ],
+          "line": 27
+        },
+        {
+          "name": "mtdxpdf",
+          "normalized_name": "mtdxpdf",
+          "version": "0.4.0",
+          "extras": "",
+          "hashes": [
+            "ceb8bfb92c09d2495603863872be7e398357d49de9ae2f6f922034a3d27406b8",
+            "15bee3167172f057ef54548a5847ad9719bb4246605d6aed71ee57d1395ec8d2"
+          ],
+          "line": 29
+        },
+        {
+          "name": "PyInstaller",
+          "normalized_name": "pyinstaller",
+          "version": "6.22.3",
+          "extras": "",
+          "hashes": [
+            "052f4a1cd4f81092ccb7a18fe8ebc9ecf832a5917317e39fb3775af4e959b253"
+          ],
+          "line": 32
+        },
+        {
+          "name": "altgraph",
+          "normalized_name": "altgraph",
+          "version": "0.17.5",
+          "extras": "",
+          "hashes": [
+            "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597"
+          ],
+          "line": 34
+        },
+        {
+          "name": "macholib",
+          "normalized_name": "macholib",
+          "version": "1.16.4",
+          "extras": "",
+          "hashes": [
+            "da1a3fa8266e30f0ce7e97c6a54eefaae8edd1e5f86f3eb8b95457cae90265ea"
+          ],
+          "line": 36
+        },
+        {
+          "name": "packaging",
+          "normalized_name": "packaging",
+          "version": "26.3",
+          "extras": "",
+          "hashes": [
+            "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+          ],
+          "line": 38
+        },
+        {
+          "name": "pyinstaller-hooks-contrib",
+          "normalized_name": "pyinstaller-hooks-contrib",
+          "version": "2026.9",
+          "extras": "",
+          "hashes": [
+            "fb3e67dd64122561724c48ad0366ac9e8c16e638b63bf7d85de03bf3fdbf06c3"
+          ],
+          "line": 40
+        },
+        {
+          "name": "setuptools",
+          "normalized_name": "setuptools",
+          "version": "84.2.1",
+          "extras": "",
+          "hashes": [
+            "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
+          ],
+          "line": 42
+        },
+        {
+          "name": "pyflakes",
+          "normalized_name": "pyflakes",
+          "version": "4.1.0",
+          "extras": "",
+          "hashes": [
+            "b2e05e6bac8e49b67be2a6ffa63422c60f7193fc72e8180255907b41ec997dc1"
+          ],
+          "line": 44
+        }
+      ]
+    }
+  }
+}

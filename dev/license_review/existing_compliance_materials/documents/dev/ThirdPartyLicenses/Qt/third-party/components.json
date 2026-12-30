@@ -1,0 +1,1475 @@
+{
+  "schema": "urv-qt-third-party-notices/1",
+  "qt_version": "6.12.0",
+  "wheels": {
+    "PySide6_Essentials": "6.12.0",
+    "PySide6_Pdf": "6.12.0.140",
+    "shiboken6": "6.12.0",
+    "Qt_PDF": "6.140.0 (Qt WebEngine 6.140.0; Chromium 140.0.7339.264)",
+    "Qt_binaries_PE_version": "6.12.0.0; Qt PDF 6.140.0.0"
+  },
+  "generated_by": "Qt 6.12.0 source tags and official Qt 6.12.0 SBOMs (qtbase, qtimageformats); Qt WebEngine 6.140.0 source tag + qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa for Qt PDF; Qt 6.12.0 installer package and opengl32sw.dll string evidence for Mesa llvmpipe 11.2.2 / LLVM 3.6.2",
+  "evidence_date": "2026-12-29",
+  "scope_note": "59 components documented for the Qt modules shipped in the Windows URV bundle: Qt Core (18), Qt GUI (24, including XSVG and WebGradients), Qt Network (2), Qt Image Formats (2) from qtbase/qtimageformats v6.12.0; Qt PDF 6.140.0 / Chromium 140.0.7339.264 (11) from qtwebengine v6.140.0; and opengl32sw.dll Mesa llvmpipe 11.2.2 / LLVM 3.6.2 (2). Non-Windows platform components are excluded with reasons in exclusions. Qt PDF has no published Qt-generated SBOM in the PySide6 wheel or open-source Qt 6.12.0 installer; exact source-tag evidence is recorded instead.",
+  "components": [
+    {
+      "id": "blake2",
+      "name": "BLAKE2 (reference implementation)",
+      "module": "qtcore",
+      "version": "commit ed1974ea83433eba7b2d95c5dcd9ac33cb847913",
+      "license": "Creative Commons Zero v1.0 Universal or Apache License 2.0",
+      "license_id": "CC0-1.0 OR Apache-2.0",
+      "copyright": "Copyright 2012, Samuel Neves <sneves@dei.uc.pt>",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/blake2/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/blake2/COPYING"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/blake2/COPYING",
+          "sha256": "4103f471877ed0bae500752c5fcd7ecca409d4a4a8dc2ad40437daba60f1a2bc"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-blake2.txt",
+      "text_sha256": "747629372da8be6fbce89cad2591349bf63c6f66bab9b781e75dd49a4aca492b",
+      "note": ""
+    },
+    {
+      "id": "doubleconversion",
+      "name": "Efficient Binary-Decimal and Decimal-Binary Conversion Routines for IEEE Doubles",
+      "module": "qtcore",
+      "version": "3.4.0",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "license_id": "BSD-3-Clause",
+      "copyright": "Copyright 2006-2012, the V8 project authors",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/double-conversion/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/double-conversion/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/double-conversion/LICENSE",
+          "sha256": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-doubleconversion.txt",
+      "text_sha256": "bcdd13d4ae7912b5aa8d2e07d66c9481278fda4f56f55769e12e98a87b24315d",
+      "note": ""
+    },
+    {
+      "id": "easing",
+      "name": "Easing Equations by Robert Penner",
+      "module": "qtcore",
+      "version": "",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "license_id": "BSD-3-Clause",
+      "copyright": "Copyright (c) 2001 Robert Penner",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/easing/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/easing/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/easing/LICENSE",
+          "sha256": "92fac99458f1754b73edf50f9c9983e0efaa06ad96e2afd5e538c79f45b4b191"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-easing.txt",
+      "text_sha256": "ddab8071e83b638d86d0d56c66070d5d15d0f00182e16b0c7ce87312e3851252",
+      "note": ""
+    },
+    {
+      "id": "md4",
+      "name": "MD4",
+      "module": "qtcore",
+      "version": "",
+      "license": "Public Domain",
+      "license_id": "CC0-1.0",
+      "copyright": "Written by Alexander Peslyak - better known as Solar Designer <solar@openwall.com> - in 2001, and placed in the public domain. There's absolutely no warranty.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/md4/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:LICENSES/CC0-1.0.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/CC0-1.0.txt",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-md4.txt",
+      "text_sha256": "2f162df827f4010fed27c1f482f6590f9ae39853eba5e305252a3cf298da45b6",
+      "note": ""
+    },
+    {
+      "id": "md5",
+      "name": "MD5",
+      "module": "qtcore",
+      "version": "",
+      "license": "Public Domain",
+      "license_id": "CC0-1.0",
+      "copyright": "Written by Colin Plumb in 1993, no copyright is claimed. Ian Jackson <ian@chiark.greenend.org.uk>.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/md5/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:LICENSES/CC0-1.0.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/CC0-1.0.txt",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-md5.txt",
+      "text_sha256": "341b624af4c89be78ec8c66f6823dac74983dd658b3053691dff3ee00dff6b1a",
+      "note": ""
+    },
+    {
+      "id": "pcre2",
+      "name": "PCRE2",
+      "module": "qtcore",
+      "version": "10.48",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License with PCRE2 binary-like Packages Exception",
+      "license_id": "LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception",
+      "copyright": "Copyright (c) 1997-2007 University of Cambridge\nCopyright (c) 2007-2024 Philip Hazel\nCopyright (c) 2010-2024 Zoltan Herczeg",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/pcre2/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/pcre2/LICENCE.md"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/pcre2/LICENCE.md",
+          "sha256": "197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-pcre2.txt",
+      "text_sha256": "a2f189f5c13adb3f0ca38e97b6b8d58155debfe1795909248d01f660696b72de",
+      "note": ""
+    },
+    {
+      "id": "pcre2-sljit",
+      "name": "PCRE2 - Stack-less Just-In-Time Compiler",
+      "module": "qtcore",
+      "version": "10.48",
+      "license": "BSD 2-clause \"Simplified\" License",
+      "license_id": "BSD-2-Clause",
+      "copyright": "Copyright Zoltan Herczeg",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/pcre2/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/pcre2/LICENSE-SLJIT"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/pcre2/LICENSE-SLJIT",
+          "sha256": "5f216505c0f6ea3273caec89e766eef93cdeb7bbb0c429f9360116d7c938feeb"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-pcre2-sljit.txt",
+      "text_sha256": "6ee8223204cd80f735aa11e38ce25233ac020e2f6b26e60bc0d6a172ca091281",
+      "note": ""
+    },
+    {
+      "id": "rfc6234",
+      "name": "Secure Hash Algorithms SHA-384 and SHA-512",
+      "module": "qtcore",
+      "version": "",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "license_id": "BSD-3-Clause",
+      "copyright": "Copyright (c) 2011 IETF Trust and the persons identified as authors of the code.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/rfc6234/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/rfc6234/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/rfc6234/LICENSE",
+          "sha256": "7ccebd514aaabc86192f957d773cebf06577c12fe9f25ecd419c6cac5da7a14c"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-rfc6234.txt",
+      "text_sha256": "ca62041c453b41b1cb2f7bf0200924ea3d86eddbd6e3f8122ba573cc5df3608e",
+      "note": ""
+    },
+    {
+      "id": "sha1",
+      "name": "Secure Hash Algorithm SHA-1",
+      "module": "qtcore",
+      "version": "",
+      "license": "Public Domain",
+      "license_id": "LicenseRef-SHA1-Public-Domain",
+      "copyright": "Copyright (C) Dominik Reichl <dominik.reichl@t-online.de>\nCopyright (C) 2016 The Qt Company Ltd",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/sha1/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:LICENSES/LicenseRef-SHA1-Public-Domain.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/LicenseRef-SHA1-Public-Domain.txt",
+          "sha256": "65d86b8ec6b1cd8b8f6e64fd8710274ba00d6a3c520e00dfdcd1c3d2071f3305"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-sha1.txt",
+      "text_sha256": "a5efb3f3acbc376e40a0753de8304992a79abecb500c6d4fdd80907c01c329d6",
+      "note": ""
+    },
+    {
+      "id": "sha3_endian",
+      "name": "Secure Hash Algorithm SHA-3 - brg_endian",
+      "module": "qtcore",
+      "version": "1.0.0",
+      "license": "BSD 2-clause \"Simplified\" License",
+      "license_id": "BSD-2-Clause",
+      "copyright": "Copyright (c) 1998-2013, Brian Gladman, Worcester, UK. All rights reserved.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/sha3/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/sha3/BRG_ENDIAN_LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/sha3/BRG_ENDIAN_LICENSE",
+          "sha256": "2fed6f252ca4a7e813811de3cd3cd08183edd4138bdee909410ef6eee394e82c"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-sha3-endian.txt",
+      "text_sha256": "54c387f47bc786327b482937465cc7e4549a17c6b1559b147944bc41b379a5cd",
+      "note": ""
+    },
+    {
+      "id": "sha3_keccak",
+      "name": "Secure Hash Algorithm SHA-3 - Keccak",
+      "module": "qtcore",
+      "version": "3.2",
+      "license": "Creative Commons Zero v1.0 Universal",
+      "license_id": "CC0-1.0",
+      "copyright": "Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.\nTo the extent possible under law, the implementers have waived all copyright\nand related or neighboring rights to the source code in this file.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/sha3/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/sha3/CC0_LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/sha3/CC0_LICENSE",
+          "sha256": "1f2786e2c5befeb4dcba6638db6528bf96ef5d2cf24bc85ab5a81ef00abef59d"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-sha3-keccak.txt",
+      "text_sha256": "92cff2c8d7f559498c1595028b1d9b9848bd9ec22d1edbeae3db4dda7ca177d5",
+      "note": ""
+    },
+    {
+      "id": "siphash",
+      "name": "SipHash Algorithm",
+      "module": "qtcore",
+      "version": "",
+      "license": "Creative Commons Zero v1.0 Universal",
+      "license_id": "CC0-1.0",
+      "copyright": "Copyright (C) 2012-2014 Jean-Philippe Aumasson\nCopyright (C) 2012-2014 Daniel J. Bernstein <djb@cr.yp.to>\nCopyright (C) 2016 Intel Corporation",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/siphash/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:LICENSES/CC0-1.0.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/CC0-1.0.txt",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-siphash.txt",
+      "text_sha256": "5becbdcaee1fea002e1549e7144ce784947ecc785e673830d90f13c48cad88f8",
+      "note": ""
+    },
+    {
+      "id": "tika-mimetypes",
+      "name": "Apache Tika MimeType Definitions",
+      "module": "qtcore",
+      "version": "commit c29724782854bb5a319f4a1940d0828a58ace3f9",
+      "license": "Apache License 2.0",
+      "license_id": "Apache-2.0",
+      "copyright": "Copyright 2026 The Apache Software Foundation",
+      "source": "qt/qtbase tag v6.12.0:src/corelib/mimetypes/3rdparty/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:LICENSES/Apache-2.0.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/Apache-2.0.txt",
+          "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-tika-mimetypes.txt",
+      "text_sha256": "d14806310077be5f823dab950e576fcabb862cd07eda56bb92703682216bec3e",
+      "note": ""
+    },
+    {
+      "id": "tinycbor",
+      "name": "TinyCBOR",
+      "module": "qtcore",
+      "version": "7.0",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (C) 2015-2025 Intel Corporation",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/tinycbor/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/tinycbor/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/tinycbor/LICENSE",
+          "sha256": "3c6ba0b5bfa7830505301ffb336a17b0748e0d61c4d34216e9dc98f10e40395e"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-tinycbor.txt",
+      "text_sha256": "dbfd3ccf3a8426c4993a851d1e4ac35321d2237d2d93389af36734d6eb686cf8",
+      "note": ""
+    },
+    {
+      "id": "tlexpected",
+      "name": "tl::expected",
+      "module": "qtcore",
+      "version": "commit 41d3e1f48d682992a2230b2a715bca38b848b269",
+      "license": "Creative Commons Zero v1.0 Universal",
+      "license_id": "CC0-1.0",
+      "copyright": "To the extent possible under law, Sy Brand has waived all copyright and related or neighboring rights to the expected library. This work is published from: United Kingdom.",
+      "source": "qt/qtbase tag v6.12.0:src/corelib/global/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:LICENSES/CC0-1.0.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/CC0-1.0.txt",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-tlexpected.txt",
+      "text_sha256": "c3eb33ad9059bcaa18bc11eb915bded238df46b230bb420ee28e9ef49ee0b20e",
+      "note": ""
+    },
+    {
+      "id": "unicode-character-database",
+      "name": "Unicode Character Database (UCD)",
+      "module": "qtcore",
+      "version": "36",
+      "license": "Unicode License Agreement - Data Files and Software (2016)",
+      "license_id": "Unicode-3.0",
+      "copyright": "Copyright (C) 1991-2025 Unicode, Inc.",
+      "source": "qt/qtbase tag v6.12.0:src/corelib/text/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:LICENSES/Unicode-3.0.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/Unicode-3.0.txt",
+          "sha256": "80bb6294022d8764adb36a9d65ebb6bd94efb1865918a71e31e6c247607d7634"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-unicode-character-database.txt",
+      "text_sha256": "1ac4f77154898ed031f343559817080d2afcf3fc1728463b7b9f82886b430318",
+      "note": ""
+    },
+    {
+      "id": "unicode-cldr",
+      "name": "Unicode Common Locale Data Repository (CLDR)",
+      "module": "qtcore",
+      "version": "v48.2",
+      "license": "Unicode License v3",
+      "license_id": "Unicode-3.0",
+      "copyright": "Copyright (C) 2004-2025 Unicode, Inc.",
+      "source": "qt/qtbase tag v6.12.0:src/corelib/text/qt_attribution.json",
+      "license_sources": [
+        "qt/qtbase@v6.12.0:LICENSES/Unicode-3.0.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qt/qtbase@v6.12.0:LICENSES/Unicode-3.0.txt",
+          "sha256": "80bb6294022d8764adb36a9d65ebb6bd94efb1865918a71e31e6c247607d7634"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-unicode-cldr.txt",
+      "text_sha256": "43b7e4f07be5d77eae5c33f26fc1d3f23940018b5e04ffa558a577a11023fa15",
+      "note": ""
+    },
+    {
+      "id": "zlib",
+      "name": "Data Compression Library (zlib)",
+      "module": "qtcore",
+      "version": "1.3.2",
+      "license": "zlib License",
+      "license_id": "Zlib",
+      "copyright": "(C) 1995-2026 Jean-loup Gailly and Mark Adler",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/zlib/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/zlib/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/zlib/LICENSE",
+          "sha256": "d7e3139972874dc8abdbbfce27ec1e6f942b28279dd7d27453630a8b4610e080"
+        }
+      ],
+      "attribution_file": "attribution/qtcore-zlib.txt",
+      "text_sha256": "b593a758dadcb15ed7b7fc69b6d79ed77657cb013dbab2402f3cecc5698e155c",
+      "note": ""
+    },
+    {
+      "id": "aglfn",
+      "name": "Adobe Glyph List For New Fonts",
+      "module": "qtgui",
+      "version": "1.7",
+      "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "license_id": "BSD-3-Clause",
+      "copyright": "Copyright 2002, 2003, 2005, 2006, 2008, 2010, 2015 Adobe Systems",
+      "source": "qt/qtbase tag v6.12.0:src/gui/text/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/gui/text/LICENSE.AGLFN.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/gui/text/LICENSE.AGLFN.txt",
+          "sha256": "40818155548ff41c67d3a40edf355e9658992b292c227f4c1147425cedc746c6"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-aglfn.txt",
+      "text_sha256": "73e2e1eb909dc65db132121c9cbc6c7d649667e11630298fd0e8153a5e8fb062",
+      "note": ""
+    },
+    {
+      "id": "d3d12memoryallocator",
+      "name": "D3D12 Memory Allocator",
+      "module": "qtgui",
+      "version": "v3.1.0",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2019-2026 Advanced Micro Devices, Inc. All rights reserved.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/D3D12MemoryAllocator/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/D3D12MemoryAllocator/LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/D3D12MemoryAllocator/LICENSE.txt",
+          "sha256": "5478a2f36b736e13dd3250b9c71a4ab521bc327fb9d112a92c647bf3e69ddb68"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-d3d12memoryallocator.txt",
+      "text_sha256": "05561b7dfcd34289db1a19d901fa3e59484efe33192025ad334ae82dad278127",
+      "note": ""
+    },
+    {
+      "id": "emoji-segmenter",
+      "name": "Emoji Segmenter",
+      "module": "qtgui",
+      "version": "0.4.0",
+      "license": "Apache License 2.0",
+      "license_id": "Apache-2.0",
+      "copyright": "Copyright 2019 Google LLC",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/emoji-segmenter/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:LICENSES/Apache-2.0.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/Apache-2.0.txt",
+          "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-emoji-segmenter.txt",
+      "text_sha256": "2a270734fee98cc7b531291047f59d1321fb55fc8a398f4eccf0d23c43184703",
+      "note": ""
+    },
+    {
+      "id": "freetype",
+      "name": "Freetype 2",
+      "module": "qtgui",
+      "version": "2.14.3",
+      "license": "Freetype Project License or GNU General Public License v2.0 only",
+      "license_id": "FTL OR GPL-2.0-only",
+      "copyright": "Copyright (c) 2007-2014 Adobe Systems Incorporated\nCopyright (c) 2004-2026 Albert Chin-A-Young\nCopyright (c) 2018-2026 Armin Hasitzka, David Turner, Robert Wilhelm, and Werner Lemberg\nCopyright (c) 2000 Computing Research Labs, New Mexico State University\nCopyright (c) 1996-2026 David Turner, Robert Wilhelm, Dominik Röttsches, and Werner Lemberg\nCopyright (c) 2004-2026 David Turner, Robert Wilhelm, Werner Lemberg and George Williams\nCopyright (c) 2022-2026 David Turner, Robert Wilhelm, Werner Lemberg, and Moazin Khatti\nCopyright (c) 2008-2026 David Turner, Robert Wilhelm, Werner Lemberg, and suzuki toshiya\nCopyright (c) 2003-2026 David Turner, Robert Wilhelm, and Werner Lemberg\nCopyright (c) 2005-2026 David Turner\nCopyright (c) 2007-2026 Derek Clegg and Michael Toftdal\nCopyright (c) 2007 Dmitry Timoshkov for Codeweavers\nCopyright (c) 2001-2015 Francesco Zappa Nardelli\nCopyright (c) 2005, 2007, 2008, 2013 George Williams\nCopyright (c) 2013-2026 Google, Inc. Google Author(s) Behdad Esfahbod and Stuart Gill\nCopyright (c) 2013-2022 Google, Inc.\nCopyright (c) 2003 Huw D M Davies for Codeweavers\nCopyright (c) 2010-2026 Joel Klinghed\nCopyright (c) 1996-2026 Just van Rossum, David Turner, Robert Wilhelm, and Werner Lemberg\nCopyright (c) 2003-2026 Masatake YAMATO and Redhat K.K.\nCopyright (c) 2004-2026 Masatake YAMATO, Redhat K.K, David Turner, Robert Wilhelm, and Werner Lemberg\nCopyright (c) 2019-2026 Nikhil Ramakrishnan, David Turner, Robert Wilhelm, and Werner Lemberg\nCopyright (c) 2009-2026 Oran Agra and Mickey Gabel\nCopyright (c) 2007-2026 Rahul Bhalerao <rahul.bhalerao@redhat.com>\nCopyright (c) 2002-2026 Roberto Alameda\nCopyright (c) 2015-2026 Werner Lemberg\nCopyright (c) 2004-2026 suzuki toshiya, Masatake YAMATO, Red Hat K.K., David Turner, Robert Wilhelm, and Werner Lemberg\nCopyright (c) 2019 nyorain\nCopyright (c) 2022-2026 David Turner, Robert Wilhelm, Werner Lemberg, George Williams, and Dominik Röttsches\nCopyright (C) 2009, 2023  Red Hat, Inc.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/freetype/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/freetype/LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/freetype/LICENSE.txt",
+          "sha256": "bf543cdda11864477b8d2ca2aa9afc2aaa8f9133461b4d962ed6ec73646256a1"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-freetype.txt",
+      "text_sha256": "101bcce6bb3de11c56f3377336b776425739aadbfc59370dea677e414f57a33d",
+      "note": ""
+    },
+    {
+      "id": "freetype-bdf",
+      "name": "Freetype 2 - Bitmap Distribution Format (BDF) support",
+      "module": "qtgui",
+      "version": "",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2000 Computing Research Labs, New Mexico State University\nCopyright (c) 2001-2014 Francesco Zappa Nardelli",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/freetype/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/freetype/BDF-LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/freetype/BDF-LICENSE.txt",
+          "sha256": "e4e792f29e66750f2e410fd7b50a567652c180f6ee15e1a4dfa0bb5cde524537"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-freetype-bdf.txt",
+      "text_sha256": "86938b025360990f639d578fdecd042408840277acbf1f8e169adcef088192a7",
+      "note": ""
+    },
+    {
+      "id": "freetype-pcf",
+      "name": "Freetype 2 - Portable Compiled Format (PCF) support",
+      "module": "qtgui",
+      "version": "",
+      "license": "MIT License and MIT Open Group variant",
+      "license_id": "MIT AND MIT-open-group",
+      "copyright": "Copyright (c) 2001, 2012 David Turner, Robert Wilhelm, and Werner Lemberg\nCopyright (c) 2000-2014 Francesco Zappa Nardelli\nCopyright (c) 1990, 1994, 1998 The Open Group",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/freetype/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/freetype/PCF-LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/freetype/PCF-LICENSE.txt",
+          "sha256": "6938597bfdeca0db191a8f9ede52eaf2482c2c71a0094c084747a1235f9958fe"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-freetype-pcf.txt",
+      "text_sha256": "aa8f96aff79e95e7de31319ff4055086600ba5c2409608ccfb9cc29bb0e9ac6d",
+      "note": ""
+    },
+    {
+      "id": "freetype-zlib",
+      "name": "Freetype 2 - zlib",
+      "module": "qtgui",
+      "version": "",
+      "license": "zlib License",
+      "license_id": "Zlib",
+      "copyright": "Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/freetype/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/freetype/ZLIB-LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/freetype/ZLIB-LICENSE.txt",
+          "sha256": "2b1f5d615382a151af3eb71462ad17d89e2efee8fa7664058d35d3d9237ebb19"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-freetype-zlib.txt",
+      "text_sha256": "a69549e1c2d7668d7219031736b6803326b6831533a9e0accdc1cc16d2b65f49",
+      "note": ""
+    },
+    {
+      "id": "grayraster",
+      "name": "Anti-aliasing rasterizer from FreeType 2",
+      "module": "qtgui",
+      "version": "",
+      "license": "Freetype Project License or GNU General Public License v2.0 only",
+      "license_id": "FTL OR GPL-2.0-only",
+      "copyright": "Copyright 2000-2016 by David Turner, Robert Wilhelm, and Werner Lemberg.",
+      "source": "qt/qtbase tag v6.12.0:src/gui/painting/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/freetype/LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/freetype/LICENSE.txt",
+          "sha256": "bf543cdda11864477b8d2ca2aa9afc2aaa8f9133461b4d962ed6ec73646256a1"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-grayraster.txt",
+      "text_sha256": "8d7957436d8b114cd4995dd3c1bae07d5126ea97f61e8c62f1d467f7fd85f857",
+      "note": ""
+    },
+    {
+      "id": "harfbuzz-ng",
+      "name": "HarfBuzz-NG",
+      "module": "qtgui",
+      "version": "14.5.0",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright © 2010-2022  Google, Inc.\nCopyright © 2015-2020  Ebrahim Byagowi\nCopyright © 2019,2020  Facebook, Inc.\nCopyright © 2012,2015  Mozilla Foundation\nCopyright © 2011  Codethink Limited\nCopyright © 2008,2010  Nokia Corporation and/or its subsidiary(-ies)\nCopyright © 2009  Keith Stribley\nCopyright © 2011  Martin Hosken and SIL International\nCopyright © 2007  Chris Wilson\nCopyright © 2005,2006,2020,2021,2022,2023  Behdad Esfahbod\nCopyright © 2004,2007,2008,2009,2010,2013,2021,2022,2023  Red Hat, Inc.\nCopyright © 1998-2005  David Turner and Werner Lemberg\nCopyright © 2016  Igalia S.L.\nCopyright © 2022  Matthias Clasen\nCopyright © 2018,2021  Khaled Hosny\nCopyright © 2018,2019,2020  Adobe, Inc\nCopyright © 2013-2015  Alexei Podtelezhnikov",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/harfbuzz-ng/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/harfbuzz-ng/COPYING"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/harfbuzz-ng/COPYING",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-harfbuzz-ng.txt",
+      "text_sha256": "03300b2dd04cd49d144d81fcddd7c47d76f04710b5c70cc6841a93cd1fa1a4c7",
+      "note": ""
+    },
+    {
+      "id": "icc-srgb-color-profile",
+      "name": "sRGB color profile icc file",
+      "module": "qtgui",
+      "version": "",
+      "license": "International Color Consortium License",
+      "license_id": "LicenseRef-ICC-License",
+      "copyright": "Copyright International Color Consortium, 2015",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/icc/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/icc/LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/icc/LICENSE.txt",
+          "sha256": "9e34ff47b3a44814e183342e7e198d127a6740e29d20e8381fba7688dafc79dd"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-icc-srgb-color-profile.txt",
+      "text_sha256": "bda088a5ce1b045a8adb3d8552d99182f0fe525eb82c201f3e72fe63d6c0af85",
+      "note": ""
+    },
+    {
+      "id": "libjpeg",
+      "name": "LibJPEG-turbo",
+      "module": "qtgui",
+      "version": "3.2.0",
+      "license": "Independent JPEG Group License and BSD 3-Clause \"New\" or \"Revised\" License",
+      "license_id": "IJG AND BSD-3-Clause",
+      "copyright": "Copyright (C) 2009-2026 D. R. Commander\nCopyright (C) 1991-1998 Thomas G. Lane\nCopyright (C) 2009 Pierre Ossman for Cendio AB\nCopyright (C) 1999-2006 MIYASAKA Masaru\nCopyright (C) 1999 Ken Murchison\nCopyright (C) 2015-2016, 2018, 2022 Matthieu Darbois\nCopyright (C) 2018 Matthias Räncker\nCopyright (C) 2019-2020 Arm Limited\nCopyright (C) 2022 Felix Hanau\nCopyright (C) 1997-1998 Thomas G. Lane, Todd Newman\nCopyright (C) 2021 Alex Richardson\nCopyright (C) 2015, 2020 Google, Inc.\nCopyright (C) 2013 Linaro Limited\nCopyright (C) 2014 Olle Liljenzin\nCopyright (C) 1991-2020 Thomas G. Lane, Guido Vollbeding",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/libjpeg/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/libjpeg/LICENSE",
+        "qtbase@v6.12.0:src/3rdparty/libjpeg/ijg-license.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/libjpeg/LICENSE",
+          "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579"
+        },
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/libjpeg/ijg-license.txt",
+          "sha256": "1cb448f5e2e6d3aca60943f4eee1a04675628dc0266a074a42bc1560ebc28d61"
+        },
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/libjpeg/COPYRIGHT.txt",
+          "sha256": "e5b349c6a98d997a8d0f5fcfe5cc900b1f76bbc32743674c52a70981498748c0"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-libjpeg.txt",
+      "text_sha256": "4fa69a4447b7b45024a8fa222b3acd50e222bcd0f7b4f1b3d6383b7bc15de24c",
+      "note": ""
+    },
+    {
+      "id": "libpng",
+      "name": "LibPNG",
+      "module": "qtgui",
+      "version": "1.6.58",
+      "license": "libpng License and PNG Reference Library version 2",
+      "license_id": "Libpng AND libpng-2.0",
+      "copyright": "Copyright (c) 1995-2026 The PNG Reference Library Authors\nCopyright (c) 2000-2026 Cosmin Truta\nCopyright (c) 1998-2018 Glenn Randers-Pehrson\nCopyright (c) 1996-1997 Andreas Dilger\nCopyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.\nCopyright (c) 2000-2017 Simon-Pierre Cadieux\nCopyright (c) 2000-2017 Eric S. Raymond\nCopyright (c) 2000-2017 Mans Rullgard\nCopyright (c) 2000-2017 Gilles Vollant\nCopyright (c) 2000-2017 James Yu\nCopyright (c) 2000-2017 Mandar Sahastrabuddhe\nCopyright (c) 1998-2000 Tom Lane\nCopyright (c) 1998-2000 Willem van Schaik\nCopyright (c) 1996-1997 John Bowler\nCopyright (c) 1996-1997 Kevin Bracey\nCopyright (c) 1996-1997 Sam Bushell\nCopyright (c) 1996-1997 Magnus Holmgren\nCopyright (c) 1996-1997 Greg Roelofs\nCopyright (c) 1996-1997 Tom Tanner\nCopyright (c) 1995-1996 Dave Martindale\nCopyright (c) 1995-1996 Paul Schmidt\nCopyright (c) 1995-1996 Tim Wegner",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/libpng/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/libpng/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/libpng/LICENSE",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-libpng.txt",
+      "text_sha256": "0daf39aefeb8ff8905edc715b6a30d36a31b0b1c56738810ab222fd56c14a784",
+      "note": ""
+    },
+    {
+      "id": "md4c",
+      "name": "MD4C",
+      "module": "qtgui",
+      "version": "0.5.3",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright © 2016-2024 Martin Mitáš",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/md4c/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/md4c/LICENSE.md"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/md4c/LICENSE.md",
+          "sha256": "d30937367d5413e7eaa218b1640b8946ff76fd34d97152f6979fd96169d5d0fc"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-md4c.txt",
+      "text_sha256": "e007af8d678a4e48ec222e0d3ab7d6e6d4beb11869148d85b8a40f55da92f825",
+      "note": ""
+    },
+    {
+      "id": "opengl-es2-headers",
+      "name": "OpenGL ES 2 Headers",
+      "module": "qtgui",
+      "version": "Revision 27673",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2013-2014 The Khronos Group Inc.",
+      "source": "qt/qtbase tag v6.12.0:src/gui/opengl/qt_attribution.json",
+      "license_sources": [
+        "MISSING qtbase@v6.12.0:src/gui/opengl/LICENSE.KHRONOS.txt",
+        "qtbase@v6.12.0:LICENSES/MIT.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/MIT.txt",
+          "sha256": "d040359701c01996a017d5c515678929cd1b0625e64cb86db44025fbb6cdf1fc"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-opengl-es2-headers.txt",
+      "text_sha256": "0188b069494a408acfa3336bd2f1192f0780da471fb737208f1c49c54fa9a63a",
+      "note": ""
+    },
+    {
+      "id": "opengl-headers",
+      "name": "OpenGL Headers",
+      "module": "qtgui",
+      "version": "Revision 27684",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2013-2014 The Khronos Group Inc.",
+      "source": "qt/qtbase tag v6.12.0:src/gui/opengl/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/gui/opengl/LICENSE.KHRONOS.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/gui/opengl/LICENSE.KHRONOS.txt",
+          "sha256": "2e484f3c26ff5008c704a3ca9dd809d43f24a004a1abb6c202660fbff0d19715"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-opengl-headers.txt",
+      "text_sha256": "bb64bec610a90b0ad44c0253d771fb061d94db8ad2060982c036f5f86215bfc1",
+      "note": ""
+    },
+    {
+      "id": "pixman",
+      "name": "Pixman",
+      "module": "qtgui",
+      "version": "0.17.12",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright © 2009 Nokia Corporation",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/pixman/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/pixman/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/pixman/LICENSE",
+          "sha256": "942c4f2a80394d3f53599b8382e9f27349b95c45d92b69b84f26d404f4dd74a5"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-pixman.txt",
+      "text_sha256": "3e887abe2450d3a5980d1f0f92906ffa02cff65a74ea2f73381d03fcad1daae9",
+      "note": ""
+    },
+    {
+      "id": "rhi-miniengine-d3d12-mipmap",
+      "name": "Mipmap generator for D3D12",
+      "module": "qtgui",
+      "version": "commit 0aa79bad78992da0b6a8279ddb9002c1753cb849",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2015 Microsoft",
+      "source": "qt/qtbase tag v6.12.0:src/gui/rhi/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/gui/rhi/LICENSE.MiniEngine.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/gui/rhi/LICENSE.MiniEngine.txt",
+          "sha256": "cf248820bf1178370bb4f1670a59f8748d46bc96d0f64080cd631511c6046409"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-rhi-miniengine-d3d12-mipmap.txt",
+      "text_sha256": "5183570acaa2de6afbff0d6770f5af198c45ee7d179f7ceef4453ff5ca721728",
+      "note": ""
+    },
+    {
+      "id": "smooth-scaling-algorithm",
+      "name": "Smooth Scaling Algorithm",
+      "module": "qtgui",
+      "version": "",
+      "license": "BSD 2-clause \"Simplified\" License and Imlib2 License",
+      "license_id": "BSD-2-Clause AND Imlib2",
+      "copyright": "Copyright (C) 2004, 2005 Daniel M. Duley.\n(C) Carsten Haitzler and various contributors.\n(C) Willem Monsuwe <willem@stack.nl>",
+      "source": "qt/qtbase tag v6.12.0:src/gui/painting/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/gui/painting/LICENSE.QIMAGETRANSFORM.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/gui/painting/LICENSE.QIMAGETRANSFORM.txt",
+          "sha256": "46b3cbfa2f2946b93291506351e9be1dd0a28d2a53260f5aa488abd36fbeca9d"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-smooth-scaling-algorithm.txt",
+      "text_sha256": "f2165cb8b11587d4b04f20ed032b47e5a66f3e396d5862736e3f019e2a65733b",
+      "note": ""
+    },
+    {
+      "id": "vulkan-xml-spec",
+      "name": "Vulkan API Registry",
+      "module": "qtgui",
+      "version": "1.4.308",
+      "license": "Apache License 2.0 or MIT License",
+      "license_id": "Apache-2.0 OR MIT",
+      "copyright": "Copyright (c) 2015-2025 The Khronos Group Inc.",
+      "source": "qt/qtbase tag v6.12.0:src/gui/vulkan/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/gui/vulkan/LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/gui/vulkan/LICENSE.txt",
+          "sha256": "5f618873b0cdd1e84c611c5529212c2524bfc887bdfd7d1f3b568bad3c649612"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-vulkan-xml-spec.txt",
+      "text_sha256": "226443b700c47a12df0180271182e5f3a4639f7eec7a84ce6b38fcbc6d783aa1",
+      "note": ""
+    },
+    {
+      "id": "vulkanmemoryallocator",
+      "name": "Vulkan Memory Allocator",
+      "module": "qtgui",
+      "version": "3.3.0",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2017-2025 Advanced Micro Devices, Inc. All rights reserved.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/VulkanMemoryAllocator/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/VulkanMemoryAllocator/LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/VulkanMemoryAllocator/LICENSE.txt",
+          "sha256": "846d97c8b74ccaa92b9ad031140a04363b3b3985f318094552f297b8bda1c68e"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-vulkanmemoryallocator.txt",
+      "text_sha256": "d680dad4d7c838a9d67794874ac52fe77fcb959f0e84bc07bf0f8618fe33e29f",
+      "note": ""
+    },
+    {
+      "id": "webgradients",
+      "name": "WebGradients",
+      "module": "qtgui",
+      "version": "",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2017 itmeo",
+      "source": "qt/qtbase tag v6.12.0:util/gradientgen/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:util/gradientgen/LICENSE.WEBGRADIENTS.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:util/gradientgen/LICENSE.WEBGRADIENTS.txt",
+          "sha256": "9be732e45b638c74f9c0e5248541dd54dc7e8e9a5545df96b5c4b7c9ac0c68ba"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-webgradients.txt",
+      "text_sha256": "05442e16c61129f539e3c53f7bdb429057d59c5fe8b335e7090f18101ba9665b",
+      "text_bytes": 1816,
+      "note": "Listed in the official qtbase-6.12.0.cdx.json SBOM as Gui_Attribution_webgradients."
+    },
+    {
+      "id": "wintab",
+      "name": "Wintab API",
+      "module": "qtgui",
+      "version": "",
+      "license": "LCS-Telegraphics License",
+      "license_id": "LicenseRef-Lcs-Telegraphics",
+      "copyright": "Copyright 1991-1998 by LCS/Telegraphics.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/wintab/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:LICENSES/LicenseRef-Lcs-Telegraphics.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:LICENSES/LicenseRef-Lcs-Telegraphics.txt",
+          "sha256": "c10225ebbd5191bfdd761b0d7752c785f2453ab665d6c454473fb12d254668aa"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-wintab.txt",
+      "text_sha256": "329ccb87a27ae91d9bb4133f3a0167795670aee6fa458d9959d7754f17d85101",
+      "note": ""
+    },
+    {
+      "id": "xserverhelper",
+      "name": "X Server helper",
+      "module": "qtgui",
+      "version": "",
+      "license": "X11 License and Historical Permission Notice and Disclaimer",
+      "license_id": "X11 AND HPND",
+      "copyright": "Copyright (c) 1987, 1988 X Consortium\nCopyright 1987, 1988 by Digital Equipment Corporation, Maynard, Massachusetts.",
+      "source": "qt/qtbase tag v6.12.0:src/gui/painting/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/gui/painting/LICENSE.XCONSORTIUM.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/gui/painting/LICENSE.XCONSORTIUM.txt",
+          "sha256": "a216b01291eb38fc1af93cfccf1fc67b48d9923612e517c2a695e95b3f03c22c"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-xserverhelper.txt",
+      "text_sha256": "d1b2fb13919d9aa06476b0688b5e1f2a9f169a8ebd0dee6064a0d9bdbdc6345f",
+      "note": ""
+    },
+    {
+      "id": "xsvg",
+      "name": "XSVG",
+      "module": "qtgui",
+      "version": "",
+      "license": "Historical Permission Notice and Disclaimer - sell variant",
+      "license_id": "HPND-sell-variant",
+      "copyright": "Copyright 2002 USC/Information Sciences Institute",
+      "source": "qt/qtbase tag v6.12.0:src/gui/util/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/gui/util/LICENSE.XSVG.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/gui/util/LICENSE.XSVG.txt",
+          "sha256": "3a946598a9f674d44df764279ca0b85b5d6faba08f3bc75d8e0fcf6cd729a9bd"
+        }
+      ],
+      "attribution_file": "attribution/qtgui-xsvg.txt",
+      "text_sha256": "082949d59f909557269133b54a187db337c5d060b33d89a276f96ca4e40e24e7",
+      "text_bytes": 2041,
+      "note": "Metadata sets QDocModule qtsvg; source file qguisvg.cpp is in qtbase src/gui/util and the official qtbase-6.12.0.cdx.json SBOM lists Gui_Attribution_xsvg (Qt GUI)."
+    },
+    {
+      "id": "libtiff",
+      "name": "TIFF Software Distribution (libtiff)",
+      "module": "qtimageformats",
+      "version": "4.7.2",
+      "license": "libtiff License",
+      "license_id": "libtiff",
+      "copyright": "Copyright (c) 1988-1997 Sam Leffler\nCopyright (c) 1991-1997 Silicon Graphics, Inc.",
+      "source": "qt/qtimageformats tag v6.12.0:src/3rdparty/libtiff/qt_attribution.json",
+      "license_sources": [
+        "qtimageformats@v6.12.0:src/3rdparty/libtiff/COPYRIGHT"
+      ],
+      "raw_files": [
+        {
+          "source": "qtimageformats@v6.12.0:src/3rdparty/libtiff/COPYRIGHT",
+          "sha256": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7"
+        }
+      ],
+      "attribution_file": "attribution/qtimageformats-libtiff.txt",
+      "text_sha256": "78c23fe956bc3054831c5149dfef52f696f1249702e63c8be2f299aa83ccb582",
+      "note": ""
+    },
+    {
+      "id": "libwebp",
+      "name": "WebP (libwebp)",
+      "module": "qtimageformats",
+      "version": "1.6.0",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "license_id": "BSD-3-Clause",
+      "copyright": "Copyright (c) 2010, Google Inc. All rights reserved.",
+      "source": "qt/qtimageformats tag v6.12.0:src/3rdparty/libwebp/qt_attribution.json",
+      "license_sources": [
+        "qtimageformats@v6.12.0:src/3rdparty/libwebp/COPYING"
+      ],
+      "raw_files": [
+        {
+          "source": "qtimageformats@v6.12.0:src/3rdparty/libwebp/COPYING",
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+        }
+      ],
+      "attribution_file": "attribution/qtimageformats-libwebp.txt",
+      "text_sha256": "5f7adc385823b3ac8a59487cc4ce1313d5a39a81a66073282da2cf91a690486f",
+      "note": ""
+    },
+    {
+      "id": "libpsl",
+      "name": "libpsl - C library to handle the Public Suffix List",
+      "module": "qtnetwork",
+      "version": "commit 664f3dc85259ec65e30248a61fa1c45b7b0e4c3f",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "license_id": "BSD-3-Clause",
+      "copyright": "Copyright 2014-2016 The Chromium Authors. All rights reserved.",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/libpsl/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/libpsl/src/LICENSE.chromium"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/libpsl/src/LICENSE.chromium",
+          "sha256": "1d7f52747a9169751cdf2641a8299c0098e9ecdf9429296ffd55bdb14c9ed5b3"
+        }
+      ],
+      "attribution_file": "attribution/qtnetwork-libpsl.txt",
+      "text_sha256": "2b25852f24db92761986f0681fdc43d2845959aa0dd37eef29012f39177d80b7",
+      "note": ""
+    },
+    {
+      "id": "psl-data",
+      "name": "The Public Suffix List",
+      "module": "qtnetwork",
+      "version": "2026-05-14_08-35-31_UTC",
+      "license": "Mozilla Public License 2.0",
+      "license_id": "MPL-2.0",
+      "copyright": "The list was originally provided by Jo Hermans <jo.hermans@gmail.com>.\nIt is now maintained on github (https://github.com/publicsuffix/list).",
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/libpsl/qt_attribution.json",
+      "license_sources": [
+        "qtbase@v6.12.0:src/3rdparty/libpsl/PSL-LICENSE.txt"
+      ],
+      "raw_files": [
+        {
+          "source": "qtbase@v6.12.0:src/3rdparty/libpsl/PSL-LICENSE.txt",
+          "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+        }
+      ],
+      "attribution_file": "attribution/qtnetwork-psl-data.txt",
+      "text_sha256": "0f9a94cc1dad605f1ba623a37b8e7b598df99f172ff45b08eec858eb175dcc03",
+      "note": ""
+    },
+    {
+      "id": "abseil",
+      "name": "Abseil",
+      "module": "Qt PDF",
+      "version": "revision 56945519b5d17dcec0982ac6cdf4b6420f03c9c3",
+      "license": "Apache-2.0",
+      "license_id": "Apache-2.0",
+      "usage": "Qt PDF / PDFium snapshot (Abseil C++ libraries)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/abseil-cpp/README.chromium, chromium/third_party/abseil-cpp/LICENSE",
+      "attribution_file": "attribution/qtpdf-abseil.txt",
+      "text_sha256": "d83f730047acac493c0f4452ebd40cfc7525a865a0e91e97d80fb5788145c046",
+      "text_bytes": 12701,
+      "note": "README.chromium records Version: N/A and Revision 56945519b5d17dcec0982ac6cdf4b6420f03c9c3. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright 2017 The Abseil Authors (source file headers; the Apache-2.0 LICENSE has no separate copyright line).",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/abseil-cpp/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/abseil-cpp/README.chromium",
+          "sha256": "945a5fb40588730eb478cd175ada396db1013c0ad8d31d4fa746668b5e53df09"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/abseil-cpp/LICENSE",
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+        }
+      ]
+    },
+    {
+      "id": "anti-grain-geometry",
+      "name": "Anti-Grain Geometry",
+      "module": "Qt PDF",
+      "version": "2.3",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (C) 2002-2005 Maxim Shemanarev (McSeem)",
+      "usage": "Qt PDF / PDFium snapshot (Anti-Grain Geometry rasterizer)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/pdfium/third_party/agg23/README.pdfium, chromium/third_party/pdfium/third_party/agg23/copying",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/agg23/copying"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/agg23/README.pdfium",
+          "sha256": "d8a3f0347209a07fb1ed9fcc8a54a50628876fcd60a537a659851e8ba675d564"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/agg23/copying",
+          "sha256": "0e16f9c2285583269242e94c6f502de0c9910dfcbbc7b386e236cdf29ecd4333"
+        }
+      ],
+      "attribution_file": "attribution/qtpdf-anti-grain-geometry.txt",
+      "text_sha256": "b43cd4efc9010416723cdb94624e8b8d47b501898c6e9647221ef75743ff708e",
+      "text_bytes": 1534,
+      "note": "README.pdfium records Name: Anti-Grain Geometry, Version 2.3, License: MIT, and lists PDFium local modifications. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation."
+    },
+    {
+      "id": "chromium",
+      "name": "The Chromium Project",
+      "module": "Qt PDF",
+      "version": "140.0.7339.264 (patched up to 157.0.8103.50)",
+      "license": "BSD-3-Clause",
+      "license_id": "BSD-3-Clause",
+      "usage": "Qt PDF / PDFium snapshot (Chromium base code)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: CHROMIUM_VERSION, chromium/LICENSE",
+      "attribution_file": "attribution/qtpdf-chromium.txt",
+      "text_sha256": "c44e224473888fec59cadf9c65b700354b60db752f5227f6a1a2d70f1aec228f",
+      "text_bytes": 2532,
+      "note": "Qt WebEngine 6.140.0 CHROMIUM_VERSION records 'Based on Chromium version: 140.0.7339.264; Patched with security patches up to Chromium version: 157.0.8103.50'. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright 2015 The Chromium Authors.",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine@v6.140.0:CHROMIUM_VERSION",
+          "sha256": "7317cf61336587a4ff1320a0eb093e1970d19d7e0d91b50251e8a6a81e80e854"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa::chromium/LICENSE",
+          "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b"
+        }
+      ]
+    },
+    {
+      "id": "fast-float",
+      "name": "fast_float",
+      "module": "Qt PDF",
+      "version": "7.0.0",
+      "license": "MIT",
+      "license_id": "MIT",
+      "usage": "Qt PDF / PDFium snapshot (fast_float number parsing)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/fast_float/README.chromium, chromium/third_party/fast_float/src/LICENSE-MIT",
+      "attribution_file": "attribution/qtpdf-fast-float.txt",
+      "text_sha256": "8a99c1af7c13e857d416cabf5be77a5f466161774bab7d7500b8c5eea1c2819e",
+      "text_bytes": 2124,
+      "note": "README.chromium records Version 7.0.0 and Revision cb1d42aaa1e14b09e1452cfdef373d051b8c02a4. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright (c) 2021 The fast_float authors",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/fast_float/src/LICENSE-MIT"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/fast_float/README.chromium",
+          "sha256": "75547b8bbc94cf897b9e63a050ab531de39c29e0b0e86203ca58d06979dfe29a"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/fast_float/src/LICENSE-MIT",
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6"
+        }
+      ]
+    },
+    {
+      "id": "freetype",
+      "name": "FreeType",
+      "module": "Qt PDF",
+      "version": "VER-2-13-3-307-g27c1cb10a (CPE 2.13.3)",
+      "license": "FTL",
+      "license_id": "FTL",
+      "usage": "Qt PDF / PDFium snapshot (FreeType font rasterizer)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/freetype/README.chromium, chromium/third_party/freetype/src/docs/FTL.TXT",
+      "attribution_file": "attribution/qtpdf-freetype.txt",
+      "text_sha256": "7940cdb8aa3bb0181d4819262083d065d9f637fd0246631470b5e556107f5e15",
+      "text_bytes": 8039,
+      "note": "README.chromium records Version VER-2-13-3-307-g27c1cb10a (CPE cpe:/a:freetype:freetype:2.13.3) and Revision 27c1cb10a52420515ce66729dfca897be21691b8. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright 1996-2002, 2006 by David Turner, Robert Wilhelm, and Werner Lemberg (see FTL.TXT for the complete notice).",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/freetype/src/docs/FTL.TXT"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/freetype/README.chromium",
+          "sha256": "963a83995afac6b176c9fca3428fd5950e0d2f8c648743b2948efd27125707cf"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/freetype/src/docs/FTL.TXT",
+          "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+        }
+      ]
+    },
+    {
+      "id": "icu",
+      "name": "ICU",
+      "module": "Qt PDF",
+      "version": "74.2 (74-2)",
+      "license": "MIT (Chromium README.chromium listing); full ICU LICENSE text included",
+      "license_id": "MIT (Chromium README.chromium listing); full Unicode/ICU LICENSE text included",
+      "usage": "Qt PDF / PDFium snapshot (ICU Unicode data and libraries)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/icu/README.chromium, chromium/third_party/icu/version.json, chromium/third_party/icu/LICENSE",
+      "attribution_file": "attribution/qtpdf-icu.txt",
+      "text_sha256": "1569ee661852d17400839ec81f1fe2d247eaf882d503b303443120da6254eacd",
+      "text_bytes": 26980,
+      "note": "README.chromium records Version 74-2; version.json records major_version 74. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright © 2016-2023 Unicode, Inc. and other copyright holders listed in LICENSE",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/README.chromium",
+          "sha256": "f9fceb0af677f4085bc1cd245f7af0a990773a8dd7382db627eae14251578ff4"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/version.json",
+          "sha256": "160a1864197fe8afa39b36d4cc6faae5a4ba28c58a23397236574bcce4ca43bd"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/icu/LICENSE",
+          "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee"
+        }
+      ]
+    },
+    {
+      "id": "libjpeg-turbo",
+      "name": "libjpeg-turbo",
+      "module": "Qt PDF",
+      "version": "3.1.0",
+      "license": "IJG, BSD-3-Clause, Zlib",
+      "license_id": "IJG, BSD-3-Clause, Zlib",
+      "usage": "Qt PDF / PDFium snapshot (JPEG codec)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/libjpeg_turbo/README.chromium, chromium/third_party/libjpeg_turbo/LICENSE.md, chromium/third_party/libjpeg_turbo/README.ijg",
+      "attribution_file": "attribution/qtpdf-libjpeg-turbo.txt",
+      "text_sha256": "db2416e9e83c549c1d1efa24109a15b29ef10e9b36a2915376cc32faea416303",
+      "text_bytes": 20369,
+      "note": "README.chromium records Version 3.1.0 and License: IJG, BSD-3, Zlib. The notice includes both LICENSE.md and the full IJG README.ijg required by the IJG license for binary distributions. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright (C) 1991-2020 Thomas G. Lane, Guido Vollbeding (IJG); Copyright (C) 2009-2024 D. R. Commander; Copyright (C) 2015 Viktor Szathmáry (Modified BSD).",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/LICENSE.md",
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/README.ijg"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/README.chromium",
+          "sha256": "7c064a8163041cef3d41727794c4deb97bd23354f065b471b9634405c494ff27"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/LICENSE.md",
+          "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libjpeg_turbo/README.ijg",
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+        }
+      ]
+    },
+    {
+      "id": "libpng",
+      "name": "libpng",
+      "module": "Qt PDF",
+      "version": "1.6.59",
+      "license": "libpng License and PNG Reference Library version 2 (Libpng AND libpng-2.0)",
+      "license_id": "libpng-2.0 AND Libpng",
+      "usage": "Qt PDF / PDFium snapshot (PNG codec)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/libpng/README.chromium, chromium/third_party/libpng/LICENSE",
+      "attribution_file": "attribution/qtpdf-libpng.txt",
+      "text_sha256": "aaaab76869dbb6f628d8853ac6a18b4350f72d6e659e18d3b08264b00d4d474e",
+      "text_bytes": 6631,
+      "note": "README.chromium records Version 1.6.59. The libpng license text is the same as the 1.6.58 copy used by Qt GUI (qtgui-libpng.txt). PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright (c) 1995-2026 The PNG Reference Library Authors; Copyright (c) 2018-2026 Cosmin Truta; and other copyright holders listed in LICENSE.",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libpng/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libpng/README.chromium",
+          "sha256": "3619cb7f0ce582ac311764ebd499805fec7966714fb5c805bffcc9322780e79c"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/libpng/LICENSE",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+        }
+      ]
+    },
+    {
+      "id": "little-cms",
+      "name": "Little CMS",
+      "module": "Qt PDF",
+      "version": "2.15",
+      "license": "MIT License",
+      "license_id": "MIT",
+      "copyright": "Copyright (c) 2023 Marti Maria Saguer",
+      "usage": "Qt PDF / PDFium snapshot (Little CMS color management)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/pdfium/third_party/lcms/README.pdfium, chromium/third_party/pdfium/third_party/lcms/LICENSE",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/lcms/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/lcms/README.pdfium",
+          "sha256": "959c4a0ce2350d8c0d904ae4ba5dab635bd663ae70c60a486ce5b51a449a1ee0"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/third_party/lcms/LICENSE",
+          "sha256": "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31"
+        }
+      ],
+      "attribution_file": "attribution/qtpdf-little-cms.txt",
+      "text_sha256": "e93cdcc9289a7771b1466487b5f9cd71740a9c6999ad32763273c0fcefc68ea1",
+      "text_bytes": 2127,
+      "note": "README.pdfium records Version 2.15 and Revision d0752309ff93f62be246ee9bf18338107f30d485; PDFium local modifications are listed in README.pdfium. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation."
+    },
+    {
+      "id": "pdfium",
+      "name": "PDFium",
+      "module": "Qt PDF",
+      "version": "Chromium 140 snapshot",
+      "license": "BSD-3-Clause",
+      "license_id": "BSD-3-Clause",
+      "usage": "Qt PDF / PDFium snapshot",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/pdfium/README.md, chromium/third_party/pdfium/LICENSE",
+      "attribution_file": "attribution/qtpdf-pdfium.txt",
+      "text_sha256": "a1b90206a21aa7f6733d8e1c3e071f06b0af008e074122eee36949d9ef251ce8",
+      "text_bytes": 14107,
+      "note": "PDFium snapshot in the Chromium 140 source tree; the PDFium licensing page lists PDFium under BSD-3-Clause. PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright 2014 The PDFium Authors",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/README.md",
+          "sha256": "8c2636bc31232704ac645ca708ed78e9500528a94fe3c82962891ad6b2186fa8"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/pdfium/LICENSE",
+          "sha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9"
+        }
+      ]
+    },
+    {
+      "id": "zlib",
+      "name": "zlib",
+      "module": "Qt PDF",
+      "version": "1.3.1",
+      "license": "Zlib",
+      "license_id": "Zlib",
+      "usage": "Qt PDF / PDFium snapshot (zlib compression)",
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/zlib/README.chromium, chromium/third_party/zlib/LICENSE",
+      "attribution_file": "attribution/qtpdf-zlib.txt",
+      "text_sha256": "195eae5567aea22c800e4ef9fa76cd1adf0d3e59189b4238d0d108b8c602bf44",
+      "text_bytes": 1882,
+      "note": "README.chromium records Version 1.3.1; the LICENSE file header identifies the zlib license text version 1.2.12 (same zlib license terms). PySide6 wheels contain no SBOM and no Qt-generated Qt PDF SBOM is published in the open-source Qt 6.12.0 online installer; evidence is the exact Qt WebEngine 6.140.0 source tarball and matching qtwebengine-chromium commit, plus Qt PDF licensing documentation.",
+      "copyright": "Copyright (C) 1995-2022 Jean-loup Gailly and Mark Adler",
+      "license_sources": [
+        "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/zlib/LICENSE"
+      ],
+      "raw_files": [
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/zlib/README.chromium",
+          "sha256": "3bf55fea0d3ace1f22ef1c94e78ac8aef1c69cd397a209949bf65cadb667525b"
+        },
+        {
+          "source": "qtwebengine-chromium@e2b413ea3e2dc3c533335e12297abfda95b26cfa:chromium/third_party/zlib/LICENSE",
+          "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c"
+        }
+      ]
+    },
+    {
+      "id": "llvm",
+      "name": "LLVM Attribution",
+      "module": "Additional",
+      "version": "LLVM 3.6.2",
+      "license": "NCSA and BSD",
+      "license_id": "NCSA and BSD",
+      "usage": "opengl32sw.dll software OpenGL fallback (Mesa llvmpipe) shipped with Qt",
+      "source": "https://doc.qt.io/qt-6/qt-attribution-llvm.html and embedded strings 'LLVM 3.6.2' / 'llvm-mc (based on LLVM 3.6.2)' in opengl32sw.dll (Qt 6.12.0 installer DLL SHA-256 b04de454...; wheel DLL SHA-256 18aedc7a...)",
+      "attribution_file": "attribution/additional-llvm.txt",
+      "text_sha256": "aa50ab5887e7fc01023cbd8ba7ed949a390b2cbec51b9c3581dceec105b3ad19",
+      "text_bytes": 7242,
+      "note": "Version 3.6.2 from embedded strings in the official kit and wheel opengl32sw.dll; the online page is labelled 6.12.1 and describes qdoc/lupdate; in URV the shipped copy is inside opengl32sw.dll."
+    },
+    {
+      "id": "llvmpipe",
+      "name": "Mesa llvmpipe",
+      "module": "Additional",
+      "version": "Mesa 11.2.2",
+      "license": "MIT and BSL-1.0",
+      "license_id": "MIT and BSL-1.0",
+      "usage": "opengl32sw.dll software OpenGL fallback (Mesa llvmpipe) shipped with Qt",
+      "source": "Qt 6.12.0 online installer package 6.12.0-0-202609280346opengl32sw-64-mesa_11_2_2-signed_sha256.7z and https://doc.qt.io/qt-6/qt-attribution-llvmpipe.html",
+      "attribution_file": "attribution/additional-llvmpipe.txt",
+      "text_sha256": "37f5c82d1dccacec313146f5508c5ca2c6bbb4c6a32177207175f463d87b3cb2",
+      "text_bytes": 4900,
+      "note": "Version 11.2.2 from the 6.12.0 installer package filename and the embedded 'Mesa 11.2.2' string in both the official kit and wheel opengl32sw.dll; the online page is labelled 6.12.1."
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "android-native-style",
+      "name": "Native Style for Android",
+      "module": "qtgui",
+      "reason": "Android platform plugin only",
+      "source": "qtbase@v6.12.0:src/3rdparty/android/qt_attribution.json"
+    },
+    {
+      "id": "forkfd",
+      "name": "forkfd",
+      "module": "qtcore",
+      "reason": "Unix platforms only",
+      "source": "qtbase@v6.12.0:src/3rdparty/forkfd/qt_attribution.json"
+    },
+    {
+      "id": "android-gradle-wrapper",
+      "name": "Gradle wrapper",
+      "module": "qtcore",
+      "reason": "Android packaging tool only",
+      "source": "qtbase@v6.12.0:src/3rdparty/gradle/qt_attribution.json"
+    },
+    {
+      "id": "dejayvu",
+      "name": "DejaVu Fonts",
+      "module": "qtgui",
+      "reason": "WebAssembly platform only",
+      "source": "qtbase@v6.12.0:src/3rdparty/wasm/qt_attribution.json"
+    },
+    {
+      "id": "xcb-xinput",
+      "name": "XCB-XInput",
+      "module": "qtgui",
+      "reason": "XCB (X11) platform plugin only",
+      "source": "qtbase@v6.12.0:src/3rdparty/xcb/qt_attribution.json"
+    },
+    {
+      "id": "qeventdispatcher_cf",
+      "name": "QEventDispatcher on macOS",
+      "module": "qtcore",
+      "reason": "macOS only",
+      "source": "qtbase@v6.12.0:src/corelib/kernel/qt_attribution.json"
+    }
+  ],
+  "unresolved": [
+    "F-02 technical notice set is complete for the shipped Qt modules (59 components: 46 from Qt 6.12.0 source tags, 11 Qt PDF 6.140.0 from qtwebengine v6.140.0, 2 opengl32sw.dll components). Counsel review of the MPL-2.0 source-availability statement remains open under D-4 (see MPL-2.0-SOURCE-STATEMENT.md).",
+    "LGPLv3/open-source obligations for Qt/PySide6/shiboken6 remain open under F-01; the F-07 owner decision is GPL-3.0-or-later (root LICENSE), with public source publication complete (GitHub repository public at 1130ed6); F-01 technical Qt compliance package complete (LGPLv3 notice, source offer, and build/relink instructions), with compatibility review (D-3/D-4) and next-candidate verification pending."
+  ],
+  "sboms": [
+    {
+      "name": "qtbase-6.12.0.cdx.json",
+      "path": "sboms/qtbase-6.12.0.cdx.json",
+      "bytes": 307029,
+      "sha256": "1a3fcf6b54e0062a01a5a48bd9022cf9308155aa0bb1d6dab1070d1ee7376366",
+      "source": "Official Qt 6.12.0 online-installer SBOM for qtbase"
+    },
+    {
+      "name": "qtimageformats-6.12.0.cdx.json",
+      "path": "sboms/qtimageformats-6.12.0.cdx.json",
+      "bytes": 24102,
+      "sha256": "51cdf1573ee9af0fa01ecc39d27506ef3a0ffcbf0f1ae9119307a2af142cc02c",
+      "source": "Official Qt 6.12.0 online-installer SBOM for qtimageformats"
+    }
+  ],
+  "other_sbom_file_hashes": {
+    "qtbase-6.12.0.spdx": {
+      "bytes": 2375572,
+      "sha256": "1cbd06d2949e86010d2a03893803b85664c074ae53f79f09af96daafdbc89ce2"
+    },
+    "qtbase-6.12.0.spdx.json": {
+      "bytes": 3908727,
+      "sha256": "ec627100f721386be2a72e904af13f2ef3d52e2714aee3e25db279fc9464884d"
+    },
+    "qtbase-6.12.0.source.spdx": {
+      "bytes": 10750856,
+      "sha256": "9c0252130605a6f21699d847552ea1d1a63c329273165c3021c2979eec366247"
+    },
+    "qtimageformats-6.12.0.spdx": {
+      "bytes": 116501,
+      "sha256": "f3b7f9e85160688d367d60370548557b1cc9e58c45828a1ef5ea4c34f4370693"
+    },
+    "qtimageformats-6.12.0.spdx.json": {
+      "bytes": 189204,
+      "sha256": "13da2710fab5436f59cd7141998df2c7adf19872feee5534bd4ceeae4b2a8737"
+    },
+    "qtimageformats-6.12.0.source.spdx": {
+      "bytes": 213807,
+      "sha256": "f896c4a66c446b25c5d046d7ba1e7deec6369ef4fa8690f89d80215c79bb03d8"
+    }
+  }
+}

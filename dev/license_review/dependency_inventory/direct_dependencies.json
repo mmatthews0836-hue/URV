@@ -1,0 +1,122 @@
+{
+  "schema": "urv-license-review-snapshot/1",
+  "source": "dev/requirements.txt",
+  "requirements": [
+    {
+      "name": "PySide6_Essentials",
+      "normalized_name": "pyside6-essentials",
+      "version": "6.12.0",
+      "extras": "",
+      "hashes": [],
+      "line": 1,
+      "scope": "direct runtime dependency",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    },
+    {
+      "name": "PySide6_Pdf",
+      "normalized_name": "pyside6-pdf",
+      "version": "6.12.0.140",
+      "extras": "",
+      "hashes": [],
+      "line": 2,
+      "scope": "direct runtime dependency",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    },
+    {
+      "name": "pypdfium2",
+      "normalized_name": "pypdfium2",
+      "version": "5.16.0",
+      "extras": "",
+      "hashes": [],
+      "line": 3,
+      "scope": "direct runtime dependency",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    },
+    {
+      "name": "pypdf",
+      "normalized_name": "pypdf",
+      "version": "7.3.1",
+      "extras": "crypto",
+      "hashes": [],
+      "line": 4,
+      "scope": "direct runtime dependency",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    },
+    {
+      "name": "cryptography",
+      "normalized_name": "cryptography",
+      "version": "51.0.1",
+      "extras": "",
+      "hashes": [],
+      "line": 5,
+      "scope": "direct runtime dependency",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    },
+    {
+      "name": "openpyxl",
+      "normalized_name": "openpyxl",
+      "version": "3.1.5",
+      "extras": "",
+      "hashes": [],
+      "line": 6,
+      "scope": "direct runtime dependency",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    },
+    {
+      "name": "defusedxml",
+      "normalized_name": "defusedxml",
+      "version": "0.7.1",
+      "extras": "",
+      "hashes": [],
+      "line": 7,
+      "scope": "direct runtime dependency",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    },
+    {
+      "name": "olefile",
+      "normalized_name": "olefile",
+      "version": "0.47",
+      "extras": "",
+      "hashes": [],
+      "line": 8,
+      "scope": "direct runtime dependency",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    },
+    {
+      "name": "mtdxpdf",
+      "normalized_name": "mtdxpdf",
+      "version": "0.4.0",
+      "extras": "",
+      "hashes": [],
+      "line": 9,
+      "scope": "direct runtime dependency",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    },
+    {
+      "name": "pyflakes",
+      "normalized_name": "pyflakes",
+      "version": "4.1.0",
+      "extras": "",
+      "hashes": [],
+      "line": 10,
+      "scope": "development/build validation only",
+      "source": "dev/requirements.txt",
+      "declared_direct": true
+    }
+  ],
+  "notes": {
+    "runtime_direct_count": 9,
+    "development_direct_count": 1,
+    "pypdf_extras_note": "requirements.txt uses pypdf[crypto]; the extra is satisfied by cryptography.",
+    "pyflakes_note": "pyflakes==4.1.0 is a development/build validation tool and is excluded from the bundled runtime."
+  }
+}

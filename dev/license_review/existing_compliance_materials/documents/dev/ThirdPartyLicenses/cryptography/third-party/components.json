@@ -1,0 +1,1108 @@
+{
+  "schema": "urv-rust-notices/1",
+  "package": "cryptography",
+  "version": "51.0.1",
+  "sbom_file": "sboms/cryptography-rust.cyclonedx.json",
+  "sbom_sha256": "07209067e21905b499e4767ae9b5b4e8088dcca66839f41803a02fa5c6f8f079",
+  "sbom_format": "CycloneDX 1.5",
+  "sbom_timestamp": "2026-12-04T04:01:05.944917700Z",
+  "component_count": 40,
+  "selection_rule": "For OR expressions, select one option in this preference order: MIT, Apache-2.0, BSD-3-Clause, BSD-2-Clause, ISC, Zlib, Unlicense, 0BSD, BSL-1.0, Unicode-3.0, then other. For AND expressions, include every required part (each OR part reduced by the same rule). A WITH exception is kept with its base license (Apache-2.0 WITH LLVM-exception).",
+  "method": "License texts copied from published crate archives via docs.rs source viewer for exact SBOM versions; project repository texts used where the crate archive omitted a license file; cryptography workspace crates use the wheel/project LICENSE.APACHE. On 2026-12-29 the published crate archives (33 crates), the OpenSSL 4.1.1 source archive, and the cryptography 51.0.1 source tag were checked for NOTICE and acknowledgement files.",
+  "components": [
+    {
+      "name": "asn1",
+      "version": "0.25.1",
+      "declared_license": "BSD-3-Clause",
+      "selected_license": "BSD-3-Clause",
+      "selected_license_parts": [
+        "BSD-3-Clause"
+      ],
+      "authors": "Alex Gaynor <alex.gaynor@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) Alex Gaynor and individual contributors.",
+        "1. Redistributions of source code must retain the above copyright notice,",
+        "2. Redistributions in binary form must reproduce the above copyright",
+        "THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND",
+        "DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR"
+      ],
+      "license_files": [
+        "licenses/asn1-0.25.1/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/asn1/0.25.1/source/LICENSE"
+      ],
+      "vcs": "https://github.com/alex/rust-asn1",
+      "note": ""
+    },
+    {
+      "name": "asn1_derive",
+      "version": "0.25.1",
+      "declared_license": "BSD-3-Clause",
+      "selected_license": "BSD-3-Clause",
+      "selected_license_parts": [
+        "BSD-3-Clause"
+      ],
+      "authors": "Alex Gaynor <alex.gaynor@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) Alex Gaynor and individual contributors.",
+        "1. Redistributions of source code must retain the above copyright notice,",
+        "2. Redistributions in binary form must reproduce the above copyright",
+        "THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND",
+        "DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR"
+      ],
+      "license_files": [
+        "licenses/asn1_derive-0.25.1/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/asn1_derive/0.25.1/source/LICENSE"
+      ],
+      "vcs": "https://github.com/alex/rust-asn1",
+      "note": ""
+    },
+    {
+      "name": "base64",
+      "version": "0.23.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Marshall Pierce <marshall@mpierce.org>",
+      "copyright_lines": [
+        "Copyright (c) 2025 Alice Maz, Marshall Pierce",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/base64-0.23.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/base64/0.23.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/marshallpierce/rust-base64",
+      "note": ""
+    },
+    {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The Rust Project Developers",
+      "copyright_lines": [
+        "Copyright (c) 2014 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/bitflags-2.13.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/bitflags/2.13.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/bitflags/bitflags",
+      "note": ""
+    },
+    {
+      "name": "cc",
+      "version": "1.12.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2014 Alex Crichton; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/cc-1.12.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/cc/1.12.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/cc-rs",
+      "note": ""
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/cfg-if-1.0.5/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/cfg-if/1.0.5/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/cfg-if",
+      "note": ""
+    },
+    {
+      "name": "cryptography-cffi",
+      "version": "0.51.1",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "The cryptography developers <cryptography-dev@python.org>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/cryptography-cffi-0.51.1/LICENSE-APACHE"
+      ],
+      "license_sources": [
+        "cryptography 51.0.1 wheel (LICENSE.APACHE); cryptography workspace crate covered by project license"
+      ],
+      "vcs": "",
+      "note": ""
+    },
+    {
+      "name": "cryptography-crypto",
+      "version": "0.51.1",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "The cryptography developers <cryptography-dev@python.org>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/cryptography-crypto-0.51.1/LICENSE-APACHE"
+      ],
+      "license_sources": [
+        "cryptography 51.0.1 wheel (LICENSE.APACHE); cryptography workspace crate covered by project license"
+      ],
+      "vcs": "",
+      "note": ""
+    },
+    {
+      "name": "cryptography-keepalive",
+      "version": "0.51.1",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "The cryptography developers <cryptography-dev@python.org>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/cryptography-keepalive-0.51.1/LICENSE-APACHE"
+      ],
+      "license_sources": [
+        "cryptography 51.0.1 wheel (LICENSE.APACHE); cryptography workspace crate covered by project license"
+      ],
+      "vcs": "",
+      "note": ""
+    },
+    {
+      "name": "cryptography-key-parsing",
+      "version": "0.51.1",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "The cryptography developers <cryptography-dev@python.org>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/cryptography-key-parsing-0.51.1/LICENSE-APACHE"
+      ],
+      "license_sources": [
+        "cryptography 51.0.1 wheel (LICENSE.APACHE); cryptography workspace crate covered by project license"
+      ],
+      "vcs": "",
+      "note": ""
+    },
+    {
+      "name": "cryptography-openssl",
+      "version": "0.51.1",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "The cryptography developers <cryptography-dev@python.org>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/cryptography-openssl-0.51.1/LICENSE-APACHE"
+      ],
+      "license_sources": [
+        "cryptography 51.0.1 wheel (LICENSE.APACHE); cryptography workspace crate covered by project license"
+      ],
+      "vcs": "",
+      "note": ""
+    },
+    {
+      "name": "cryptography-x509",
+      "version": "0.51.1",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "The cryptography developers <cryptography-dev@python.org>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/cryptography-x509-0.51.1/LICENSE-APACHE"
+      ],
+      "license_sources": [
+        "cryptography 51.0.1 wheel (LICENSE.APACHE); cryptography workspace crate covered by project license"
+      ],
+      "vcs": "",
+      "note": ""
+    },
+    {
+      "name": "cryptography-x509-verification",
+      "version": "0.51.1",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "The cryptography developers <cryptography-dev@python.org>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/cryptography-x509-verification-0.51.1/LICENSE-APACHE"
+      ],
+      "license_sources": [
+        "cryptography 51.0.1 wheel (LICENSE.APACHE); cryptography workspace crate covered by project license"
+      ],
+      "vcs": "",
+      "note": ""
+    },
+    {
+      "name": "find-msvc-tools",
+      "version": "0.1.16",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2014 Alex Crichton; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/find-msvc-tools-0.1.16/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/find-msvc-tools/0.1.16/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/cc-rs",
+      "note": ""
+    },
+    {
+      "name": "foreign-types",
+      "version": "0.3.2",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Steven Fackler <sfackler@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2017 The foreign-types Developers",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/foreign-types-0.3.2/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/foreign-types/0.3.2/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/sfackler/foreign-types",
+      "note": ""
+    },
+    {
+      "name": "foreign-types-shared",
+      "version": "0.1.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Steven Fackler <sfackler@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2017 The foreign-types Developers",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/foreign-types-shared-0.1.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/foreign-types-shared/0.1.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/sfackler/foreign-types",
+      "note": ""
+    },
+    {
+      "name": "heck",
+      "version": "0.5.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2015 The Rust Project Developers; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) 2015 The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/heck-0.5.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/heck/0.5.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/withoutboats/heck",
+      "note": ""
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.19",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/itoa-1.0.19/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/itoa/1.0.19/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/itoa",
+      "note": ""
+    },
+    {
+      "name": "libc",
+      "version": "0.2.191",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) The Rust Project Developers; The above copyright notice and this permission notice",
+      "copyright_lines": [
+        "Copyright (c) The Rust Project Developers",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/libc-0.2.191/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/libc/0.2.191/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/libc",
+      "note": ""
+    },
+    {
+      "name": "once_cell",
+      "version": "1.21.4",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Aleksey Kladov <aleksey.kladov@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/once_cell-1.21.4/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/once_cell/1.21.4/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/matklad/once_cell",
+      "note": ""
+    },
+    {
+      "name": "openssl",
+      "version": "0.10.82",
+      "declared_license": "Apache-2.0",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "Steven Fackler <sfackler@gmail.com>",
+      "copyright_lines": [
+        "Copyright 2011-2017 Google Inc."
+      ],
+      "license_files": [
+        "licenses/openssl-0.10.82/LICENSE",
+        "licenses/openssl-0.10.82/LICENSE-APACHE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/openssl/0.10.82/source/LICENSE",
+        "crate archive via docs.rs: https://docs.rs/crate/openssl/0.10.82/source/LICENSE-APACHE",
+        "published crate archive openssl-0.10.82.crate (SHA-256 4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2), member LICENSE-APACHE"
+      ],
+      "vcs": "https://github.com/rust-openssl/rust-openssl",
+      "note": "Crate LICENSE (618 bytes) is a short Apache-2.0 notice; LICENSE-APACHE adds the full Apache-2.0 license text."
+    },
+    {
+      "name": "openssl-macros",
+      "version": "0.1.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Copyright (c) 2022 Steven Fackler; The above copyright notice and this permission notice shall be included in all",
+      "copyright_lines": [
+        "Copyright (c) 2022 Steven Fackler",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/openssl-macros-0.1.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/openssl-macros/0.1.1/source/LICENSE-MIT"
+      ],
+      "vcs": "",
+      "note": ""
+    },
+    {
+      "name": "openssl-sys",
+      "version": "0.9.118",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>, Steven Fackler <sfackler@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/openssl-sys-0.9.118/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/openssl-sys/0.9.118/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-openssl/rust-openssl",
+      "note": ""
+    },
+    {
+      "name": "pem",
+      "version": "4.0.0",
+      "declared_license": "MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Jonathan Creekmore <jonathan@thecreekmores.org>",
+      "copyright_lines": [
+        "Copyright (c) 2016 Jonathan Creekmore",
+        "The above copyright notice and this permission notice shall be included in all",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/pem-4.0.0/LICENSE.md"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pem/4.0.0/source/LICENSE.md"
+      ],
+      "vcs": "https://github.com/jcreekmore/pem-rs.git",
+      "note": ""
+    },
+    {
+      "name": "pkg-config",
+      "version": "0.3.34",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "Copyright (c) 2014 Alex Crichton",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pkg-config-0.3.34/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pkg-config/0.3.34/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/rust-lang/pkg-config-rs",
+      "note": ""
+    },
+    {
+      "name": "portable-atomic",
+      "version": "1.15.0",
+      "declared_license": "Apache-2.0 OR MIT",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "The above copyright notice and this permission notice; SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/portable-atomic-1.15.0/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/portable-atomic/1.15.0/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/taiki-e/portable-atomic",
+      "note": ""
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>, Alex Crichton <alex@alexcrichton.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/proc-macro2-1.0.107/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/proc-macro2/1.0.107/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/proc-macro2",
+      "note": ""
+    },
+    {
+      "name": "pyo3",
+      "version": "0.30.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-0.30.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3/0.30.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": ""
+    },
+    {
+      "name": "pyo3-build-config",
+      "version": "0.30.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-build-config-0.30.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-build-config/0.30.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": ""
+    },
+    {
+      "name": "pyo3-ffi",
+      "version": "0.30.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-ffi-0.30.1/LICENSE-MIT",
+        "licenses/pyo3-ffi-0.30.1/ACKNOWLEDGEMENTS"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-ffi/0.30.1/source/LICENSE-MIT",
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-ffi/0.30.1/source/ACKNOWLEDGEMENTS",
+        "published crate archive pyo3-ffi-0.30.1.crate (SHA-256 5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4), member ACKNOWLEDGEMENTS"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": "ACKNOWLEDGEMENTS states that pyo3-ffi is a Rust reimplementation of the CPython public headers with additional metadata for PyPy and points to CPython and PyPy; included with the MIT license file."
+    },
+    {
+      "name": "pyo3-macros",
+      "version": "0.30.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-macros-0.30.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-macros/0.30.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": ""
+    },
+    {
+      "name": "pyo3-macros-backend",
+      "version": "0.30.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "PyO3 Project and Contributors <https://github.com/PyO3>",
+      "copyright_lines": [
+        "Copyright (c) 2023-present PyO3 Project and Contributors. https://github.com/PyO3",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/pyo3-macros-backend-0.30.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/pyo3-macros-backend/0.30.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/pyo3/pyo3",
+      "note": ""
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/quote-1.0.47/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/quote/1.0.47/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/quote",
+      "note": ""
+    },
+    {
+      "name": "self_cell",
+      "version": "1.3.0",
+      "declared_license": "Apache-2.0 OR GPL-2.0-only",
+      "selected_license": "Apache-2.0",
+      "selected_license_parts": [
+        "Apache-2.0"
+      ],
+      "authors": "Lukas Bergdoll <lukas.bergdoll@gmail.com>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/self_cell-1.3.0/LICENSE-APACHE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/self_cell/1.3.0/source/LICENSE-APACHE"
+      ],
+      "vcs": "https://github.com/Voultapher/self_cell",
+      "note": "Selected Apache-2.0 from Apache-2.0 OR GPL-2.0-only; the GPL-2.0-only option is not relied on."
+    },
+    {
+      "name": "shlex",
+      "version": "2.0.1",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "comex <comexk@gmail.com>, Fenhl <fenhl@fenhl.net>, Adrian Taylor <adetaylor@chromium.org>, Alex Touchet <alextouchet@outlook.com>, Daniel Parks <dp+git@oxidized.org>, Garrett Berg <googberg@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2015 Nicholas Allegra (comex).",
+        "The above copyright notice and this permission notice shall be included in",
+        "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+      ],
+      "license_files": [
+        "licenses/shlex-2.0.1/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/shlex/2.0.1/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/comex/rust-shlex",
+      "note": ""
+    },
+    {
+      "name": "syn",
+      "version": "2.0.119",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/syn-2.0.119/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/syn/2.0.119/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/syn",
+      "note": ""
+    },
+    {
+      "name": "syn",
+      "version": "3.0.10",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/syn-3.0.10/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/syn/3.0.10/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/dtolnay/syn",
+      "note": ""
+    },
+    {
+      "name": "target-lexicon",
+      "version": "0.13.6",
+      "declared_license": "Apache-2.0 WITH LLVM-exception",
+      "selected_license": "Apache-2.0 WITH LLVM-exception",
+      "selected_license_parts": [
+        "Apache-2.0 WITH LLVM-exception"
+      ],
+      "authors": "Dan Gohman <sunfish@mozilla.com>",
+      "copyright_lines": [
+        "\"Licensor\" shall mean the copyright owner or entity authorized by",
+        "the copyright owner that is granting the License.",
+        "copyright notice that is included in or attached to the work",
+        "submitted to Licensor for inclusion in the Work by the copyright owner",
+        "the copyright owner. For the purposes of this definition, \"submitted\"",
+        "designated in writing by the copyright owner as \"Not a Contribution.\"",
+        "2. Grant of Copyright License. Subject to the terms and conditions of",
+        "copyright license to reproduce, prepare Derivative Works of,",
+        "that You distribute, all copyright, patent, trademark, and",
+        "You may add Your own copyright statement to Your modifications and"
+      ],
+      "license_files": [
+        "licenses/target-lexicon-0.13.6/LICENSE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/target-lexicon/0.13.6/source/LICENSE"
+      ],
+      "vcs": "https://github.com/bytecodealliance/target-lexicon",
+      "note": "Copied from published crate archive target-lexicon-0.13.6.crate (SHA-256 8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da); missing trailing blank line corrected 2026-12-29."
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "declared_license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "selected_license": "MIT AND Unicode-3.0",
+      "selected_license_parts": [
+        "MIT",
+        "Unicode-3.0"
+      ],
+      "authors": "David Tolnay <dtolnay@gmail.com>",
+      "copyright_lines": [
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY",
+        "COPYRIGHT AND PERMISSION NOTICE",
+        "Copyright © 1991-2023 Unicode, Inc.",
+        "this copyright and permission notice appear with all copies of the Data",
+        "Files or Software, or (b) this copyright and permission notice appear in",
+        "IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE",
+        "Except as contained in this notice, the name of a copyright holder shall",
+        "authorization of the copyright holder."
+      ],
+      "license_files": [
+        "licenses/unicode-ident-1.0.27/LICENSE-MIT",
+        "licenses/unicode-ident-1.0.27/LICENSE-UNICODE"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/unicode-ident/1.0.27/source/LICENSE-MIT",
+        "crate archive via docs.rs: https://docs.rs/crate/unicode-ident/1.0.27/source/LICENSE-UNICODE"
+      ],
+      "vcs": "https://github.com/dtolnay/unicode-ident",
+      "note": ""
+    },
+    {
+      "name": "vcpkg",
+      "version": "0.2.15",
+      "declared_license": "MIT OR Apache-2.0",
+      "selected_license": "MIT",
+      "selected_license_parts": [
+        "MIT"
+      ],
+      "authors": "Jim McGrath <jimmc2@gmail.com>",
+      "copyright_lines": [
+        "Copyright (c) 2017 Jim McGrath",
+        "The above copyright notice and this permission notice",
+        "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY"
+      ],
+      "license_files": [
+        "licenses/vcpkg-0.2.15/LICENSE-MIT"
+      ],
+      "license_sources": [
+        "crate archive via docs.rs: https://docs.rs/crate/vcpkg/0.2.15/source/LICENSE-MIT"
+      ],
+      "vcs": "https://github.com/mcgoo/vcpkg-rs",
+      "note": "Copied from published crate archive vcpkg-0.2.15.crate (SHA-256 accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426); doubled blank-line formatting artifact corrected 2026-12-29."
+    }
+  ],
+  "notice_verification": {
+    "date": "2026-12-29",
+    "openssl_source": {
+      "archive": "openssl-4.1.1.tar.gz",
+      "bytes": 55863916,
+      "sha256": "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62",
+      "entries": 6387,
+      "license_file": "openssl/LICENSE.txt",
+      "license_bytes": 10175,
+      "license_sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "notice_file_present": false,
+      "acknowledgements_file": "openssl/ACKNOWLEDGEMENTS.md",
+      "acknowledgements_bytes": 159,
+      "acknowledgements_sha256": "58dee45791f007ced048114717f86672778fe75c551827c57e760861446ce3c3",
+      "authors_file": "openssl/AUTHORS.md",
+      "authors_bytes": 1022,
+      "authors_sha256": "b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e",
+      "build_only_external": "external/perl/Text-Template-1.56 (Text::Template 1.56 build-time Perl module used by Configure/dofile.pl; not compiled into _rust.pyd)",
+      "note": "No NOTICE file exists in the source archive. ACKNOWLEDGEMENTS.md only links to https://www.openssl.org/community/thanks.html and is included conservatively; AUTHORS.md lists the OpenSSL copyright authors and is included. The only other license-like file is external/perl/Text-Template-1.56/LICENSE for the build-time Perl module."
+    },
+    "rust_crates": {
+      "checked_published_archives": 33,
+      "notice_files_found": [
+        "pyo3-ffi-0.30.1/ACKNOWLEDGEMENTS"
+      ],
+      "notice_file_present_in_other_crates": false,
+      "added_full_license": "openssl-0.10.82/LICENSE-APACHE (full Apache-2.0 text; the crate LICENSE is a 618-byte notice)",
+      "corrected_copies": [
+        "vcpkg-0.2.15/LICENSE-MIT (removed doubled blank lines)",
+        "target-lexicon-0.13.6/LICENSE (restored trailing blank line)"
+      ],
+      "archive_sha256": {
+        "openssl-0.10.82": "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2",
+        "pyo3-ffi-0.30.1": "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4",
+        "vcpkg-0.2.15": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+        "target-lexicon-0.13.6": "8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+      },
+      "workspace_crates": "Seven cryptography-* 0.51.1 workspace crates are not published separately; checked in the pyca/cryptography tag 51.0.1 source archive (SHA-256 3fe395796769dbccd432fd17ef95c6771e2c089776359e21ade55243a85170d0). Root Cargo.toml declares license Apache-2.0 OR BSD-3-Clause and authors The cryptography developers <cryptography-dev@python.org>; no separate crate NOTICE or acknowledgement files exist; root LICENSE, LICENSE.APACHE, and LICENSE.BSD match the locked wheel. vectors/LICENSE* duplicate the root license files as test data."
+    },
+    "binary_evidence": {
+      "file": "cryptography/hazmat/bindings/_rust.pyd",
+      "bytes": 10275328,
+      "sha256": "2ae1a27cbab160132751b03aea62b83a397ba1c050e17e786204c1061dc3468b",
+      "openssl_version_string": "OpenSSL 4.1.1 1 Dec 2026",
+      "external_openssl_dll_name_strings": [],
+      "observed_published_crate_paths": [
+        "asn1 0.25.1",
+        "base64 0.23.1",
+        "itoa 1.0.19",
+        "once_cell 1.21.4",
+        "openssl-sys 0.9.118",
+        "openssl 0.10.82",
+        "pem 4.0.0",
+        "pyo3-ffi 0.30.1",
+        "pyo3 0.30.1"
+      ],
+      "observed_workspace_crate_paths": [
+        "cryptography-cffi",
+        "cryptography-crypto",
+        "cryptography-keepalive",
+        "cryptography-key-parsing",
+        "cryptography-openssl",
+        "cryptography-x509",
+        "cryptography-x509-verification"
+      ],
+      "note": "The 40-component set is documented as a conservative target-all/build-dependency superset; this is not a full reproducible-build proof."
+    }
+  },
+  "unresolved": [],
+  "openssl": {
+    "component": "OpenSSL",
+    "version": "4.1.1",
+    "declared_license": "Apache-2.0",
+    "source_url": "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz",
+    "source_sha256": "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62",
+    "build_os": "windows",
+    "build_arch": "win64",
+    "build_flags": "no-zlib no-shared no-module no-comp no-apps no-docs no-sm2-precomp no-atexit",
+    "license_file": "openssl/LICENSE.txt",
+    "license_file_sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+    "license_source": "https://raw.githubusercontent.com/openssl/openssl/openssl-4.1.1/LICENSE.txt",
+    "notice_check": "Verified from the published openssl-4.1.1.tar.gz source archive (55,863,916 bytes; SHA-256 cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62; 6,387 entries): no NOTICE file exists. ACKNOWLEDGEMENTS.md (159 bytes; SHA-256 58dee45791f007ced048114717f86672778fe75c551827c57e760861446ce3c3) only links to https://www.openssl.org/community/thanks.html and is included conservatively. AUTHORS.md (1,022 bytes; SHA-256 b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e) lists the OpenSSL copyright authors and is included. external/perl/Text-Template-1.56 is a build-time Perl module used by Configure/dofile.pl and is not compiled into _rust.pyd. No upstream NOTICE text exists.",
+    "notice_probe": {
+      "license_http": "200",
+      "notice_http": "404",
+      "notice_file_present": false,
+      "source_archive_checked": true
+    },
+    "separate_from": "CPython's OpenSSL 3.5.9 copy (see ../../OpenSSL/LICENSE.txt); this SBOM documents the statically linked OpenSSL 4.1.1 inside cryptography's _rust.pyd.",
+    "notice_file_present": false,
+    "source_archive_bytes": 55863916,
+    "source_archive_entries": 6387,
+    "source_archive_verified": true,
+    "authors_file": "openssl/AUTHORS.md",
+    "authors_bytes": 1022,
+    "authors_sha256": "b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e",
+    "acknowledgements_file": "openssl/ACKNOWLEDGEMENTS.md",
+    "acknowledgements_bytes": 159,
+    "acknowledgements_sha256": "58dee45791f007ced048114717f86672778fe75c551827c57e760861446ce3c3",
+    "build_only_external": "external/perl/Text-Template-1.56/LICENSE (Text::Template 1.56; build-time Perl module used by Configure/dofile.pl; not compiled into _rust.pyd)"
+  }
+}

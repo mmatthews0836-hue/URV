@@ -1,0 +1,152 @@
+{
+  "schema": "urv-license-review-snapshot/1",
+  "primary_candidate": {
+    "label": "candidate-003",
+    "path_label": "%USERPROFILE%/OneDrive/URV development/builds/candidate-003",
+    "executable_path_label": "%USERPROFILE%/OneDrive/URV development/builds/candidate-003/dist/URV.exe",
+    "source_commit_recorded": "126a65f",
+    "observed_at_utc": "2026-12-30T14:23:11Z",
+    "executable": {
+      "name": "URV.exe",
+      "bytes": 75883952,
+      "sha256": "2f4a741d48a6efd89e8db6629f438dc1af55b79d31c9200a17f01f61bd7510ee",
+      "build_time_sha256_file": "7a3c37a4d0dba6ae1c8da151c70084ee3b45c7295eb6e9264e417a84ac5a4194",
+      "build_time_sha256_matches_observed": false,
+      "build_time_documented_unsigned_bytes": 75872894,
+      "build_time_documented_unsigned_sha256": "7a3c37a4d0dba6ae1c8da151c70084ee3b45c7295eb6e9264e417a84ac5a4194",
+      "signature_status_file": "Signed",
+      "artifact_observation_note": "The current executable differs in size and SHA-256 from the build-time hash file and is now Authenticode-signed. The build-time hash/status records were not updated."
+    },
+    "observed_pe_and_signature": {
+      "FileVersion": "0.4.2",
+      "ProductVersion": "0.4.2",
+      "FileDescription": "Universal Regulatory Viewer (URV)",
+      "CompanyName": "Michael Matthews",
+      "LegalCopyright": "Copyright c 2026 Michael Matthews",
+      "Status": "Valid",
+      "StatusMessage": "Signature verified.",
+      "SignatureType": "Authenticode",
+      "Signer": "CN=Michael Matthews, O=Michael Matthews, L=Frederick, S=Maryland, C=US",
+      "Issuer": "CN=SSL.com Code Signing Intermediate CA RSA R1, O=SSL Corp, L=Houston, S=Texas, C=US",
+      "NotAfter": "12/07/2027 15:23:12",
+      "TimeStamper": "CN=SSL.com Timestamping Unit 2026 E1, O=SSL Corp, L=Houston, S=Texas, C=US"
+    },
+    "notice_package": {
+      "path_label": "%USERPROFILE%/OneDrive/URV development/builds/candidate-003/dist/THIRD-PARTY-NOTICES",
+      "top_level_entries": [
+        "LICENSE",
+        "README.md",
+        "THIRD-PARTY-LICENSES.md",
+        "licenses",
+        "manifest.json"
+      ],
+      "manifest_schema": "urv-third-party-notices/1",
+      "application": {
+        "name": "Universal Regulatory Viewer",
+        "executable": "URV.exe",
+        "version": "0.4.2",
+        "platform": "Windows x64",
+        "license": "GPL-3.0-or-later",
+        "license_file": "LICENSE"
+      },
+      "component_count": 259,
+      "component_scopes": {
+        "cryptography-rust": 40,
+        "mtdxpdf-rust": 130,
+        "python-package": 13,
+        "qt-third-party": 59,
+        "runtime": 8,
+        "skia": 9
+      },
+      "manifest_file_count": 335,
+      "actual_file_count_including_manifest": 336,
+      "actual_license_directory_file_count": 332,
+      "manifest_hash_mismatches": [],
+      "manifest_missing_files": [],
+      "extra_files_not_in_manifest": [],
+      "manifest_unresolved_ids": [
+        "F-01",
+        "F-07",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-08"
+      ],
+      "root_license_matches_repo_license": true,
+      "root_license_sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "manifest_integrity_ok": true
+    },
+    "snapshot_copies": [
+      {
+        "source": "candidate-003/build/release/URV.exe.sha256",
+        "copy": "snapshots/release_artifacts/candidate-003/build_release/URV.exe.sha256",
+        "bytes": 75,
+        "sha256": "44caec581a889715aab123560332b3638eda122bd3f2da0725b1f61915c65fec"
+      },
+      {
+        "source": "candidate-003/build/release/signature-status.txt",
+        "copy": "snapshots/release_artifacts/candidate-003/build_release/signature-status.txt",
+        "bytes": 8,
+        "sha256": "547e7e81b8eb3e9b8e6af0b9d3ca9726a025028953e3d4f77dda5a6dad6e48d9"
+      },
+      {
+        "source": "candidate-003/build/release/components.json",
+        "copy": "snapshots/release_artifacts/candidate-003/build_release/components.json",
+        "bytes": 1375,
+        "sha256": "ed32c38608e27c8c684cf1ab1bb8d03ee3decc4ced0b35f04fbdcc9a934f3552"
+      },
+      {
+        "source": "candidate-003/build/release/bundled-resources.json",
+        "copy": "snapshots/release_artifacts/candidate-003/build_release/bundled-resources.json",
+        "bytes": 91199,
+        "sha256": "6c4f1469fc612c74ce7278e00f20a0b9991a68b030f4d9a4dffac36c3551b844"
+      },
+      {
+        "source": "candidate-003/dist/THIRD-PARTY-NOTICES/LICENSE",
+        "copy": "snapshots/release_artifacts/candidate-003/notice_package/LICENSE",
+        "bytes": 35147,
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "source": "candidate-003/dist/THIRD-PARTY-NOTICES/README.md",
+        "copy": "snapshots/release_artifacts/candidate-003/notice_package/README.md",
+        "bytes": 16134,
+        "sha256": "30932812988ee592d3f22405468af4791ac65a2ce39eb57b29562fe791376af9"
+      },
+      {
+        "source": "candidate-003/dist/THIRD-PARTY-NOTICES/THIRD-PARTY-LICENSES.md",
+        "copy": "snapshots/release_artifacts/candidate-003/notice_package/THIRD-PARTY-LICENSES.md",
+        "bytes": 52680,
+        "sha256": "d569311f0faee22e6ab8d7bf463ad66b962b7393e74ab244b2f73593e3f65fd1"
+      },
+      {
+        "source": "candidate-003/dist/THIRD-PARTY-NOTICES/manifest.json",
+        "copy": "snapshots/release_artifacts/candidate-003/notice_package/manifest.json",
+        "bytes": 188379,
+        "sha256": "0f832bbbb1bf06dd546cbe439c0e40529e80a05e2442be93d6fb82d405276b67"
+      }
+    ]
+  },
+  "other_candidates": [
+    {
+      "label": "candidate-001",
+      "path_label": "C:/URV-builds/candidate-001",
+      "distribution_status": "Older unsigned evaluation candidate; not the review target",
+      "recorded_executable_bytes": 78268468,
+      "recorded_executable_sha256": "2a41efda00db040d344403f486ed39205f7ff38caad12f0d783e0839121474ea",
+      "recorded_signature_status": "NotSigned",
+      "exists": true
+    },
+    {
+      "label": "candidate-002",
+      "path_label": "C:/URV-builds/candidate-002",
+      "distribution_status": "Older unsigned evaluation candidate; not the review target",
+      "recorded_executable_bytes": 75870983,
+      "recorded_executable_sha256": "2159b2d91f305e4f6b8ac5ab7977e8e1c8d6dee71ae7ead597bcc47720410ac8",
+      "recorded_signature_status": "NotSigned",
+      "exists": true
+    }
+  ]
+}

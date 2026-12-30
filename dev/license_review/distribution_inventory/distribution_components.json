@@ -1,0 +1,4115 @@
+{
+  "schema": "urv-license-review-snapshot/1",
+  "candidate": "candidate-003",
+  "runtime_python_packages": [
+    {
+      "id": "package:cffi",
+      "scope": "python-package",
+      "name": "cffi",
+      "version": "2.1.1",
+      "license": "MIT-0",
+      "notices": [
+        "licenses/cffi/LICENSE"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:cryptography",
+      "scope": "python-package",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "notices": [
+        "licenses/cryptography/LICENSE",
+        "licenses/cryptography/LICENSE.APACHE",
+        "licenses/cryptography/LICENSE.BSD",
+        "licenses/cryptography/third-party/README.md",
+        "licenses/cryptography/third-party/components.json",
+        "licenses/cryptography/third-party/openssl/LICENSE.txt",
+        "licenses/cryptography/third-party/openssl/AUTHORS.md",
+        "licenses/cryptography/third-party/openssl/ACKNOWLEDGEMENTS.md",
+        "licenses/cryptography/sboms/sbom.json",
+        "licenses/cryptography/sboms/cryptography-rust.cyclonedx.json"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:defusedxml",
+      "scope": "python-package",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "license": "PSF-2.0",
+      "notices": [
+        "licenses/defusedxml/LICENSE"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:et-xmlfile",
+      "scope": "python-package",
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "license": "MIT",
+      "notices": [
+        "licenses/et_xmlfile/LICENCE.rst",
+        "licenses/et_xmlfile/LICENCE.python",
+        "licenses/et_xmlfile/AUTHORS.txt"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:mtdxpdf",
+      "scope": "python-package",
+      "name": "mtdxpdf",
+      "version": "0.4.0",
+      "license": "MIT (plus bundled third-party notices)",
+      "notices": [
+        "licenses/mtdxpdf/LICENSE",
+        "licenses/mtdxpdf/fonts/README.md",
+        "licenses/mtdxpdf/third-party/README.md",
+        "licenses/mtdxpdf/third-party/components.json",
+        "licenses/mtdxpdf/third-party/skia/NOTICE.md",
+        "licenses/mtdxpdf/third-party/skia/LICENSE.txt",
+        "licenses/mtdxpdf/sboms/dxpdf.cyclonedx.json"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:olefile",
+      "scope": "python-package",
+      "name": "olefile",
+      "version": "0.47",
+      "license": "BSD (package metadata)",
+      "notices": [
+        "licenses/olefile/olefile-0.47.dist-info/LICENSE.txt",
+        "licenses/olefile/olefile/LICENSE.txt",
+        "licenses/olefile/olefile/doc/License.html",
+        "licenses/olefile/olefile/doc/License.md"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:openpyxl",
+      "scope": "python-package",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "license": "MIT",
+      "notices": [
+        "licenses/openpyxl/LICENCE.rst"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:pycparser",
+      "scope": "python-package",
+      "name": "pycparser",
+      "version": "3.12",
+      "license": "BSD-3-Clause",
+      "notices": [
+        "licenses/pycparser/LICENSE"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:pypdf",
+      "scope": "python-package",
+      "name": "pypdf",
+      "version": "7.3.1",
+      "license": "BSD-3-Clause",
+      "notices": [
+        "licenses/pypdf/LICENSE"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:pypdfium2",
+      "scope": "python-package",
+      "name": "pypdfium2",
+      "version": "5.16.0",
+      "license": "BSD-3-Clause AND Apache-2.0 AND CC-BY-4.0 AND bundled component licenses",
+      "notices": [
+        "licenses/pypdfium2/LICENSES/BSD-3-Clause.txt",
+        "licenses/pypdfium2/LICENSES/Apache-2.0.txt",
+        "licenses/pypdfium2/LICENSES/CC-BY-4.0.txt",
+        "licenses/pypdfium2/BUILD_LICENSES/pdfium.txt"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:pyside6-essentials",
+      "scope": "python-package",
+      "name": "PySide6_Essentials",
+      "version": "6.12.0",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "notices": [
+        "licenses/Qt/LGPL-3.0-only.txt",
+        "licenses/Qt/GPL-2.0-only.txt",
+        "licenses/Qt/GPL-3.0-only.txt",
+        "licenses/Qt/PySide6_Essentials/LicenseRef-Qt-Commercial.txt",
+        "licenses/Qt/third-party/README.md",
+        "licenses/Qt/third-party/SHIPPED-INVENTORY.md",
+        "licenses/Qt/third-party/LGPL-OBLIGATIONS.md"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:pyside6-pdf",
+      "scope": "python-package",
+      "name": "PySide6_Pdf",
+      "version": "6.12.0.140",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only (plus Qt PDF third-party components)",
+      "notices": [
+        "licenses/Qt/LGPL-3.0-only.txt",
+        "licenses/Qt/GPL-2.0-only.txt",
+        "licenses/Qt/GPL-3.0-only.txt",
+        "licenses/Qt/PySide6_Pdf/LicenseRef-Qt-Commercial.txt",
+        "licenses/Qt/third-party/README.md",
+        "licenses/Qt/third-party/SHIPPED-INVENTORY.md",
+        "licenses/Qt/third-party/LGPL-OBLIGATIONS.md"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "package:shiboken6",
+      "scope": "python-package",
+      "name": "shiboken6",
+      "version": "6.12.0",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "notices": [
+        "licenses/Qt/LGPL-3.0-only.txt",
+        "licenses/Qt/GPL-2.0-only.txt",
+        "licenses/Qt/GPL-3.0-only.txt",
+        "licenses/Qt/shiboken6/LicenseRef-Qt-Commercial.txt",
+        "licenses/Qt/third-party/README.md",
+        "licenses/Qt/third-party/LGPL-OBLIGATIONS.md"
+      ],
+      "status": "included"
+    }
+  ],
+  "runtime_infrastructure": [
+    {
+      "id": "runtime:cpython",
+      "scope": "runtime",
+      "name": "CPython",
+      "version": "3.15.2",
+      "license": "PSF-2.0 plus incorporated-component notices in licenses/Python/LICENSE.txt",
+      "notices": [
+        "licenses/Python/LICENSE.txt"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "runtime:msvc",
+      "scope": "runtime",
+      "name": "Microsoft Visual C++ Runtime",
+      "version": "14.44.35211.0 (bundled wheel DLLs; vcamp140/vcomp140 wheel copies 14.24.28127.4 are not bundled); 14.51.36247.0 (PythonCore)",
+      "license": "Microsoft Software License Terms (redistribution limited to licensed Visual Studio users)",
+      "status": "open: D-5 entitlement and legal review of Qt-signed copies (F-05 technical work complete)",
+      "notices": [
+        "licenses/Microsoft/MSVC-RUNTIME.md"
+      ]
+    },
+    {
+      "id": "runtime:openssl-cpython",
+      "scope": "runtime",
+      "name": "OpenSSL (CPython runtime copy)",
+      "version": "3.5.9",
+      "license": "Apache-2.0",
+      "notices": [
+        "licenses/OpenSSL/LICENSE.txt"
+      ],
+      "note": "Separate from OpenSSL 4.1.1 statically linked in cryptography's _rust.pyd.",
+      "status": "included"
+    },
+    {
+      "id": "runtime:openssl-cryptography",
+      "scope": "runtime",
+      "name": "OpenSSL (cryptography native extension copy)",
+      "version": "4.1.1",
+      "license": "Apache-2.0",
+      "notices": [
+        "licenses/cryptography/third-party/openssl/LICENSE.txt",
+        "licenses/cryptography/third-party/openssl/AUTHORS.md",
+        "licenses/cryptography/third-party/openssl/ACKNOWLEDGEMENTS.md",
+        "licenses/cryptography/sboms/sbom.json"
+      ],
+      "note": "No NOTICE file exists in the openssl-4.1.1 source archive; AUTHORS.md and ACKNOWLEDGEMENTS.md are included; external/perl/Text-Template is build-time only.",
+      "status": "included"
+    },
+    {
+      "id": "runtime:pyinstaller",
+      "scope": "runtime",
+      "name": "PyInstaller (bootloader)",
+      "version": "6.22.3",
+      "license": "GPL-2.0-or-later with bootloader exception",
+      "notices": [
+        "licenses/PyInstaller/COPYING.txt"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "runtime:pyinstaller-hooks-contrib",
+      "scope": "runtime",
+      "name": "PyInstaller Community Hooks",
+      "version": "2026.9",
+      "license": "GPL-2.0-or-later (standard hooks); Apache-2.0 (runtime hooks)",
+      "notices": [
+        "licenses/PyInstaller/hooks-contrib-LICENSE.txt"
+      ],
+      "status": "included"
+    },
+    {
+      "id": "runtime:qt-bindings",
+      "scope": "runtime",
+      "name": "Qt / PySide6 / shiboken6",
+      "version": "6.12.0",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only (commercial alternative; entitlement not evidenced)",
+      "status": "open: LGPLv3 obligations under F-01",
+      "notices": [
+        "licenses/Qt/LGPL-3.0-only.txt",
+        "licenses/Qt/GPL-2.0-only.txt",
+        "licenses/Qt/GPL-3.0-only.txt",
+        "licenses/Qt/third-party/README.md",
+        "licenses/Qt/third-party/LGPL-OBLIGATIONS.md"
+      ]
+    },
+    {
+      "id": "runtime:sqlite",
+      "scope": "runtime",
+      "name": "SQLite",
+      "version": "3.53.4",
+      "license": "Public domain",
+      "notices": [
+        "licenses/SQLite/NOTICE.txt"
+      ],
+      "status": "included"
+    }
+  ],
+  "notice_component_total": 259,
+  "notice_components": [
+    {
+      "id": "cryptography-crate:asn1@0.25.1",
+      "scope": "cryptography-rust",
+      "name": "asn1",
+      "version": "0.25.1",
+      "license": "BSD-3-Clause",
+      "declared_license": "BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/asn1-0.25.1/LICENSE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/asn1-0.25.1/LICENSE"
+    },
+    {
+      "id": "cryptography-crate:asn1_derive@0.25.1",
+      "scope": "cryptography-rust",
+      "name": "asn1_derive",
+      "version": "0.25.1",
+      "license": "BSD-3-Clause",
+      "declared_license": "BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/asn1_derive-0.25.1/LICENSE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/asn1_derive-0.25.1/LICENSE"
+    },
+    {
+      "id": "cryptography-crate:base64@0.23.1",
+      "scope": "cryptography-rust",
+      "name": "base64",
+      "version": "0.23.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/base64-0.23.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/base64-0.23.1/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:bitflags@2.13.2",
+      "scope": "cryptography-rust",
+      "name": "bitflags",
+      "version": "2.13.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/bitflags-2.13.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/bitflags-2.13.2/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:cc@1.12.0",
+      "scope": "cryptography-rust",
+      "name": "cc",
+      "version": "1.12.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/cc-1.12.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/cc-1.12.0/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:cfg-if@1.0.5",
+      "scope": "cryptography-rust",
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/cfg-if-1.0.5/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/cfg-if-1.0.5/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:cryptography-cffi@0.51.1",
+      "scope": "cryptography-rust",
+      "name": "cryptography-cffi",
+      "version": "0.51.1",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/cryptography-cffi-0.51.1/LICENSE-APACHE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/cryptography-cffi-0.51.1/LICENSE-APACHE"
+    },
+    {
+      "id": "cryptography-crate:cryptography-crypto@0.51.1",
+      "scope": "cryptography-rust",
+      "name": "cryptography-crypto",
+      "version": "0.51.1",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/cryptography-crypto-0.51.1/LICENSE-APACHE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/cryptography-crypto-0.51.1/LICENSE-APACHE"
+    },
+    {
+      "id": "cryptography-crate:cryptography-keepalive@0.51.1",
+      "scope": "cryptography-rust",
+      "name": "cryptography-keepalive",
+      "version": "0.51.1",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/cryptography-keepalive-0.51.1/LICENSE-APACHE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/cryptography-keepalive-0.51.1/LICENSE-APACHE"
+    },
+    {
+      "id": "cryptography-crate:cryptography-key-parsing@0.51.1",
+      "scope": "cryptography-rust",
+      "name": "cryptography-key-parsing",
+      "version": "0.51.1",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/cryptography-key-parsing-0.51.1/LICENSE-APACHE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/cryptography-key-parsing-0.51.1/LICENSE-APACHE"
+    },
+    {
+      "id": "cryptography-crate:cryptography-openssl@0.51.1",
+      "scope": "cryptography-rust",
+      "name": "cryptography-openssl",
+      "version": "0.51.1",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/cryptography-openssl-0.51.1/LICENSE-APACHE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/cryptography-openssl-0.51.1/LICENSE-APACHE"
+    },
+    {
+      "id": "cryptography-crate:cryptography-x509-verification@0.51.1",
+      "scope": "cryptography-rust",
+      "name": "cryptography-x509-verification",
+      "version": "0.51.1",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/cryptography-x509-verification-0.51.1/LICENSE-APACHE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/cryptography-x509-verification-0.51.1/LICENSE-APACHE"
+    },
+    {
+      "id": "cryptography-crate:cryptography-x509@0.51.1",
+      "scope": "cryptography-rust",
+      "name": "cryptography-x509",
+      "version": "0.51.1",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/cryptography-x509-0.51.1/LICENSE-APACHE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/cryptography-x509-0.51.1/LICENSE-APACHE"
+    },
+    {
+      "id": "cryptography-crate:find-msvc-tools@0.1.16",
+      "scope": "cryptography-rust",
+      "name": "find-msvc-tools",
+      "version": "0.1.16",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/find-msvc-tools-0.1.16/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/find-msvc-tools-0.1.16/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:foreign-types-shared@0.1.1",
+      "scope": "cryptography-rust",
+      "name": "foreign-types-shared",
+      "version": "0.1.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/foreign-types-shared-0.1.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/foreign-types-shared-0.1.1/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:foreign-types@0.3.2",
+      "scope": "cryptography-rust",
+      "name": "foreign-types",
+      "version": "0.3.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/foreign-types-0.3.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/foreign-types-0.3.2/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:heck@0.5.0",
+      "scope": "cryptography-rust",
+      "name": "heck",
+      "version": "0.5.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/heck-0.5.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/heck-0.5.0/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:itoa@1.0.19",
+      "scope": "cryptography-rust",
+      "name": "itoa",
+      "version": "1.0.19",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/itoa-1.0.19/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/itoa-1.0.19/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:libc@0.2.191",
+      "scope": "cryptography-rust",
+      "name": "libc",
+      "version": "0.2.191",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/libc-0.2.191/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/libc-0.2.191/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:once_cell@1.21.4",
+      "scope": "cryptography-rust",
+      "name": "once_cell",
+      "version": "1.21.4",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/once_cell-1.21.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/once_cell-1.21.4/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:openssl-macros@0.1.1",
+      "scope": "cryptography-rust",
+      "name": "openssl-macros",
+      "version": "0.1.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/openssl-macros-0.1.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/openssl-macros-0.1.1/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:openssl-sys@0.9.118",
+      "scope": "cryptography-rust",
+      "name": "openssl-sys",
+      "version": "0.9.118",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/openssl-sys-0.9.118/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/openssl-sys-0.9.118/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:openssl@0.10.82",
+      "scope": "cryptography-rust",
+      "name": "openssl",
+      "version": "0.10.82",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/openssl-0.10.82/LICENSE",
+        "licenses/cryptography/third-party/licenses/openssl-0.10.82/LICENSE-APACHE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/openssl-0.10.82/LICENSE, licenses/cryptography/third-party/licenses/openssl-0.10.82/LICENSE-APACHE"
+    },
+    {
+      "id": "cryptography-crate:pem@4.0.0",
+      "scope": "cryptography-rust",
+      "name": "pem",
+      "version": "4.0.0",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/pem-4.0.0/LICENSE.md"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/pem-4.0.0/LICENSE.md"
+    },
+    {
+      "id": "cryptography-crate:pkg-config@0.3.34",
+      "scope": "cryptography-rust",
+      "name": "pkg-config",
+      "version": "0.3.34",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/pkg-config-0.3.34/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/pkg-config-0.3.34/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:portable-atomic@1.15.0",
+      "scope": "cryptography-rust",
+      "name": "portable-atomic",
+      "version": "1.15.0",
+      "license": "MIT",
+      "declared_license": "Apache-2.0 OR MIT",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/portable-atomic-1.15.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/portable-atomic-1.15.0/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:proc-macro2@1.0.107",
+      "scope": "cryptography-rust",
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/proc-macro2-1.0.107/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/proc-macro2-1.0.107/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:pyo3-build-config@0.30.1",
+      "scope": "cryptography-rust",
+      "name": "pyo3-build-config",
+      "version": "0.30.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/pyo3-build-config-0.30.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/pyo3-build-config-0.30.1/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:pyo3-ffi@0.30.1",
+      "scope": "cryptography-rust",
+      "name": "pyo3-ffi",
+      "version": "0.30.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/pyo3-ffi-0.30.1/LICENSE-MIT",
+        "licenses/cryptography/third-party/licenses/pyo3-ffi-0.30.1/ACKNOWLEDGEMENTS"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/pyo3-ffi-0.30.1/LICENSE-MIT, licenses/cryptography/third-party/licenses/pyo3-ffi-0.30.1/ACKNOWLEDGEMENTS"
+    },
+    {
+      "id": "cryptography-crate:pyo3-macros-backend@0.30.1",
+      "scope": "cryptography-rust",
+      "name": "pyo3-macros-backend",
+      "version": "0.30.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/pyo3-macros-backend-0.30.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/pyo3-macros-backend-0.30.1/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:pyo3-macros@0.30.1",
+      "scope": "cryptography-rust",
+      "name": "pyo3-macros",
+      "version": "0.30.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/pyo3-macros-0.30.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/pyo3-macros-0.30.1/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:pyo3@0.30.1",
+      "scope": "cryptography-rust",
+      "name": "pyo3",
+      "version": "0.30.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/pyo3-0.30.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/pyo3-0.30.1/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:quote@1.0.47",
+      "scope": "cryptography-rust",
+      "name": "quote",
+      "version": "1.0.47",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/quote-1.0.47/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/quote-1.0.47/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:self_cell@1.3.0",
+      "scope": "cryptography-rust",
+      "name": "self_cell",
+      "version": "1.3.0",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0 OR GPL-2.0-only",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/self_cell-1.3.0/LICENSE-APACHE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/self_cell-1.3.0/LICENSE-APACHE"
+    },
+    {
+      "id": "cryptography-crate:shlex@2.0.1",
+      "scope": "cryptography-rust",
+      "name": "shlex",
+      "version": "2.0.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/shlex-2.0.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/shlex-2.0.1/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:syn@2.0.119",
+      "scope": "cryptography-rust",
+      "name": "syn",
+      "version": "2.0.119",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/syn-2.0.119/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/syn-2.0.119/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:syn@3.0.10",
+      "scope": "cryptography-rust",
+      "name": "syn",
+      "version": "3.0.10",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/syn-3.0.10/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/syn-3.0.10/LICENSE-MIT"
+    },
+    {
+      "id": "cryptography-crate:target-lexicon@0.13.6",
+      "scope": "cryptography-rust",
+      "name": "target-lexicon",
+      "version": "0.13.6",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "declared_license": "Apache-2.0 WITH LLVM-exception",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/target-lexicon-0.13.6/LICENSE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/target-lexicon-0.13.6/LICENSE"
+    },
+    {
+      "id": "cryptography-crate:unicode-ident@1.0.27",
+      "scope": "cryptography-rust",
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "license": "MIT AND Unicode-3.0",
+      "declared_license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/unicode-ident-1.0.27/LICENSE-MIT",
+        "licenses/cryptography/third-party/licenses/unicode-ident-1.0.27/LICENSE-UNICODE"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/unicode-ident-1.0.27/LICENSE-MIT, licenses/cryptography/third-party/licenses/unicode-ident-1.0.27/LICENSE-UNICODE"
+    },
+    {
+      "id": "cryptography-crate:vcpkg@0.2.15",
+      "scope": "cryptography-rust",
+      "name": "vcpkg",
+      "version": "0.2.15",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/cryptography/third-party/licenses/vcpkg-0.2.15/LICENSE-MIT"
+      ],
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/licenses/vcpkg-0.2.15/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:adler2@2.0.1",
+      "scope": "mtdxpdf-rust",
+      "name": "adler2",
+      "version": "2.0.1",
+      "license": "MIT",
+      "declared_license": "0BSD OR MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/adler2-2.0.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/adler2-2.0.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:aho-corasick@1.1.4",
+      "scope": "mtdxpdf-rust",
+      "name": "aho-corasick",
+      "version": "1.1.4",
+      "license": "MIT",
+      "declared_license": "Unlicense OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/aho-corasick-1.1.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/aho-corasick-1.1.4/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:alloc-no-stdlib@2.0.4",
+      "scope": "mtdxpdf-rust",
+      "name": "alloc-no-stdlib",
+      "version": "2.0.4",
+      "license": "BSD-3-Clause",
+      "declared_license": "BSD-3-Clause",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/alloc-no-stdlib-2.0.4/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/alloc-no-stdlib-2.0.4/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:alloc-stdlib@0.2.4",
+      "scope": "mtdxpdf-rust",
+      "name": "alloc-stdlib",
+      "version": "0.2.4",
+      "license": "BSD-3-Clause",
+      "declared_license": "BSD-3-Clause",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/alloc-stdlib-0.2.4/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/alloc-stdlib-0.2.4/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:allocator-api2@0.2.21",
+      "scope": "mtdxpdf-rust",
+      "name": "allocator-api2",
+      "version": "0.2.21",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/allocator-api2-0.2.21/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/allocator-api2-0.2.21/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:anstream@1.0.0",
+      "scope": "mtdxpdf-rust",
+      "name": "anstream",
+      "version": "1.0.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/anstream-1.0.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/anstream-1.0.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:anstyle-parse@1.0.0",
+      "scope": "mtdxpdf-rust",
+      "name": "anstyle-parse",
+      "version": "1.0.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/anstyle-parse-1.0.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/anstyle-parse-1.0.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:anstyle-query@1.1.5",
+      "scope": "mtdxpdf-rust",
+      "name": "anstyle-query",
+      "version": "1.1.5",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/anstyle-query-1.1.5/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/anstyle-query-1.1.5/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:anstyle-wincon@3.0.11",
+      "scope": "mtdxpdf-rust",
+      "name": "anstyle-wincon",
+      "version": "3.0.11",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/anstyle-wincon-3.0.11/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/anstyle-wincon-3.0.11/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:anstyle@1.0.14",
+      "scope": "mtdxpdf-rust",
+      "name": "anstyle",
+      "version": "1.0.14",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/anstyle-1.0.14/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/anstyle-1.0.14/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:arrayvec@0.7.8",
+      "scope": "mtdxpdf-rust",
+      "name": "arrayvec",
+      "version": "0.7.8",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/arrayvec-0.7.8/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/arrayvec-0.7.8/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:autocfg@1.5.1",
+      "scope": "mtdxpdf-rust",
+      "name": "autocfg",
+      "version": "1.5.1",
+      "license": "MIT",
+      "declared_license": "Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/autocfg-1.5.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/autocfg-1.5.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:base64@0.22.1",
+      "scope": "mtdxpdf-rust",
+      "name": "base64",
+      "version": "0.22.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/base64-0.22.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/base64-0.22.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:bindgen@0.72.1",
+      "scope": "mtdxpdf-rust",
+      "name": "bindgen",
+      "version": "0.72.1",
+      "license": "BSD-3-Clause",
+      "declared_license": "BSD-3-Clause",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/bindgen-0.72.1/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/bindgen-0.72.1/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:bitflags@1.3.2",
+      "scope": "mtdxpdf-rust",
+      "name": "bitflags",
+      "version": "1.3.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/bitflags-1.3.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/bitflags-1.3.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:bitflags@2.13.1",
+      "scope": "mtdxpdf-rust",
+      "name": "bitflags",
+      "version": "2.13.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/bitflags-2.13.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/bitflags-2.13.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:brotli-decompressor@4.0.3",
+      "scope": "mtdxpdf-rust",
+      "name": "brotli-decompressor",
+      "version": "4.0.3",
+      "license": "BSD-3-Clause",
+      "declared_license": "BSD-3-Clause OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/brotli-decompressor-4.0.3/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/brotli-decompressor-4.0.3/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:brotli@7.0.0",
+      "scope": "mtdxpdf-rust",
+      "name": "brotli",
+      "version": "7.0.0",
+      "license": "BSD-3-Clause AND MIT",
+      "declared_license": "BSD-3-Clause AND MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/brotli-7.0.0/LICENSE.BSD-3-Clause",
+        "licenses/mtdxpdf/third-party/licenses/brotli-7.0.0/LICENSE.MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/brotli-7.0.0/LICENSE.BSD-3-Clause, licenses/mtdxpdf/third-party/licenses/brotli-7.0.0/LICENSE.MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:bumpalo@3.20.3",
+      "scope": "mtdxpdf-rust",
+      "name": "bumpalo",
+      "version": "3.20.3",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/bumpalo-3.20.3/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/bumpalo-3.20.3/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:bytemuck@1.25.2",
+      "scope": "mtdxpdf-rust",
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "license": "MIT",
+      "declared_license": "Zlib OR Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/bytemuck-1.25.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/bytemuck-1.25.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:bytemuck_derive@1.11.0",
+      "scope": "mtdxpdf-rust",
+      "name": "bytemuck_derive",
+      "version": "1.11.0",
+      "license": "MIT",
+      "declared_license": "Zlib OR Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/bytemuck_derive-1.11.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/bytemuck_derive-1.11.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:cc@1.4.0",
+      "scope": "mtdxpdf-rust",
+      "name": "cc",
+      "version": "1.4.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/cc-1.4.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/cc-1.4.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:cexpr@0.6.0",
+      "scope": "mtdxpdf-rust",
+      "name": "cexpr",
+      "version": "0.6.0",
+      "license": "MIT",
+      "declared_license": "Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/cexpr-0.6.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/cexpr-0.6.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:cfg-if@1.0.4",
+      "scope": "mtdxpdf-rust",
+      "name": "cfg-if",
+      "version": "1.0.4",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/cfg-if-1.0.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/cfg-if-1.0.4/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:clang-sys@1.8.1",
+      "scope": "mtdxpdf-rust",
+      "name": "clang-sys",
+      "version": "1.8.1",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/clang-sys-1.8.1/LICENSE.txt"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/clang-sys-1.8.1/LICENSE.txt"
+    },
+    {
+      "id": "mtdxpdf-crate:clap@4.6.4",
+      "scope": "mtdxpdf-rust",
+      "name": "clap",
+      "version": "4.6.4",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/clap-4.6.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/clap-4.6.4/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:clap_builder@4.6.2",
+      "scope": "mtdxpdf-rust",
+      "name": "clap_builder",
+      "version": "4.6.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/clap_builder-4.6.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/clap_builder-4.6.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:clap_derive@4.6.4",
+      "scope": "mtdxpdf-rust",
+      "name": "clap_derive",
+      "version": "4.6.4",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/clap_derive-4.6.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/clap_derive-4.6.4/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:clap_lex@1.1.0",
+      "scope": "mtdxpdf-rust",
+      "name": "clap_lex",
+      "version": "1.1.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/clap_lex-1.1.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/clap_lex-1.1.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:colorchoice@1.0.5",
+      "scope": "mtdxpdf-rust",
+      "name": "colorchoice",
+      "version": "1.0.5",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/colorchoice-1.0.5/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/colorchoice-1.0.5/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:crc32fast@1.5.0",
+      "scope": "mtdxpdf-rust",
+      "name": "crc32fast",
+      "version": "1.5.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/crc32fast-1.5.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/crc32fast-1.5.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:defmt-macros@1.1.1",
+      "scope": "mtdxpdf-rust",
+      "name": "defmt-macros",
+      "version": "1.1.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/defmt-macros-1.1.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/defmt-macros-1.1.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:defmt-parser@1.0.0",
+      "scope": "mtdxpdf-rust",
+      "name": "defmt-parser",
+      "version": "1.0.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/defmt-parser-1.0.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/defmt-parser-1.0.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:defmt@1.1.1",
+      "scope": "mtdxpdf-rust",
+      "name": "defmt",
+      "version": "1.1.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/defmt-1.1.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/defmt-1.1.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:displaydoc@0.2.6",
+      "scope": "mtdxpdf-rust",
+      "name": "displaydoc",
+      "version": "0.2.6",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/displaydoc-0.2.6/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/displaydoc-0.2.6/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:either@1.17.0",
+      "scope": "mtdxpdf-rust",
+      "name": "either",
+      "version": "1.17.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/either-1.17.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/either-1.17.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:env_filter@2.0.0",
+      "scope": "mtdxpdf-rust",
+      "name": "env_filter",
+      "version": "2.0.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/env_filter-2.0.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/env_filter-2.0.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:env_logger@0.11.11",
+      "scope": "mtdxpdf-rust",
+      "name": "env_logger",
+      "version": "0.11.11",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/env_logger-0.11.11/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/env_logger-0.11.11/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:equivalent@1.0.2",
+      "scope": "mtdxpdf-rust",
+      "name": "equivalent",
+      "version": "1.0.2",
+      "license": "MIT",
+      "declared_license": "Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/equivalent-1.0.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/equivalent-1.0.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:euclid@0.22.14",
+      "scope": "mtdxpdf-rust",
+      "name": "euclid",
+      "version": "0.22.14",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/euclid-0.22.14/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/euclid-0.22.14/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:filetime@0.2.29",
+      "scope": "mtdxpdf-rust",
+      "name": "filetime",
+      "version": "0.2.29",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/filetime-0.2.29/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/filetime-0.2.29/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:find-msvc-tools@0.1.9",
+      "scope": "mtdxpdf-rust",
+      "name": "find-msvc-tools",
+      "version": "0.1.9",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/find-msvc-tools-0.1.9/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/find-msvc-tools-0.1.9/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:flate2@1.1.9",
+      "scope": "mtdxpdf-rust",
+      "name": "flate2",
+      "version": "1.1.9",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/flate2-1.1.9/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/flate2-1.1.9/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:fnv@1.0.7",
+      "scope": "mtdxpdf-rust",
+      "name": "fnv",
+      "version": "1.0.7",
+      "license": "MIT",
+      "declared_license": "Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/fnv-1.0.7/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/fnv-1.0.7/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:foldhash@0.1.5",
+      "scope": "mtdxpdf-rust",
+      "name": "foldhash",
+      "version": "0.1.5",
+      "license": "Zlib",
+      "declared_license": "Zlib",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/foldhash-0.1.5/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/foldhash-0.1.5/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:fontcull-font-types@0.10.2",
+      "scope": "mtdxpdf-rust",
+      "name": "fontcull-font-types",
+      "version": "0.10.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/fontcull-font-types-0.10.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/fontcull-font-types-0.10.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:fontcull-klippa@0.1.2",
+      "scope": "mtdxpdf-rust",
+      "name": "fontcull-klippa",
+      "version": "0.1.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/fontcull-klippa-0.1.2/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/fontcull-klippa-0.1.2/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:fontcull-read-fonts@0.38.0",
+      "scope": "mtdxpdf-rust",
+      "name": "fontcull-read-fonts",
+      "version": "0.38.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/fontcull-read-fonts-0.38.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/fontcull-read-fonts-0.38.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:fontcull-skrifa@0.39.2",
+      "scope": "mtdxpdf-rust",
+      "name": "fontcull-skrifa",
+      "version": "0.39.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/fontcull-skrifa-0.39.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/fontcull-skrifa-0.39.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:fontcull-write-fonts@0.44.3",
+      "scope": "mtdxpdf-rust",
+      "name": "fontcull-write-fonts",
+      "version": "0.44.3",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/fontcull-write-fonts-0.44.3/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/fontcull-write-fonts-0.44.3/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:fontcull@2.0.1",
+      "scope": "mtdxpdf-rust",
+      "name": "fontcull",
+      "version": "2.0.1",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/fontcull-2.0.1/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/fontcull-2.0.1/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:glob@0.3.4",
+      "scope": "mtdxpdf-rust",
+      "name": "glob",
+      "version": "0.3.4",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/glob-0.3.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/glob-0.3.4/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:hashbrown@0.15.5",
+      "scope": "mtdxpdf-rust",
+      "name": "hashbrown",
+      "version": "0.15.5",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/hashbrown-0.15.5/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/hashbrown-0.15.5/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:hashbrown@0.17.1",
+      "scope": "mtdxpdf-rust",
+      "name": "hashbrown",
+      "version": "0.17.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/hashbrown-0.17.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/hashbrown-0.17.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:heck@0.5.0",
+      "scope": "mtdxpdf-rust",
+      "name": "heck",
+      "version": "0.5.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/heck-0.5.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/heck-0.5.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:indexmap@2.14.0",
+      "scope": "mtdxpdf-rust",
+      "name": "indexmap",
+      "version": "2.14.0",
+      "license": "MIT",
+      "declared_license": "Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/indexmap-2.14.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/indexmap-2.14.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:indoc@2.0.7",
+      "scope": "mtdxpdf-rust",
+      "name": "indoc",
+      "version": "2.0.7",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/indoc-2.0.7/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/indoc-2.0.7/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:is_terminal_polyfill@1.70.2",
+      "scope": "mtdxpdf-rust",
+      "name": "is_terminal_polyfill",
+      "version": "1.70.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/is_terminal_polyfill-1.70.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/is_terminal_polyfill-1.70.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:itertools@0.13.0",
+      "scope": "mtdxpdf-rust",
+      "name": "itertools",
+      "version": "0.13.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/itertools-0.13.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/itertools-0.13.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:itoa@1.0.18",
+      "scope": "mtdxpdf-rust",
+      "name": "itoa",
+      "version": "1.0.18",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/itoa-1.0.18/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/itoa-1.0.18/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:jiff-core@0.1.0",
+      "scope": "mtdxpdf-rust",
+      "name": "jiff-core",
+      "version": "0.1.0",
+      "license": "MIT",
+      "declared_license": "Unlicense OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/jiff-core-0.1.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/jiff-core-0.1.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:jiff@0.2.34",
+      "scope": "mtdxpdf-rust",
+      "name": "jiff",
+      "version": "0.2.34",
+      "license": "MIT",
+      "declared_license": "Unlicense OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/jiff-0.2.34/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/jiff-0.2.34/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:kurbo@0.12.0",
+      "scope": "mtdxpdf-rust",
+      "name": "kurbo",
+      "version": "0.12.0",
+      "license": "MIT",
+      "declared_license": "Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/kurbo-0.12.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/kurbo-0.12.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:libc@0.2.189",
+      "scope": "mtdxpdf-rust",
+      "name": "libc",
+      "version": "0.2.189",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/libc-0.2.189/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/libc-0.2.189/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:libloading@0.8.9",
+      "scope": "mtdxpdf-rust",
+      "name": "libloading",
+      "version": "0.8.9",
+      "license": "ISC",
+      "declared_license": "ISC",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/libloading-0.8.9/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/libloading-0.8.9/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:log@0.4.33",
+      "scope": "mtdxpdf-rust",
+      "name": "log",
+      "version": "0.4.33",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/log-0.4.33/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/log-0.4.33/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:memchr@2.8.3",
+      "scope": "mtdxpdf-rust",
+      "name": "memchr",
+      "version": "2.8.3",
+      "license": "MIT",
+      "declared_license": "Unlicense OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/memchr-2.8.3/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/memchr-2.8.3/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:memoffset@0.9.1",
+      "scope": "mtdxpdf-rust",
+      "name": "memoffset",
+      "version": "0.9.1",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/memoffset-0.9.1/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/memoffset-0.9.1/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:minimal-lexical@0.2.1",
+      "scope": "mtdxpdf-rust",
+      "name": "minimal-lexical",
+      "version": "0.2.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/minimal-lexical-0.2.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/minimal-lexical-0.2.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:miniz_oxide@0.8.9",
+      "scope": "mtdxpdf-rust",
+      "name": "miniz_oxide",
+      "version": "0.8.9",
+      "license": "MIT",
+      "declared_license": "MIT OR Zlib OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/miniz_oxide-0.8.9/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/miniz_oxide-0.8.9/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:nom@7.1.3",
+      "scope": "mtdxpdf-rust",
+      "name": "nom",
+      "version": "7.1.3",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/nom-7.1.3/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/nom-7.1.3/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:num-traits@0.2.19",
+      "scope": "mtdxpdf-rust",
+      "name": "num-traits",
+      "version": "0.2.19",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/num-traits-0.2.19/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/num-traits-0.2.19/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:once_cell@1.21.4",
+      "scope": "mtdxpdf-rust",
+      "name": "once_cell",
+      "version": "1.21.4",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/once_cell-1.21.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/once_cell-1.21.4/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:once_cell_polyfill@1.70.2",
+      "scope": "mtdxpdf-rust",
+      "name": "once_cell_polyfill",
+      "version": "1.70.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/once_cell_polyfill-1.70.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/once_cell_polyfill-1.70.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:percent-encoding@2.3.2",
+      "scope": "mtdxpdf-rust",
+      "name": "percent-encoding",
+      "version": "2.3.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/percent-encoding-2.3.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/percent-encoding-2.3.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:pkg-config@0.3.33",
+      "scope": "mtdxpdf-rust",
+      "name": "pkg-config",
+      "version": "0.3.33",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/pkg-config-0.3.33/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/pkg-config-0.3.33/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:prettyplease@0.2.37",
+      "scope": "mtdxpdf-rust",
+      "name": "prettyplease",
+      "version": "0.2.37",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/prettyplease-0.2.37/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/prettyplease-0.2.37/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:proc-macro2@1.0.107",
+      "scope": "mtdxpdf-rust",
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/proc-macro2-1.0.107/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/proc-macro2-1.0.107/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:pyo3-build-config@0.24.2",
+      "scope": "mtdxpdf-rust",
+      "name": "pyo3-build-config",
+      "version": "0.24.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/pyo3-build-config-0.24.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/pyo3-build-config-0.24.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:pyo3-ffi@0.24.2",
+      "scope": "mtdxpdf-rust",
+      "name": "pyo3-ffi",
+      "version": "0.24.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/pyo3-ffi-0.24.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/pyo3-ffi-0.24.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:pyo3-macros-backend@0.24.2",
+      "scope": "mtdxpdf-rust",
+      "name": "pyo3-macros-backend",
+      "version": "0.24.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/pyo3-macros-backend-0.24.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/pyo3-macros-backend-0.24.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:pyo3-macros@0.24.2",
+      "scope": "mtdxpdf-rust",
+      "name": "pyo3-macros",
+      "version": "0.24.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/pyo3-macros-0.24.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/pyo3-macros-0.24.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:pyo3@0.24.2",
+      "scope": "mtdxpdf-rust",
+      "name": "pyo3",
+      "version": "0.24.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/pyo3-0.24.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/pyo3-0.24.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:quick-xml@0.39.4",
+      "scope": "mtdxpdf-rust",
+      "name": "quick-xml",
+      "version": "0.39.4",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/quick-xml-0.39.4/LICENSE-MIT.md"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/quick-xml-0.39.4/LICENSE-MIT.md"
+    },
+    {
+      "id": "mtdxpdf-crate:quote@1.0.47",
+      "scope": "mtdxpdf-rust",
+      "name": "quote",
+      "version": "1.0.47",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/quote-1.0.47/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/quote-1.0.47/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:regex-automata@0.4.16",
+      "scope": "mtdxpdf-rust",
+      "name": "regex-automata",
+      "version": "0.4.16",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/regex-automata-0.4.16/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/regex-automata-0.4.16/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:regex-syntax@0.8.11",
+      "scope": "mtdxpdf-rust",
+      "name": "regex-syntax",
+      "version": "0.8.11",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/regex-syntax-0.8.11/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/regex-syntax-0.8.11/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:regex@1.13.1",
+      "scope": "mtdxpdf-rust",
+      "name": "regex",
+      "version": "1.13.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/regex-1.13.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/regex-1.13.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:rustc-hash@2.1.3",
+      "scope": "mtdxpdf-rust",
+      "name": "rustc-hash",
+      "version": "2.1.3",
+      "license": "MIT",
+      "declared_license": "Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/rustc-hash-2.1.3/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/rustc-hash-2.1.3/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:rustversion@1.0.23",
+      "scope": "mtdxpdf-rust",
+      "name": "rustversion",
+      "version": "1.0.23",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/rustversion-1.0.23/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/rustversion-1.0.23/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:serde@1.0.229",
+      "scope": "mtdxpdf-rust",
+      "name": "serde",
+      "version": "1.0.229",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/serde-1.0.229/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/serde-1.0.229/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:serde_core@1.0.229",
+      "scope": "mtdxpdf-rust",
+      "name": "serde_core",
+      "version": "1.0.229",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/serde_core-1.0.229/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/serde_core-1.0.229/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:serde_derive@1.0.229",
+      "scope": "mtdxpdf-rust",
+      "name": "serde_derive",
+      "version": "1.0.229",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/serde_derive-1.0.229/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/serde_derive-1.0.229/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:serde_json@1.0.151",
+      "scope": "mtdxpdf-rust",
+      "name": "serde_json",
+      "version": "1.0.151",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/serde_json-1.0.151/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/serde_json-1.0.151/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:serde_spanned@1.1.1",
+      "scope": "mtdxpdf-rust",
+      "name": "serde_spanned",
+      "version": "1.1.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/serde_spanned-1.1.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/serde_spanned-1.1.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:shlex@1.3.0",
+      "scope": "mtdxpdf-rust",
+      "name": "shlex",
+      "version": "1.3.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/shlex-1.3.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/shlex-1.3.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:shlex@2.0.1",
+      "scope": "mtdxpdf-rust",
+      "name": "shlex",
+      "version": "2.0.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/shlex-2.0.1/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/shlex-2.0.1/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:simd-adler32@0.3.10",
+      "scope": "mtdxpdf-rust",
+      "name": "simd-adler32",
+      "version": "0.3.10",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/simd-adler32-0.3.10/LICENSE.md"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/simd-adler32-0.3.10/LICENSE.md"
+    },
+    {
+      "id": "mtdxpdf-crate:skia-bindings@0.93.1",
+      "scope": "mtdxpdf-rust",
+      "name": "skia-bindings",
+      "version": "0.93.1",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/skia-bindings-0.93.1/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/skia-bindings-0.93.1/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:skia-safe@0.93.1",
+      "scope": "mtdxpdf-rust",
+      "name": "skia-safe",
+      "version": "0.93.1",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/skia-safe-0.93.1/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/skia-safe-0.93.1/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:skia-svg-macros@0.1.0",
+      "scope": "mtdxpdf-rust",
+      "name": "skia-svg-macros",
+      "version": "0.1.0",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/skia-svg-macros-0.1.0/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/skia-svg-macros-0.1.0/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:smallvec@1.15.2",
+      "scope": "mtdxpdf-rust",
+      "name": "smallvec",
+      "version": "1.15.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/smallvec-1.15.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/smallvec-1.15.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:strsim@0.11.1",
+      "scope": "mtdxpdf-rust",
+      "name": "strsim",
+      "version": "0.11.1",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/strsim-0.11.1/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/strsim-0.11.1/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:syn@2.0.119",
+      "scope": "mtdxpdf-rust",
+      "name": "syn",
+      "version": "2.0.119",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/syn-2.0.119/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/syn-2.0.119/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:syn@3.0.3",
+      "scope": "mtdxpdf-rust",
+      "name": "syn",
+      "version": "3.0.3",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/syn-3.0.3/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/syn-3.0.3/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:tar@0.4.46",
+      "scope": "mtdxpdf-rust",
+      "name": "tar",
+      "version": "0.4.46",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/tar-0.4.46/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/tar-0.4.46/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:target-lexicon@0.13.5",
+      "scope": "mtdxpdf-rust",
+      "name": "target-lexicon",
+      "version": "0.13.5",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "declared_license": "Apache-2.0 WITH LLVM-exception",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/target-lexicon-0.13.5/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/target-lexicon-0.13.5/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:thiserror-impl@1.0.69",
+      "scope": "mtdxpdf-rust",
+      "name": "thiserror-impl",
+      "version": "1.0.69",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/thiserror-impl-1.0.69/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/thiserror-impl-1.0.69/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:thiserror-impl@2.0.19",
+      "scope": "mtdxpdf-rust",
+      "name": "thiserror-impl",
+      "version": "2.0.19",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/thiserror-impl-2.0.19/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/thiserror-impl-2.0.19/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:thiserror@1.0.69",
+      "scope": "mtdxpdf-rust",
+      "name": "thiserror",
+      "version": "1.0.69",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/thiserror-1.0.69/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/thiserror-1.0.69/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:thiserror@2.0.19",
+      "scope": "mtdxpdf-rust",
+      "name": "thiserror",
+      "version": "2.0.19",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/thiserror-2.0.19/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/thiserror-2.0.19/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:tinyvec@1.12.0",
+      "scope": "mtdxpdf-rust",
+      "name": "tinyvec",
+      "version": "1.12.0",
+      "license": "MIT",
+      "declared_license": "Zlib OR Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/tinyvec-1.12.0/LICENSE-MIT.md"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/tinyvec-1.12.0/LICENSE-MIT.md"
+    },
+    {
+      "id": "mtdxpdf-crate:tinyvec_macros@0.1.1",
+      "scope": "mtdxpdf-rust",
+      "name": "tinyvec_macros",
+      "version": "0.1.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0 OR Zlib",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/tinyvec_macros-0.1.1/LICENSE-MIT.md"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/tinyvec_macros-0.1.1/LICENSE-MIT.md"
+    },
+    {
+      "id": "mtdxpdf-crate:toml@1.1.3+spec-1.1.0",
+      "scope": "mtdxpdf-rust",
+      "name": "toml",
+      "version": "1.1.3+spec-1.1.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/toml-1.1.3+spec-1.1.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/toml-1.1.3+spec-1.1.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:toml_datetime@1.1.1+spec-1.1.0",
+      "scope": "mtdxpdf-rust",
+      "name": "toml_datetime",
+      "version": "1.1.1+spec-1.1.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/toml_datetime-1.1.1+spec-1.1.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/toml_datetime-1.1.1+spec-1.1.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:toml_parser@1.1.2+spec-1.1.0",
+      "scope": "mtdxpdf-rust",
+      "name": "toml_parser",
+      "version": "1.1.2+spec-1.1.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/toml_parser-1.1.2+spec-1.1.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/toml_parser-1.1.2+spec-1.1.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:toml_writer@1.1.2+spec-1.1.0",
+      "scope": "mtdxpdf-rust",
+      "name": "toml_writer",
+      "version": "1.1.2+spec-1.1.0",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/toml_writer-1.1.2+spec-1.1.0/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/toml_writer-1.1.2+spec-1.1.0/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:unicode-ident@1.0.24",
+      "scope": "mtdxpdf-rust",
+      "name": "unicode-ident",
+      "version": "1.0.24",
+      "license": "MIT AND Unicode-3.0",
+      "declared_license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/unicode-ident-1.0.24/LICENSE-MIT",
+        "licenses/mtdxpdf/third-party/licenses/unicode-ident-1.0.24/LICENSE-UNICODE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/unicode-ident-1.0.24/LICENSE-MIT, licenses/mtdxpdf/third-party/licenses/unicode-ident-1.0.24/LICENSE-UNICODE"
+    },
+    {
+      "id": "mtdxpdf-crate:unicode-normalization@0.1.25",
+      "scope": "mtdxpdf-rust",
+      "name": "unicode-normalization",
+      "version": "0.1.25",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/unicode-normalization-0.1.25/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/unicode-normalization-0.1.25/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:unicode-properties@0.1.4",
+      "scope": "mtdxpdf-rust",
+      "name": "unicode-properties",
+      "version": "0.1.4",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/unicode-properties-0.1.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/unicode-properties-0.1.4/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:unicode-segmentation@1.13.3",
+      "scope": "mtdxpdf-rust",
+      "name": "unicode-segmentation",
+      "version": "1.13.3",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/unicode-segmentation-1.13.3/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/unicode-segmentation-1.13.3/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:unindent@0.2.4",
+      "scope": "mtdxpdf-rust",
+      "name": "unindent",
+      "version": "0.2.4",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/unindent-0.2.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/unindent-0.2.4/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:utf8parse@0.2.2",
+      "scope": "mtdxpdf-rust",
+      "name": "utf8parse",
+      "version": "0.2.2",
+      "license": "MIT",
+      "declared_license": "Apache-2.0 OR MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/utf8parse-0.2.2/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/utf8parse-0.2.2/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:windows-link@0.2.1",
+      "scope": "mtdxpdf-rust",
+      "name": "windows-link",
+      "version": "0.2.1",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/windows-link-0.2.1/license-mit"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/windows-link-0.2.1/license-mit"
+    },
+    {
+      "id": "mtdxpdf-crate:windows-sys@0.61.2",
+      "scope": "mtdxpdf-rust",
+      "name": "windows-sys",
+      "version": "0.61.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/windows-sys-0.61.2/license-mit"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/windows-sys-0.61.2/license-mit"
+    },
+    {
+      "id": "mtdxpdf-crate:winnow@1.0.4",
+      "scope": "mtdxpdf-rust",
+      "name": "winnow",
+      "version": "1.0.4",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/winnow-1.0.4/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/winnow-1.0.4/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:woofwoof@1.0.2",
+      "scope": "mtdxpdf-rust",
+      "name": "woofwoof",
+      "version": "1.0.2",
+      "license": "MIT",
+      "declared_license": "MIT OR Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/woofwoof-1.0.2/LICENSE-MIT",
+        "licenses/mtdxpdf/third-party/licenses/woofwoof-1.0.2/WOFF2-LICENSE.txt"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/woofwoof-1.0.2/LICENSE-MIT, licenses/mtdxpdf/third-party/licenses/woofwoof-1.0.2/WOFF2-LICENSE.txt"
+    },
+    {
+      "id": "mtdxpdf-crate:zip@2.4.2",
+      "scope": "mtdxpdf-rust",
+      "name": "zip",
+      "version": "2.4.2",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/zip-2.4.2/LICENSE"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/zip-2.4.2/LICENSE"
+    },
+    {
+      "id": "mtdxpdf-crate:zmij@1.0.23",
+      "scope": "mtdxpdf-rust",
+      "name": "zmij",
+      "version": "1.0.23",
+      "license": "MIT",
+      "declared_license": "MIT",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/zmij-1.0.23/LICENSE-MIT"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/zmij-1.0.23/LICENSE-MIT"
+    },
+    {
+      "id": "mtdxpdf-crate:zopfli@0.8.3",
+      "scope": "mtdxpdf-rust",
+      "name": "zopfli",
+      "version": "0.8.3",
+      "license": "Apache-2.0",
+      "declared_license": "Apache-2.0",
+      "status": "included (SBOM is a target-all superset)",
+      "notices": [
+        "licenses/mtdxpdf/third-party/licenses/zopfli-0.8.3/COPYING"
+      ],
+      "distribution_status": "included (SBOM is a target-all superset)",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/licenses/zopfli-0.8.3/COPYING"
+    },
+    {
+      "id": "package:cffi",
+      "scope": "python-package",
+      "name": "cffi",
+      "version": "2.1.1",
+      "license": "MIT-0",
+      "notices": [
+        "licenses/cffi/LICENSE"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cffi/LICENSE"
+    },
+    {
+      "id": "package:cryptography",
+      "scope": "python-package",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "notices": [
+        "licenses/cryptography/LICENSE",
+        "licenses/cryptography/LICENSE.APACHE",
+        "licenses/cryptography/LICENSE.BSD",
+        "licenses/cryptography/third-party/README.md",
+        "licenses/cryptography/third-party/components.json",
+        "licenses/cryptography/third-party/openssl/LICENSE.txt",
+        "licenses/cryptography/third-party/openssl/AUTHORS.md",
+        "licenses/cryptography/third-party/openssl/ACKNOWLEDGEMENTS.md",
+        "licenses/cryptography/sboms/sbom.json",
+        "licenses/cryptography/sboms/cryptography-rust.cyclonedx.json"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/LICENSE, licenses/cryptography/LICENSE.APACHE, licenses/cryptography/LICENSE.BSD (+7 more)"
+    },
+    {
+      "id": "package:defusedxml",
+      "scope": "python-package",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "license": "PSF-2.0",
+      "notices": [
+        "licenses/defusedxml/LICENSE"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/defusedxml/LICENSE"
+    },
+    {
+      "id": "package:et-xmlfile",
+      "scope": "python-package",
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "license": "MIT",
+      "notices": [
+        "licenses/et_xmlfile/LICENCE.rst",
+        "licenses/et_xmlfile/LICENCE.python",
+        "licenses/et_xmlfile/AUTHORS.txt"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/et_xmlfile/LICENCE.rst, licenses/et_xmlfile/LICENCE.python, licenses/et_xmlfile/AUTHORS.txt"
+    },
+    {
+      "id": "package:mtdxpdf",
+      "scope": "python-package",
+      "name": "mtdxpdf",
+      "version": "0.4.0",
+      "license": "MIT (plus bundled third-party notices)",
+      "notices": [
+        "licenses/mtdxpdf/LICENSE",
+        "licenses/mtdxpdf/fonts/README.md",
+        "licenses/mtdxpdf/third-party/README.md",
+        "licenses/mtdxpdf/third-party/components.json",
+        "licenses/mtdxpdf/third-party/skia/NOTICE.md",
+        "licenses/mtdxpdf/third-party/skia/LICENSE.txt",
+        "licenses/mtdxpdf/sboms/dxpdf.cyclonedx.json"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/mtdxpdf/LICENSE, licenses/mtdxpdf/fonts/README.md, licenses/mtdxpdf/third-party/README.md (+4 more)"
+    },
+    {
+      "id": "package:olefile",
+      "scope": "python-package",
+      "name": "olefile",
+      "version": "0.47",
+      "license": "BSD (package metadata)",
+      "notices": [
+        "licenses/olefile/olefile-0.47.dist-info/LICENSE.txt",
+        "licenses/olefile/olefile/LICENSE.txt",
+        "licenses/olefile/olefile/doc/License.html",
+        "licenses/olefile/olefile/doc/License.md"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/olefile/olefile-0.47.dist-info/LICENSE.txt, licenses/olefile/olefile/LICENSE.txt, licenses/olefile/olefile/doc/License.html (+1 more)"
+    },
+    {
+      "id": "package:openpyxl",
+      "scope": "python-package",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "license": "MIT",
+      "notices": [
+        "licenses/openpyxl/LICENCE.rst"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/openpyxl/LICENCE.rst"
+    },
+    {
+      "id": "package:pycparser",
+      "scope": "python-package",
+      "name": "pycparser",
+      "version": "3.12",
+      "license": "BSD-3-Clause",
+      "notices": [
+        "licenses/pycparser/LICENSE"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/pycparser/LICENSE"
+    },
+    {
+      "id": "package:pypdf",
+      "scope": "python-package",
+      "name": "pypdf",
+      "version": "7.3.1",
+      "license": "BSD-3-Clause",
+      "notices": [
+        "licenses/pypdf/LICENSE"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/pypdf/LICENSE"
+    },
+    {
+      "id": "package:pypdfium2",
+      "scope": "python-package",
+      "name": "pypdfium2",
+      "version": "5.16.0",
+      "license": "BSD-3-Clause AND Apache-2.0 AND CC-BY-4.0 AND bundled component licenses",
+      "notices": [
+        "licenses/pypdfium2/LICENSES/BSD-3-Clause.txt",
+        "licenses/pypdfium2/LICENSES/Apache-2.0.txt",
+        "licenses/pypdfium2/LICENSES/CC-BY-4.0.txt",
+        "licenses/pypdfium2/BUILD_LICENSES/pdfium.txt"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/pypdfium2/LICENSES/BSD-3-Clause.txt, licenses/pypdfium2/LICENSES/Apache-2.0.txt, licenses/pypdfium2/LICENSES/CC-BY-4.0.txt (+1 more)"
+    },
+    {
+      "id": "package:pyside6-essentials",
+      "scope": "python-package",
+      "name": "PySide6_Essentials",
+      "version": "6.12.0",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "notices": [
+        "licenses/Qt/LGPL-3.0-only.txt",
+        "licenses/Qt/GPL-2.0-only.txt",
+        "licenses/Qt/GPL-3.0-only.txt",
+        "licenses/Qt/PySide6_Essentials/LicenseRef-Qt-Commercial.txt",
+        "licenses/Qt/third-party/README.md",
+        "licenses/Qt/third-party/SHIPPED-INVENTORY.md",
+        "licenses/Qt/third-party/LGPL-OBLIGATIONS.md"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/LGPL-3.0-only.txt, licenses/Qt/GPL-2.0-only.txt, licenses/Qt/GPL-3.0-only.txt (+4 more)"
+    },
+    {
+      "id": "package:pyside6-pdf",
+      "scope": "python-package",
+      "name": "PySide6_Pdf",
+      "version": "6.12.0.140",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only (plus Qt PDF third-party components)",
+      "notices": [
+        "licenses/Qt/LGPL-3.0-only.txt",
+        "licenses/Qt/GPL-2.0-only.txt",
+        "licenses/Qt/GPL-3.0-only.txt",
+        "licenses/Qt/PySide6_Pdf/LicenseRef-Qt-Commercial.txt",
+        "licenses/Qt/third-party/README.md",
+        "licenses/Qt/third-party/SHIPPED-INVENTORY.md",
+        "licenses/Qt/third-party/LGPL-OBLIGATIONS.md"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/LGPL-3.0-only.txt, licenses/Qt/GPL-2.0-only.txt, licenses/Qt/GPL-3.0-only.txt (+4 more)"
+    },
+    {
+      "id": "package:shiboken6",
+      "scope": "python-package",
+      "name": "shiboken6",
+      "version": "6.12.0",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "notices": [
+        "licenses/Qt/LGPL-3.0-only.txt",
+        "licenses/Qt/GPL-2.0-only.txt",
+        "licenses/Qt/GPL-3.0-only.txt",
+        "licenses/Qt/shiboken6/LicenseRef-Qt-Commercial.txt",
+        "licenses/Qt/third-party/README.md",
+        "licenses/Qt/third-party/LGPL-OBLIGATIONS.md"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/LGPL-3.0-only.txt, licenses/Qt/GPL-2.0-only.txt, licenses/Qt/GPL-3.0-only.txt (+3 more)"
+    },
+    {
+      "id": "qt:additional:llvm",
+      "scope": "qt-third-party",
+      "name": "LLVM Attribution",
+      "module": "Additional",
+      "version": "LLVM 3.6.2",
+      "license": "NCSA and BSD",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/additional-llvm.txt"
+      ],
+      "source": "https://doc.qt.io/qt-6/qt-attribution-llvm.html and embedded strings 'LLVM 3.6.2' / 'llvm-mc (based on LLVM 3.6.2)' in opengl32sw.dll (Qt 6.12.0 installer DLL SHA-256 b04de454...; wheel DLL SHA-256 18aedc7a...)",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/additional-llvm.txt"
+    },
+    {
+      "id": "qt:additional:llvmpipe",
+      "scope": "qt-third-party",
+      "name": "Mesa llvmpipe",
+      "module": "Additional",
+      "version": "Mesa 11.2.2",
+      "license": "MIT and BSL-1.0",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/additional-llvmpipe.txt"
+      ],
+      "source": "Qt 6.12.0 online installer package 6.12.0-0-202609280346opengl32sw-64-mesa_11_2_2-signed_sha256.7z and https://doc.qt.io/qt-6/qt-attribution-llvmpipe.html",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/additional-llvmpipe.txt"
+    },
+    {
+      "id": "qt:qt pdf:abseil",
+      "scope": "qt-third-party",
+      "name": "Abseil",
+      "module": "Qt PDF",
+      "version": "revision 56945519b5d17dcec0982ac6cdf4b6420f03c9c3",
+      "license": "Apache-2.0",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-abseil.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/abseil-cpp/README.chromium, chromium/third_party/abseil-cpp/LICENSE",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-abseil.txt"
+    },
+    {
+      "id": "qt:qt pdf:anti-grain-geometry",
+      "scope": "qt-third-party",
+      "name": "Anti-Grain Geometry",
+      "module": "Qt PDF",
+      "version": "2.3",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-anti-grain-geometry.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/pdfium/third_party/agg23/README.pdfium, chromium/third_party/pdfium/third_party/agg23/copying",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-anti-grain-geometry.txt"
+    },
+    {
+      "id": "qt:qt pdf:chromium",
+      "scope": "qt-third-party",
+      "name": "The Chromium Project",
+      "module": "Qt PDF",
+      "version": "140.0.7339.264 (patched up to 157.0.8103.50)",
+      "license": "BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-chromium.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: CHROMIUM_VERSION, chromium/LICENSE",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-chromium.txt"
+    },
+    {
+      "id": "qt:qt pdf:fast-float",
+      "scope": "qt-third-party",
+      "name": "fast_float",
+      "module": "Qt PDF",
+      "version": "7.0.0",
+      "license": "MIT",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-fast-float.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/fast_float/README.chromium, chromium/third_party/fast_float/src/LICENSE-MIT",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-fast-float.txt"
+    },
+    {
+      "id": "qt:qt pdf:freetype",
+      "scope": "qt-third-party",
+      "name": "FreeType",
+      "module": "Qt PDF",
+      "version": "VER-2-13-3-307-g27c1cb10a (CPE 2.13.3)",
+      "license": "FTL",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-freetype.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/freetype/README.chromium, chromium/third_party/freetype/src/docs/FTL.TXT",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-freetype.txt"
+    },
+    {
+      "id": "qt:qt pdf:icu",
+      "scope": "qt-third-party",
+      "name": "ICU",
+      "module": "Qt PDF",
+      "version": "74.2 (74-2)",
+      "license": "MIT (Chromium README.chromium listing); full ICU LICENSE text included",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-icu.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/icu/README.chromium, chromium/third_party/icu/version.json, chromium/third_party/icu/LICENSE",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-icu.txt"
+    },
+    {
+      "id": "qt:qt pdf:libjpeg-turbo",
+      "scope": "qt-third-party",
+      "name": "libjpeg-turbo",
+      "module": "Qt PDF",
+      "version": "3.1.0",
+      "license": "IJG, BSD-3-Clause, Zlib",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-libjpeg-turbo.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/libjpeg_turbo/README.chromium, chromium/third_party/libjpeg_turbo/LICENSE.md, chromium/third_party/libjpeg_turbo/README.ijg",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-libjpeg-turbo.txt"
+    },
+    {
+      "id": "qt:qt pdf:libpng",
+      "scope": "qt-third-party",
+      "name": "libpng",
+      "module": "Qt PDF",
+      "version": "1.6.59",
+      "license": "libpng License and PNG Reference Library version 2 (Libpng AND libpng-2.0)",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-libpng.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/libpng/README.chromium, chromium/third_party/libpng/LICENSE",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-libpng.txt"
+    },
+    {
+      "id": "qt:qt pdf:little-cms",
+      "scope": "qt-third-party",
+      "name": "Little CMS",
+      "module": "Qt PDF",
+      "version": "2.15",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-little-cms.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/pdfium/third_party/lcms/README.pdfium, chromium/third_party/pdfium/third_party/lcms/LICENSE",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-little-cms.txt"
+    },
+    {
+      "id": "qt:qt pdf:pdfium",
+      "scope": "qt-third-party",
+      "name": "PDFium",
+      "module": "Qt PDF",
+      "version": "Chromium 140 snapshot",
+      "license": "BSD-3-Clause",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-pdfium.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/pdfium/README.md, chromium/third_party/pdfium/LICENSE",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-pdfium.txt"
+    },
+    {
+      "id": "qt:qt pdf:zlib",
+      "scope": "qt-third-party",
+      "name": "zlib",
+      "module": "Qt PDF",
+      "version": "1.3.1",
+      "license": "Zlib",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtpdf-zlib.txt"
+      ],
+      "source": "qt/qtwebengine tag v6.140.0 (Qt PDF 6.140.0; Chromium 140.0.7339.264) -> qt/qtwebengine-chromium commit e2b413ea3e2dc3c533335e12297abfda95b26cfa: chromium/third_party/zlib/README.chromium, chromium/third_party/zlib/LICENSE",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtpdf-zlib.txt"
+    },
+    {
+      "id": "qt:qtcore:blake2",
+      "scope": "qt-third-party",
+      "name": "BLAKE2 (reference implementation)",
+      "module": "qtcore",
+      "version": "commit ed1974ea83433eba7b2d95c5dcd9ac33cb847913",
+      "license": "Creative Commons Zero v1.0 Universal or Apache License 2.0",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-blake2.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/blake2/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-blake2.txt"
+    },
+    {
+      "id": "qt:qtcore:doubleconversion",
+      "scope": "qt-third-party",
+      "name": "Efficient Binary-Decimal and Decimal-Binary Conversion Routines for IEEE Doubles",
+      "module": "qtcore",
+      "version": "3.4.0",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-doubleconversion.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/double-conversion/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-doubleconversion.txt"
+    },
+    {
+      "id": "qt:qtcore:easing",
+      "scope": "qt-third-party",
+      "name": "Easing Equations by Robert Penner",
+      "module": "qtcore",
+      "version": "not stated in attribution metadata",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-easing.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/easing/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-easing.txt"
+    },
+    {
+      "id": "qt:qtcore:md4",
+      "scope": "qt-third-party",
+      "name": "MD4",
+      "module": "qtcore",
+      "version": "not stated in attribution metadata",
+      "license": "Public Domain",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-md4.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/md4/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-md4.txt"
+    },
+    {
+      "id": "qt:qtcore:md5",
+      "scope": "qt-third-party",
+      "name": "MD5",
+      "module": "qtcore",
+      "version": "not stated in attribution metadata",
+      "license": "Public Domain",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-md5.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/md5/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-md5.txt"
+    },
+    {
+      "id": "qt:qtcore:pcre2",
+      "scope": "qt-third-party",
+      "name": "PCRE2",
+      "module": "qtcore",
+      "version": "10.48",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License with PCRE2 binary-like Packages Exception",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-pcre2.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/pcre2/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-pcre2.txt"
+    },
+    {
+      "id": "qt:qtcore:pcre2-sljit",
+      "scope": "qt-third-party",
+      "name": "PCRE2 - Stack-less Just-In-Time Compiler",
+      "module": "qtcore",
+      "version": "10.48",
+      "license": "BSD 2-clause \"Simplified\" License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-pcre2-sljit.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/pcre2/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-pcre2-sljit.txt"
+    },
+    {
+      "id": "qt:qtcore:rfc6234",
+      "scope": "qt-third-party",
+      "name": "Secure Hash Algorithms SHA-384 and SHA-512",
+      "module": "qtcore",
+      "version": "not stated in attribution metadata",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-rfc6234.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/rfc6234/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-rfc6234.txt"
+    },
+    {
+      "id": "qt:qtcore:sha1",
+      "scope": "qt-third-party",
+      "name": "Secure Hash Algorithm SHA-1",
+      "module": "qtcore",
+      "version": "not stated in attribution metadata",
+      "license": "Public Domain",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-sha1.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/sha1/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-sha1.txt"
+    },
+    {
+      "id": "qt:qtcore:sha3_endian",
+      "scope": "qt-third-party",
+      "name": "Secure Hash Algorithm SHA-3 - brg_endian",
+      "module": "qtcore",
+      "version": "1.0.0",
+      "license": "BSD 2-clause \"Simplified\" License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-sha3-endian.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/sha3/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-sha3-endian.txt"
+    },
+    {
+      "id": "qt:qtcore:sha3_keccak",
+      "scope": "qt-third-party",
+      "name": "Secure Hash Algorithm SHA-3 - Keccak",
+      "module": "qtcore",
+      "version": "3.2",
+      "license": "Creative Commons Zero v1.0 Universal",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-sha3-keccak.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/sha3/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-sha3-keccak.txt"
+    },
+    {
+      "id": "qt:qtcore:siphash",
+      "scope": "qt-third-party",
+      "name": "SipHash Algorithm",
+      "module": "qtcore",
+      "version": "not stated in attribution metadata",
+      "license": "Creative Commons Zero v1.0 Universal",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-siphash.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/siphash/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-siphash.txt"
+    },
+    {
+      "id": "qt:qtcore:tika-mimetypes",
+      "scope": "qt-third-party",
+      "name": "Apache Tika MimeType Definitions",
+      "module": "qtcore",
+      "version": "commit c29724782854bb5a319f4a1940d0828a58ace3f9",
+      "license": "Apache License 2.0",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-tika-mimetypes.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/corelib/mimetypes/3rdparty/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-tika-mimetypes.txt"
+    },
+    {
+      "id": "qt:qtcore:tinycbor",
+      "scope": "qt-third-party",
+      "name": "TinyCBOR",
+      "module": "qtcore",
+      "version": "7.0",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-tinycbor.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/tinycbor/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-tinycbor.txt"
+    },
+    {
+      "id": "qt:qtcore:tlexpected",
+      "scope": "qt-third-party",
+      "name": "tl::expected",
+      "module": "qtcore",
+      "version": "commit 41d3e1f48d682992a2230b2a715bca38b848b269",
+      "license": "Creative Commons Zero v1.0 Universal",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-tlexpected.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/corelib/global/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-tlexpected.txt"
+    },
+    {
+      "id": "qt:qtcore:unicode-character-database",
+      "scope": "qt-third-party",
+      "name": "Unicode Character Database (UCD)",
+      "module": "qtcore",
+      "version": "36",
+      "license": "Unicode License Agreement - Data Files and Software (2016)",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-unicode-character-database.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/corelib/text/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-unicode-character-database.txt"
+    },
+    {
+      "id": "qt:qtcore:unicode-cldr",
+      "scope": "qt-third-party",
+      "name": "Unicode Common Locale Data Repository (CLDR)",
+      "module": "qtcore",
+      "version": "v48.2",
+      "license": "Unicode License v3",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-unicode-cldr.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/corelib/text/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-unicode-cldr.txt"
+    },
+    {
+      "id": "qt:qtcore:zlib",
+      "scope": "qt-third-party",
+      "name": "Data Compression Library (zlib)",
+      "module": "qtcore",
+      "version": "1.3.2",
+      "license": "zlib License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtcore-zlib.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/zlib/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtcore-zlib.txt"
+    },
+    {
+      "id": "qt:qtgui:aglfn",
+      "scope": "qt-third-party",
+      "name": "Adobe Glyph List For New Fonts",
+      "module": "qtgui",
+      "version": "1.7",
+      "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-aglfn.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/gui/text/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-aglfn.txt"
+    },
+    {
+      "id": "qt:qtgui:d3d12memoryallocator",
+      "scope": "qt-third-party",
+      "name": "D3D12 Memory Allocator",
+      "module": "qtgui",
+      "version": "v3.1.0",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-d3d12memoryallocator.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/D3D12MemoryAllocator/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-d3d12memoryallocator.txt"
+    },
+    {
+      "id": "qt:qtgui:emoji-segmenter",
+      "scope": "qt-third-party",
+      "name": "Emoji Segmenter",
+      "module": "qtgui",
+      "version": "0.4.0",
+      "license": "Apache License 2.0",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-emoji-segmenter.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/emoji-segmenter/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-emoji-segmenter.txt"
+    },
+    {
+      "id": "qt:qtgui:freetype",
+      "scope": "qt-third-party",
+      "name": "Freetype 2",
+      "module": "qtgui",
+      "version": "2.14.3",
+      "license": "Freetype Project License or GNU General Public License v2.0 only",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-freetype.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/freetype/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-freetype.txt"
+    },
+    {
+      "id": "qt:qtgui:freetype-bdf",
+      "scope": "qt-third-party",
+      "name": "Freetype 2 - Bitmap Distribution Format (BDF) support",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-freetype-bdf.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/freetype/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-freetype-bdf.txt"
+    },
+    {
+      "id": "qt:qtgui:freetype-pcf",
+      "scope": "qt-third-party",
+      "name": "Freetype 2 - Portable Compiled Format (PCF) support",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "MIT License and MIT Open Group variant",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-freetype-pcf.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/freetype/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-freetype-pcf.txt"
+    },
+    {
+      "id": "qt:qtgui:freetype-zlib",
+      "scope": "qt-third-party",
+      "name": "Freetype 2 - zlib",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "zlib License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-freetype-zlib.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/freetype/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-freetype-zlib.txt"
+    },
+    {
+      "id": "qt:qtgui:grayraster",
+      "scope": "qt-third-party",
+      "name": "Anti-aliasing rasterizer from FreeType 2",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "Freetype Project License or GNU General Public License v2.0 only",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-grayraster.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/gui/painting/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-grayraster.txt"
+    },
+    {
+      "id": "qt:qtgui:harfbuzz-ng",
+      "scope": "qt-third-party",
+      "name": "HarfBuzz-NG",
+      "module": "qtgui",
+      "version": "14.5.0",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-harfbuzz-ng.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/harfbuzz-ng/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-harfbuzz-ng.txt"
+    },
+    {
+      "id": "qt:qtgui:icc-srgb-color-profile",
+      "scope": "qt-third-party",
+      "name": "sRGB color profile icc file",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "International Color Consortium License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-icc-srgb-color-profile.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/icc/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-icc-srgb-color-profile.txt"
+    },
+    {
+      "id": "qt:qtgui:libjpeg",
+      "scope": "qt-third-party",
+      "name": "LibJPEG-turbo",
+      "module": "qtgui",
+      "version": "3.2.0",
+      "license": "Independent JPEG Group License and BSD 3-Clause \"New\" or \"Revised\" License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-libjpeg.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/libjpeg/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-libjpeg.txt"
+    },
+    {
+      "id": "qt:qtgui:libpng",
+      "scope": "qt-third-party",
+      "name": "LibPNG",
+      "module": "qtgui",
+      "version": "1.6.58",
+      "license": "libpng License and PNG Reference Library version 2",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-libpng.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/libpng/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-libpng.txt"
+    },
+    {
+      "id": "qt:qtgui:md4c",
+      "scope": "qt-third-party",
+      "name": "MD4C",
+      "module": "qtgui",
+      "version": "0.5.3",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-md4c.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/md4c/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-md4c.txt"
+    },
+    {
+      "id": "qt:qtgui:opengl-es2-headers",
+      "scope": "qt-third-party",
+      "name": "OpenGL ES 2 Headers",
+      "module": "qtgui",
+      "version": "Revision 27673",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-opengl-es2-headers.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/gui/opengl/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-opengl-es2-headers.txt"
+    },
+    {
+      "id": "qt:qtgui:opengl-headers",
+      "scope": "qt-third-party",
+      "name": "OpenGL Headers",
+      "module": "qtgui",
+      "version": "Revision 27684",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-opengl-headers.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/gui/opengl/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-opengl-headers.txt"
+    },
+    {
+      "id": "qt:qtgui:pixman",
+      "scope": "qt-third-party",
+      "name": "Pixman",
+      "module": "qtgui",
+      "version": "0.17.12",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-pixman.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/pixman/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-pixman.txt"
+    },
+    {
+      "id": "qt:qtgui:rhi-miniengine-d3d12-mipmap",
+      "scope": "qt-third-party",
+      "name": "Mipmap generator for D3D12",
+      "module": "qtgui",
+      "version": "commit 0aa79bad78992da0b6a8279ddb9002c1753cb849",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-rhi-miniengine-d3d12-mipmap.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/gui/rhi/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-rhi-miniengine-d3d12-mipmap.txt"
+    },
+    {
+      "id": "qt:qtgui:smooth-scaling-algorithm",
+      "scope": "qt-third-party",
+      "name": "Smooth Scaling Algorithm",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "BSD 2-clause \"Simplified\" License and Imlib2 License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-smooth-scaling-algorithm.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/gui/painting/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-smooth-scaling-algorithm.txt"
+    },
+    {
+      "id": "qt:qtgui:vulkan-xml-spec",
+      "scope": "qt-third-party",
+      "name": "Vulkan API Registry",
+      "module": "qtgui",
+      "version": "1.4.308",
+      "license": "Apache License 2.0 or MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-vulkan-xml-spec.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/gui/vulkan/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-vulkan-xml-spec.txt"
+    },
+    {
+      "id": "qt:qtgui:vulkanmemoryallocator",
+      "scope": "qt-third-party",
+      "name": "Vulkan Memory Allocator",
+      "module": "qtgui",
+      "version": "3.3.0",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-vulkanmemoryallocator.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/VulkanMemoryAllocator/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-vulkanmemoryallocator.txt"
+    },
+    {
+      "id": "qt:qtgui:webgradients",
+      "scope": "qt-third-party",
+      "name": "WebGradients",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "MIT License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-webgradients.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:util/gradientgen/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-webgradients.txt"
+    },
+    {
+      "id": "qt:qtgui:wintab",
+      "scope": "qt-third-party",
+      "name": "Wintab API",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "LCS-Telegraphics License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-wintab.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/wintab/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-wintab.txt"
+    },
+    {
+      "id": "qt:qtgui:xserverhelper",
+      "scope": "qt-third-party",
+      "name": "X Server helper",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "X11 License and Historical Permission Notice and Disclaimer",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-xserverhelper.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/gui/painting/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-xserverhelper.txt"
+    },
+    {
+      "id": "qt:qtgui:xsvg",
+      "scope": "qt-third-party",
+      "name": "XSVG",
+      "module": "qtgui",
+      "version": "not stated in attribution metadata",
+      "license": "Historical Permission Notice and Disclaimer - sell variant",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtgui-xsvg.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/gui/util/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtgui-xsvg.txt"
+    },
+    {
+      "id": "qt:qtimageformats:libtiff",
+      "scope": "qt-third-party",
+      "name": "TIFF Software Distribution (libtiff)",
+      "module": "qtimageformats",
+      "version": "4.7.2",
+      "license": "libtiff License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtimageformats-libtiff.txt"
+      ],
+      "source": "qt/qtimageformats tag v6.12.0:src/3rdparty/libtiff/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtimageformats-libtiff.txt"
+    },
+    {
+      "id": "qt:qtimageformats:libwebp",
+      "scope": "qt-third-party",
+      "name": "WebP (libwebp)",
+      "module": "qtimageformats",
+      "version": "1.6.0",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtimageformats-libwebp.txt"
+      ],
+      "source": "qt/qtimageformats tag v6.12.0:src/3rdparty/libwebp/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtimageformats-libwebp.txt"
+    },
+    {
+      "id": "qt:qtnetwork:libpsl",
+      "scope": "qt-third-party",
+      "name": "libpsl - C library to handle the Public Suffix List",
+      "module": "qtnetwork",
+      "version": "commit 664f3dc85259ec65e30248a61fa1c45b7b0e4c3f",
+      "license": "BSD 3-clause \"New\" or \"Revised\" License",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtnetwork-libpsl.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/libpsl/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtnetwork-libpsl.txt"
+    },
+    {
+      "id": "qt:qtnetwork:psl-data",
+      "scope": "qt-third-party",
+      "name": "The Public Suffix List",
+      "module": "qtnetwork",
+      "version": "2026-05-14_08-35-31_UTC",
+      "license": "Mozilla Public License 2.0",
+      "status": "included",
+      "notices": [
+        "licenses/Qt/third-party/attribution/qtnetwork-psl-data.txt"
+      ],
+      "source": "qt/qtbase tag v6.12.0:src/3rdparty/libpsl/qt_attribution.json",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Qt/third-party/attribution/qtnetwork-psl-data.txt"
+    },
+    {
+      "id": "runtime:cpython",
+      "scope": "runtime",
+      "name": "CPython",
+      "version": "3.15.2",
+      "license": "PSF-2.0 plus incorporated-component notices in licenses/Python/LICENSE.txt",
+      "notices": [
+        "licenses/Python/LICENSE.txt"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/Python/LICENSE.txt"
+    },
+    {
+      "id": "runtime:msvc",
+      "scope": "runtime",
+      "name": "Microsoft Visual C++ Runtime",
+      "version": "14.44.35211.0 (bundled wheel DLLs; vcamp140/vcomp140 wheel copies 14.24.28127.4 are not bundled); 14.51.36247.0 (PythonCore)",
+      "license": "Microsoft Software License Terms (redistribution limited to licensed Visual Studio users)",
+      "status": "open: D-5 entitlement and legal review of Qt-signed copies (F-05 technical work complete)",
+      "notices": [
+        "licenses/Microsoft/MSVC-RUNTIME.md"
+      ],
+      "distribution_status": "open: D-5 entitlement and legal review of Qt-signed copies (F-05 technical work complete)",
+      "location": "candidate-003: licenses/Microsoft/MSVC-RUNTIME.md"
+    },
+    {
+      "id": "runtime:openssl-cpython",
+      "scope": "runtime",
+      "name": "OpenSSL (CPython runtime copy)",
+      "version": "3.5.9",
+      "license": "Apache-2.0",
+      "notices": [
+        "licenses/OpenSSL/LICENSE.txt"
+      ],
+      "note": "Separate from OpenSSL 4.1.1 statically linked in cryptography's _rust.pyd.",
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/OpenSSL/LICENSE.txt"
+    },
+    {
+      "id": "runtime:openssl-cryptography",
+      "scope": "runtime",
+      "name": "OpenSSL (cryptography native extension copy)",
+      "version": "4.1.1",
+      "license": "Apache-2.0",
+      "notices": [
+        "licenses/cryptography/third-party/openssl/LICENSE.txt",
+        "licenses/cryptography/third-party/openssl/AUTHORS.md",
+        "licenses/cryptography/third-party/openssl/ACKNOWLEDGEMENTS.md",
+        "licenses/cryptography/sboms/sbom.json"
+      ],
+      "note": "No NOTICE file exists in the openssl-4.1.1 source archive; AUTHORS.md and ACKNOWLEDGEMENTS.md are included; external/perl/Text-Template is build-time only.",
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/cryptography/third-party/openssl/LICENSE.txt, licenses/cryptography/third-party/openssl/AUTHORS.md, licenses/cryptography/third-party/openssl/ACKNOWLEDGEMENTS.md (+1 more)"
+    },
+    {
+      "id": "runtime:pyinstaller",
+      "scope": "runtime",
+      "name": "PyInstaller (bootloader)",
+      "version": "6.22.3",
+      "license": "GPL-2.0-or-later with bootloader exception",
+      "notices": [
+        "licenses/PyInstaller/COPYING.txt"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/PyInstaller/COPYING.txt"
+    },
+    {
+      "id": "runtime:pyinstaller-hooks-contrib",
+      "scope": "runtime",
+      "name": "PyInstaller Community Hooks",
+      "version": "2026.9",
+      "license": "GPL-2.0-or-later (standard hooks); Apache-2.0 (runtime hooks)",
+      "notices": [
+        "licenses/PyInstaller/hooks-contrib-LICENSE.txt"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/PyInstaller/hooks-contrib-LICENSE.txt"
+    },
+    {
+      "id": "runtime:qt-bindings",
+      "scope": "runtime",
+      "name": "Qt / PySide6 / shiboken6",
+      "version": "6.12.0",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only (commercial alternative; entitlement not evidenced)",
+      "status": "open: LGPLv3 obligations under F-01",
+      "notices": [
+        "licenses/Qt/LGPL-3.0-only.txt",
+        "licenses/Qt/GPL-2.0-only.txt",
+        "licenses/Qt/GPL-3.0-only.txt",
+        "licenses/Qt/third-party/README.md",
+        "licenses/Qt/third-party/LGPL-OBLIGATIONS.md"
+      ],
+      "distribution_status": "open: LGPLv3 obligations under F-01",
+      "location": "candidate-003: licenses/Qt/LGPL-3.0-only.txt, licenses/Qt/GPL-2.0-only.txt, licenses/Qt/GPL-3.0-only.txt (+2 more)"
+    },
+    {
+      "id": "runtime:sqlite",
+      "scope": "runtime",
+      "name": "SQLite",
+      "version": "3.53.4",
+      "license": "Public domain",
+      "notices": [
+        "licenses/SQLite/NOTICE.txt"
+      ],
+      "status": "included",
+      "distribution_status": "included",
+      "location": "candidate-003: licenses/SQLite/NOTICE.txt"
+    },
+    {
+      "id": "skia:expat",
+      "scope": "skia",
+      "name": "Expat",
+      "version": "2.7.1 (Skia DEPS revision 8e49998f)",
+      "license": "MIT",
+      "status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "notices": [
+        "licenses/mtdxpdf/third-party/skia/licenses/expat-COPYING.txt"
+      ],
+      "distribution_status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/skia/licenses/expat-COPYING.txt"
+    },
+    {
+      "id": "skia:freetype",
+      "scope": "skia",
+      "name": "FreeType",
+      "version": "not linked on Windows MSVC (embed-freetype stripped); Skia DEPS revision b91f75bd",
+      "license": "FTL",
+      "status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "notices": [
+        "licenses/mtdxpdf/third-party/skia/licenses/freetype-FTL.txt"
+      ],
+      "distribution_status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/skia/licenses/freetype-FTL.txt"
+    },
+    {
+      "id": "skia:harfbuzz",
+      "scope": "skia",
+      "name": "HarfBuzz",
+      "version": "12.2.0 (Skia DEPS revision 31695252)",
+      "license": "MIT",
+      "status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "notices": [
+        "licenses/mtdxpdf/third-party/skia/licenses/harfbuzz-COPYING.txt"
+      ],
+      "distribution_status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/skia/licenses/harfbuzz-COPYING.txt"
+    },
+    {
+      "id": "skia:icu",
+      "scope": "skia",
+      "name": "ICU",
+      "version": "74.2 (Skia DEPS revision 364118a1)",
+      "license": "Unicode-3.0",
+      "status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "notices": [
+        "licenses/mtdxpdf/third-party/skia/licenses/icu-LICENSE.txt"
+      ],
+      "distribution_status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/skia/licenses/icu-LICENSE.txt"
+    },
+    {
+      "id": "skia:libjpeg-turbo",
+      "scope": "skia",
+      "name": "libjpeg-turbo",
+      "version": "3.1.0 (Skia DEPS revision e14cbfaa)",
+      "license": "IJG AND BSD-3-Clause AND Zlib",
+      "status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "notices": [
+        "licenses/mtdxpdf/third-party/skia/licenses/libjpeg-turbo-LICENSE.md",
+        "licenses/mtdxpdf/third-party/skia/licenses/libjpeg-turbo-README.ijg"
+      ],
+      "distribution_status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/skia/licenses/libjpeg-turbo-LICENSE.md, licenses/mtdxpdf/third-party/skia/licenses/libjpeg-turbo-README.ijg"
+    },
+    {
+      "id": "skia:libpng",
+      "scope": "skia",
+      "name": "libpng",
+      "version": "1.6.53 (Skia DEPS revision 4e3f57d5)",
+      "license": "libpng",
+      "status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "notices": [
+        "licenses/mtdxpdf/third-party/skia/licenses/libpng-LICENSE.txt"
+      ],
+      "distribution_status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/skia/licenses/libpng-LICENSE.txt"
+    },
+    {
+      "id": "skia:skia",
+      "scope": "skia",
+      "name": "Skia",
+      "version": "m145-0.92.0 (upstream chrome/m145; rust-skia 0.93.1)",
+      "license": "BSD-3-Clause",
+      "status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "notices": [
+        "licenses/mtdxpdf/third-party/skia/LICENSE.txt",
+        "licenses/mtdxpdf/third-party/skia/NOTICE.md"
+      ],
+      "distribution_status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/skia/LICENSE.txt, licenses/mtdxpdf/third-party/skia/NOTICE.md"
+    },
+    {
+      "id": "skia:wuffs",
+      "scope": "skia",
+      "name": "Wuffs",
+      "version": "0.3.3 (Skia DEPS revision e3f919cc)",
+      "license": "Apache-2.0",
+      "status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "notices": [
+        "licenses/mtdxpdf/third-party/skia/licenses/wuffs-LICENSE.txt"
+      ],
+      "distribution_status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/skia/licenses/wuffs-LICENSE.txt"
+    },
+    {
+      "id": "skia:zlib",
+      "scope": "skia",
+      "name": "zlib",
+      "version": "1.3.0.1-motley (Skia DEPS revision 646b7f56)",
+      "license": "Zlib",
+      "status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "notices": [
+        "licenses/mtdxpdf/third-party/skia/licenses/zlib-LICENSE.txt"
+      ],
+      "distribution_status": "included; Windows prebuilt archive and embedded icudtl.dat verified; legal review open",
+      "location": "candidate-003: licenses/mtdxpdf/third-party/skia/licenses/zlib-LICENSE.txt"
+    }
+  ],
+  "application_resources": [
+    {
+      "location": "URV.exe resource",
+      "name": "assets/logo.png",
+      "distribution_status": "Bundled in URV.exe"
+    },
+    {
+      "location": "URV.exe resource",
+      "name": "assets/urv.ico",
+      "distribution_status": "Bundled in URV.exe"
+    },
+    {
+      "location": "URV.exe resource",
+      "name": "assets/urv.svg",
+      "distribution_status": "Bundled in URV.exe"
+    },
+    {
+      "location": "URV.exe resource",
+      "name": "config/ectd_v4_contexts.json",
+      "distribution_status": "Bundled in URV.exe"
+    },
+    {
+      "location": "URV.exe resource",
+      "name": "docs/DMS_PROFILE_SCHEMA_1.0.json",
+      "distribution_status": "Bundled in URV.exe"
+    },
+    {
+      "location": "URV.exe resource",
+      "name": "docs/DMS_PROFILE_MASTERCONTROL_MOCK.json",
+      "distribution_status": "Bundled in URV.exe"
+    },
+    {
+      "location": "URV.exe resource",
+      "name": "docs/DMS_PROFILE_VAULT_MOCK.json",
+      "distribution_status": "Bundled in URV.exe"
+    },
+    {
+      "location": "URV.exe resource",
+      "name": "docs/DMS_PROFILE_ZENQMS_MOCK.json",
+      "distribution_status": "Bundled in URV.exe"
+    }
+  ],
+  "embedded_third_party_resource_count": 332,
+  "embedded_wheel_license_resource_count": 57,
+  "not_distributed_or_build_only": [
+    {
+      "name": "pyflakes",
+      "version": "4.1.0",
+      "distribution_status": "Development/build validation only - not bundled",
+      "location": "dev/requirements.txt; dev/.venv"
+    },
+    {
+      "name": "pip",
+      "version": "26.2.2 (observed in dev/.venv and candidate build components)",
+      "distribution_status": "Environment tooling - not bundled",
+      "location": "dev/.venv; candidate build environment"
+    },
+    {
+      "name": "PyInstaller",
+      "version": "6.22.3",
+      "distribution_status": "Build tool only; bootloader code is embedded",
+      "location": "requirements-build-win.lock"
+    },
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "distribution_status": "Build tooling only - not bundled",
+      "location": "requirements-build-win.lock"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "distribution_status": "Build tooling only - not bundled",
+      "location": "requirements-build-win.lock"
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "distribution_status": "Build tooling only - not bundled",
+      "location": "requirements-build-win.lock"
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.9",
+      "distribution_status": "Build dependency; runtime hook code may be embedded",
+      "location": "requirements-build-win.lock"
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "distribution_status": "Build tooling only (Windows) - not bundled",
+      "location": "requirements-build-win.lock"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "distribution_status": "Build tooling only - not bundled",
+      "location": "requirements-build-win.lock"
+    },
+    {
+      "name": "macholib",
+      "version": "1.16.4",
+      "distribution_status": "macOS build only - not used for Windows release",
+      "location": "requirements-build-macos.lock"
+    },
+    {
+      "name": "web-demo JavaScript/CSS/HTML",
+      "version": "repository files",
+      "distribution_status": "Repository demo source - not bundled in URV.exe",
+      "location": "dev/web-demo/"
+    }
+  ]
+}

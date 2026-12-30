@@ -1,0 +1,4 @@
+{
+  "comment": "Known unresolved static-validation findings. Remove entries only after the issue is fixed or deliberately reclassified.",
+  "issues": {}
+}

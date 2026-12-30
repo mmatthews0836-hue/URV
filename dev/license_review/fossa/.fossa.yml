@@ -1,0 +1,15 @@
+version: 3
+
+# Review configuration for URV's distributed Windows runtime closure.
+# FOSSA CLI 3.24.1 does not detect dev/requirements-win.lock by that filename.
+# It detects fossa/requirements-win.txt as a setuptools target. That file is a
+# byte-identical copy of dev/requirements-win.lock; check both files when the
+# runtime lock changes.
+# The path is resolved from the repository root (the working directory used by
+# Prepare-Fossa.ps1). This limit prevents build tools, tests, and the review
+# package itself from being treated as runtime dependencies by automatic
+# manifest discovery.
+targets:
+  only:
+    - type: setuptools
+      path: dev/license_review/fossa

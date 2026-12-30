@@ -1,0 +1,3860 @@
+{
+  "schema": "urv-license-review-snapshot/1",
+  "generated_at_utc": "2026-12-30T14:23:07Z",
+  "repository": {
+    "root_label": "URV development repository (local clone)",
+    "commit": "126a65f9b4bf8167b1d601018e0726ad34331b5f",
+    "commit_short": "126a65f",
+    "branch": "main",
+    "upstream": "origin/main",
+    "remote_main_publication": "https://github.com/mmatthews0836-hue/URV",
+    "uncommitted_changes_status": "dirty",
+    "status_porcelain_lines": [
+      " M dev/ThirdPartyLicenses/Qt/SOURCE-OFFER.md",
+      " M dev/ThirdPartyLicenses/Qt/third-party/LGPL-OBLIGATIONS.md",
+      " M dev/ThirdPartyLicenses/Qt/third-party/README.md",
+      " M dev/ThirdPartyLicenses/README.txt",
+      " M dev/docs/CANDIDATE_001_ARTIFACT_INSPECTION.md",
+      " M dev/docs/LICENSE_AUDIT_SUMMARY.md",
+      " M dev/docs/LICENSE_COMPLIANCE_GAPS.md",
+      " M dev/docs/LICENSE_REMEDIATION_PLAN.md",
+      " M dev/docs/RELEASE_BUILD.md",
+      " M dev/docs/THIRD_PARTY_LICENSE_AUDIT.md",
+      " M dev/packaging/notice_package.py"
+    ],
+    "changed_tracked_files": [
+      "dev/ThirdPartyLicenses/Qt/SOURCE-OFFER.md",
+      "dev/ThirdPartyLicenses/Qt/third-party/LGPL-OBLIGATIONS.md",
+      "dev/ThirdPartyLicenses/Qt/third-party/README.md",
+      "dev/ThirdPartyLicenses/README.txt",
+      "dev/docs/CANDIDATE_001_ARTIFACT_INSPECTION.md",
+      "dev/docs/LICENSE_AUDIT_SUMMARY.md",
+      "dev/docs/LICENSE_COMPLIANCE_GAPS.md",
+      "dev/docs/LICENSE_REMEDIATION_PLAN.md",
+      "dev/docs/RELEASE_BUILD.md",
+      "dev/docs/THIRD_PARTY_LICENSE_AUDIT.md",
+      "dev/packaging/notice_package.py"
+    ],
+    "pre_existing_untracked_files": [],
+    "review_package_untracked_entries_omitted": 130,
+    "missing_tracked_files": []
+  },
+  "scope": {
+    "included": "All Git-tracked files in the working tree, hashed at current content.",
+    "excluded": [
+      ".git/ (Git internals)",
+      "dev/.venv/ (virtual environment)",
+      "__pycache__/ and *.pyc (generated caches)",
+      ".freebuff/ (local tool state)",
+      "dev/license_review/ (this review package; see PACKAGE_MANIFEST.json)"
+    ]
+  },
+  "tracked_file_count": 634,
+  "total_bytes": 9823385,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 429,
+      "sha256": "0c4c5b5e0ca1342a46eee0aa92fd50b6c430c5e6f8c550b2d7d790dd7fc2108d",
+      "git_status": "clean"
+    },
+    {
+      "path": "Connect URV Dev to GitHub.bat",
+      "bytes": 2423,
+      "sha256": "42f3780a025353b1d5ab55cc6ee2ef5399295e4ba51be3c535f39c218b971647",
+      "git_status": "clean"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "git_status": "clean"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4064,
+      "sha256": "be39d6d40e24ee66d0efac8f57d149076e0499792a4d9ae5227665642a8392e0",
+      "git_status": "clean"
+    },
+    {
+      "path": "Setup URV Dev.bat",
+      "bytes": 1280,
+      "sha256": "e45d06fd5971cf41962ca00d5aa682425a0b6775a4f1c9443d574f5461db418e",
+      "git_status": "clean"
+    },
+    {
+      "path": "Update URV Dev.bat",
+      "bytes": 1892,
+      "sha256": "2466617826b716aa95144508f240c6f2a2e5c0fd402ca23e19f3dc5540822648",
+      "git_status": "clean"
+    },
+    {
+      "path": "create_shortcut.vbs",
+      "bytes": 557,
+      "sha256": "d44aeba4854156c63b80aa9320243aea4eaf972e92991972b742ed4e957e153e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/.gitattributes",
+      "bytes": 68,
+      "sha256": "d8fb0de4792538f93822b2c0d235604921299d5e54a3d6ec7a6cb34536e8bf1e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/2026_11_05 DESIGN_PRINCIPLES.txt",
+      "bytes": 609,
+      "sha256": "f19f97a98cd74d72bbf3ae860cdab398b6da5fcbc1c71ecc08f5403f45f4ce63",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/Code clean up files/2026-11-29 FreeBuff code review.txt",
+      "bytes": 3401,
+      "sha256": "4639ef3e6577e236c338a541539b07f9f7fb54e72d4a8fa48166dfb3ab2dead5",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/Code clean up files/CODE_QUALITY_REVIEW.md",
+      "bytes": 19827,
+      "sha256": "251a1c9e25effe5ccd6d77850359787bc823b3b7a974c77e0896831b7ef7aee7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/Code clean up files/Remediation roadmap.docx",
+      "bytes": 17454,
+      "sha256": "08281067d69dbf521c8b952f94137652bc067e3f9485424b47ce60d249f8d1e7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/Code clean up files/URV-runtime-provenance.md",
+      "bytes": 18231,
+      "sha256": "84dbeb206bcbdccb6fd3ebeaed9150a1bd9b19a670d80bfb8d58e879499fc5d7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/Code clean up files/URV_Architecture_Review.xlsx",
+      "bytes": 18866,
+      "sha256": "6af41691b36a546a463fb338b1aaea0f978a169840abfe65d1deebc4baa389c7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/Code clean up files/URV_Release_Readiness_Review.txt",
+      "bytes": 11234,
+      "sha256": "2826ce7572cffdaa108aa352006cebfa606fa608fc49c096f91eee67c187defe",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/Non-eCTD Content - Supported File Types.txt",
+      "bytes": 6229,
+      "sha256": "f5a6c66d50c796e3d88dc87e77ffca8857cda2a53a97e09ec88362bd69e5eb48",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/PERF_BASELINE.md",
+      "bytes": 41502,
+      "sha256": "8b99a09700f5686f99240357500516f3d0398400d1b7905d659de135fa2945d0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Microsoft/MSVC-RUNTIME.md",
+      "bytes": 21505,
+      "sha256": "b66286efb29d4af1cb20aafa9636fed58faef4d96622d935f629d7ca64022a19",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/OpenSSL/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/OpenSSL/LICENSE.txt",
+      "bytes": 10352,
+      "sha256": "ed72ce2b51ee58f117e5a021e2e04af158857f40269fbc03491f0b2a99dbcc96",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/PyInstaller/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/PyInstaller/COPYING.txt",
+      "bytes": 33252,
+      "sha256": "2f71515511f67e3102ae9ba0d3ec0d3a513295262dec1fa0ab0bb2e23e9f2a77",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/PyInstaller/hooks-contrib-LICENSE.txt",
+      "bytes": 28187,
+      "sha256": "f7f282da3989d0b3423bca8d90f38e83c91c273d4896a72b01f7a89b2f1ce08d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Python/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Python/LICENSE.txt",
+      "bytes": 35500,
+      "sha256": "8b118ff55fecfb456a77061e8b0546cfa105ec9530ed7e52821db5ea5b531b5f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/BUILD-AND-RELINK.md",
+      "bytes": 4924,
+      "sha256": "0b4d344f9470993153e5b6529dff60561511747ebb2986588ae8f0e2895d3214",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/GPL-2.0-only.txt",
+      "bytes": 18431,
+      "sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/GPL-3.0-only.txt",
+      "bytes": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/LGPL-3.0-only.txt",
+      "bytes": 7816,
+      "sha256": "ea7d049c7705dc13afc202dd18e1827f3484f8212fd3fa7b82fc4a0c363432c9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/PySide6_Essentials/LicenseRef-Qt-Commercial.txt",
+      "bytes": 470,
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/PySide6_Pdf/LicenseRef-Qt-Commercial.txt",
+      "bytes": 470,
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/SOURCE-OFFER.md",
+      "bytes": 5185,
+      "sha256": "983baa6fa85863590b0d8dc7f6495017d1907aa676732f90cdd38a43f08f50df",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/shiboken6/LicenseRef-Qt-Commercial.txt",
+      "bytes": 470,
+      "sha256": "4f54763ac0fe2abd8f7f8d8fe370a94a08ebf84786aa0b91045bd6628deb08a3",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/LGPL-OBLIGATIONS.md",
+      "bytes": 5129,
+      "sha256": "e637f05d7a158e6956f111bacc1523e900012114f3b5742293646d542e17a078",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/MPL-2.0-SOURCE-STATEMENT.md",
+      "bytes": 1960,
+      "sha256": "21f7c99e6df30822b3f77c2f2fbf1dd7751dee14502f449c3b760a9bca7f890b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/README.md",
+      "bytes": 17473,
+      "sha256": "18a32620b5fc9af8ca0d963c1f45484e7001000e9f18a166bc7343055f53bdbe",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/SHIPPED-INVENTORY.md",
+      "bytes": 6754,
+      "sha256": "354fabd5ac777689d3f416c0f507c3eb70bdaba9a3164acfb0382fab214afc55",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/additional-llvm.txt",
+      "bytes": 7242,
+      "sha256": "aa50ab5887e7fc01023cbd8ba7ed949a390b2cbec51b9c3581dceec105b3ad19",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/additional-llvmpipe.txt",
+      "bytes": 4900,
+      "sha256": "37f5c82d1dccacec313146f5508c5ca2c6bbb4c6a32177207175f463d87b3cb2",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-blake2.txt",
+      "bytes": 19163,
+      "sha256": "747629372da8be6fbce89cad2591349bf63c6f66bab9b781e75dd49a4aca492b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-doubleconversion.txt",
+      "bytes": 2404,
+      "sha256": "bcdd13d4ae7912b5aa8d2e07d66c9481278fda4f56f55769e12e98a87b24315d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-easing.txt",
+      "bytes": 2078,
+      "sha256": "ddab8071e83b638d86d0d56c66070d5d15d0f00182e16b0c7ce87312e3851252",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-md4.txt",
+      "bytes": 7806,
+      "sha256": "2f162df827f4010fed27c1f482f6590f9ae39853eba5e305252a3cf298da45b6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-md5.txt",
+      "bytes": 7678,
+      "sha256": "341b624af4c89be78ec8c66f6823dac74983dd658b3053691dff3ee00dff6b1a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-pcre2-sljit.txt",
+      "bytes": 2285,
+      "sha256": "6ee8223204cd80f735aa11e38ce25233ac020e2f6b26e60bc0d6a172ca091281",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-pcre2.txt",
+      "bytes": 5060,
+      "sha256": "a2f189f5c13adb3f0ca38e97b6b8d58155debfe1795909248d01f660696b72de",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-rfc6234.txt",
+      "bytes": 2272,
+      "sha256": "ca62041c453b41b1cb2f7bf0200924ea3d86eddbd6e3f8122ba573cc5df3608e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-sha1.txt",
+      "bytes": 817,
+      "sha256": "a5efb3f3acbc376e40a0753de8304992a79abecb500c6d4fdd80907c01c329d6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-sha3-endian.txt",
+      "bytes": 1330,
+      "sha256": "54c387f47bc786327b482937465cc7e4549a17c6b1559b147944bc41b379a5cd",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-sha3-keccak.txt",
+      "bytes": 7900,
+      "sha256": "92cff2c8d7f559498c1595028b1d9b9848bd9ec22d1edbeae3db4dda7ca177d5",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-siphash.txt",
+      "bytes": 7920,
+      "sha256": "5becbdcaee1fea002e1549e7144ce784947ecc785e673830d90f13c48cad88f8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-tika-mimetypes.txt",
+      "bytes": 11547,
+      "sha256": "d14806310077be5f823dab950e576fcabb862cd07eda56bb92703682216bec3e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-tinycbor.txt",
+      "bytes": 1748,
+      "sha256": "dbfd3ccf3a8426c4993a851d1e4ac35321d2237d2d93389af36734d6eb686cf8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-tlexpected.txt",
+      "bytes": 8139,
+      "sha256": "c3eb33ad9059bcaa18bc11eb915bded238df46b230bb420ee28e9ef49ee0b20e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-unicode-character-database.txt",
+      "bytes": 2797,
+      "sha256": "1ac4f77154898ed031f343559817080d2afcf3fc1728463b7b9f82886b430318",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-unicode-cldr.txt",
+      "bytes": 2748,
+      "sha256": "43b7e4f07be5d77eae5c33f26fc1d3f23940018b5e04ffa558a577a11023fa15",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtcore-zlib.txt",
+      "bytes": 2219,
+      "sha256": "b593a758dadcb15ed7b7fc69b6d79ed77657cb013dbab2402f3cecc5698e155c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-aglfn.txt",
+      "bytes": 2186,
+      "sha256": "73e2e1eb909dc65db132121c9cbc6c7d649667e11630298fd0e8153a5e8fb062",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-d3d12memoryallocator.txt",
+      "bytes": 1787,
+      "sha256": "05561b7dfcd34289db1a19d901fa3e59484efe33192025ad334ae82dad278127",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-emoji-segmenter.txt",
+      "bytes": 11161,
+      "sha256": "2a270734fee98cc7b531291047f59d1321fb55fc8a398f4eccf0d23c43184703",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-freetype-bdf.txt",
+      "bytes": 3134,
+      "sha256": "86938b025360990f639d578fdecd042408840277acbf1f8e169adcef088192a7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-freetype-pcf.txt",
+      "bytes": 3139,
+      "sha256": "aa8f96aff79e95e7de31319ff4055086600ba5c2409608ccfb9cc29bb0e9ac6d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-freetype-zlib.txt",
+      "bytes": 1633,
+      "sha256": "a69549e1c2d7668d7219031736b6803326b6831533a9e0accdc1cc16d2b65f49",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-freetype.txt",
+      "bytes": 29561,
+      "sha256": "101bcce6bb3de11c56f3377336b776425739aadbfc59370dea677e414f57a33d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-grayraster.txt",
+      "bytes": 27469,
+      "sha256": "8d7957436d8b114cd4995dd3c1bae07d5126ea97f61e8c62f1d467f7fd85f857",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-harfbuzz-ng.txt",
+      "bytes": 3528,
+      "sha256": "03300b2dd04cd49d144d81fcddd7c47d76f04710b5c70cc6841a93cd1fa1a4c7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-icc-srgb-color-profile.txt",
+      "bytes": 1126,
+      "sha256": "bda088a5ce1b045a8adb3d8552d99182f0fe525eb82c201f3e72fe63d6c0af85",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-libjpeg.txt",
+      "bytes": 9514,
+      "sha256": "4fa69a4447b7b45024a8fa222b3acd50e222bcd0f7b4f1b3d6383b7bc15de24c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-libpng.txt",
+      "bytes": 7083,
+      "sha256": "0daf39aefeb8ff8905edc715b6a30d36a31b0b1c56738810ab222fd56c14a784",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-md4c.txt",
+      "bytes": 1749,
+      "sha256": "e007af8d678a4e48ec222e0d3ab7d6e6d4beb11869148d85b8a40f55da92f825",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-opengl-es2-headers.txt",
+      "bytes": 1821,
+      "sha256": "0188b069494a408acfa3336bd2f1192f0780da471fb737208f1c49c54fa9a63a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-opengl-headers.txt",
+      "bytes": 1749,
+      "sha256": "bb64bec610a90b0ad44c0253d771fb061d94db8ad2060982c036f5f86215bfc1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-pixman.txt",
+      "bytes": 1722,
+      "sha256": "3e887abe2450d3a5980d1f0f92906ffa02cff65a74ea2f73381d03fcad1daae9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-rhi-miniengine-d3d12-mipmap.txt",
+      "bytes": 1831,
+      "sha256": "5183570acaa2de6afbff0d6770f5af198c45ee7d179f7ceef4453ff5ca721728",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-smooth-scaling-algorithm.txt",
+      "bytes": 3762,
+      "sha256": "f2165cb8b11587d4b04f20ed032b47e5a66f3e396d5862736e3f019e2a65733b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-vulkan-xml-spec.txt",
+      "bytes": 12188,
+      "sha256": "226443b700c47a12df0180271182e5f3a4639f7eec7a84ce6b38fcbc6d783aa1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-vulkanmemoryallocator.txt",
+      "bytes": 1792,
+      "sha256": "d680dad4d7c838a9d67794874ac52fe77fcb959f0e84bc07bf0f8618fe33e29f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-webgradients.txt",
+      "bytes": 1816,
+      "sha256": "05442e16c61129f539e3c53f7bdb429057d59c5fe8b335e7090f18101ba9665b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-wintab.txt",
+      "bytes": 742,
+      "sha256": "329ccb87a27ae91d9bb4133f3a0167795670aee6fa458d9959d7754f17d85101",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-xserverhelper.txt",
+      "bytes": 3005,
+      "sha256": "d1b2fb13919d9aa06476b0688b5e1f2a9f169a8ebd0dee6064a0d9bdbdc6345f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtgui-xsvg.txt",
+      "bytes": 2041,
+      "sha256": "082949d59f909557269133b54a187db337c5d060b33d89a276f96ca4e40e24e7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtimageformats-libtiff.txt",
+      "bytes": 1901,
+      "sha256": "78c23fe956bc3054831c5149dfef52f696f1249702e63c8be2f299aa83ccb582",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtimageformats-libwebp.txt",
+      "bytes": 2351,
+      "sha256": "5f7adc385823b3ac8a59487cc4ce1313d5a39a81a66073282da2cf91a690486f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtnetwork-libpsl.txt",
+      "bytes": 2562,
+      "sha256": "2b25852f24db92761986f0681fdc43d2845959aa0dd37eef29012f39177d80b7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtnetwork-psl-data.txt",
+      "bytes": 18399,
+      "sha256": "0f9a94cc1dad605f1ba623a37b8e7b598df99f172ff45b08eec858eb175dcc03",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-abseil.txt",
+      "bytes": 12701,
+      "sha256": "d83f730047acac493c0f4452ebd40cfc7525a865a0e91e97d80fb5788145c046",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-anti-grain-geometry.txt",
+      "bytes": 1534,
+      "sha256": "b43cd4efc9010416723cdb94624e8b8d47b501898c6e9647221ef75743ff708e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-chromium.txt",
+      "bytes": 2532,
+      "sha256": "c44e224473888fec59cadf9c65b700354b60db752f5227f6a1a2d70f1aec228f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-fast-float.txt",
+      "bytes": 2124,
+      "sha256": "8a99c1af7c13e857d416cabf5be77a5f466161774bab7d7500b8c5eea1c2819e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-freetype.txt",
+      "bytes": 8039,
+      "sha256": "7940cdb8aa3bb0181d4819262083d065d9f637fd0246631470b5e556107f5e15",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-icu.txt",
+      "bytes": 26980,
+      "sha256": "1569ee661852d17400839ec81f1fe2d247eaf882d503b303443120da6254eacd",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-libjpeg-turbo.txt",
+      "bytes": 20369,
+      "sha256": "db2416e9e83c549c1d1efa24109a15b29ef10e9b36a2915376cc32faea416303",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-libpng.txt",
+      "bytes": 6631,
+      "sha256": "aaaab76869dbb6f628d8853ac6a18b4350f72d6e659e18d3b08264b00d4d474e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-little-cms.txt",
+      "bytes": 2127,
+      "sha256": "e93cdcc9289a7771b1466487b5f9cd71740a9c6999ad32763273c0fcefc68ea1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-pdfium.txt",
+      "bytes": 14107,
+      "sha256": "a1b90206a21aa7f6733d8e1c3e071f06b0af008e074122eee36949d9ef251ce8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/attribution/qtpdf-zlib.txt",
+      "bytes": 1882,
+      "sha256": "195eae5567aea22c800e4ef9fa76cd1adf0d3e59189b4238d0d108b8c602bf44",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/components.json",
+      "bytes": 74268,
+      "sha256": "e07b5161c11417f854fe02a35782c19462b7597f526b9b578b28439256b87b02",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/sboms/qtbase-6.12.0.cdx.json",
+      "bytes": 307029,
+      "sha256": "1a3fcf6b54e0062a01a5a48bd9022cf9308155aa0bb1d6dab1070d1ee7376366",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/Qt/third-party/sboms/qtimageformats-6.12.0.cdx.json",
+      "bytes": 24102,
+      "sha256": "51cdf1573ee9af0fa01ecc39d27506ef3a0ffcbf0f1ae9119307a2af142cc02c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/README.txt",
+      "bytes": 41859,
+      "sha256": "5a7cc59df911f286580f7a7d5bb60163a18e252bf9c82ff2cb1930f6fb1cc9b7",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/SQLite/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/SQLite/NOTICE.txt",
+      "bytes": 355,
+      "sha256": "e77d680c7c4d3a52584cbe49a8c25b77b84ff4c53a51b2a50db6434fae98a850",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/_Tracker.xlsx",
+      "bytes": 10549,
+      "sha256": "f50878de6ef483af089165886b5c028c47545eb26297f4a15e932b6b392ef374",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cffi/LICENSE",
+      "bytes": 1146,
+      "sha256": "6b0fa4a0249011c398c67fc8138d7cd9f264d816d60f2c26bb169900f24d0617",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/LICENSE",
+      "bytes": 200,
+      "sha256": "089d2e6abab324bda36cc4b032b9c39954b39b488ec92973f314ffe922dce4bc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/LICENSE.APACHE",
+      "bytes": 11562,
+      "sha256": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/LICENSE.BSD",
+      "bytes": 1559,
+      "sha256": "661d18932dd84bb263a8ee418ab7774ed94eec33c83fd1db5b533f78eb774ca4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/sboms/cryptography-rust.cyclonedx.json",
+      "bytes": 46715,
+      "sha256": "07209067e21905b499e4767ae9b5b4e8088dcca66839f41803a02fa5c6f8f079",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/sboms/sbom.json",
+      "bytes": 1223,
+      "sha256": "1e43e96d167e985cabccdd7fd6dd5f50b02075a4f9758ef7f4b244d0622e90e1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/README.md",
+      "bytes": 18287,
+      "sha256": "8fb6d61f79bcdccf9f1130bcd89e3689c2da3b238624de78f5eeaa39a63544e0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/components.json",
+      "bytes": 47762,
+      "sha256": "884e96a7656352f47e21fc0418c1488751a630a6e24c3a51d25089a03d73db9a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/asn1-0.25.1/LICENSE",
+      "bytes": 1567,
+      "sha256": "619cd61dd7f879f5b84a213b88ea1e970b1d4939bbcf48957054b6d621cc949b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/asn1_derive-0.25.1/LICENSE",
+      "bytes": 1567,
+      "sha256": "619cd61dd7f879f5b84a213b88ea1e970b1d4939bbcf48957054b6d621cc949b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/base64-0.23.1/LICENSE-MIT",
+      "bytes": 1114,
+      "sha256": "908c1c0927b9e2bbd564f0fce5102c6d8951a44c82ac91fffea2a8c29e2fdfad",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/bitflags-2.13.2/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "705aaaaecefa087c187bd2eacdb01b8ac1c5ee95b1d5d04d8d7efe0363207df8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/cc-1.12.0/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/cfg-if-1.0.5/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/cryptography-cffi-0.51.1/LICENSE-APACHE",
+      "bytes": 11562,
+      "sha256": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/cryptography-crypto-0.51.1/LICENSE-APACHE",
+      "bytes": 11562,
+      "sha256": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/cryptography-keepalive-0.51.1/LICENSE-APACHE",
+      "bytes": 11562,
+      "sha256": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/cryptography-key-parsing-0.51.1/LICENSE-APACHE",
+      "bytes": 11562,
+      "sha256": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/cryptography-openssl-0.51.1/LICENSE-APACHE",
+      "bytes": 11562,
+      "sha256": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/cryptography-x509-0.51.1/LICENSE-APACHE",
+      "bytes": 11562,
+      "sha256": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/cryptography-x509-verification-0.51.1/LICENSE-APACHE",
+      "bytes": 11562,
+      "sha256": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/find-msvc-tools-0.1.16/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/foreign-types-0.3.2/LICENSE-MIT",
+      "bytes": 1091,
+      "sha256": "2ed2e7c6bd30b689981557826549d414011294d44a1b2afa695ac4d343c5f9aa",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/foreign-types-shared-0.1.1/LICENSE-MIT",
+      "bytes": 1091,
+      "sha256": "2ed2e7c6bd30b689981557826549d414011294d44a1b2afa695ac4d343c5f9aa",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/heck-0.5.0/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "fceec72e827b021cda4ce5e838aaa6c8eaf35ce199af802437bbe4ee70bbb7c0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/itoa-1.0.19/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/libc-0.2.191/LICENSE-MIT",
+      "bytes": 1091,
+      "sha256": "37e949ec92a6bc3cac0167371fe2254b61ac5e89104bdf5aa8dd0cd17aa09511",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/once_cell-1.21.4/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/openssl-0.10.82/LICENSE",
+      "bytes": 633,
+      "sha256": "010f679c1d23d9b47b43b93faec47c75d9fc8d78450c0f1445182fbc9b56330c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/openssl-0.10.82/LICENSE-APACHE",
+      "bytes": 11560,
+      "sha256": "2e54cd84a645bea25943c75dd8ae67cb291e66a47a11578333c9b4b3b6b86c85",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/openssl-macros-0.1.1/LICENSE-MIT",
+      "bytes": 1077,
+      "sha256": "a0bbb9fbf1840a0d39c95fd8305e81d6c33ea42930ea2f34d1372ef93d276df7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/openssl-sys-0.9.118/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/pem-4.0.0/LICENSE.md",
+      "bytes": 1106,
+      "sha256": "e5303d7952c75f39bdd629582909f98fa8143d537fcd6a133770e66b89be95df",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/pkg-config-0.3.34/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/portable-atomic-1.15.0/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/proc-macro2-1.0.107/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/pyo3-0.30.1/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/pyo3-build-config-0.30.1/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/pyo3-ffi-0.30.1/ACKNOWLEDGEMENTS",
+      "bytes": 265,
+      "sha256": "2809da35ec67557a506d9520f57bf2f87b8ca0d8a0e7cc64b966bf7907365167",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/pyo3-ffi-0.30.1/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/pyo3-macros-0.30.1/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/pyo3-macros-backend-0.30.1/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/quote-1.0.47/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/self_cell-1.3.0/LICENSE-APACHE",
+      "bytes": 11558,
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/shlex-2.0.1/LICENSE-MIT",
+      "bytes": 1113,
+      "sha256": "452929ab466e1c2e6ad6badddef1b08be53c91a7ea5b0290b85832304dbe93d9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/syn-2.0.119/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/syn-3.0.10/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/target-lexicon-0.13.6/LICENSE",
+      "bytes": 12463,
+      "sha256": "b4671407c0ea0b64c757ced56d89f031581afd9083a4b47d9051fb1886bb3b68",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/unicode-ident-1.0.27/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/unicode-ident-1.0.27/LICENSE-UNICODE",
+      "bytes": 2034,
+      "sha256": "b87a64a8309bd6912a78d2f363fb3d33f2144cb167b7082a856c0edd3c9a24d2",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/licenses/vcpkg-0.2.15/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "016d20f335060a70e79d9fcf8dfaa6201114d65d592211f4bdfb8ae9ca2bc1dc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/openssl/ACKNOWLEDGEMENTS.md",
+      "bytes": 159,
+      "sha256": "58dee45791f007ced048114717f86672778fe75c551827c57e760861446ce3c3",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/openssl/AUTHORS.md",
+      "bytes": 1022,
+      "sha256": "b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/cryptography/third-party/openssl/LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/defusedxml/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/defusedxml/LICENSE",
+      "bytes": 2458,
+      "sha256": "cc361ba0dd83fc489d1f32b7e2c7783881efcce50303cc9a538422a5dd988049",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/et_xmlfile/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/et_xmlfile/AUTHORS.txt",
+      "bytes": 87,
+      "sha256": "c1ac4f8917a55befd10476ac306084ff14d54ea4660976511db25ed71858caf6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/et_xmlfile/LICENCE.python",
+      "bytes": 14986,
+      "sha256": "22543d30760a5ebecf0e37fe7e95efab53ff6fb2cce32e496358a8be3e40a674",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/et_xmlfile/LICENCE.rst",
+      "bytes": 1154,
+      "sha256": "82201a19afd9f2ff481d9b739c9cccf98cbef25d40dc548489c52ac0601e1135",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/LICENSE",
+      "bytes": 1087,
+      "sha256": "c8dae558c22437ac12f490b6c07dbcfd6eee6597a19adf92565479dfbfc5ab40",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/fonts/README.md",
+      "bytes": 331,
+      "sha256": "d3ac742a8c8cb7d210da8f40c685eea0383f7b6296dc912097ff368a307f1267",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/sboms/dxpdf.cyclonedx.json",
+      "bytes": 151438,
+      "sha256": "8cba424927a72ca8120804be428ad5f0d405d7f27824206dade5adacd2850e7b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/README.md",
+      "bytes": 40293,
+      "sha256": "215e5f8249baaff8e81300d6357cb1f476b88ba0819fd8123fffbb7efeb66b60",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/components.json",
+      "bytes": 121470,
+      "sha256": "535bbf18e7b7ab0dfdff93dbaf872a9650591a9c875005ba751f9b4441841d7a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/adler2-2.0.1/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/aho-corasick-1.1.4/LICENSE-MIT",
+      "bytes": 1102,
+      "sha256": "970813655a1bf777d2ead189cef71ab73ab92ce04dc864027d61a45de03e6728",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/alloc-no-stdlib-2.0.4/LICENSE",
+      "bytes": 1495,
+      "sha256": "4d7b6b5698039ac38a4f537c1075a9500afe2986c8be8f794a8c20c6ac72f778",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/alloc-stdlib-0.2.4/LICENSE",
+      "bytes": 1495,
+      "sha256": "4d7b6b5698039ac38a4f537c1075a9500afe2986c8be8f794a8c20c6ac72f778",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/allocator-api2-0.2.21/LICENSE-MIT",
+      "bytes": 1090,
+      "sha256": "8d2f15767a53ed9429bd81657185d27da10a32d21dac4e0d5d8246884473c86a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/anstream-1.0.0/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/anstyle-1.0.14/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/anstyle-parse-1.0.0/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/anstyle-query-1.1.5/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/anstyle-wincon-3.0.11/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/arrayvec-0.7.8/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "c36539653c04dc23a76763b93207e7e7e9fab5cea7c01b904c14da865c18e3a6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/autocfg-1.5.1/LICENSE-MIT",
+      "bytes": 1079,
+      "sha256": "e7d585b5beef3dd976225bcaec058806b81c198e5879bff51065693d7da9abd0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/base64-0.22.1/LICENSE-MIT",
+      "bytes": 1097,
+      "sha256": "269d82248a70622f47b0290fc8cfd8adf5dbca1632da5801568eaf008aa69a3e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/bindgen-0.72.1/LICENSE",
+      "bytes": 1541,
+      "sha256": "9b3af63a119f2591933304485ef1face0477927f17453071ba31620cc94768be",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/bitflags-1.3.2/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "705aaaaecefa087c187bd2eacdb01b8ac1c5ee95b1d5d04d8d7efe0363207df8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/bitflags-2.13.1/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "705aaaaecefa087c187bd2eacdb01b8ac1c5ee95b1d5d04d8d7efe0363207df8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/brotli-7.0.0/LICENSE.BSD-3-Clause",
+      "bytes": 1495,
+      "sha256": "4d7b6b5698039ac38a4f537c1075a9500afe2986c8be8f794a8c20c6ac72f778",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/brotli-7.0.0/LICENSE.MIT",
+      "bytes": 1103,
+      "sha256": "60ae0f13e76cc2eaaa108677eefa4ce16b647f6bbe8cf0a1ac9429d82eca7248",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/brotli-decompressor-4.0.3/LICENSE",
+      "bytes": 1495,
+      "sha256": "4d7b6b5698039ac38a4f537c1075a9500afe2986c8be8f794a8c20c6ac72f778",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/bumpalo-3.20.3/LICENSE-MIT",
+      "bytes": 1084,
+      "sha256": "bdbc8df865177f254bf16dc373d008ff8eb171f269e842f30ca3256be2df7576",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/bytemuck-1.25.2/LICENSE-MIT",
+      "bytes": 1119,
+      "sha256": "0b2d108c9c686a74ac312990ee8377902756a2a081a7af3b0f9d68abf0a8f1a1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/bytemuck_derive-1.11.0/LICENSE-MIT",
+      "bytes": 1119,
+      "sha256": "0b2d108c9c686a74ac312990ee8377902756a2a081a7af3b0f9d68abf0a8f1a1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/cc-1.4.0/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/cexpr-0.6.0/LICENSE-MIT",
+      "bytes": 1086,
+      "sha256": "cf5b5075e429f000e6781cc0789e5bd59bae39d62f07eb3834ebdbe5e4d3aba3",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/cfg-if-1.0.4/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/clang-sys-1.8.1/LICENSE.txt",
+      "bytes": 11962,
+      "sha256": "4dc55bb2c4d9a24beaa91b2ebaf606e70be628ede35ace84f897354b55cce124",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/clap-4.6.4/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/clap_builder-4.6.2/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/clap_derive-4.6.4/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/clap_lex-1.1.0/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/colorchoice-1.0.5/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/crc32fast-1.5.0/LICENSE-MIT",
+      "bytes": 1118,
+      "sha256": "79c081fdc6139e7d22506fe06449067ef755cf4652a90ea896e7f026be829db6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/defmt-1.1.1/LICENSE-MIT",
+      "bytes": 1079,
+      "sha256": "da711befa1b6a910b09ab83598c71fec41a90da5c4795e6ce6c53a6b7bca51cf",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/defmt-macros-1.1.1/LICENSE-MIT",
+      "bytes": 1079,
+      "sha256": "da711befa1b6a910b09ab83598c71fec41a90da5c4795e6ce6c53a6b7bca51cf",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/defmt-parser-1.0.0/LICENSE-MIT",
+      "bytes": 1079,
+      "sha256": "da711befa1b6a910b09ab83598c71fec41a90da5c4795e6ce6c53a6b7bca51cf",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/displaydoc-0.2.6/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/either-1.17.0/LICENSE-MIT",
+      "bytes": 1068,
+      "sha256": "375afad6c5635ccda607d732107de6dd5463aa4c2a3a5ce7a16da79d6a8cfa32",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/env_filter-2.0.0/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/env_logger-0.11.11/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/equivalent-1.0.2/LICENSE-MIT",
+      "bytes": 1074,
+      "sha256": "9d13a7aaa32234976704070c92a52ba35a562c8dbb36261571f522b64fc2fe88",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/euclid-0.22.14/LICENSE-MIT",
+      "bytes": 1092,
+      "sha256": "ba706ff990aceec83ab4142bcdf47f3121514f86fe879923f1cb2ffcab390945",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/filetime-0.2.29/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/find-msvc-tools-0.1.9/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/flate2-1.1.9/LICENSE-MIT",
+      "bytes": 1087,
+      "sha256": "2cdf32c02f67544715e212349a657521fdf4e35570cf5bc7c2c3f3d516dad2da",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/fnv-1.0.7/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "d68801b04368886c661171a2e0784e70799de8084559b4787f55a5caa799301a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/foldhash-0.1.5/LICENSE",
+      "bytes": 876,
+      "sha256": "9bc48eccd2c7ec60686ce13154a3b884a610914fcac12d0378b63512b31a205f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/fontcull-2.0.1/LICENSE",
+      "bytes": 1089,
+      "sha256": "207d8e06bc2ce241362e72a49146401442878f21323d492888d1b9a2a14f44df",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/fontcull-font-types-0.10.2/LICENSE-MIT",
+      "bytes": 1083,
+      "sha256": "613f95f2e040dbfcd2844eebc5dd5779c676abfc6ff79f6828c530082b4eed1e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/fontcull-klippa-0.1.2/LICENSE",
+      "bytes": 1089,
+      "sha256": "207d8e06bc2ce241362e72a49146401442878f21323d492888d1b9a2a14f44df",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/fontcull-read-fonts-0.38.0/LICENSE-MIT",
+      "bytes": 1083,
+      "sha256": "613f95f2e040dbfcd2844eebc5dd5779c676abfc6ff79f6828c530082b4eed1e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/fontcull-skrifa-0.39.2/LICENSE-MIT",
+      "bytes": 1083,
+      "sha256": "613f95f2e040dbfcd2844eebc5dd5779c676abfc6ff79f6828c530082b4eed1e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/fontcull-write-fonts-0.44.3/LICENSE-MIT",
+      "bytes": 1083,
+      "sha256": "613f95f2e040dbfcd2844eebc5dd5779c676abfc6ff79f6828c530082b4eed1e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/glob-0.3.4/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "705aaaaecefa087c187bd2eacdb01b8ac1c5ee95b1d5d04d8d7efe0363207df8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/hashbrown-0.15.5/LICENSE-MIT",
+      "bytes": 1085,
+      "sha256": "77ad9286e09fafc60336f025457daaf611de0e4304d96fde0afc11a0ed189361",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/hashbrown-0.17.1/LICENSE-MIT",
+      "bytes": 1085,
+      "sha256": "77ad9286e09fafc60336f025457daaf611de0e4304d96fde0afc11a0ed189361",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/heck-0.5.0/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "fceec72e827b021cda4ce5e838aaa6c8eaf35ce199af802437bbe4ee70bbb7c0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/indexmap-2.14.0/LICENSE-MIT",
+      "bytes": 1074,
+      "sha256": "f7ab4cf986b56676dc613a20d3f5954c8dbbfb37a5edc8b55d299a7d9176a0f5",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/indoc-2.0.7/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/is_terminal_polyfill-1.70.2/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/itertools-0.13.0/LICENSE-MIT",
+      "bytes": 1068,
+      "sha256": "375afad6c5635ccda607d732107de6dd5463aa4c2a3a5ce7a16da79d6a8cfa32",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/itoa-1.0.18/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/jiff-0.2.34/LICENSE-MIT",
+      "bytes": 1102,
+      "sha256": "970813655a1bf777d2ead189cef71ab73ab92ce04dc864027d61a45de03e6728",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/jiff-core-0.1.0/LICENSE-MIT",
+      "bytes": 1102,
+      "sha256": "970813655a1bf777d2ead189cef71ab73ab92ce04dc864027d61a45de03e6728",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/kurbo-0.12.0/LICENSE-MIT",
+      "bytes": 1080,
+      "sha256": "c94334ddb1d292aabb72d0b3a5687379951c7bc10eac5ba43ce92eb470bbd864",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/libc-0.2.189/LICENSE-MIT",
+      "bytes": 1091,
+      "sha256": "37e949ec92a6bc3cac0167371fe2254b61ac5e89104bdf5aa8dd0cd17aa09511",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/libloading-0.8.9/LICENSE",
+      "bytes": 748,
+      "sha256": "832e11f40aeff0a7cdcb049ef04ecc0a86e5973d859e57ef32c2cdedd1feb7e8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/log-0.4.33/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "705aaaaecefa087c187bd2eacdb01b8ac1c5ee95b1d5d04d8d7efe0363207df8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/memchr-2.8.3/LICENSE-MIT",
+      "bytes": 1102,
+      "sha256": "970813655a1bf777d2ead189cef71ab73ab92ce04dc864027d61a45de03e6728",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/memoffset-0.9.1/LICENSE",
+      "bytes": 1075,
+      "sha256": "1d8558d4b674b8100fdfa9ca02f3903443e06c43a49cfeffd0f5fe91fb26bc3b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/minimal-lexical-0.2.1/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/miniz_oxide-0.8.9/LICENSE",
+      "bytes": 1238,
+      "sha256": "5774fd3dcd4cf207d9428e8428923bb23cadb5ea1c9070010d0657687f4f41c7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/nom-7.1.3/LICENSE",
+      "bytes": 1085,
+      "sha256": "aab7387b46efcb59995dd8662caec73dfcbadcd05f321c55d452269836b6b4dc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/num-traits-0.2.19/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "705aaaaecefa087c187bd2eacdb01b8ac1c5ee95b1d5d04d8d7efe0363207df8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/once_cell-1.21.4/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/once_cell_polyfill-1.70.2/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/percent-encoding-2.3.2/LICENSE-MIT",
+      "bytes": 1097,
+      "sha256": "08bbc5db85e5d502dcc20872de9f505a5ed30332536f6e9f4a1be55995e363a7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/pkg-config-0.3.33/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "29c9533fc9a32ee529e928bcb12308f0745d237fdea80d83c0258f23243d65d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/prettyplease-0.2.37/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/proc-macro2-1.0.107/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/pyo3-0.24.2/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/pyo3-build-config-0.24.2/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/pyo3-ffi-0.24.2/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/pyo3-macros-0.24.2/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/pyo3-macros-backend-0.24.2/LICENSE-MIT",
+      "bytes": 1132,
+      "sha256": "d3bfc7c74f2b29694f573651275268317dcf1ba36e42ed3e226e8b225236363e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/quick-xml-0.39.4/LICENSE-MIT.md",
+      "bytes": 1149,
+      "sha256": "370505369be9debae2635f76019a0236a8fffd091f56c70957c616dd0af5bf5e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/quote-1.0.47/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/regex-1.13.1/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "705aaaaecefa087c187bd2eacdb01b8ac1c5ee95b1d5d04d8d7efe0363207df8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/regex-automata-0.4.16/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "705aaaaecefa087c187bd2eacdb01b8ac1c5ee95b1d5d04d8d7efe0363207df8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/regex-syntax-0.8.11/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "705aaaaecefa087c187bd2eacdb01b8ac1c5ee95b1d5d04d8d7efe0363207df8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/rustc-hash-2.1.3/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/rustversion-1.0.23/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/serde-1.0.229/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/serde_core-1.0.229/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/serde_derive-1.0.229/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/serde_json-1.0.151/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/serde_spanned-1.1.1/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/shlex-1.3.0/LICENSE-MIT",
+      "bytes": 1113,
+      "sha256": "452929ab466e1c2e6ad6badddef1b08be53c91a7ea5b0290b85832304dbe93d9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/shlex-2.0.1/LICENSE-MIT",
+      "bytes": 1113,
+      "sha256": "452929ab466e1c2e6ad6badddef1b08be53c91a7ea5b0290b85832304dbe93d9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/simd-adler32-0.3.10/LICENSE.md",
+      "bytes": 1099,
+      "sha256": "1868ef930a006e3e85640e217c988edbf92582439e76312a705ca8c58b582d60",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/skia-bindings-0.93.1/LICENSE",
+      "bytes": 1145,
+      "sha256": "02e5ab334564dced9b3699e92b03cbe3c19f2a919a3f17993e191087f9d2e932",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/skia-safe-0.93.1/LICENSE",
+      "bytes": 1145,
+      "sha256": "02e5ab334564dced9b3699e92b03cbe3c19f2a919a3f17993e191087f9d2e932",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/skia-svg-macros-0.1.0/LICENSE",
+      "bytes": 1145,
+      "sha256": "02e5ab334564dced9b3699e92b03cbe3c19f2a919a3f17993e191087f9d2e932",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/smallvec-1.15.2/LICENSE-MIT",
+      "bytes": 1097,
+      "sha256": "6ed527ca0be84b059bf9d0d4d18a1f30ba38efdb079427a3ebd9ae463aed4d00",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/strsim-0.11.1/LICENSE",
+      "bytes": 1189,
+      "sha256": "85e5401aaaa070f461a053b49fdff9f0309d8f79f66a7076aa8573f3077afb9f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/syn-2.0.119/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/syn-3.0.3/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/tar-0.4.46/LICENSE-MIT",
+      "bytes": 1095,
+      "sha256": "5632e20afe3283c303accf12bcb813a67a4d615c4b8794b7a40123848fe007c8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/target-lexicon-0.13.5/LICENSE",
+      "bytes": 12461,
+      "sha256": "17067f2129321a185fea7ad918af50fcc6fe7b0673c7dedb3b61d74063ab1d9f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/thiserror-1.0.69/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/thiserror-2.0.19/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/thiserror-impl-1.0.69/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/thiserror-impl-2.0.19/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/tinyvec-1.12.0/LICENSE-MIT.md",
+      "bytes": 1028,
+      "sha256": "4736b5d379253afa45744afc79ddb475912b213e939bdf7cb97d9a8b6f700e5f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/tinyvec_macros-0.1.1/LICENSE-MIT.md",
+      "bytes": 1083,
+      "sha256": "03fd0a9459dfe37bfa0bbb248668a522b4d1494a5325b875b00d29adcf85e438",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/toml-1.1.3+spec-1.1.0/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/toml_datetime-1.1.1+spec-1.1.0/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/toml_parser-1.1.2+spec-1.1.0/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/toml_writer-1.1.2+spec-1.1.0/LICENSE-MIT",
+      "bytes": 1081,
+      "sha256": "9e2d5a48a160d81f96d2c6697316e6d251e2efe157c749b3f03ac93e1caddada",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/unicode-ident-1.0.24/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/unicode-ident-1.0.24/LICENSE-UNICODE",
+      "bytes": 2034,
+      "sha256": "b87a64a8309bd6912a78d2f363fb3d33f2144cb167b7082a856c0edd3c9a24d2",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/unicode-normalization-0.1.25/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "fceec72e827b021cda4ce5e838aaa6c8eaf35ce199af802437bbe4ee70bbb7c0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/unicode-properties-0.1.4/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "fceec72e827b021cda4ce5e838aaa6c8eaf35ce199af802437bbe4ee70bbb7c0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/unicode-segmentation-1.13.3/LICENSE-MIT",
+      "bytes": 1096,
+      "sha256": "fceec72e827b021cda4ce5e838aaa6c8eaf35ce199af802437bbe4ee70bbb7c0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/unindent-0.2.4/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/utf8parse-0.2.2/LICENSE-MIT",
+      "bytes": 1077,
+      "sha256": "a242585b997e35fccaec193f4a67d0aeb1839e5d04278470e85885fb3161bdaf",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/windows-link-0.2.1/license-mit",
+      "bytes": 1162,
+      "sha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/windows-sys-0.61.2/license-mit",
+      "bytes": 1162,
+      "sha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/winnow-1.0.4/LICENSE-MIT",
+      "bytes": 1041,
+      "sha256": "e8c8a6557074b6c02b2dd0bcc6f3be3599836533ddbafafb8e72138ec3d1853e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/woofwoof-1.0.2/LICENSE-MIT",
+      "bytes": 1089,
+      "sha256": "207d8e06bc2ce241362e72a49146401442878f21323d492888d1b9a2a14f44df",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/woofwoof-1.0.2/WOFF2-LICENSE.txt",
+      "bytes": 1090,
+      "sha256": "8cefe53dc80c1ac5ad0c3491da9999286433f1276044c85e3b4727f388d2619f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/zip-2.4.2/LICENSE",
+      "bytes": 1242,
+      "sha256": "2da546012d7caedde9375a3f9b7c299bd9875f5e821716b3bf760c6b92c68d7d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/zmij-1.0.23/LICENSE-MIT",
+      "bytes": 1046,
+      "sha256": "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/licenses/zopfli-0.8.3/COPYING",
+      "bytes": 11542,
+      "sha256": "675fc1c25ad23d5e14255152262598b591a6e3fc65f0871655f5f6585f120acd",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/LICENSE.txt",
+      "bytes": 1507,
+      "sha256": "5f787c1dee3c56547f09ccc2906ab5f5293c4d8dd6c8654e573216c38e908dbd",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/NOTICE.md",
+      "bytes": 6199,
+      "sha256": "c037d70a06cb12ce1e1e09a8676fc3feaff15889daa0eb57c05739aee6d1656d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/licenses/expat-COPYING.txt",
+      "bytes": 1144,
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/licenses/freetype-FTL.txt",
+      "bytes": 6743,
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/licenses/harfbuzz-COPYING.txt",
+      "bytes": 1971,
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/licenses/icu-LICENSE.txt",
+      "bytes": 25185,
+      "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/licenses/libjpeg-turbo-LICENSE.md",
+      "bytes": 5620,
+      "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/licenses/libjpeg-turbo-README.ijg",
+      "bytes": 12799,
+      "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/licenses/libpng-LICENSE.txt",
+      "bytes": 5345,
+      "sha256": "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/licenses/wuffs-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/mtdxpdf/third-party/skia/licenses/zlib-LICENSE.txt",
+      "bytes": 910,
+      "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/olefile/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/olefile/olefile-0.47.dist-info/LICENSE.txt",
+      "bytes": 2902,
+      "sha256": "26b2ebfff6f145b852609b2f70ee49ba168fbe74dbdfa208013575f3aa106432",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/olefile/olefile/LICENSE.txt",
+      "bytes": 2915,
+      "sha256": "0c349bed31cd2af10983a8d95e7455e2d15744b98585b55941ca35bd70f5bcd7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/olefile/olefile/doc/License.html",
+      "bytes": 3833,
+      "sha256": "0dbceed92e36dbdc11d21154b2b4c40b7e0d766c0c12d6e704df3edca8974ff9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/olefile/olefile/doc/License.md",
+      "bytes": 3191,
+      "sha256": "17cc0185ea7dac964e318ad80b7000bd65c09485c3fdec8617c7422ea54a9105",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/openpyxl/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/openpyxl/LICENCE.rst",
+      "bytes": 1154,
+      "sha256": "82201a19afd9f2ff481d9b739c9cccf98cbef25d40dc548489c52ac0601e1135",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pycparser/LICENSE",
+      "bytes": 1570,
+      "sha256": "b838498efeb2e6a37b689e4be3a961966c48a3c79e457a27eb5bcd88e71b7573",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdf/LICENSE",
+      "bytes": 1634,
+      "sha256": "9975270e8a2102d9ac408a96b35067e901de1f904256e2c2c9846697b317908e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/SHARED/Apache-2.0.txt",
+      "bytes": 11562,
+      "sha256": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/abseil.txt",
+      "bytes": 34,
+      "sha256": "2b6958687fd4b5127aaa0398910ea51a33ec501e99b1043884ae2422b48f5120",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/agg23.txt",
+      "bytes": 739,
+      "sha256": "000aa4a787d3f3e5e02ebb02e55560bb1f04fa383a4ea262eed60c7e2bcc1d11",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+      "bytes": 3872,
+      "sha256": "6016472d2a5cada75c572758af89b2d0acbb8ca50f54471ede2304e2150e9911",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/android/catapult.txt",
+      "bytes": 1510,
+      "sha256": "eb09f5a3f8ad0e302f5a9212f77b2360bce8b56ad7539294fd38ad16d6ff4101",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/android/cpu_features.txt",
+      "bytes": 1581,
+      "sha256": "7d14bd360e234545369b9cf0df2043642dfacf22f29913e54d3c1c53aee259d8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/android/libunwind.txt",
+      "bytes": 5471,
+      "sha256": "6f26e5314b2437de6860ef81700271ee4d58acc560ef940206f5b65bc20a216b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/cibw_musl/libgcc_and_libstdc++.txt",
+      "bytes": 36563,
+      "sha256": "46a0436acebcd76e074f6a4a518ece8262ec1e23a4f986ccc97f07ebe727955b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/dragonbox-Apache2-LLVM.txt",
+      "bytes": 933,
+      "sha256": "2be7ca5745e68fd3534f124b44970fbb5d506053f0a2e81fb490d6e0d360e62f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/dragonbox-Boost.txt",
+      "bytes": 1361,
+      "sha256": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/fast_float.txt",
+      "bytes": 1106,
+      "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/freetype.txt",
+      "bytes": 6910,
+      "sha256": "93db264e083fa85b7494b3dd47a214a4043b37170d7079cd4b16eb05842f5eac",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/harfbuzz.txt",
+      "bytes": 2013,
+      "sha256": "bd836c0ddca8ea0bab54a03cd32b6ff7256cbb3840fca2edc1249a4ed92c5b02",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/highway.txt",
+      "bytes": 32,
+      "sha256": "a4e3fb11044d78e2a9464e6dd9357834fe35a6ded21157f73a8c370207629630",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/icu.txt",
+      "bytes": 25697,
+      "sha256": "fcd7d69d457ebec8024269777c5d9cf3afc554592484d3dc7d9e619872f89c9c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/lcms.txt",
+      "bytes": 1381,
+      "sha256": "295009507fa4dae3cf8e30b4487a5b16d69714a8e4176eef6c42a9143f490751",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/libjpeg_turbo.ijg",
+      "bytes": 13059,
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/libjpeg_turbo.md",
+      "bytes": 5755,
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/libopenjpeg.txt",
+      "bytes": 1826,
+      "sha256": "f24f5b3d732a99ae41f2307626289ceffdf4f8a28e4d0cd4c07d58d7a8005d4a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/libpng.txt",
+      "bytes": 5479,
+      "sha256": "0ad3bfee8be10e5519949e7af492e36bc349376b75fbeb412229a5967e3e9434",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/libtiff.txt",
+      "bytes": 1160,
+      "sha256": "8eeab3915f97f6f7b62a8008bf77e7ac3bfbb034b04d93cd63aafa10b2dd6614",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/libyuv.txt",
+      "bytes": 1535,
+      "sha256": "91b2be0a4696a7f98e38ec95d53fb3c1e8a476ce7246f54390276f94d9508ec2",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/pbin_and_sbuild/brotli.txt",
+      "bytes": 1103,
+      "sha256": "60ae0f13e76cc2eaaa108677eefa4ce16b647f6bbe8cf0a1ac9429d82eca7248",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/pbin_musl/musl.txt",
+      "bytes": 6389,
+      "sha256": "78b7299d4ca6d7cb8927e957b83e4bc85fd3a86f2c2c97f8b802a34ac512d775",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/pdfium-binaries.txt",
+      "bytes": 1186,
+      "sha256": "ae10144a9b76a631144bb743737e63ef4c9521572affbad4f26cb5cb98b03ff7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/pdfium.txt",
+      "bytes": 1596,
+      "sha256": "d8a7290709944ec857b508f663d983cc051464e48cec11040240bcc14c566765",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/simdutf.txt",
+      "bytes": 1077,
+      "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/v8_xfa/bigint.txt",
+      "bytes": 3438,
+      "sha256": "e6c59961fac76abbcdfba5868e85f7fe7eb4f710de816bae63302e4315951121",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/v8_xfa/fdlibm.txt",
+      "bytes": 256,
+      "sha256": "9117ecd79d00160524d0c923aa41c10cd3cab3753bc985e3069eaa9f1481cc17",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/v8_xfa/fp16.txt",
+      "bytes": 1170,
+      "sha256": "379a933d79d62910b33cc9f17f63a3430c16a8ee216a82e824e9e0169c0e1702",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/v8_xfa/inspector_protocol.txt",
+      "bytes": 1564,
+      "sha256": "947e007730399c016f392ecbfcfa9e2c1bfa227924fd2823e74ec1e10964e47d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/v8_xfa/strongtalk.txt",
+      "bytes": 1511,
+      "sha256": "45d1dff3ad3ed6aec8947f7ce6a4781c535f1d73450b703c594d8bc6285c7736",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/v8_xfa/v8.txt",
+      "bytes": 1553,
+      "sha256": "befd10530f302b2108022be94d74eed4943880fc0626ab762ca7b53521813eeb",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/BUILD_LICENSES/zlib.txt",
+      "bytes": 1357,
+      "sha256": "254398acc7ecebe67b2cab0582f82dac00557b959f75cdff19c00885758fc141",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/LICENSES/Apache-2.0.txt",
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/LICENSES/BSD-3-Clause.txt",
+      "bytes": 1485,
+      "sha256": "ad9a9e823df025f42389c1812eae28019f657d1ed7b3a4ebfd5010b0736a0da4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ThirdPartyLicenses/pypdfium2/LICENSES/CC-BY-4.0.txt",
+      "bytes": 14844,
+      "sha256": "f1b1748301cd4274f46733c218d510929661b4990855de5fc645dacd69c4371c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/URV_Suggested_Related_Records_Performance_Analysis.docx",
+      "bytes": 39837,
+      "sha256": "2f9c3e6dbe86222aa9d4ff4d433202e7af302bbf6d994e9a0f77e15ffdba8383",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/URV_USER_MANUAL_DRAFT.docx",
+      "bytes": 44008,
+      "sha256": "07fc87cc10822a95185151710099d2635574855cba75df8e7f5255ec5982f12b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/URV_User_Data_Inventory.docx",
+      "bytes": 62601,
+      "sha256": "fbbf17450edb03f120ed14891d8aafa0acab8524e86d8c8098530fa633aff6a5",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/URV_User_Data_Inventory.md",
+      "bytes": 55082,
+      "sha256": "39dac98248a1bd4aadae25f4d243d59657a6ed5c72cdfbb23dad2bc3e6fa1bf0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/USER_DATA_RESTORE_READINESS.md",
+      "bytes": 9809,
+      "sha256": "6f143fab0915d51e10a0f35b84f60254158751dcbb9225e4ff2e9f2c751d5957",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/USER_DATA_STORAGE.txt",
+      "bytes": 31223,
+      "sha256": "f61eaa43bfef2c08276adba7041486112348c3ac146d4bf424ede96ace97464d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/_Project Workflow.docx",
+      "bytes": 14382,
+      "sha256": "ab5b1bfb3fa3eb33856d27143ffc0beef67e26f922bcf57eb1c68c4e05c9db36",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/_Version release SOP.docx",
+      "bytes": 19370,
+      "sha256": "fc77fe4fcee2ac07456d5bb86da91c2f1d0d14f4e0ade819ec73dfad45a152ab",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/application_identifiers.py",
+      "bytes": 6911,
+      "sha256": "d2b0ee849026603ec8023eaa6968211baad50a17ff511d517415cd700c6265f9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/application_library_ui.py",
+      "bytes": 44198,
+      "sha256": "d1c34d98701a8d77b70b083bec96dde068f85af792a9a897369b3cbb03c4990f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/application_snapshot.py",
+      "bytes": 3799,
+      "sha256": "781ae0bf6dc9fecc570419117d8e588ee984f2f75b30b0f577acee6eb11c7238",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/application_summary.py",
+      "bytes": 10330,
+      "sha256": "c7adb42c3dbeeddec9d4ca4413e62576915200616992da5052b49b0ff2bf5106",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/application_summary_ui.py",
+      "bytes": 14577,
+      "sha256": "9921cbbf08a420ab2e5764bf718f0852766899a55e1a6c42d46d7610c058d0d6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/assets/logo.png",
+      "bytes": 1186439,
+      "sha256": "c8337d687375d07d1413ab1e721e99c8bd2c399940edc26b7feaf66732a26e03",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/assets/urv.ico",
+      "bytes": 15759,
+      "sha256": "13699ca5180809226dea0b780aebde03681c68f3deac203f6f80a99bd1bf5231",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/assets/urv.svg",
+      "bytes": 620,
+      "sha256": "f08e62edc8759def306433a2b12617837d62fbf852547ba796fa04b5ddb0ecfb",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/backup_snapshot.py",
+      "bytes": 15471,
+      "sha256": "17f7b173573f0858caebd2d23feff913048ab11136e54033b6be1bdc27444a24",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/build_release.bat",
+      "bytes": 171,
+      "sha256": "c22e6bb01d36a2cc10f6cd5c9e7d7781f548b15ca7317819fa15d1e90ed24fc8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/build_release.ps1",
+      "bytes": 579,
+      "sha256": "62e3e43d93d83c89a836191372efcce7d52ce02d693d4cec21d4efdd3c03ae45",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/combined_pdf.py",
+      "bytes": 35989,
+      "sha256": "6e1d845d8cc7dbfa673f75a806530fdf01adfcb21e7cb4ad48399ddd717abd6b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/combined_pdf_ui.py",
+      "bytes": 13210,
+      "sha256": "47721c8a265883d3901b2ab3748e8a3f39cca71e4fb2e312eace5713c306cdfa",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/config/ectd_v4_contexts.json",
+      "bytes": 16908,
+      "sha256": "3cfb430d88bfe9927f47f9545b3a5d5c3c90abb2af4e84952de7bdd5012da8cc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/container_records.py",
+      "bytes": 1443,
+      "sha256": "faf9b26c4199f4e5615d14e0fa05c877c58b4b2e49091ee4e9c35153fd557716",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/content_sources.py",
+      "bytes": 14906,
+      "sha256": "244f3d153a47986d4d2aa44970532a3aa652ff19ff1c3765c4d3fc9444d58547",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/correspondence.py",
+      "bytes": 73062,
+      "sha256": "ddd7ae3270e4773384efb95539d15210fa5fab113880aa1e6356ab215089b750",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/dataset_summary.py",
+      "bytes": 6963,
+      "sha256": "e434f44d1a4dd3710d007459e7cf079cd7206935477019c4e297cdae90ef3de8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/dataset_ui.py",
+      "bytes": 14343,
+      "sha256": "d1b2ef8ccc9fad7b40e2013823e2ff8277974ef7b9155639de6205598cd2e35d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/date_display.py",
+      "bytes": 2622,
+      "sha256": "982fa7e0b30d9bc1daf2e6dc53647745636c9e4093998d4983b997dfff388399",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/date_evidence.py",
+      "bytes": 3405,
+      "sha256": "0fd67fc626788897b0360574ac9dc7a2e83544cb9bbb98f17732d5a9439e5d6a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/define_metadata.py",
+      "bytes": 20194,
+      "sha256": "70f1fcd14181114ff7b08afe4a0b53f350bd6800ab5f075fadf0ee82d0b121de",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/desktop_app.py",
+      "bytes": 765186,
+      "sha256": "f55e526e96b443f4a6b75f6d38dc0471517483701ab92d0c392a05a4ec7af6b1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/display_preferences.py",
+      "bytes": 2696,
+      "sha256": "911b1250789cae3a950da4f3f615d8fbe489f7ca06e996fcdbe1d56be2f817dc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/dms_connection_management.py",
+      "bytes": 35376,
+      "sha256": "5deb47fabb38a4d744278b7a57579710a2822f54efd595c3bf1da21209b2cf5d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/dms_connector.py",
+      "bytes": 17337,
+      "sha256": "468405d329bab132c411cead563e1f72e2fda12817433523afe191e83a5714e0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/dms_integration_ui.py",
+      "bytes": 61733,
+      "sha256": "d6246911c4260a94a0a015a8a7f214118af8446cc90b6327c1080dbc3aaa10ea",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/dms_sessions.py",
+      "bytes": 1976,
+      "sha256": "ed6c4220994a2b12a10ceaef6928b3c952884458c082b4fcc19088d7a0fbd2b0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/dms_sources.py",
+      "bytes": 10679,
+      "sha256": "d3493ccc1a774a8966aa05b5d80a8da33357d944de0f0cc6318d55ff2c16d7e4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/AI_DEVELOPMENT_RULES.md",
+      "bytes": 8348,
+      "sha256": "62f36c45d3081e0f55c1b022059c72a58648f6634b662af0146fa3f7d3b2d350",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/ALPHA_0_2_PACKAGING_INVENTORY.md",
+      "bytes": 5882,
+      "sha256": "7045803d0a17101db5ee07ac02182bb62ae14de07f238a8cf37cd2d6efa808c6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/ARCHITECTURE.md",
+      "bytes": 87431,
+      "sha256": "7a5e08017c3991a89b188fc473cbfe446d6ec0d3268eac28c6b0b3a9c2efe640",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/CANDIDATE_001_ARTIFACT_INSPECTION.md",
+      "bytes": 26977,
+      "sha256": "31482425f03bf45247f8de270c2159d5f6354ae7fbd615c24fe682a9b502b173",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/docs/CURRENT_STATE.md",
+      "bytes": 50374,
+      "sha256": "2d8854e75d118a8e4811097ad7df1dc044f5b4a091ce9f3afe659e9f1e731088",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/DECISIONS.md",
+      "bytes": 13337,
+      "sha256": "b1571aeac5fbc3852dabc03deca9abacf55745c2c3fa4c642e2a2deac1cc1758",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/DESKTOP_APP_ARCHITECTURE_INVENTORY.md",
+      "bytes": 20921,
+      "sha256": "d380a9407badc3134b180f6dc73c58606679eddfb8d9daae3acf432c40e09c20",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/DMS_PROFILE_MASTERCONTROL_MOCK.json",
+      "bytes": 8391,
+      "sha256": "b2004a6b3593e76c2cf7a68e36eba848607156e6f85c00e26551be09939eee53",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/DMS_PROFILE_SCHEMA_1.0.json",
+      "bytes": 52219,
+      "sha256": "599c38842cd13aa630e679f4e0ef2b5aa52c33447f5d4bacd79e5cccffe0844d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/DMS_PROFILE_VAULT_MOCK.json",
+      "bytes": 9512,
+      "sha256": "05d7084a414a57a20de6a9822d000154ba3b757e1e6fea34bbca698846ab94b1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/DMS_PROFILE_ZENQMS_MOCK.json",
+      "bytes": 11288,
+      "sha256": "b5c8aabec9a073f0f2d3e7b3808d11a838a2cae72d43631ff1b76ec81ad20e05",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/FEATURE_ROADMAP.md",
+      "bytes": 36801,
+      "sha256": "626a66a19ff2db1141958f4b4c765a3b73d491009201600a16b47be7ad2a37f0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/KNOWN_LIMITATIONS.md",
+      "bytes": 35376,
+      "sha256": "515ba8b1c68e5492f2f237f1c30b6e181ce4568bccd41b000c862e985710100f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/LICENSE_AUDIT_SUMMARY.md",
+      "bytes": 56193,
+      "sha256": "073d115249ba2e8de2c1e34940a9fe1362921d0fde2068f27037f1472e80d623",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/docs/LICENSE_COMPLIANCE_GAPS.md",
+      "bytes": 100795,
+      "sha256": "093875500f4d664f849c5d3166c6214290973ec48ae3dad591ec17e0a743f835",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/docs/LICENSE_REMEDIATION_PLAN.md",
+      "bytes": 115137,
+      "sha256": "b46b3a6f989d5992e1cb3cfa26c84d0e317f1119e83a3043e8c40782e1f5121f",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/docs/MACOS_BETA_TESTER_GUIDE.md",
+      "bytes": 11516,
+      "sha256": "f61d9582bd98e9e8d1c6883701888f05da940e93b7f1d9585c40bd0f90ea24b6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/MACOS_DEVELOPMENT_BUILD.md",
+      "bytes": 5280,
+      "sha256": "c645f8bd53c93ce3d31c548b90fb5861d60e885504f07c54c1b3680609c398ac",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/MANUAL_TESTING_REPORT_BETA_0.4.md",
+      "bytes": 3716,
+      "sha256": "6016019468035cdfae39f310c5f3dbae7c250c6bbcef1c17944218555cf2cbc9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/MODULARIZATION_BASELINE.md",
+      "bytes": 11037,
+      "sha256": "70e4863343f8586eebd11413fe5b7149f157cd222771d7d48f9b598a63fca8e4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/PROGRESSIVE_LOADING_PLAN.md",
+      "bytes": 47872,
+      "sha256": "139c5f52a084f2c1291528caa7de9b38fd37df9971bc24232d74a0f42b2ad629",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/PROJECT_OVERVIEW.md",
+      "bytes": 4292,
+      "sha256": "09e6af6bac2db68e24d10fb746eb0d75f8cb64effbbc49c607c2eb07a1e514ed",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RECOVERY_BASELINE_R0.md",
+      "bytes": 23432,
+      "sha256": "1f5eb54d97f4f31b27bf2cf5c3489eea709d8d4e153c05d79f32c9bd0480a31e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RECOVERY_PLAN_R1_R8.md",
+      "bytes": 88866,
+      "sha256": "e49fac4507f3c812078c6b422bed08471db8556f8e27e04d6bd030dc548133c7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RECOVERY_R5_REGRESSION_REPORT.md",
+      "bytes": 16809,
+      "sha256": "078f1d85baa938c58b0160bd9141f0550730f7eafaa3c65f8c86ad3fb5731f41",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RECOVERY_R66_COMBINED_PDF_ASSESSMENT.md",
+      "bytes": 31871,
+      "sha256": "4c8fab67382dc3894662f33511f541a7ba1b7ef8886b770c3bee600d4f550d01",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RECOVERY_R7_READINESS_REPORT.md",
+      "bytes": 37731,
+      "sha256": "60de2f307bdaf3daad94a1ea067900c44b2a5fcb330638bfbfad8b38ecaa5f10",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RECOVERY_R8_1_R8_2_REPORT.md",
+      "bytes": 33056,
+      "sha256": "66b300a91bd5c116d4bad24e6cd765960d248bf236fa43e7eaaa8c562c6d013e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RECOVERY_R8_2_1_R8_2_2_PDF_COMPATIBILITY.md",
+      "bytes": 15029,
+      "sha256": "f71ec18f2f97839adf9b759375dcd64fff0e1dc1c13278540b4d9e63e20d78ce",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RECOVERY_R8_2_3_PDF_DIAGNOSTICS.md",
+      "bytes": 18536,
+      "sha256": "20cde1ec0ca558754077dca8f0d167794f7391301646bd64b88bbf2f76bae861",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RELEASE_BUILD.md",
+      "bytes": 42935,
+      "sha256": "e762df346c6c8e6e72eb551f30612c4fe50509a7444b26af41e14048a90a8cfe",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/docs/RELEASE_NOTES_ALPHA_0.2.md",
+      "bytes": 2483,
+      "sha256": "a7745edd3aee72851604aa00fb69d85d929aa9b71d85748ecc6b2ee1e7a51cfc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/RELEASE_NOTES_BETA_0.4.md",
+      "bytes": 19707,
+      "sha256": "5942bfdd249eecc4a0c67103e41b87004e6aed590d666e4ebe612683c9615dd1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/SESSION_HANDOFF.md",
+      "bytes": 101160,
+      "sha256": "d0952c6f241377ea7782db8de8cb8f3f9c37f735dac6cd45880ce61b466c6fcc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/THIRD_PARTY_LICENSE_AUDIT.md",
+      "bytes": 97621,
+      "sha256": "92e3c2a49e09025981efb115d632fa31dd32cf32e53f096c81062cce319fb2cf",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/docs/UNIVERSAL_DMS_SCHEMA_AND_SECURITY.md",
+      "bytes": 34637,
+      "sha256": "1751222b6fc25c80013242003afc2f92dd72b52dfafa1e638782f86f23230974",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docs/URV_TEST_INVENTORY.md",
+      "bytes": 226610,
+      "sha256": "c3063a6af8065333fb0d24a7f80bb46fca523526a8be47ca88107fce1e98ab7c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/document_comparison.py",
+      "bytes": 3490,
+      "sha256": "3e99a50910532b06933923ce98bfd6b38f88e39b9ac782b637d352cf9b5d1518",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/document_lifecycle.py",
+      "bytes": 9982,
+      "sha256": "deac94d891bf64c24dada160dee1c1091ba4ee2e6ab97ec63df12f9f92f5efa4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/document_viewer.py",
+      "bytes": 158022,
+      "sha256": "328dbf205c0cf2dcf167a68e42c9c9941cfcc862995df16ecf770327e18f6a13",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/docx_renderer.py",
+      "bytes": 3608,
+      "sha256": "3e76723ef52a4b37197511547c6ea3fef4890e295b13e02051d1156b22ffdff4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ectd_index.py",
+      "bytes": 27394,
+      "sha256": "e172fbf332a24f64d9fcb468ef4a21e9274e16d5d377bf0f2b43f017677001df",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ectd_labels.py",
+      "bytes": 1612,
+      "sha256": "c9628f940796d1b88572f0994652ff27108a5832d362c33203ed4ce4512e9f79",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ectd_statistics.py",
+      "bytes": 5261,
+      "sha256": "c0d6340e55562edb90fcd7e5eec252cccac13c738306781c73e1894f60b0a3d8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ectd_toc.py",
+      "bytes": 3084,
+      "sha256": "aef2deaa70bcdffea854bbdde3e7b726db0714cba0f4f35d7b29e2fa850bc75a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ectd_v4.py",
+      "bytes": 14391,
+      "sha256": "3801d7077f66627507502416a8362c995826e71aad9dc4cb47e519ef29c42f3a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/email_records.py",
+      "bytes": 12377,
+      "sha256": "037f98925c3eb35e85691a0f7bd14617798013704c1991e75c0f2ae9672f3936",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/estar.py",
+      "bytes": 5968,
+      "sha256": "e2ed60df2a010516469bbeef98a4785085d1a158856c004bd0d8f68b63e4efa6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/excel_viewer.py",
+      "bytes": 8190,
+      "sha256": "43db949481ba6c2c8bdfec07bfbfffa26af6d7176de99b0e262832a41208727e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/extracted_form_viewer.py",
+      "bytes": 32856,
+      "sha256": "0b8e437670453904dff31a124e5ae03f858c6561cd31eef68917948899ef1b50",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/fda_form_data.py",
+      "bytes": 1687,
+      "sha256": "7073109c7cb6d7ee44eea46273988e1666c84f862ad4f2d66d023d0289fd2531",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/feature_flags.py",
+      "bytes": 1258,
+      "sha256": "5e86b1369914b1559537a3094ac40eedfbccfd50296e1db55aa67a9f4acd14d4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/file_security.py",
+      "bytes": 4669,
+      "sha256": "1a57332539a53f506f60ba542bc88864d108a7dba2448914776337a944a10e99",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/form_extractors/__init__.py",
+      "bytes": 332,
+      "sha256": "eeadf7562d1766c5df9ce6e319235ae2d0de3959fdc70294ff19e77366a0a575",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/form_extractors/base_extractor.py",
+      "bytes": 1143,
+      "sha256": "8d4c20d082c70ae1d2b408fc2dba27c7ac95d0ff0700fe63ba6b61da15eacd2c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/form_extractors/xfa_extractor.py",
+      "bytes": 5226,
+      "sha256": "c4d39c987d04145ff67b5c1fc89b0da471cdf283bd41adb31464767776f15588",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/form_extractors/xfa_template.py",
+      "bytes": 7925,
+      "sha256": "2f952a2416ac7299af3ab8044a7c81be574049902df7ce734717c81addf1dcce",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/hidden_records.py",
+      "bytes": 10237,
+      "sha256": "a3f10b49fbbf966408e13fbd7758137c51f3d05138c8336f63c5e0b0c2550591",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/hidden_records_ui.py",
+      "bytes": 3392,
+      "sha256": "3c514fd3b858d8e12166ffe29da8ee0c6ee820c975322886250bc0a876828fac",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/icsr_reader.py",
+      "bytes": 15324,
+      "sha256": "d3bafbfeacee1719ca47b6302dd13f50bb8b92e7e8fc86babae6a1ed6955663b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/identity_keys.py",
+      "bytes": 2915,
+      "sha256": "4cb7752cec172425ac036809a49f9b91ad60567393e5578f24e6231c0ca128b0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/identity_registry.py",
+      "bytes": 9418,
+      "sha256": "1bd8efb7c5d44ff17c7158ca8f0b33f0b79e3e624addb0544f1fd8ad929153de",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/input_limits.py",
+      "bytes": 3669,
+      "sha256": "fce984dc641254ce214a0a04672a81f24683e2da71d87939ed82c3d6ece52f4f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/leafy_assistant.py",
+      "bytes": 27054,
+      "sha256": "ec4582a90d76fa7ce171be941aaf990546bef56c719cfeea2c3e13bdc111734b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/licensing.py",
+      "bytes": 3121,
+      "sha256": "37f23fc3911b02037cfa4a3a0fbc1a98e428887ca3fd7476b8ba09f2ed0ff562",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/licensing_ui.py",
+      "bytes": 834,
+      "sha256": "63def1777d6bd30352824524f87860e753ea2e3956be9bad613fb89e88531b86",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/mastercontrol_connector.py",
+      "bytes": 15911,
+      "sha256": "5a71200e9ea8790080dc8bfd72a28f015b4c4fdce66e838e6820db52f6e676a5",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/metadata_cache.py",
+      "bytes": 20425,
+      "sha256": "931631ea3562971e0cc5f3f24809c9fded561d402d8aaacb2dae92d5b1c658f1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/metadata_export.py",
+      "bytes": 3686,
+      "sha256": "09fb80f1ed491ba1c0d414f98b1ae9b2dc54a2a985b0c68214f32b8b2fa8f4a7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/metadata_export_ui.py",
+      "bytes": 7832,
+      "sha256": "9a35495a306ec7d882f9cdc94622c6750f9e819441878a4306e998e416b3f852",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/mock_paths.py",
+      "bytes": 1411,
+      "sha256": "2b4e1455d1d2bd8d82a587febcdd8761a049f542ce79ae4144fbd6f635f90b92",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/navigator_display.py",
+      "bytes": 4276,
+      "sha256": "b54f2d4d10472196999a6151cda639844f85ad5f0beafac6004ad3028323bae2",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/navigator_ui.py",
+      "bytes": 31430,
+      "sha256": "5f6f16e742e6a9bd52145f2afc4fee11c76d288ee4bb09b5761eab97ac369631",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/node_classification.py",
+      "bytes": 2879,
+      "sha256": "fb007392ee9b6d9cd76e83836dcde89f7bc2420ff27ea6517a2c14ea42715afa",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/node_icons.py",
+      "bytes": 5709,
+      "sha256": "429de20f5a32ffe1b39d13d022094e5418a3357704c0387014216249cc80140c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/non_ectd_content.py",
+      "bytes": 10418,
+      "sha256": "e5f647b7e8e5e9dd174db4ab7317cc378d167a439e5cf35c9d198251f0480b15",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/non_ectd_folders.py",
+      "bytes": 12872,
+      "sha256": "73e4c90cdc969fd7dcc991a4a26f7f103aee277000c2d649a7c574df9aae6bfb",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/packaging/build_macos.py",
+      "bytes": 7616,
+      "sha256": "0d7cef360d0b10ce8e3a8bfd9fc9e5f8610078652b1a3eecde83227377ee1a58",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/packaging/build_release.py",
+      "bytes": 15729,
+      "sha256": "8eaf38a39d06d0ed97e9c6109f126c323952f9d09b317b74c4bda1d7cb1361e9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/packaging/generate_icon.py",
+      "bytes": 1725,
+      "sha256": "66047a65ee61657b6ee3491dc15dabff69a4d6797509cf88ccb51299ef7d12e9",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/packaging/notice_package.py",
+      "bytes": 71220,
+      "sha256": "5423d6e6f8c7d5507e2d7d1e0ec42bed3eb205b0c01278a5643886a9c6ef339b",
+      "git_status": "modified"
+    },
+    {
+      "path": "dev/packaging/rthook_worker_stdio.py",
+      "bytes": 287,
+      "sha256": "c30504e17c34058ae0dec6cc51b3d9a8a0b8b56e62a7b63d51d6d87c1e90be46",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/packaging/version_info.txt",
+      "bytes": 991,
+      "sha256": "09a186936f1857393f2379630cbfc03bd5862665706b2023519a0be439e47d49",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/parse_index.ps1",
+      "bytes": 1201,
+      "sha256": "9619e5adb8229566b4a47351f72e0b620a4c691a79e0ffd5785b741d6d7be95b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/pdf_comparison.py",
+      "bytes": 8494,
+      "sha256": "305b46fbe22df790af585d2f3ce5925be908a725b5fb432546b833e587d0805c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/pdf_comparison_ui.py",
+      "bytes": 7920,
+      "sha256": "fe544e3eb2fba709530df04c0cbf71007b25c555a69acc4bd33c43e907f287b6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/pdf_form_fields.py",
+      "bytes": 4002,
+      "sha256": "9d0c17fb893a07a5bf18df31456aecb2609d3db488850494b3bd30faaadf8a45",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/pdf_processing.py",
+      "bytes": 4409,
+      "sha256": "08fe61d835db96192d40374fd0b3b10e28d7576e91f46180e804456a7f4654c3",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/pdf_search.py",
+      "bytes": 21851,
+      "sha256": "cb1ac5a9601b804b42008534934856518dae0796b09bbff0b45ba81179f4b49c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/pdf_structural_data.py",
+      "bytes": 9021,
+      "sha256": "abd6f800ef5e2b901d50d10d694ef7797f3b4d58acd2f59d80c280cb7409a132",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/pdf_test_fixtures.py",
+      "bytes": 2525,
+      "sha256": "5e34e9bffe0043f6d0c6275c08ac476f7b92177bc0cd47bc73fa1727034217de",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/performance_metrics.py",
+      "bytes": 8192,
+      "sha256": "39e8b7f731f61a7c4b16ee1d4a47e23536d96ead23aa7636702efa04fe3c484d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/performance_metrics_ui.py",
+      "bytes": 7219,
+      "sha256": "93dd25f6a035f8d745420475f1de18845796e0e974d41c7c05924844d29e5bf6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/print_application.py",
+      "bytes": 870,
+      "sha256": "36f06ed66d70420283c206aea9eaf59a417f34e34998fdb9fac8cfa1689d836c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/print_ectd_index.py",
+      "bytes": 781,
+      "sha256": "40169ddd6a19247836738247f287e96b7eb9c653e0bafd3b30d28f90cec7a711",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/privacy_logging.py",
+      "bytes": 13824,
+      "sha256": "30cab4e2f61fdf6894318926d4f477b98550258214cca54ff7567dec147f7146",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/product_identity.py",
+      "bytes": 10331,
+      "sha256": "4a6160ffe98058a1425561621ce3db69480313ade1334268ea6fe07d30f0ea10",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/product_relevance.py",
+      "bytes": 10166,
+      "sha256": "a327590694b3e715461aea7737ef660bcc1c29c3bb515b44e065d73e71ecfb14",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/product_relevance_ui.py",
+      "bytes": 13223,
+      "sha256": "bfc2cc41f50e6494571e5190425d537ceef3619a15ab6bc363590cb2dab03f6d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/progressive_loading.py",
+      "bytes": 7339,
+      "sha256": "081fa1e747f4b5430596eda1014befb36c7bdfaa185f6385c18d997ee2b4adfd",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/published_output_check.py",
+      "bytes": 30871,
+      "sha256": "0b4d9be2869939c7c3107426f247e4b425e444f695e9ddf734631f3d9f69c4ea",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/published_output_ui.py",
+      "bytes": 11269,
+      "sha256": "32ce45466e33ee22771df8018598503537ac2abe851db69d1056337bd36a3b62",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/record_link_ui.py",
+      "bytes": 44939,
+      "sha256": "dd705d3b51bac8de1a93c22167ae8898febf1369d33f1daf5c41d6486adf88d0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/record_links.py",
+      "bytes": 36163,
+      "sha256": "53f06ee8a85a719fde6028e6ab13f0ee32a409ec5a702ab015e87115df253a70",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/regional_adapters.py",
+      "bytes": 13178,
+      "sha256": "267cafa60423bcee4bd80dc8ca7c6bc14e251652a692a36d366d2fb0c9ababde",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/regional_detection.py",
+      "bytes": 13867,
+      "sha256": "c4974035a1bdacf09249b4663f0eefc421290bc32ff0f27d8cd1669466cdf70a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/regional_toc_view.py",
+      "bytes": 7592,
+      "sha256": "2d647acacca193ad95794361c8b26fc08d81d833d64c5fcc10d96c9e37fc75a8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/regional_xml_discovery.py",
+      "bytes": 11532,
+      "sha256": "d6945525d5bda501437ad2e9d2ac40e1784c397f6097720ce8d6996fe63e9b41",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/regional_xml_interpreter.py",
+      "bytes": 35056,
+      "sha256": "62eccca1c9a4b0cacc8727c011c16480e16bfaf89f72dd8aec3a9b8b6008c429",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/release_smoke.py",
+      "bytes": 39416,
+      "sha256": "38f0b80c7f85020df1d0e917c528b98a4553e7bca3cf3906f3848eab89db4f96",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/report_export.py",
+      "bytes": 13249,
+      "sha256": "6ea0e1b6ac6e632a6a6f65043180de282d734fb0e94953143e4ff5b3bd836d6d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/report_ui.py",
+      "bytes": 20185,
+      "sha256": "931d02fda6eb01b6195001688810008a7b86c02287d2651e2d8b9648b34344ef",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/reports.py",
+      "bytes": 5179,
+      "sha256": "490d5853539846532433f0ee97b30b8ca217759e28f5009d0c74a726fa380649",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/requirements-build-macos.lock",
+      "bytes": 2537,
+      "sha256": "d65029ba37f4a1c2b6f2f385853568f1909aa80893608f430356c11fbd661e30",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/requirements-build-win.lock",
+      "bytes": 884,
+      "sha256": "9596ae25175f68d1b84189bbaef66a7ffa8cf537881fd1a3af1f5235ece5cd3b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/requirements-win.lock",
+      "bytes": 1553,
+      "sha256": "80042fd3aaed93cd15649b1f9d0dafd37d3f20dad56954cc7dc46897259b1311",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/requirements.txt",
+      "bytes": 200,
+      "sha256": "d78c9af89e285b67f2df8adfa268e378ba547068c4cfbaeae7c8137402bc53ca",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/restore_authority.py",
+      "bytes": 6557,
+      "sha256": "e9d3d2f96d7bd4006e2bc4d2283eabe4c4a7ad021d1778baebb03516a89190f0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/restore_readiness.py",
+      "bytes": 6333,
+      "sha256": "37364764a092653a5ea352da28e9663c9fe05b14dfd7fdbabf3e11ee2f882284",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/restore_transaction.py",
+      "bytes": 28391,
+      "sha256": "1d207bea0b4c14407dcb0449dbde0cc97e49ccd5cd6f06ed0fb258735f1ee0c4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/run_tests.py",
+      "bytes": 881,
+      "sha256": "cc79c70e30c4c7ed19935b0d58f4c8b965edf1bc7fc9981de9907bcd2bcb2390",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/sequence_comparison.py",
+      "bytes": 10177,
+      "sha256": "7c72146caf3a4a7bde5dc9954b6185adceec90e6bb8659bd7efc672ec6403ba1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/sequence_comparison_ui.py",
+      "bytes": 4910,
+      "sha256": "c706a9e2849d83995e1f602208bfb82c28708ab08f3d927530ce87d043550e76",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/session_manager.py",
+      "bytes": 18574,
+      "sha256": "42fadb77640b8869f1233811dac60798e4600bbc5d9e405224619cafb57c0674",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/skins.py",
+      "bytes": 10414,
+      "sha256": "30f7b0ce720f0b288e32675f8d99280c482a24789edeba1f360826100bc74a61",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/snapshot_startup.py",
+      "bytes": 12780,
+      "sha256": "b044632446cd3ed2d22d243e811a3a8c9f14493e2c8878736740062e9ee49c5e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/spl_reader.py",
+      "bytes": 11902,
+      "sha256": "e8b0c372b624869056da670e1da3b56669cce81ffc13870aaaaeccaa994e65c1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/spl_viewer.py",
+      "bytes": 12569,
+      "sha256": "dcd80f0eb292abea272154e2b5ee808656faf0486fd783d5518614ba7cfbce32",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/spreadsheet_safety.py",
+      "bytes": 239,
+      "sha256": "c56cad8a359f4a589af5d5e574b6185468be8463ed1ec0e04fa63cda467ea8f8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/startup.py",
+      "bytes": 4564,
+      "sha256": "40d5c158aca1e0d6417ffde021588643200a8c030771abcd77a739438812e27f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/static_checks.py",
+      "bytes": 15969,
+      "sha256": "76e811daa0ea0335e090cf9cf00a831425447e284e2b50b7789c925fce708df7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/study_tagging.py",
+      "bytes": 18063,
+      "sha256": "7c633ce6e262cdecbccd7ea15f45a4d69bff4f39f84300ac03672494606743d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/study_ui.py",
+      "bytes": 20893,
+      "sha256": "e9acaaf69069c851b36fe884a34da8d059692dcc9d5ce742654ef857db9d3464",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/submission_model.py",
+      "bytes": 17356,
+      "sha256": "18e9208b6b6faf16d284972cda6fcc691ecdccacea14820e65c34d402e6e803f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/task_contracts.py",
+      "bytes": 3048,
+      "sha256": "8827a84e2092d91e575f8adde9af610be5a3cee335b698793a9600a23aa9cb8d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_application_summary.py",
+      "bytes": 28262,
+      "sha256": "9a0d274706d316f367419e82ec3501d883b0a4df24beba6868b38668f93bf524",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_backup_snapshot.py",
+      "bytes": 15273,
+      "sha256": "734afb0985aae8d47581011011a2849cc084be73893d10555bd4fcd66729213f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_combined_pdf.py",
+      "bytes": 29428,
+      "sha256": "6ae153109afa5bd8f25b4860b35c4975c757637e4bd516473b93e14cd1261319",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_content_sources.py",
+      "bytes": 12686,
+      "sha256": "46abdc1324d97c04717941363c71c6cea0203e19376e1d13b41e8776038c2429",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_core_workflows_r5.py",
+      "bytes": 19690,
+      "sha256": "c8d2852c29005b166e3ec74a586e241ced6405e9556ed81f76cb0694bb5c62e6",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_correspondence_scanning.py",
+      "bytes": 56809,
+      "sha256": "b0da3cb61c1646be3033508c76f0ca38bf8ccff5cbb58e3cc4baab45d94964d1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_current_cmc_view.py",
+      "bytes": 19219,
+      "sha256": "6b4601989f5a97aa6a992c901477c0bdc29b374621fbfc03988db4929bd3a90e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_date_display.py",
+      "bytes": 2132,
+      "sha256": "a1a06beb2cc7833e95c8779d5d33ad724955ab986abc1c1f4d7643a20edf042d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_define_metadata.py",
+      "bytes": 35566,
+      "sha256": "44a6f7d0cefca39e8fedcf94cde5674e798857fbf0bf411a1e9a40844862aacc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_dms_connection_management.py",
+      "bytes": 28492,
+      "sha256": "f667e5838976376b8617529b7500b397ae39ca5b106b3938366f253c7c177dd4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_dms_connector.py",
+      "bytes": 21104,
+      "sha256": "3e10092989fd941dc94eb66de696d6f446a1c1b0c64a4835d77608f30fd598e4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_dms_integration_ui.py",
+      "bytes": 77880,
+      "sha256": "e7ba5dadf5f8d5a2df3fb6b25b36beb81fe13bb454842ac395d7b6b34bab9965",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_dms_sources.py",
+      "bytes": 5486,
+      "sha256": "2eeadbc6c33da23a6641250027a28a8e67fd5a2d57d52637ca88f98e6d959d6d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_document_lifecycle.py",
+      "bytes": 18961,
+      "sha256": "6df85141d4ca47bec4e6fd3b7b0ba16a2da1836ce0f6d6135187107bdc9ad154",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_document_viewer_dock.py",
+      "bytes": 76712,
+      "sha256": "acbb0ca2b3eb331f5f63d02cfe40f7e183c9b661c4b2eed97350e15e53d2555e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_docx_renderer.py",
+      "bytes": 19303,
+      "sha256": "85e808d415a2ac45b1fc7cb597d1582401e4eafa7d100a5484f2d5286d9fe033",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_ectd_index_toc.py",
+      "bytes": 13110,
+      "sha256": "6eaab293b63be82ca94b71578ebae254d289991b2e651c8120ca95eba11ab732",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_ectd_statistics.py",
+      "bytes": 2723,
+      "sha256": "6f05808f283e07faef81f0ee90a9bee9316c98a81987e841791d905f63d31a62",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_ectd_v4.py",
+      "bytes": 20222,
+      "sha256": "78a42e8d842f42c93513461f2b6e3ac7872e8a13bc106cc45390cf401eba15bf",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_email_records.py",
+      "bytes": 9915,
+      "sha256": "f136a168e7384211cf8f1127e9e0e4fc6d7bb1825cd8eeb9ac6a1fa241fafe61",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_excel_viewer.py",
+      "bytes": 5159,
+      "sha256": "4ec387456f885c1cfe4323497dd2658a504dbf1b906ba1d743691c46f57898cb",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_feature_flags.py",
+      "bytes": 20111,
+      "sha256": "1f7bcbb5c19a054300141102f0caeea4b5c4dfd6f188b78a15cf36b8b0ab7649",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_hidden_records.py",
+      "bytes": 12262,
+      "sha256": "c40f1a1335624da8ba4840d61bfab7e0f50c003a95820703cc841e95c7eb6ca4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_icsr_viewer.py",
+      "bytes": 15062,
+      "sha256": "d83683f5ba0ec83c578ba9555206fbd463198c4c32bdad1c74bd6eb9d3bbab79",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_identity_registry.py",
+      "bytes": 16341,
+      "sha256": "9e76d193a11fd614084618bcf23c3f4666e53672c39569327d05508918263d3d",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_indexed_estar_chronology.py",
+      "bytes": 30771,
+      "sha256": "95fd2fe0a683bede319a33abdd74ba095828a72e2080e41c0a859f2907df08c8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_indexed_pdf_inspection.py",
+      "bytes": 43968,
+      "sha256": "885e0c883abb8d8ddab0f5fe3b9121989b37625ebedd99ab78817548c3c10ad8",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_leafy.py",
+      "bytes": 21766,
+      "sha256": "6b439e8f70ba84aaf662c9777aa54f63dadc919c75bb0817ca8184697392778f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_licensing.py",
+      "bytes": 11916,
+      "sha256": "26cdc75aa82b772c6a667b5d1a29ece32f97a0c3fd628928a2197afb77d8f5de",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_macos_build.py",
+      "bytes": 11921,
+      "sha256": "e1c94683ccd331e16ffff8d9acf2684d68ebd4fdb969ac4cd6fdbe568a3c9b79",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_mastercontrol_connector.py",
+      "bytes": 18698,
+      "sha256": "3bd6ee65f687c6a4d42cca8ee38625a9dce21433c36844c20757c6082ed875ca",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_metadata_export.py",
+      "bytes": 11041,
+      "sha256": "3bb62d62b2462fbee1a26bc626b69cf2813d911c6d10b84ca9702e9fa0ea3a23",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_modularization_contracts.py",
+      "bytes": 4930,
+      "sha256": "ac7e164bb49afb04c7005f164685966c894d3af05a236037180db98c82ccb5ed",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_navigator_dock.py",
+      "bytes": 10496,
+      "sha256": "83e8c8baa93da66dccec946be2706b01f4702cd0705a7b1b44c7f9d353e15ae7",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_node_icons.py",
+      "bytes": 20136,
+      "sha256": "397e36ee0ab816c2a4d6fd03cf4b21da8c3edf02455a55e5003a2987ddb3f0d4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_pdf_comparison.py",
+      "bytes": 25141,
+      "sha256": "0de0d49f6a9b8ebfca0fe64ed827686fe4926af1b48e6a5f7c101442e682c533",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_pdf_compatibility_r82.py",
+      "bytes": 48776,
+      "sha256": "25c83546daee8b320a91143e50ade70c899d3f0f19a3a4bce4ec294defc3f498",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_pdf_diagnostics_r823.py",
+      "bytes": 27857,
+      "sha256": "4b2be473d8190ad0458df869a8f805e9ed13dc2ba2fe7d454f8a6c5f51f91a9c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_pdf_linked_navigation_r65.py",
+      "bytes": 44311,
+      "sha256": "4ec7d30cde80209370888633d73bc59293899f8fd5e388619a50efb38369ab0b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_pdf_restoration.py",
+      "bytes": 13892,
+      "sha256": "f66188a633c9973e902e692605dfb61d15a1d8441d47858dc7e49a297d9b2954",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_performance_metrics.py",
+      "bytes": 9668,
+      "sha256": "e426c9b7d80b6cf0be33ad12a5d2a98d8d535bd909c3e3b84fb717b6f60dd1c2",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_product_identity.py",
+      "bytes": 10317,
+      "sha256": "fe05196d6c7a2c464600e0126f30de1fee0628f647050c6d7c200a57b9dc10ce",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_product_order.py",
+      "bytes": 10595,
+      "sha256": "dc14f29e94c9e6688400638b841828996ac8521d983f666e84162d652c09c014",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_product_relevance.py",
+      "bytes": 11693,
+      "sha256": "87fb287b03f1645e6e5433c1cb111e066b86da965be8b587f1018004d699238c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_product_relevance_r63.py",
+      "bytes": 29443,
+      "sha256": "2a1d11d37d5fde31257244c65d710d948df7d1fbebacdf028dd0c67a65a69306",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_progressive_loading.py",
+      "bytes": 8310,
+      "sha256": "6ae5af06dbdee7c3c48b6fe23707f6c5e6a40f5f7f1e7df4c527f2b429ec1c11",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_progressive_startup.py",
+      "bytes": 25385,
+      "sha256": "479f2a1532bef88a14c80f931a3a70be7ad7aade0ea3cca168d8ef449b1b27e1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_published_output_r64.py",
+      "bytes": 60580,
+      "sha256": "456eaa1050faf7d3b4cd4b652179b66328ed5c55c222f380fe97eab95228297b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_record_links.py",
+      "bytes": 56520,
+      "sha256": "77f5ffe04836ec112ba38b3d90adcb44641fae2fb7ad050f2b2ad432f42d97b2",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_regional_detection.py",
+      "bytes": 12017,
+      "sha256": "626a3e609c2e8e394449a3c196d534c93fa8e526005583cf7a923c5581b4818e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_regional_generic_integration.py",
+      "bytes": 29319,
+      "sha256": "bc2ad4d5df1ebd065d9d167898511a0aae19de8a43e2dca40d3e7cadecdf0a7c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_regional_toc.py",
+      "bytes": 24226,
+      "sha256": "8dc2b8f1452de640acaa60020b10d4f596f7475f70bbd75a4717d258b5806840",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_regional_xml_interpreter.py",
+      "bytes": 33791,
+      "sha256": "d98e12d7bc8b80d8d432ec242654c7c1737f4c992bc18493d0b72b89c80f87a1",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_release_build.py",
+      "bytes": 55593,
+      "sha256": "446900ca64441e3fe6b8b96651e6888d371800dc917b1f232da99f68644d781c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_report_export.py",
+      "bytes": 32861,
+      "sha256": "3400a36982514328ed4962a85719e00b5c3888128f1232d72bab28335d078751",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_reports.py",
+      "bytes": 31872,
+      "sha256": "afda07bd790108ec8986d870695a95ce7f102c915669e33bb505ff3644d7657a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_restore_authority.py",
+      "bytes": 19349,
+      "sha256": "c3d2a57aff875f7fb6336a545de3b28794aae2c72ead6c8933ed8af84df86022",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_restore_readiness.py",
+      "bytes": 7570,
+      "sha256": "a74bb7e8209e7291bab72b6418764dbddaffaa9cc8870171e6e5fc0b330d8b1a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_restore_transaction.py",
+      "bytes": 19434,
+      "sha256": "14703a175e24edf5faefe769621bc14d96b908584841afceda52a0fa0e39d55b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_restored_workflows.py",
+      "bytes": 13313,
+      "sha256": "a066adbb908ff84a0c30d2ed65c140e66de5ea8559d88df8be5711e866d3888c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_security_boundaries.py",
+      "bytes": 21963,
+      "sha256": "cb1175378e1bf35d73c7cc4b83e3041e8921f797b0f6b1a65494e5a54da17919",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_sequence_comparison.py",
+      "bytes": 12476,
+      "sha256": "28b36868e6887f623408c4f6289061e36e630bb8c7eda21bcd98c445cc44449a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_session_manager.py",
+      "bytes": 18542,
+      "sha256": "da9b6a2d7f677d1e22102919894f7963588591342361d7a9b90de9d814627778",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_spl.py",
+      "bytes": 22980,
+      "sha256": "4f85f8d76c5cca70ec499d9d4f2ee86fd0ca7ff444a8661b45472f0d1af5d81b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_study_tagging.py",
+      "bytes": 29126,
+      "sha256": "add345034e027bbbd82348605f357a8ff4b26fe8734d014df5398dfefed759fc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_unindexed_classification.py",
+      "bytes": 24147,
+      "sha256": "324c02067eeda24a4724fcffe852e0beb1f884a9550a9dfe5ddf604e8e166314",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_universal_dms_connector.py",
+      "bytes": 26990,
+      "sha256": "8eb5a41c1db58fcf1c01ab075382b8fe4d44c363ce1f9858fde72f6a2a8759ae",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_user_data_manager.py",
+      "bytes": 11795,
+      "sha256": "1853014e7e2d045df13a4244691f5f0b00d090063b8861b9dc7f8714b14c86ef",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_user_data_report.py",
+      "bytes": 8186,
+      "sha256": "02f34d100b951f60d26a15cc0db46d4962b2b1db7817c6ecb9d1fb2693a2503e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_user_entity_data.py",
+      "bytes": 17387,
+      "sha256": "2d543af59ab0264a45e80e9d8a1451143f039e6e092326cfed36e3c9e7e23306",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_user_preferences.py",
+      "bytes": 30549,
+      "sha256": "7a75497a8d53656d670ae8a4aafa83ac2eb6b32600e4a09b43852ea31be211e0",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_user_review_data.py",
+      "bytes": 18632,
+      "sha256": "975e02a262ca49a543505ee2b09abb8cf9264a8042def7f3a24dea73537c389a",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_xport.py",
+      "bytes": 21562,
+      "sha256": "7583edc1efe263ba5f3ad1f6c059e4d5b85fc255a431cee8ec61496cd4afd90c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/test_zenqms_connector.py",
+      "bytes": 16373,
+      "sha256": "df3ee78966eefbc810f10227b262ba7e672105459af6a748322307cddf9ce115",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/toc_view.py",
+      "bytes": 7610,
+      "sha256": "f77b040a5a3a89f26eb37ae9c0ccbed6b2c1004abad096b3d36f652b8b4bc9e4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/ui_zoom.py",
+      "bytes": 5545,
+      "sha256": "76974e47143b1a345a3a5abe00e3310157fec9f9e0d8e5181b7ae239d524f42b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/unindexed_classification.py",
+      "bytes": 4025,
+      "sha256": "59338a8c79ddb8f639e1251eccb23eb7d92230c060d5f48b31765d766518d19f",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/universal_dms_connector.py",
+      "bytes": 104969,
+      "sha256": "0896b9439611896753d4f4fe878c5ad5bb6df377cc9589148f67f00d27480069",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/urv.spec",
+      "bytes": 8228,
+      "sha256": "89e0d01174a3ba923e5c0bb954c5a0a5a6448a533dc9b66687c8c167292a977c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/urv_macos.spec",
+      "bytes": 6614,
+      "sha256": "bccaac466436b17e5ab09a5a1d0facd53b7c35d4358155e7d1d368140a95096c",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/user_data_manager.py",
+      "bytes": 23002,
+      "sha256": "bab75623f9d74f94677568ebc4df4f82274f4dc9d4b985e20209e4e15e3e5daf",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/user_data_report.py",
+      "bytes": 13580,
+      "sha256": "95d58dc5781dd035b7c2194ebe580fd297b256e417697a4daa718d9e61edb6f5",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/user_data_report_ui.py",
+      "bytes": 3075,
+      "sha256": "9324177f5962898e3a8e3d4848b2deee2cdf5bc4262c579868a674e64fcfc323",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/user_entity_data.py",
+      "bytes": 8756,
+      "sha256": "24174bfb80b4022444a94c7d6e62f75878e83fb5898c26711ca0283cb09d895e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/user_notes_editor.py",
+      "bytes": 3450,
+      "sha256": "bd9dc0ecac930c8ce7437389febc3594e5372210e8c4bc540923098dafa096e4",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/user_preferences.py",
+      "bytes": 12614,
+      "sha256": "14e21365bdc76e18e0cd04b480cfeadd97d27bdda9ca382c665eed72e0e86722",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/user_review_data.py",
+      "bytes": 14151,
+      "sha256": "6989acc855d2ab25d6e3d3b55108c375486d70e0a25e625deff37b99bd3ca400",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/validate_code.py",
+      "bytes": 16764,
+      "sha256": "f2ced74df34d1f42b550e5ff44b89082ff0d20a7d207db39249865b461370a38",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/validation_baseline.json",
+      "bytes": 159,
+      "sha256": "a8fa7c8e6344ef06a14a149214b7354604f741318dd1765069b3c03c026dbc96",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/web-demo/README.md",
+      "bytes": 2393,
+      "sha256": "df97b94724c104e1424d2de31baa76654d2253d1872c536928546653a3c1f38e",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/web-demo/app.js",
+      "bytes": 22708,
+      "sha256": "caf9d24438908c5fa87aa240a3c02a301cc61c7ecb208927ccd796de45e72d60",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/web-demo/data.js",
+      "bytes": 17670,
+      "sha256": "077d0d16b7535784cca48349d7356c532492e05c91cca07fdb9922801a93ab77",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/web-demo/index.html",
+      "bytes": 9196,
+      "sha256": "0bea02d09804a24fb05eee73036e538f03eb55592efa1023c7aa801a90fcd339",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/web-demo/styles.css",
+      "bytes": 14575,
+      "sha256": "4aee71ccfc72032dd3ff8c4874b6dbe73e4ab7219bc971e48e270af8485e51bc",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/worker_security.py",
+      "bytes": 2718,
+      "sha256": "a17e68f3c30ca23e7a6c3ddd4596952eadce5bc9ffc9c0794c7e2e8f0420b29b",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/worker_stdio.py",
+      "bytes": 2566,
+      "sha256": "811ccf14933b482535287e08b4df5650e237426517d0acd3038e2ae9db0b0d87",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/workspace_applications.py",
+      "bytes": 17635,
+      "sha256": "84c8c100cf06a23d199d80352e63f1db07a64c675b96089387fc1bec80fab852",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/workspace_snapshot.py",
+      "bytes": 25716,
+      "sha256": "6ca500e58576a1cdab015b012b4b33fed1006d2cab9ef39cf112b61fa3cc4075",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/xml_source_view.py",
+      "bytes": 3607,
+      "sha256": "540b3e769d544c8df88d0bb228518b034d1ad1045d54aad24175ffa1e1a7c607",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/xport_reader.py",
+      "bytes": 10785,
+      "sha256": "0c96d1f2a37ee8725976553595f5a663d902144a8bf70b1e7870b1b341126beb",
+      "git_status": "clean"
+    },
+    {
+      "path": "dev/zenqms_connector.py",
+      "bytes": 18564,
+      "sha256": "592869b87a6382790d9e9cd4fd6798625d815567b464f9145b4e097343e4e366",
+      "git_status": "clean"
+    },
+    {
+      "path": "start_urv_dev.vbs",
+      "bytes": 290,
+      "sha256": "474f25b0676737e77491ade62f39ff98366df9d8641892c9f26975ffa4c87328",
+      "git_status": "clean"
+    }
+  ]
+}

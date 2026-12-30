@@ -1,0 +1,535 @@
+{
+  "schema": "urv-license-review-snapshot/1",
+  "note": "Edges come from installed distribution Requires-Dist metadata. Build-only packages that are not installed in dev/.venv have no locally determinable edges; their versions come from the lockfile or candidate build metadata.",
+  "nodes": {
+    "cffi": {
+      "name": "cffi",
+      "version": "2.1.1",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "cryptography": {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "defusedxml": {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "et-xmlfile": {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "mtdxpdf": {
+      "name": "mtdxpdf",
+      "version": "0.4.0",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "olefile": {
+      "name": "olefile",
+      "version": "0.47",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "openpyxl": {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "pip": {
+      "name": "pip",
+      "version": "26.2.2",
+      "scope": "environment tooling - not bundled",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": false
+    },
+    "pycparser": {
+      "name": "pycparser",
+      "version": "3.12",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "pyflakes": {
+      "name": "pyflakes",
+      "version": "4.1.0",
+      "scope": "development/build validation only - not bundled",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": false
+    },
+    "pypdf": {
+      "name": "pypdf",
+      "version": "7.3.1",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "pypdfium2": {
+      "name": "pypdfium2",
+      "version": "5.16.0",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "pyside6-essentials": {
+      "name": "PySide6_Essentials",
+      "version": "6.12.0",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "pyside6-pdf": {
+      "name": "PySide6_Pdf",
+      "version": "6.12.0.140",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "shiboken6": {
+      "name": "shiboken6",
+      "version": "6.12.0",
+      "scope": "runtime - bundled in candidate-003",
+      "installed_in_dev_venv": true,
+      "distributed_in_candidate_003": true
+    },
+    "altgraph": {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "scope": "build tooling - not bundled as a Python package",
+      "installed_in_dev_venv": false,
+      "distributed_in_candidate_003": false
+    },
+    "packaging": {
+      "name": "packaging",
+      "version": "26.3",
+      "scope": "build tooling - not bundled as a Python package",
+      "installed_in_dev_venv": false,
+      "distributed_in_candidate_003": false
+    },
+    "pefile": {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "scope": "build tooling - not bundled as a Python package",
+      "installed_in_dev_venv": false,
+      "distributed_in_candidate_003": false
+    },
+    "pyinstaller": {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "scope": "build tooling - not bundled as a Python package",
+      "installed_in_dev_venv": false,
+      "distributed_in_candidate_003": false
+    },
+    "pyinstaller-hooks-contrib": {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.9",
+      "scope": "build tooling - not bundled as a Python package",
+      "installed_in_dev_venv": false,
+      "distributed_in_candidate_003": false
+    },
+    "pywin32-ctypes": {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "scope": "build tooling - not bundled as a Python package",
+      "installed_in_dev_venv": false,
+      "distributed_in_candidate_003": false
+    },
+    "setuptools": {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "scope": "build tooling - not bundled as a Python package",
+      "installed_in_dev_venv": false,
+      "distributed_in_candidate_003": false
+    }
+  },
+  "edges": [
+    {
+      "from": "cffi",
+      "to": "pycparser",
+      "requirement": "pycparser; implementation_name != \"PyPy\"",
+      "specifier": "",
+      "marker": "implementation_name != \"PyPy\"",
+      "extras": [],
+      "optional_extra": false,
+      "target_installed_in_dev_venv": true
+    },
+    {
+      "from": "cryptography",
+      "to": "cffi",
+      "requirement": "cffi>=2.0.0 ; platform_python_implementation != 'PyPy'",
+      "specifier": ">=2.0.0",
+      "marker": "platform_python_implementation != 'PyPy'",
+      "extras": [],
+      "optional_extra": false,
+      "target_installed_in_dev_venv": true
+    },
+    {
+      "from": "cryptography",
+      "to": "cffi",
+      "requirement": "cffi>=2.1.1 ; python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+      "specifier": ">=2.1.1",
+      "marker": "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+      "extras": [],
+      "optional_extra": false,
+      "target_installed_in_dev_venv": true
+    },
+    {
+      "from": "cryptography",
+      "to": "typing-extensions",
+      "requirement": "typing-extensions>=4.13.2 ; python_full_version < '3.11'",
+      "specifier": ">=4.13.2",
+      "marker": "python_full_version < '3.11'",
+      "extras": [],
+      "optional_extra": false,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "cryptography",
+      "to": "bcrypt",
+      "requirement": "bcrypt>=3.1.5 ; extra == 'ssh'",
+      "specifier": ">=3.1.5",
+      "marker": "extra == 'ssh'",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "olefile",
+      "to": "pytest",
+      "requirement": "pytest ; extra == 'tests'",
+      "specifier": "",
+      "marker": "extra == 'tests'",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "olefile",
+      "to": "pytest-cov",
+      "requirement": "pytest-cov ; extra == 'tests'",
+      "specifier": "",
+      "marker": "extra == 'tests'",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "openpyxl",
+      "to": "et-xmlfile",
+      "requirement": "et-xmlfile",
+      "specifier": "",
+      "marker": "",
+      "extras": [],
+      "optional_extra": false,
+      "target_installed_in_dev_venv": true
+    },
+    {
+      "from": "pypdf",
+      "to": "typing-extensions",
+      "requirement": "typing_extensions >= 4.0; python_version < '3.11'",
+      "specifier": ">= 4.0",
+      "marker": "python_version < '3.11'",
+      "extras": [],
+      "optional_extra": false,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "brotli",
+      "requirement": "brotli>=1.2.0 ; extra == \"brotli\"",
+      "specifier": ">=1.2.0",
+      "marker": "extra == \"brotli\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "cryptography",
+      "requirement": "cryptography>=43 ; extra == \"crypto\"",
+      "specifier": ">=43",
+      "marker": "extra == \"crypto\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": true
+    },
+    {
+      "from": "pypdf",
+      "to": "pycryptodome",
+      "requirement": "pycryptodome ; extra == \"cryptodome\"",
+      "specifier": "",
+      "marker": "extra == \"cryptodome\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "flit",
+      "requirement": "flit ; extra == \"dev\"",
+      "specifier": "",
+      "marker": "extra == \"dev\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "pip-tools",
+      "requirement": "pip-tools ; extra == \"dev\"",
+      "specifier": "",
+      "marker": "extra == \"dev\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "pre-commit",
+      "requirement": "pre-commit ; extra == \"dev\"",
+      "specifier": "",
+      "marker": "extra == \"dev\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "pytest-cov",
+      "requirement": "pytest-cov ; extra == \"dev\"",
+      "specifier": "",
+      "marker": "extra == \"dev\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "pytest-socket",
+      "requirement": "pytest-socket ; extra == \"dev\"",
+      "specifier": "",
+      "marker": "extra == \"dev\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "pytest-timeout",
+      "requirement": "pytest-timeout ; extra == \"dev\"",
+      "specifier": "",
+      "marker": "extra == \"dev\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "pytest-xdist",
+      "requirement": "pytest-xdist ; extra == \"dev\"",
+      "specifier": "",
+      "marker": "extra == \"dev\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "wheel",
+      "requirement": "wheel ; extra == \"dev\"",
+      "specifier": "",
+      "marker": "extra == \"dev\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "myst-parser",
+      "requirement": "myst-parser ; extra == \"docs\"",
+      "specifier": "",
+      "marker": "extra == \"docs\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "sphinx",
+      "requirement": "sphinx ; extra == \"docs\"",
+      "specifier": "",
+      "marker": "extra == \"docs\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "sphinx-rtd-theme",
+      "requirement": "sphinx-rtd-theme ; extra == \"docs\"",
+      "specifier": "",
+      "marker": "extra == \"docs\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "fonttools",
+      "requirement": "fonttools ; extra == \"fonts\"",
+      "specifier": "",
+      "marker": "extra == \"fonts\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "arabic-reshaper",
+      "requirement": "arabic-reshaper ; extra == \"full\"",
+      "specifier": "",
+      "marker": "extra == \"full\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "brotli",
+      "requirement": "brotli>=1.2.0 ; extra == \"full\"",
+      "specifier": ">=1.2.0",
+      "marker": "extra == \"full\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "cryptography",
+      "requirement": "cryptography>=43 ; extra == \"full\"",
+      "specifier": ">=43",
+      "marker": "extra == \"full\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": true
+    },
+    {
+      "from": "pypdf",
+      "to": "fonttools",
+      "requirement": "fonttools ; extra == \"full\"",
+      "specifier": "",
+      "marker": "extra == \"full\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "pillow",
+      "requirement": "pillow>=8.0.0 ; extra == \"full\"",
+      "specifier": ">=8.0.0",
+      "marker": "extra == \"full\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "python-bidi",
+      "requirement": "python-bidi ; extra == \"full\"",
+      "specifier": "",
+      "marker": "extra == \"full\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "pillow",
+      "requirement": "pillow>=8.0.0 ; extra == \"image\"",
+      "specifier": ">=8.0.0",
+      "marker": "extra == \"image\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "arabic-reshaper",
+      "requirement": "arabic-reshaper ; extra == \"rtl-text\"",
+      "specifier": "",
+      "marker": "extra == \"rtl-text\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pypdf",
+      "to": "python-bidi",
+      "requirement": "python-bidi ; extra == \"rtl-text\"",
+      "specifier": "",
+      "marker": "extra == \"rtl-text\"",
+      "extras": [],
+      "optional_extra": true,
+      "target_installed_in_dev_venv": false
+    },
+    {
+      "from": "pyside6-essentials",
+      "to": "shiboken6",
+      "requirement": "shiboken6==6.12.0",
+      "specifier": "==6.12.0",
+      "marker": "",
+      "extras": [],
+      "optional_extra": false,
+      "target_installed_in_dev_venv": true
+    },
+    {
+      "from": "pyside6-pdf",
+      "to": "pyside6-essentials",
+      "requirement": "PySide6_Essentials==6.12.0",
+      "specifier": "==6.12.0",
+      "marker": "",
+      "extras": [],
+      "optional_extra": false,
+      "target_installed_in_dev_venv": true
+    }
+  ],
+  "runtime_roots": [
+    "cryptography",
+    "defusedxml",
+    "mtdxpdf",
+    "olefile",
+    "openpyxl",
+    "pypdf",
+    "pypdfium2",
+    "pyside6-essentials",
+    "pyside6-pdf"
+  ],
+  "development_roots": [
+    "pyflakes"
+  ],
+  "build_only_locked_packages": [
+    "altgraph",
+    "packaging",
+    "pefile",
+    "pyinstaller",
+    "pyinstaller-hooks-contrib",
+    "pywin32-ctypes",
+    "setuptools"
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "name": "altgraph",
+    "version": "0.17.5"
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1"
+  },
+  {
+    "name": "cryptography",
+    "version": "51.0.1"
+  },
+  {
+    "name": "defusedxml",
+    "version": "0.7.1"
+  },
+  {
+    "name": "et_xmlfile",
+    "version": "2.0.0"
+  },
+  {
+    "name": "mtdxpdf",
+    "version": "0.4.0"
+  },
+  {
+    "name": "olefile",
+    "version": "0.47"
+  },
+  {
+    "name": "openpyxl",
+    "version": "3.1.5"
+  },
+  {
+    "name": "packaging",
+    "version": "26.3"
+  },
+  {
+    "name": "pefile",
+    "version": "2024.8.26"
+  },
+  {
+    "name": "pip",
+    "version": "26.2.2"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12"
+  },
+  {
+    "name": "pyflakes",
+    "version": "4.1.0"
+  },
+  {
+    "name": "pyinstaller",
+    "version": "6.22.3"
+  },
+  {
+    "name": "pyinstaller-hooks-contrib",
+    "version": "2026.9"
+  },
+  {
+    "name": "pypdf",
+    "version": "7.3.1"
+  },
+  {
+    "name": "pypdfium2",
+    "version": "5.16.0"
+  },
+  {
+    "name": "PySide6_Essentials",
+    "version": "6.12.0"
+  },
+  {
+    "name": "PySide6_Pdf",
+    "version": "6.12.0.140"
+  },
+  {
+    "name": "pywin32-ctypes",
+    "version": "0.2.3"
+  },
+  {
+    "name": "setuptools",
+    "version": "84.2.1"
+  },
+  {
+    "name": "shiboken6",
+    "version": "6.12.0"
+  }
+]
