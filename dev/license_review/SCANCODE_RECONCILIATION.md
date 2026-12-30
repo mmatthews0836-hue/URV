@@ -164,8 +164,8 @@ The requirement extraction misses the lockfile transitive runtime packages `shib
 5. **Artifact short labels:** `ace-tao`, `fastcgi-devkit`, and `x11-tiff` appear only as short fragment labels in `URV.exe`. No matching notice names exist. Treat them as false-positive candidates unless separate binary evidence shows otherwise.
 6. **Dual-licence selections:** 143 Rust-scope components select a licence that differs from `declared_license`. Confirm the existing selection rule and attribution under the open D-7 review; do not change the recorded selections here.
 
-Existing legal and release items remain unchanged. These include D-3, D-4, D-5, D-7, F-08 clean-machine and final security checks, F-09, and F-10. This reconciliation does not resolve them.
+Existing legal and release items remain unchanged. These include D-3, D-4, D-5, D-7, the F-08 UNKNOWN / not-tested manual items, F-09, and F-10. This reconciliation does not resolve them. (Since this scan, the F-08 post-signing inspection, clean-machine test decision, final security scans, and signed archive were recorded in `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.)
 
 ## 7. Checklist effect
 
-The reconciliation items in Section C of `LICENSE_REVIEW_CHECKLIST.md` are marked complete for this run. All four reports exist, the hashes are recorded, and the findings are reviewed above. Legal review, owner decisions, FOSSA, and final release checks remain open.
+The reconciliation items in Section C of `LICENSE_REVIEW_CHECKLIST.md` are marked complete for this run. All four reports exist, the hashes are recorded, and the findings are reviewed above. Legal review, owner decisions, and FOSSA remain open; the F-08 final checks are recorded in `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.

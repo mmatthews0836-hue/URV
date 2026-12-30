@@ -4,17 +4,17 @@
   "review_root": "dev/license_review",
   "repository_commit": "126a65f9b4bf8167b1d601018e0726ad34331b5f",
   "file_count": 132,
-  "total_bytes": 2948665,
+  "total_bytes": 2951151,
   "files": [
     {
       "path": "COMPONENT_INVENTORY.md",
-      "bytes": 70059,
-      "sha256": "c0e52f6a9d2a06cbe38dbd1af061c393d81768cc0fa049a627cb5a44a4b4235f"
+      "bytes": 70230,
+      "sha256": "e4498d4329d1761c285a3a1330fcc6b431983ffe94172ebdd4c7be0ce9057d45"
     },
     {
       "path": "COVERAGE_GAPS.md",
-      "bytes": 17438,
-      "sha256": "17ecd4088c844acc6535339dcb7436b3f04785713971b465600482ffe614f641"
+      "bytes": 18055,
+      "sha256": "adcc621918bb805c306eb525d67b10631bffebf4320270995fadae05336927a6"
     },
     {
       "path": "dependency_inventory/candidate_build_environment.json",
@@ -463,18 +463,18 @@
     },
     {
       "path": "LICENSE_REVIEW_CHECKLIST.md",
-      "bytes": 12092,
-      "sha256": "ab4ed00cf937a4fdaecacd4ab2fdc43d43f13ee34cf224005b7cb7d615ca88d2"
+      "bytes": 12399,
+      "sha256": "5f3e4f3400fd61def3cb0027a73e9cd724348ede04f032036045287db538e72b"
     },
     {
       "path": "REVIEW_PACKAGE_README.md",
-      "bytes": 12205,
-      "sha256": "dcbf1e795006b38cbf9537eee9015347d150c580dba528a992dffec91b71acea"
+      "bytes": 12907,
+      "sha256": "29a5eb60b8a58319026a746715c22f3d2614f0dad6b78dcfdda965369c5eed76"
     },
     {
       "path": "REVIEW_SUMMARY.md",
-      "bytes": 13959,
-      "sha256": "497723469a0d5a2f579de2be0ef71135911837700264c041b4cc995ea03449cd"
+      "bytes": 14394,
+      "sha256": "b6b11554e28c6f2cb88ef743121244578f2968e4481671740ed1ac15e1ae5971"
     },
     {
       "path": "scancode/Invoke-ScanCode.ps1",
@@ -483,8 +483,8 @@
     },
     {
       "path": "SCANCODE_RECONCILIATION.md",
-      "bytes": 16544,
-      "sha256": "133522572c95eaab53400d697517cf8f295d01c4c2a2b5cd4b5f2c28ff70021f"
+      "bytes": 16798,
+      "sha256": "9ead1e491ead3dcffbc5ceae60914a6ecbfb37bbf1e96d7c08ec14faf3a45b10"
     },
     {
       "path": "SCANCODE_REVIEW_GUIDE.md",

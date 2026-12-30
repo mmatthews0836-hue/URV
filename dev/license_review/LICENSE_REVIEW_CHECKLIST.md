@@ -11,8 +11,8 @@ Use this checklist while evaluating FOSSA and ScanCode results for URV. Record e
 - [ ] Confirm `dependency_inventory/pip_check.txt` reports no broken requirements.
 - [ ] Confirm 15 installed distributions in `dev/.venv` and 13 runtime packages in `requirements-win.lock` are correctly distinguished from build-only packages.
 - [ ] Confirm the candidate-003 snapshot copies match the frozen build metadata and top-level notice files recorded in `PACKAGE_MANIFEST.json`.
-- [ ] Record the observed signed candidate-003 facts: 75,883,952 bytes, SHA-256 `2f4a741d48a6efd89e8db6629f438dc1af55b79d31c9200a17f01f61bd7510ee`, Authenticode `Valid`, SSL.com timestamp. Note that `URV.exe.sha256` still shows the unsigned build hash.
-- [ ] Record whether a full post-signing re-inspection of `URV.exe` was performed (not done by this package).
+- [x] Signed candidate-003 facts are recorded: 75,883,952 bytes, SHA-256 `2f4a741d48a6efd89e8db6629f438dc1af55b79d31c9200a17f01f61bd7510ee`, Authenticode `Valid`, SSL.com timestamp. `URV.exe.sha256` now records the signed hash and `URV.exe.pre-signing.sha256` keeps the pre-signing hash `7a3c37a4...`; see `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.
+- [x] A full post-signing re-inspection of `URV.exe` was run on 2026-12-30 (39/39 checks; see `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`).
 
 ## B. FOSSA preparation and analysis
 
@@ -103,8 +103,8 @@ Use this checklist while evaluating FOSSA and ScanCode results for URV. Record e
 ## E. Final evidence and release gate
 
 - [ ] Archive FOSSA and ScanCode reports, logs, report SHA-256 values, tool versions, dates, operators, and manual declaration notes outside the source tree.
-- [ ] Reconcile signed candidate-003 hash, `URV.exe.sha256`, and `signature-status.txt` in an authorized record update; do not alter frozen evidence silently.
-- [ ] Complete clean-machine packaged smoke, manual checklist, and final security/AV/CVE scans (F-08).
+- [x] The signed candidate-003 hash, `URV.exe.sha256`, and `signature-status.txt` were reconciled in the release records on 2026-12-30; queued snapshot copies stay unchanged.
+- [x] Clean-machine test (owner decision 2026-12-30; see `docs/CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md`) and final security/AV/CVE scans completed; the UNKNOWN / not-tested manual items remain open. See `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.
 - [ ] Obtain and record legal/owner outcomes for D-3, D-4, D-5, D-7, F-09, F-10, and other open items as applicable.
 - [ ] Confirm whether the independent reviewer accepts the evidence; this checklist and the automated tools do not provide legal clearance or public-distribution approval.
 - [ ] Do not commit or push review outputs unless the owner explicitly requests it.

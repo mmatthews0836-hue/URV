@@ -23,11 +23,11 @@ The executable in the moved candidate-003 folder changed after the move and is n
 | SHA-256 | `2f4a741d48a6efd89e8db6629f438dc1af55b79d31c9200a17f01f61bd7510ee` |
 | Version metadata | FileVersion `0.4.2`, ProductVersion `0.4.2` |
 | Signature | `Valid` Authenticode signature; signer `CN=Michael Matthews`; issuer `SSL.com Code Signing Intermediate CA RSA R1`; timestamp signer `SSL.com Timestamping Unit 2026 E1` |
-| Build-time `URV.exe.sha256` | Still records unsigned build hash `7a3c37a4d0dba6ae1c8da151c70084ee3b45c7295eb6e9264e417a84ac5a4194` (does not match current bytes) |
+| `URV.exe.sha256` | Now records the signed hash `2f4a741d48a6efd89e8db6629f438dc1af55b79d31c9200a17f01f61bd7510ee`; the pre-signing hash `7a3c37a4...` is kept in `URV.exe.pre-signing.sha256` (at snapshot time the hash file still held the unsigned hash) |
 | `build/release/signature-status.txt` | `Signed` |
 | Recipient notice package | Verifies by the project verifier: 259 components, 335 listed files, 332 licence files; all 335 listed files match the manifest; 336 actual files include `manifest.json`; `LICENSE` matches root `LICENSE` byte for byte |
 
-The build-time hash and existing compliance records still describe the unsigned build. They were not changed by this review package. The signature check and current hash are recorded in `distribution_inventory/release_artifacts.json`. A full post-signing re-inspection of the executable archive was not run.
+The signature check and current hash are recorded in `distribution_inventory/release_artifacts.json`. **Status update (2026-12-30, after this snapshot):** the release records now record the signed hash, the `signature-status.txt` `Signed` state, and the OneDrive candidate path. A post-signing inspection of the signed executable was run (39/39 checks: archive entries, bundled resources, and the 332 embedded `ThirdPartyLicenses/` files equal to the recipient `licenses/` files and manifest hashes). The owner directed that the clean-machine test is finished. The final security scans (Windows Defender, OSV, VirusTotal) and the signed archive are complete. See `dev/docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md` and `dev/docs/CLEAN_ENVIRONMENT_SMOKE_TEST_BETA_0.4.2.md`.
 
 ## Package contents
 
@@ -93,7 +93,7 @@ The builder reads the current Git working tree, the installed `dev/.venv` metada
 - No production code, dependency, packaging configuration, existing license decision, or existing compliance document was changed. No `URV.exe` was rebuilt or executed.
 - The existing 11 modified tracked files are pre-existing uncommitted record updates from the candidate-003 work. They were captured as-is and not reverted.
 - The package is an evidence snapshot and preparation aid. It is not a legal opinion, does not claim legal compliance, and does not state that any unresolved obligation is satisfied.
-- Candidate-003 is an evaluation build with open F-08 checks. The certificate signature makes the file Authenticode-signed, but clean-machine smoke, manual checks, final security/CVE scans, and final signed-artifact reconciliation remain open.
+- Candidate-003 is an evaluation build. The certificate signature makes the file Authenticode-signed; the post-signing inspection, the owner's clean-machine decision, the final security scans, and the signed archive are recorded in `dev/docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`. The UNKNOWN / not-tested manual items and the legal reviews (D-3, D-4, D-5; F-01 to F-05) remain open.
 - FOSSA and ScanCode coverage is limited by their parsers. The ScanCode reconciliation is technical evidence, not a legal conclusion or release approval. FOSSA ran in local-only mode without upload, so no server-side licence report or policy result exists. Native-binary contents, embedded Rust/Skia components, Qt's internal third-party components, CPython's incorporated libraries, and the Microsoft runtime need manual declarations or separate binary analysis. See `FOSSA_REVIEW_GUIDE.md`, `SCANCODE_REVIEW_GUIDE.md`, `SCANCODE_RECONCILIATION.md`, and `COVERAGE_GAPS.md`.
 - No credentials or new local-user-profile paths were added. Two copied public compliance records contain a historical local build path; they are preserved byte-for-byte and the validator reports them as warnings.
 

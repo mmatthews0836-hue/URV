@@ -55,10 +55,10 @@ Full rows are in `COMPONENT_INVENTORY.md`.
 ## 4. Candidate and evidence observations
 
 - Candidate-003 is now **Authenticode-signed and timestamped**: `URV.exe` is 75,883,952 bytes, SHA-256 `2f4a741d48a6efd89e8db6629f438dc1af55b79d31c9200a17f01f61bd7510ee`; `Valid` signature by `CN=Michael Matthews` (issuer SSL.com Code Signing Intermediate CA RSA R1); timestamp signer SSL.com Timestamping Unit 2026 E1.
-- `build/release/URV.exe.sha256` still records the unsigned hash `7a3c37a4...`. Existing records still say unsigned and cite the old `C:/URV-builds/candidate-003` path. These records were not changed. This is a confirmed stale-metadata gap.
+- `build/release/URV.exe.sha256` now records the signed hash `2f4a741d...`; the pre-signing hash `7a3c37a4...` is kept in `URV.exe.pre-signing.sha256`. The release records were updated to the signed file at the OneDrive path on 2026-12-30. (At snapshot time the hash file still held the unsigned hash.)
 - The moved candidate folder is `%USERPROFILE%/OneDrive/URV development/builds/candidate-003`; the package refers to it portably and scripts accept `-CandidateRoot` or `URV_CANDIDATE_ROOT`.
 - The recipient notice package verifies: 259 components, 335 listed files, 332 licence files, 336 actual files including `manifest.json`, no hash mismatches, `LICENSE` matches root `LICENSE`.
-- No full post-signing executable archive re-inspection was performed; existing 20-check inspection applies to the pre-signing bytes.
+- A post-signing inspection of the signed executable was run on 2026-12-30: 39/39 checks passed, including the 332 embedded `ThirdPartyLicenses/` files matching the recipient `licenses/` files and manifest hashes. See `dev/docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.
 
 ## 5. Known coverage gaps
 
@@ -71,7 +71,7 @@ See `COVERAGE_GAPS.md` for details and evidence. Main gaps:
 5. OpenSSL 3.5.9 exact build/NOTICE (F-09) and CPython incorporated-library versions (F-10) remain unverified for the final artifact.
 6. Asset/config provenance gaps remain: `assets/logo.png` (F-13), `config/ectd_v4_contexts.json` (F-17), and pypdfium2 copyright placeholder (F-12).
 7. Some existing records are stale/duplicated (F-11/F-15) and were preserved unchanged as required.
-8. F-08 release checks remain open: clean-machine `--release-smoke`, manual clean-machine checklist, final security/AV/CVE scans, and final signed artifact/notice reconciliation.
+8. F-08: the post-signing inspection, the owner's clean-machine decision, the final security scans (Windows Defender, OSV, VirusTotal), and the signed archive are complete. The UNKNOWN / not-tested manual items remain open. See `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.
 
 ## 6. Outstanding license concerns (not legal conclusions)
 
@@ -80,9 +80,9 @@ See `COVERAGE_GAPS.md` for details and evidence. Main gaps:
 - **F-03:** mtdxpdf/Skia/WOFF2 technical notices and Windows Skia evidence complete; legal review open.
 - **F-04 / D-7:** cryptography/OpenSSL 4.1.1/Rust notices complete as a conservative set; legal review open.
 - **F-05 / D-5:** Microsoft runtime technical payload/import/evidence complete; owner Visual Studio entitlement confirmation and legal review of the two Qt-signed DLL copies open.
-- **F-06:** recipient notice package complete and verified for candidate-003; final signed-artifact reconciliation remains under F-08.
+- **F-06:** recipient notice package complete and verified for candidate-003; final signed-artifact reconciliation completed 2026-12-30 under F-08.
 - **F-07:** URV is GPL-3.0-or-later with public source; remains partially resolved only for D-3 counsel review.
-- **F-08:** signature and timestamp are now observed, but checksum/signature metadata update, clean-machine smoke/manual checks, final security scans, and final signed inventory comparison remain open.
+- **F-08:** the signed hash and signature records, post-signing archive inspection (39/39 checks), clean-machine decision, final security scans, and signed archive are complete; the UNKNOWN / not-tested manual items remain open. See `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.
 - **F-09, F-10:** OpenSSL 3.5.9 and CPython incorporated-library provenance verification open.
 - **F-12 to F-19:** pypdfium2 attribution, logo provenance, macOS prototype guard, tracker accuracy, PDF trademark review, eCTD label origin, and standardized artifact SBOM remain tracked items.
 - **F-16:** PyMuPDF/MuPDF is not active in the current stack or candidate-003; historical Alpha builds must not be distributed.
@@ -101,6 +101,6 @@ See `COVERAGE_GAPS.md` for details and evidence. Main gaps:
 2. FOSSA CLI 3.24.1 and ScanCode Toolkit 33.0.0 already ran from temporary folders outside the project. To enable FOSSA server-side analysis, set your existing `FOSSA_API_KEY` in your own environment; do not put it in this package or paste it into a document.
 3. Local preparation already ran without upload. To get FOSSA server-side findings, set your existing `FOSSA_API_KEY` in your environment, then run `dev/license_review/fossa/Prepare-Fossa.ps1 -FossaExe <path> -AuthorizeUpload` (or `fossa analyze --config dev/license_review/fossa/.fossa.yml`) and type `UPLOAD`. Capture and retain the FOSSA report URL/export and add the manual declarations listed in the guide.
 4. The four ScanCode reports and command log are archived at `%USERPROFILE%\OneDrive\URV development\license_review_evidence\scancode-2026-12-30`, outside Git. The findings are reconciled in `SCANCODE_RECONCILIATION.md`; review that record, its evidence, and its review questions. Rerun the profiles after tree or candidate changes, and archive new reports separately.
-5. Separate authorized work: update candidate-003's post-signing SHA-256/signature records (or rebuild/sign a new candidate under your release process), then complete F-08 clean-machine smoke, manual checklist, and final security/CVE scans.
+5. The candidate-003 post-signing hash/signature records, post-signing inspection, clean-machine decision, final security scans, and signed archive were completed on 2026-12-30; see `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`. The UNKNOWN / not-tested manual items remain open.
 6. Obtain owner/counsel outcomes for D-3, D-4, D-5, D-7, F-09, F-10, and remaining findings. Treat missing evidence as a gap, not an automatic violation.
 7. Do not commit or push the review package until you explicitly decide to do so.

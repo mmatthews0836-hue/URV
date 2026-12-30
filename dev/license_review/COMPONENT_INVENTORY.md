@@ -8,7 +8,7 @@ This file lists the software components found in the URV repository and in the c
 - Working tree status at snapshot time: `dirty` with 11 pre-existing modified tracked files. The review package itself is untracked and omitted from the source manifest.
 - Source manifest: 634 Git-tracked files, 9,823,385 bytes. See `source_inventory/source_manifest.json` and `source_inventory/source_files.sha256`.
 - Human-readable labels used below: **Included** means present in the candidate-003 build metadata or recipient notice manifest. **SBOM superset** means listed in a wheel SBOM but not proven to be linked or embedded in full. **Not bundled** means present in the repository or build environment but not shipped in `URV.exe`. **Unresolved** means a coverage or legal question remains open.
-- Candidate-003 artifact observed: `URV.exe`, 75,883,952 bytes, SHA-256 `2f4a741d48a6efd89e8db6629f438dc1af55b79d31c9200a17f01f61bd7510ee`, Authenticode `Valid` with signer `CN=Michael Matthews` and an SSL.com timestamp. The build-time `URV.exe.sha256` still records the earlier unsigned hash `7a3c37a4...`; this mismatch is recorded in `COVERAGE_GAPS.md`.
+- Candidate-003 artifact observed: `URV.exe`, 75,883,952 bytes, SHA-256 `2f4a741d48a6efd89e8db6629f438dc1af55b79d31c9200a17f01f61bd7510ee`, Authenticode `Valid` with signer `CN=Michael Matthews` and an SSL.com timestamp. `URV.exe.sha256` now records the signed hash; the earlier unsigned hash `7a3c37a4...` is kept in `URV.exe.pre-signing.sha256`. The post-signing inspection, the owner's clean-machine decision, the final security scans, and the signed archive are recorded in `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.
 
 | Metric | Observed value |
 | --- | --- |
