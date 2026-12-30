@@ -47,4 +47,4 @@ URV is licensed under GPL-3.0-or-later. The complete URV source, licence, compli
 
 ## Status
 
-Technical notice, source-offer, and build/relink materials are present for F-01. F-01 remains PARTIALLY RESOLVED only for counsel review of the Qt licence option and combined-work structure (D-3), counsel review of the MPL-2.0 source statement (D-4), and next-candidate build/artifact verification under F-08. This file is not a legal conclusion or a claim of legal compliance.
+Technical notice, source-offer, and build/relink materials are present for F-01. Candidate-003 completed next-candidate build/artifact verification on 2026-12-30. F-01 remains PARTIALLY RESOLVED only for counsel review of the Qt licence option and combined-work structure (D-3) and counsel review of the MPL-2.0 source statement (D-4). This file is not a legal conclusion or a claim of legal compliance.

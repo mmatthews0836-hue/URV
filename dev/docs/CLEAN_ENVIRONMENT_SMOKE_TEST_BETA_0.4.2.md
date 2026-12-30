@@ -10,7 +10,7 @@ Overall result: PASS (9 tests passed, 0 failures)
 
 ## Artifact identity
 
-The report itself did not record the executable's build identifier, version, or hash. The tester later confirmed (2026-12-30) that the tested file was candidate-003, Beta 0.4.2: `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\dist\URV.exe`, 75,883,958 bytes, SHA-256 `2F4A741D48A6EFD89E8DB6629F438DC1AF55B79D31C9200A17F01F61BD7510EE`, FileVersion/ProductVersion `0.4.2`, Authenticode `Valid` (signed by SSL.com for Michael Matthews, timestamped). The recorded unsigned pipeline build at `C:\URV-builds\candidate-003` has SHA-256 `7a3c37a4…` and `NotSigned`; the signed file is 11,064 bytes larger. See [RELEASE_BUILD.md](RELEASE_BUILD.md), "Candidate-003 signed executable".
+The report itself did not record the executable's build identifier, version, or hash. The tester later confirmed (2026-12-30) that the tested file was candidate-003, Beta 0.4.2: `C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\dist\URV.exe`, 75,883,952 bytes, SHA-256 `2F4A741D48A6EFD89E8DB6629F438DC1AF55B79D31C9200A17F01F61BD7510EE`, FileVersion/ProductVersion `0.4.2`, Authenticode `Valid` (signed by SSL.com for Michael Matthews, timestamped). The recorded unsigned pipeline build at `C:\URV-builds\candidate-003` has SHA-256 `7a3c37a4…` and `NotSigned`; the signed file is 11,058 bytes larger. See [RELEASE_BUILD.md](RELEASE_BUILD.md), "Candidate-003 signed executable".
 
 ## 1. Objective
 

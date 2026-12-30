@@ -556,7 +556,7 @@ ThirdPartyLicenses/Qt/GPL-3.0-only.txt. The recorded pipeline build at
 C:\URV-builds\candidate-003 is unsigned. A signed candidate-003 executable was
 produced on 2026-12-30 at
 C:\Users\mmatt\OneDrive\URV development\builds\candidate-003\dist\URV.exe
-(75,883,958 bytes; SHA-256 2F4A741D48A6EFD89E8DB6629F438DC1AF55B79D31C9200A17F01F61BD7510EE;
+(75,883,952 bytes; SHA-256 2F4A741D48A6EFD89E8DB6629F438DC1AF55B79D31C9200A17F01F61BD7510EE;
 FileVersion/ProductVersion 0.4.2; Authenticode Valid, SSL.com code-signing
 certificate and timestamp). Its build/release/URV.exe.sha256 holds the signed hash
 2F4A741D...; the pre-signing hash 7a3c37a4... is kept in
