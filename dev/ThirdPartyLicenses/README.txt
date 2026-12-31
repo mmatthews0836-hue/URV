@@ -19,8 +19,11 @@ next to URV.exe (LICENSE, README.md, THIRD-PARTY-LICENSES.md, licenses/,
 manifest.json) from this folder and the repository root LICENSE with
 packaging/notice_package.py. The current source package verifies with 259
 components, 335 files, and 332 licence files, including URV's own
-GPL-3.0-or-later LICENSE copied unchanged from the repository root. See
-docs/RELEASE_BUILD.md.
+GPL-3.0-or-later LICENSE copied unchanged from the repository root. On
+2026-12-31 the owner added a separate commercial licence option (root
+COMMERCIAL-LICENSING.md and CONTRIBUTING.md); the public source and this
+LICENSE stay GPL-3.0-or-later. A new candidate build is needed to carry the
+new notice wording. See docs/RELEASE_BUILD.md.
 The unsigned Beta 0.4.2 candidate was built from commit 149e692 at
 C:\URV-builds\candidate-001\dist\URV.exe (78,268,468 bytes; SHA-256
 2a41efda00db040d344403f486ed39205f7ff38caad12f0d783e0839121474ea; FileVersion/
@@ -124,6 +127,10 @@ Components and evidence
    Technical licence inventory, publication readiness, and public source
    publication are complete (2026-12-29; GitHub repository public at commit
    1130ed6); F-07 remains partially resolved only for D-3 counsel review.
+   On 2026-12-31 the owner added a commercial dual-licence option (root
+   COMMERCIAL-LICENSING.md, CONTRIBUTING.md): public source stays
+   GPL-3.0-or-later, existing GPL copies are unchanged, and the
+   commercial/proprietary route needs counsel review (F-07).
 
 3. pypdfium2 / PDFium
    Version: pypdfium2 5.16.0
@@ -411,7 +418,10 @@ Unresolved release blockers/questions before Beta 0.4.2 distribution
    source statement (D-4). Candidate-003 completed next-candidate
    build/artifact verification on 2026-12-30. URV relies on the LGPL-3.0
    option and does not rely on a
-   commercial Qt entitlement. F-07 remains
+   commercial Qt entitlement. A separate URV commercial licence option
+   (added 2026-12-31; root COMMERCIAL-LICENSING.md) does not change Qt's
+   LGPL-3.0 terms; a proprietary executable still needs LGPL-3.0 compliance
+   or a commercial Qt licence. F-07 remains
    partially resolved only for D-3 counsel review: URV is GPL-3.0-or-later;
    all locked runtime components have permissive, LGPL/GPLv3-option, or
    bootloader-exception terms (Microsoft runtime under D-5); candidate-001
@@ -654,3 +664,10 @@ Evidence conventions
   worker timeouts, cleanup. The owner directed on 2026-12-30 that the clean-machine test is finished; the automated --release-smoke was not run and was accepted as not required; the UNKNOWN items,
   and manual items not tested remain open. The final artifact/notice comparison, security scans, and signed archive were completed on 2026-12-30 (docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md). Candidate-001 and
   candidate-002 are unchanged.
+- Commercial licence option update on 2026-12-31: added root
+  COMMERCIAL-LICENSING.md and CONTRIBUTING.md; updated the README licence
+  section, About dialog, notice-package wording, and licence status records.
+  Public source stays GPL-3.0-or-later; existing GPL copies, including
+  candidate-003 and its frozen notice package/archive, are unchanged.
+  Candidate-003 was built before this wording, so a new build is needed to
+  carry it. No dependency, code, binary, or archive changed.

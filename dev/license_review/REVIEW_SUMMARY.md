@@ -81,7 +81,7 @@ See `COVERAGE_GAPS.md` for details and evidence. Main gaps:
 - **F-04 / D-7:** cryptography/OpenSSL 4.1.1/Rust notices complete as a conservative set; legal review open.
 - **F-05 / D-5:** Microsoft runtime technical payload/import/evidence complete; owner Visual Studio entitlement confirmation and legal review of the two Qt-signed DLL copies open.
 - **F-06:** recipient notice package complete and verified for candidate-003; final signed-artifact reconciliation completed 2026-12-30 under F-08.
-- **F-07:** URV is GPL-3.0-or-later with public source; remains partially resolved only for D-3 counsel review.
+- **F-07:** URV is GPL-3.0-or-later with public source. On 2026-12-31 the owner added a commercial dual-licence option (root `COMMERCIAL-LICENSING.md`, `CONTRIBUTING.md`), so copies of the executable may also be sold under a separate commercial licence. Existing GPL copies are unchanged. Remains partially resolved for D-3 counsel review, which now also covers the commercial/proprietary route.
 - **F-08:** the signed hash and signature records, post-signing archive inspection (39/39 checks), clean-machine decision, final security scans, and signed archive are complete; the UNKNOWN / not-tested manual items remain open. See `docs/FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`.
 - **F-09, F-10:** OpenSSL 3.5.9 and CPython incorporated-library provenance verification open.
 - **F-12 to F-19:** pypdfium2 attribution, logo provenance, macOS prototype guard, tracker accuracy, PDF trademark review, eCTD label origin, and standardized artifact SBOM remain tracked items.

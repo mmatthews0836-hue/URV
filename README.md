@@ -74,6 +74,16 @@ The full licence text is in [LICENSE](LICENSE). SPDX identifier: `GPL-3.0-or-lat
 
 Copyright (C) 2026 Michael Matthews.
 
+### Commercial licence option
+
+URV is free software under the GPL-3.0-or-later today. The copyright holder may also offer URV, including the Windows executable, under a separate paid commercial licence. This is a dual-licence model.
+
+- The GPL already allows anyone to sell copies. A copy sold under the GPL stays under the GPL, and the seller must meet the GPL source and notice terms.
+- A commercial licence is not granted by this repository. It requires a separate written agreement with the copyright holder.
+- A commercial licence covers only code whose copyright is held by the copyright holder. Third-party components keep their own licences; their terms still apply.
+- GPL rights for copies already received cannot be withdrawn. The copyright holder may release future versions under other terms.
+- See [COMMERCIAL-LICENSING.md](COMMERCIAL-LICENSING.md). Contributions are accepted only under the terms in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Third-party components keep their own licences. See `dev/ThirdPartyLicenses/` for their notices and licence texts.
 
 For Qt/PySide6/shiboken6 LGPL-3.0 notices, the written source offer, and rebuild/relinking instructions, see [dev/ThirdPartyLicenses/Qt/SOURCE-OFFER.md](dev/ThirdPartyLicenses/Qt/SOURCE-OFFER.md) and [dev/ThirdPartyLicenses/Qt/BUILD-AND-RELINK.md](dev/ThirdPartyLicenses/Qt/BUILD-AND-RELINK.md).

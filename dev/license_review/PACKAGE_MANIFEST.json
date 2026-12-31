@@ -1,10 +1,10 @@
 {
   "schema": "urv-license-review-package/1",
-  "generated_at_utc": "2026-12-30T16:33:25Z",
+  "generated_at_utc": "2026-12-31T01:37:52Z",
   "review_root": "dev/license_review",
   "repository_commit": "126a65f9b4bf8167b1d601018e0726ad34331b5f",
   "file_count": 132,
-  "total_bytes": 2951151,
+  "total_bytes": 2952392,
   "files": [
     {
       "path": "COMPONENT_INVENTORY.md",
@@ -13,8 +13,8 @@
     },
     {
       "path": "COVERAGE_GAPS.md",
-      "bytes": 18055,
-      "sha256": "adcc621918bb805c306eb525d67b10631bffebf4320270995fadae05336927a6"
+      "bytes": 18364,
+      "sha256": "f93b7f0967d99b39f8074be95e4b57e32568e493a977dcd9f49a6ee3f0d9ac66"
     },
     {
       "path": "dependency_inventory/candidate_build_environment.json",
@@ -463,18 +463,18 @@
     },
     {
       "path": "LICENSE_REVIEW_CHECKLIST.md",
-      "bytes": 12399,
-      "sha256": "5f3e4f3400fd61def3cb0027a73e9cd724348ede04f032036045287db538e72b"
+      "bytes": 12592,
+      "sha256": "2b1fdd70bfbab77ccdf1837077535652894bea41556cc01d54002b8c567a0d14"
     },
     {
       "path": "REVIEW_PACKAGE_README.md",
-      "bytes": 12907,
-      "sha256": "29a5eb60b8a58319026a746715c22f3d2614f0dad6b78dcfdda965369c5eed76"
+      "bytes": 13362,
+      "sha256": "5eddfd43cf21afb1a4e51ccedd645552feefeec25ffc8864a55af7e3ea3efc06"
     },
     {
       "path": "REVIEW_SUMMARY.md",
-      "bytes": 14394,
-      "sha256": "b6b11554e28c6f2cb88ef743121244578f2968e4481671740ed1ac15e1ae5971"
+      "bytes": 14678,
+      "sha256": "82afef1e46537c82419bdbe8e894ad00e50552eab5f078e8d0f91952791bbe1c"
     },
     {
       "path": "scancode/Invoke-ScanCode.ps1",

@@ -624,7 +624,7 @@ class DocumentViewerDockTests(unittest.TestCase):
             about.call_args.args[2],
             "Universal Regulatory Viewer (URV)\nVersion Beta 0.4.2\n\n"
             "Copyright © 2026 Michael Matthews\n\n"
-            "URV is free software under the GNU General Public License v3.0 or later. The full licence text is in LICENSE.\n\n"
+            "URV is free software under the GNU General Public License v3.0 or later. The full licence text is in LICENSE. A separate commercial licence may be available from the copyright holder.\n\n"
             "Qt/PySide6/shiboken6 are used under the GNU Lesser General Public License v3.0 (LGPL-3.0). Qt is Copyright (C) The Qt Company Ltd. and other contributors. Copies of the LGPL-3.0 and GPL-3.0 licence texts, the Qt third-party notices, the written Qt source offer, and rebuild/relinking instructions are in THIRD-PARTY-NOTICES\\licenses\\Qt.\n\n"
             "Third-party license notices: see THIRD-PARTY-NOTICES\\README.md "
             "and THIRD-PARTY-LICENSES.md beside URV.exe.",

@@ -95,7 +95,7 @@ These are open evidence gaps recorded in existing URV compliance documents. They
 
 Potential concerns are questions, not confirmed violations:
 
-- **GPL-3.0-or-later compatibility with the full dependency set.** The owner chose GPL-3.0-or-later and relies on the LGPL-3.0 option for Qt/PySide6/shiboken6. Compatibility with all bundled terms, including the one-file executable structure, still needs counsel review (D-3).
+- **GPL-3.0-or-later compatibility with the full dependency set.** The owner chose GPL-3.0-or-later and relies on the LGPL-3.0 option for Qt/PySide6/shiboken6. Compatibility with all bundled terms, including the one-file executable structure, still needs counsel review (D-3). On 2026-12-31 the owner added a commercial licence option (root `COMMERCIAL-LICENSING.md`, `CONTRIBUTING.md`). The public licence remains GPL-3.0-or-later; a proprietary commercial build would need counsel review of the same LGPL-3.0 relinking/source-offer or commercial Qt terms and third-party obligations.
 - **One-file executable and LGPLv3 relinking/source availability.** The public source, `SOURCE-OFFER.md`, and `BUILD-AND-RELINK.md` are present, but their legal sufficiency and the installation-information question are unresolved (D-3).
 - **MPL-2.0 Public Suffix List data.** The MPL-2.0 text and source pointer are included. Whether that satisfies MPL-2.0 section 3.2 for the distribution method is unresolved (D-4).
 - **Microsoft runtime terms.** Whether the two Qt-signed DLL copies with the same PE payload as official Microsoft files count as unmodified redistributables is unresolved (D-5). Distribution is limited to licensed Visual Studio users.

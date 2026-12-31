@@ -56,7 +56,7 @@ Use this checklist while evaluating FOSSA and ScanCode results for URV. Record e
 - [ ] Confirm 59 Qt attribution files and 2 official Qt 6.12.0 CycloneDX SBOMs are present.
 - [ ] Confirm Qt PDF 6.140.0 mapping: `Qt6Pdf.dll`/`Qt6PdfWidgets.dll` 6.140.0.0 from `PySide6_Pdf 6.12.0.140`, `qtwebengine` v6.140.0, `qtwebengine-chromium` commit `e2b413ea...`.
 - [ ] Confirm `opengl32sw.dll` Mesa 11.2.2 / LLVM 3.6.2 attribution.
-- [ ] Review D-3: GPL-3.0-or-later compatibility, Qt licence option, one-file combined-work structure, relinking/source offer, installation information. Record counsel outcome separately.
+- [ ] Review D-3: GPL-3.0-or-later compatibility, Qt licence option, one-file combined-work structure, relinking/source offer, installation information, and the 2026-12-31 commercial dual-licence option (a commercial/proprietary executable needs LGPL-3.0 compliance or a commercial Qt licence; root `COMMERCIAL-LICENSING.md`, `CONTRIBUTING.md`). Record counsel outcome separately.
 - [ ] Review D-4: MPL-2.0 source-availability statement for Public Suffix List/libpsl.
 - [ ] Confirm modified-Qt rebuild proof is still not executed; do not claim it is verified.
 

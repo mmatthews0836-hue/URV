@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-31 — URV licence: GPL-3.0-or-later plus commercial licence option
+
+Decision: Keep the public URV licence as GPL-3.0-or-later. Add a commercial dual-licence option: the copyright holder (Michael Matthews) may also offer URV, including URV.exe, under a separate written commercial licence. Add root `COMMERCIAL-LICENSING.md` and `CONTRIBUTING.md` (contributor licence agreement), and state the option in `README.md`, the About dialog, and the notice-package text.
+
+Reason: The owner wants URV free software now and wants the option to sell copies of the executable later. The GPL already lets anyone sell copies, but those copies carry GPL rights and source duties. A separate commercial licence is the route to proprietary or otherwise non-GPL sales. GPL grants already made cannot be withdrawn.
+
+Impact: Existing GPL copies, including candidate-003 and its frozen notice package and archive, stay under GPL-3.0-or-later and do not change. A source-only wording change post-dates candidate-003; a new build and signature are needed before an executable carries the new notice. A commercial licence covers only the copyright holder's code; third-party terms still apply (Qt/PySide6/shiboken6 LGPL-3.0 or a commercial Qt licence, Microsoft runtime, notices), and the commercial/proprietary route needs counsel review (D-3, D-4, D-5). F-07 remains PARTIALLY RESOLVED. Outside contributions require the written contributor licence agreement in `CONTRIBUTING.md`. This is a licence decision, not legal advice or clearance.
+
 ## 2026-12-29 — URV licence: GPL-3.0-or-later (open source)
 
 Decision: License URV under the GNU General Public License, version 3 or (at your option) any later version (`GPL-3.0-or-later`). The full licence text is in the repository root `LICENSE`. Copyright (C) 2026 Michael Matthews.

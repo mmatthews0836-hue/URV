@@ -47,3 +47,4 @@ Limits: this is a static comparison. It does not run the executable and does not
 - UNKNOWN / not-tested manual items: error paths, worker timeouts, cleanup; eCTD v4 and restart persistence; links and Product Relevance Review/Leafy; the full PDF/XLSX/XML/SPL/XPT viewer set; application-control policy; cancellation; source-file integrity.
 - Beta 0.4.2 release notes (still use Beta 0.4 wording), the source archive, the final release package, approval, and publishing.
 - Legal reviews D-3, D-4, D-5 and F-01 to F-05.
+- Post-verification licence wording (2026-12-31): the owner added a commercial licence option (root `COMMERCIAL-LICENSING.md`, `CONTRIBUTING.md`, `docs/DECISIONS.md`). The public source stays GPL-3.0-or-later. This record covers the signed candidate-003 as built on 2026-12-30; candidate-003, its notice package, and its archive are unchanged. A new build and signature would be needed for an executable that carries the new wording.

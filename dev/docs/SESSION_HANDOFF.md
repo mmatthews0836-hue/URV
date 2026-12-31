@@ -1,5 +1,13 @@
 # Session Handoff
 
+## 2026-12-31 - Commercial licence option added (dual licensing)
+
+- Owner request: URV stays free software now, but should allow sale of copies of the executable later. Added root `COMMERCIAL-LICENSING.md` and `CONTRIBUTING.md`; revised root `README.md`, the About dialog (`desktop_app.py` and its test), notice-package text (`packaging/notice_package.py`), `ThirdPartyLicenses/README.txt`, `docs/DECISIONS.md`, the four licence compliance documents, `RELEASE_BUILD.md`, `CURRENT_STATE.md`, `FINAL_ARTIFACT_VERIFICATION_BETA_0.4.2.md`, and the licence-review status statements; regenerated `dev/license_review/PACKAGE_MANIFEST.json`.
+- Licence model: public source remains GPL-3.0-or-later; the copyright holder may also offer URV, including `URV.exe`, under a separate paid commercial licence (written agreement). GPL copies already released, including candidate-003 and its frozen notice package and archive, stay under GPL-3.0-or-later and were not changed. Contributions require a written contributor licence agreement.
+- Limits: a commercial URV licence covers only the copyright holder's code. Third-party terms still apply; a proprietary executable needs Qt/PySide6 LGPL-3.0 compliance (or a commercial Qt licence), Microsoft runtime terms, and notices. Counsel review of this route remains open (D-3, D-4, D-5; F-07 partially resolved). Not legal advice.
+- No code behaviour, dependency, lock, build config, exe, signed candidate-003, notice package on disk, or archive changed. The source notice package and About dialog now differ from candidate-003, which was built earlier; a new build and signature are needed before an executable carries the new wording.
+- Checks: notice package assemble and verify passed (259 components, 335 files, 332 licence files); focused tests passed (4 tests: About dialog text and notice-package assembly/verification/CLI); `validate_package.py --write-manifest` regenerated `PACKAGE_MANIFEST.json` (132 files), and normal validation still reports only the known source-snapshot drift and indexed-copy drift, now including the files changed here. No legal clearance or release approval is claimed.
+
 ## 2026-12-30 - VirusTotal scan of the signed candidate-003 executable
 
 - The owner approved the upload and supplied a VirusTotal API key. `dist\URV.exe` (SHA-256 `2F4A741D…`) was not on VirusTotal before the upload. Uploaded 2026-12-30; report dated 2026-12-30 18:30 UTC.
