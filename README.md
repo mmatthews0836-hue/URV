@@ -1,4 +1,4 @@
-# URV — Universal Regulatory Viewer
+# URV — Unified Regulatory Viewer
 
 URV is a Windows desktop application for navigating and reviewing regulatory submission content (eCTD and non-eCTD folders, PDFs, Define-XML, Study Tagging Files, ICH E2B(R3) safety reports, DOCX and email files).
 
