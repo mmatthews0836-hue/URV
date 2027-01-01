@@ -14,6 +14,7 @@ from PySide6.QtGui import QColor, QFont, QMouseEvent, QPainter, QPainterPath, QP
 from PySide6.QtWidgets import QLabel, QToolButton, QWidget
 
 from feature_flags import read_boolean_setting
+from user_config import get_bridge, is_managed_key
 from date_display import format_display_date
 
 logger = logging.getLogger(__name__)
@@ -268,7 +269,9 @@ class LeafyAssistant(QWidget):
             logger.warning("Invalid Leafy enable setting.")
             self.notice.emit("Leafy is disabled because its saved setting is invalid.")
             self.enabled = False
-        frequency = self.settings.value(FREQUENCY_KEY, "normal")
+        bridge = get_bridge(self.settings)
+        frequency = (bridge.value(FREQUENCY_KEY, "normal")
+                     if bridge is not None else self.settings.value(FREQUENCY_KEY, "normal"))
         if isinstance(frequency, str) and frequency in FREQUENCIES:
             self.frequency = frequency
         else:
@@ -285,6 +288,15 @@ class LeafyAssistant(QWidget):
         self._apply_visibility()
 
     def _save(self, key: str, value: object) -> bool:
+        bridge = get_bridge(self.settings)
+        if bridge is not None and is_managed_key(key):
+            try:
+                bridge.set_values({key: value})
+                return True
+            except OSError:
+                logger.error("Unable to save Leafy settings.")
+                self.notice.emit("Unable to save Leafy settings.")
+                return False
         existed = self.settings.contains(key)
         previous = self.settings.value(key)
         self.settings.setValue(key, value)

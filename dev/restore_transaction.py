@@ -303,7 +303,8 @@ class RestoreTransaction:
             elif name == "settings.json":
                 migration = data.get("_migration", {})
                 migrated = migration.get("migrated_settings", []) if isinstance(migration, dict) else None
-                if not isinstance(migrated, list) or not all(isinstance(item, str) for item in migrated):
+                if (not isinstance(migrated, list) or not all(isinstance(item, str) for item in migrated)
+                        or ("user_settings" in data and not isinstance(data["user_settings"], dict))):
                     raise RestoreTransactionError("Staged settings migration metadata is invalid.")
             elif name in ("notes.json", "records.json") and probe.read_review_data(name)[1] != "ok":
                 raise RestoreTransactionError("Staged review data is invalid.")

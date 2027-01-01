@@ -560,9 +560,11 @@ unencrypted and may contain sensitive derived metadata and local paths.
 Snapshots are limited to 64 MiB of serialized data; unsupported object types
 and cyclic object graphs are rejected.
 
-Experimental snapshot startup is available under Tools > Enable Snapshot
-Startup (Experimental), off by default. When enabled, a snapshot is saved on
-successful close and loaded on the next start. Missing, incompatible, invalid or
+Snapshot startup is dormant in Beta 0.5: the Tools > Enable Snapshot Startup
+(Experimental) menu item and its handler were removed. The code remains behind
+the off-by-default `features/enable_snapshot_startup` setting. When that flag
+is enabled, a snapshot is saved on successful close and loaded on the next
+start. Missing, incompatible, invalid or
 corrupt snapshots fall back to normal loading. Source repositories are not
 validated; the status bar warns that the snapshot may be stale. Refresh every
 product and rescan the library to detect source changes. The first enabled

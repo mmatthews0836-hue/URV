@@ -36,6 +36,8 @@ from startup import AUTO_SEARCH_COMMON_FOLDERS_SETTING
 from submission_model import SubmissionModel, load_submission, refresh_submission
 from task_contracts import LibraryScanSignals
 from user_entity_data import EntityDataBridge
+from feature_flags import read_boolean_setting
+from user_config import get_bridge
 from workspace_applications import WorkspaceApplications
 
 logger = logging.getLogger(__name__)
@@ -528,7 +530,9 @@ class ApplicationLibraryPanel(QWidget):
         return str(path.expanduser().absolute()).casefold()
 
     def _configured_roots(self) -> List[Path]:
-        configured = self.settings.value("library/root_folders", [])
+        bridge = get_bridge(self.settings)
+        configured = (bridge.value("library/root_folders", [])
+                      if bridge is not None else self.settings.value("library/root_folders", []))
         if isinstance(configured, str):
             configured = [configured]
         if not isinstance(configured, (list, tuple)):
@@ -558,9 +562,15 @@ class ApplicationLibraryPanel(QWidget):
         return True
 
     def _persist_roots(self) -> None:
-        self.settings.setValue(
-            "library/root_folders", [str(path) for path in self._root_paths]
-        )
+        values = [str(path) for path in self._root_paths]
+        bridge = get_bridge(self.settings)
+        if bridge is not None:
+            try:
+                bridge.set_values({"library/root_folders": values})
+            except OSError:
+                logger.warning("Unable to save application library roots.")
+            return
+        self.settings.setValue("library/root_folders", values)
         self.settings.sync()
 
     def _refresh_roots_list(self) -> None:
@@ -601,7 +611,7 @@ class ApplicationLibraryPanel(QWidget):
             self.status_label.setText("Application library scan is already in progress.")
             return
         roots = self._scan_roots()
-        include_records = self.settings.value("display/ectd", True, type=bool)
+        include_records = read_boolean_setting(self.settings, "display/ectd", True)
         workspace_error = ""
         try:
             workspace_applications = tuple(deepcopy(self.workspace_applications.get()))
@@ -662,7 +672,7 @@ class ApplicationLibraryPanel(QWidget):
         if self._scan_dialog is not None or self._background_scan_task is not None:
             return False
         roots = self._scan_roots()
-        include_records = self.settings.value("display/ectd", True, type=bool)
+        include_records = read_boolean_setting(self.settings, "display/ectd", True)
         workspace_error = ""
         try:
             workspace_applications = tuple(deepcopy(self.workspace_applications.get()))

@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 from dms_sessions import DmsSessions
 from dms_connector import ConnectionConfig
 from universal_dms_connector import _reject_json_constant, _unique_json_pairs, validate_profile
+from user_config import get_bridge
 from workspace_applications import _save_settings
 
 
@@ -123,10 +124,17 @@ class DmsConnectionStore:
         self.builtin_ids = builtin_ids
 
     def get(self) -> list[SavedDmsConnection]:
-        if not self.settings.contains(_KEY):
-            return []
+        bridge = get_bridge(self.settings)
+        if bridge is not None:
+            if not bridge.contains(_KEY):
+                return []
+            stored = bridge.value(_KEY)
+        else:
+            if not self.settings.contains(_KEY):
+                return []
+            stored = self.settings.value(_KEY)
         try:
-            encoded = str(self.settings.value(_KEY))
+            encoded = str(stored)
             if len(encoded.encode("utf-8")) > 4 * 1024 * 1024:
                 raise ValueError("Connection configuration exceeds the size limit.")
             raw = json.loads(encoded, object_pairs_hook=_unique_json_pairs, parse_constant=_reject_json_constant)
@@ -173,11 +181,15 @@ class DmsConnectionStore:
         _save_settings(self.settings, {_KEY: payload})
 
     def referenced(self, profile_id: str) -> bool:
-        for key in self.settings.allKeys():
+        bridge = get_bridge(self.settings)
+        values = (bridge.items("dms_sources/") if bridge is not None else {
+            key: self.settings.value(key) for key in self.settings.allKeys()
+        })
+        for key, stored in values.items():
             if not key.startswith("dms_sources/") or not key.endswith("/sources"):
                 continue
             try:
-                sources = json.loads(str(self.settings.value(key)))
+                sources = json.loads(str(stored))
                 if not isinstance(sources, list) or any(not isinstance(item, dict) for item in sources):
                     raise ValueError("Invalid source list.")
             except (TypeError, ValueError) as error:

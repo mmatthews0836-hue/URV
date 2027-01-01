@@ -2,7 +2,7 @@
 
 ## Purpose
 
-URV (Universal Regulatory Viewer) is a Windows desktop application for navigating and reviewing regulatory submission content. Its goal is to help regulatory affairs and operations staff, consultants, and small biotech teams understand an application's structure, history, documents, and selected clinical and safety data more quickly.
+URV (Unified Regulatory Viewer) is a Windows desktop application for navigating and reviewing regulatory submission content. Its goal is to help regulatory affairs and operations staff, consultants, and small biotech teams understand an application's structure, history, documents, and selected clinical and safety data more quickly.
 
 ## Current supported content
 

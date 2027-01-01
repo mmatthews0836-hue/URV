@@ -12,13 +12,14 @@ source content and does not change source records.
 
 LICENSE TIER (PHASE 1)
 
-Tools > License Tier (Testing) selects Free or Professional, stored locally in
-QSettings under license\tier. Free is the default. This is a testing switch,
-not activation or license verification. Free permits one eCTD folder per
-product and prevents adding non-eCTD folder collections or creating, editing,
-re-anchoring, and deleting user links. Existing folders and links remain
-available for review after switching tiers. Individually linked files are
-unchanged. Professional enables these restricted workflows.
+The edition tier is stored locally in the user-data store and mirrored in QSettings under license/tier.
+Professional is the default when no tier is stored. There is no menu control
+for the tier in this release. This setting is not activation or license
+verification. Free permits one eCTD folder per product and prevents adding
+non-eCTD folder collections or creating, editing, re-anchoring, and deleting
+user links. Existing folders and links remain available for review after
+switching tiers. Individually linked files are unchanged. Professional
+enables these restricted workflows.
 
 USER DATA REPORT
 
@@ -431,6 +432,38 @@ must enforce these conditions, handle worker failures, validate archive and
 destination safety, create a durable safety backup and restart only after the
 worker exits. The detailed scope, writer inventory and remaining limitations
 are in USER_DATA_RESTORE_READINESS.md.
+
+CONSOLIDATED USER CONFIGURATION (PHASE 8 / UDP-2)
+
+The remaining user configuration now uses settings.json in the user store
+under the top-level "user_settings" object, keyed by the original QSettings
+key. QSettings remains the fallback and is still written on every save.
+Managed keys are: workspace/applications and workspace/session;
+library/root_folders and library/auto_search_common_folders; non_ectd_folders
+folders, files and recovery keys; record_links/project_folder; license/tier;
+dms_connections/profiles and dms_sources source keys; features/*; leafy/enabled
+and leafy/frequency; display content-area booleans; application_summary
+product_relevance keys; and legacy correspondence folder/enabled keys.
+
+A QSettings object carries its UserDataManager only in memory through
+user_config.attach_user_data_manager(). Runtime startup attaches the manager
+to the shared settings object. Isolated INI profiles and temporary default
+settings do not attach it and keep legacy QSettings behavior. For an attached
+profile, reads use the store first. When a managed key is missing from the
+store and the settings category is not authoritative, the valid legacy value
+is copied to user_settings and recorded in _migration.migrated_settings, and
+the QSettings value is left unchanged. Saves write the store and QSettings,
+roll back both on a QSettings failure, and reject writes when the settings
+category is authoritative and the store cannot be saved. Reads with
+settings restore authority never fall back to or migrate from QSettings.
+Invalid stored values fall back to QSettings when the category is not
+authoritative; authoritative invalid values are reported instead.
+
+Explicit Reset Settings also removes user_settings and its migration markers
+but keeps review, entity, identity and link data. materialize_snapshot()
+includes unmigrated managed QSettings values in the copied user_settings
+object without changing either input. leafy/position remains QSettings-only
+because it uses a Qt point value. This section does not retire QSettings.
 
 LINK ENDPOINT IDENTITIES
 

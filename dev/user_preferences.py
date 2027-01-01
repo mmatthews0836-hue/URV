@@ -131,7 +131,9 @@ class PreferenceSettings:
         removed: dict[str, tuple[str, ...]] = {}
         for section, name, _ in PREFERENCE_KEYS.values():
             removed[section] = (*removed.get(section, ()), name)
-        return self.manager.update_preferences({}, removed=removed, unmigrated=tuple(PREFERENCE_KEYS))
+        if not self.manager.update_preferences({}, removed=removed, unmigrated=tuple(PREFERENCE_KEYS)):
+            return False
+        return self.manager.reset_user_settings()
 
     def value(
         self, key: str, default: Any = None,

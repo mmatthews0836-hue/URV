@@ -183,8 +183,8 @@ def check_version_and_packaging_metadata(trees):
     details["display"] = display
     if versions.get("combined_pdf.py") != display:
         errors.append("URV_VERSION differs between desktop_app.py and combined_pdf.py")
-    if display != "0.4.2":
-        errors.append("URV_VERSION is not 0.4.2 for Beta 0.4.2")
+    if display != "0.5":
+        errors.append("URV_VERSION is not 0.5 for Beta 0.5")
     metadata_path = ROOT / "packaging" / "version_info.txt"
     expected_tuple = None
     try:
@@ -215,8 +215,8 @@ def check_version_and_packaging_metadata(trees):
                 errors.append("version_info.txt FileVersion is not " + expected_string)
             if strings.get("ProductVersion") != expected_string:
                 errors.append("version_info.txt ProductVersion is not " + expected_string)
-        if expected_tuple is None or expected_tuple != (0, 4, 2, 0):
-            errors.append("Windows metadata does not specify 0.4.2.0")
+        if expected_tuple is None or expected_tuple != (0, 5, 0, 0):
+            errors.append("Windows metadata does not specify 0.5.0.0")
     except Exception as error:
         errors.append("packaging/version_info.txt: {}".format(error))
 

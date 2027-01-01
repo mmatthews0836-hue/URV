@@ -4,11 +4,14 @@ import json
 import logging
 import os
 import sys
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path, PureWindowsPath
 import tempfile
-from typing import Any, Callable
+from typing import Any, Callable, Generator
 from uuid import UUID, uuid4
+
+from PySide6.QtCore import QLockFile
 
 from file_security import local_path
 from restore_authority import RestoreAuthority, default_restore_state, RESTORE_STATE_FILE
@@ -19,6 +22,7 @@ from restore_transaction import FILES, RestoreTransaction, coordination_guard
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 PREFERENCE_SECTIONS = ("navigator", "display", "search", "view", "window")
+USER_SETTINGS_SECTION = "user_settings"
 REVIEW_DEFAULTS = {
     "notes.json": {"products": {}, "records": {}, "sequences": {}},
     "records.json": {"statuses": {"records": {}, "sequences": {}}, "hidden_records": {}},
@@ -292,6 +296,16 @@ class UserDataManager:
             return None, status
         return data, "ok"
 
+    @contextmanager
+    def _settings_lock(self) -> Generator[None, None, None]:
+        lock = QLockFile(str(self._path / ("settings.json" + ".lock")))
+        if not lock.tryLock(5000):
+            raise OSError("Unable to lock user settings.")
+        try:
+            yield
+        finally:
+            lock.unlock()
+
     def _read_settings(self) -> dict[str, Any] | None:
         data, status = self._read_json("settings.json")
         if status == "missing":
@@ -359,6 +373,20 @@ class UserDataManager:
         migrated: tuple[str, ...] = (),
         unmigrated: tuple[str, ...] = (),
     ) -> bool:
+        try:
+            with self._settings_lock():
+                return self._update_preferences_locked(changes, removed, migrated, unmigrated)
+        except OSError as error:
+            logger.warning("Preferences were not saved (%s).", type(error).__name__,
+                           extra={"user_store_event": "write_error"})
+            return False
+
+    def _update_preferences_locked(
+        self, changes: dict[str, dict[str, Any]],
+        removed: dict[str, tuple[str, ...]] | None,
+        migrated: tuple[str, ...],
+        unmigrated: tuple[str, ...],
+    ) -> bool:
         data = self._read_settings()
         if data is None:
             logger.warning("Preferences were not saved; user settings are unreadable.",
@@ -392,6 +420,92 @@ class UserDataManager:
             data["_migration"] = migration
         return self.save_settings(data)
 
+    def read_user_setting(self, key: str) -> tuple[str, Any]:
+        """Return the stored consolidated configuration value for a QSettings-style key."""
+        if not isinstance(key, str) or not key:
+            raise ValueError("A configuration key is required.")
+        data = self._read_settings()
+        if data is None:
+            return "invalid", None
+        values = data.get(USER_SETTINGS_SECTION)
+        if values is None:
+            return "missing", None
+        if not isinstance(values, dict):
+            logger.warning("User configuration section is invalid.",
+                           extra={"user_store_event": "read_error"})
+            return "invalid", None
+        if key not in values:
+            return "missing", None
+        return "ok", values[key]
+
+    def update_user_settings(
+        self, changes: dict[str, Any], *,
+        removed: tuple[str, ...] = (),
+        migrated: tuple[str, ...] = (),
+        unmigrated: tuple[str, ...] = (),
+    ) -> bool:
+        """Atomically update consolidated configuration and migration markers."""
+        if not isinstance(changes, dict) or any(not isinstance(key, str) or not key for key in changes):
+            raise ValueError("Configuration updates must be a mapping of keys to values.")
+        try:
+            with self._settings_lock():
+                data = self._read_settings()
+                if data is None:
+                    logger.warning("Configuration was not saved; user settings are unreadable.",
+                                   extra={"user_store_event": "write_error"})
+                    return False
+                values = data.get(USER_SETTINGS_SECTION)
+                if values is None:
+                    values = {}
+                elif not isinstance(values, dict):
+                    logger.warning("User configuration section is invalid.",
+                                   extra={"user_store_event": "write_error"})
+                    return False
+                migration = data.get("_migration", {})
+                if (not isinstance(migration, dict)
+                        or not isinstance(migration.get("migrated_settings", []), list)
+                        or not all(isinstance(item, str) for item in migration.get("migrated_settings", []))):
+                    logger.warning("User preference migration metadata is invalid.",
+                                   extra={"user_store_event": "write_error"})
+                    return False
+                values = dict(values)
+                for key in removed:
+                    values.pop(key, None)
+                values.update(changes)
+                data[USER_SETTINGS_SECTION] = values
+                if migrated or unmigrated:
+                    existing = migration.get("migrated_settings", [])
+                    migration["migrated_settings"] = [
+                        key for key in dict.fromkeys([*existing, *migrated]) if key not in unmigrated
+                    ]
+                    data["_migration"] = migration
+                return self.save_settings(data)
+        except OSError as error:
+            logger.warning("Configuration was not saved (%s).", type(error).__name__,
+                           extra={"user_store_event": "write_error"})
+            return False
+
+    def reset_user_settings(self) -> bool:
+        """Remove consolidated user configuration while keeping review and entity data."""
+        try:
+            with self._settings_lock():
+                data = self._read_settings()
+                if data is None:
+                    return False
+                from user_config import is_managed_key
+                data.pop(USER_SETTINGS_SECTION, None)
+                migration = data.get("_migration")
+                if isinstance(migration, dict) and isinstance(migration.get("migrated_settings"), list):
+                    migration["migrated_settings"] = [
+                        key for key in migration["migrated_settings"]
+                        if not (isinstance(key, str) and is_managed_key(key))
+                    ]
+                return self.save_settings(data)
+        except OSError as error:
+            logger.warning("User configuration was not reset (%s).", type(error).__name__,
+                           extra={"user_store_event": "write_error"})
+            return False
+
     def diagnostics(self) -> dict[str, Any]:
         """Report store health and the number of distinct migrated preference keys."""
         from identity_registry import identity_diagnostics
@@ -422,7 +536,9 @@ class UserDataManager:
                 migrated = migration.get("migrated_settings", []) if isinstance(migration, dict) else None
                 if (not isinstance(migrated, list) or not all(isinstance(item, str) for item in migrated)
                         or any(section in settings and not isinstance(settings[section], dict)
-                               for section in PREFERENCE_SECTIONS)):
+                               for section in PREFERENCE_SECTIONS)
+                        or (USER_SETTINGS_SECTION in settings
+                            and not isinstance(settings[USER_SETTINGS_SECTION], dict))):
                     settings_status = "invalid"
                 else:
                     count = len(set(migrated))

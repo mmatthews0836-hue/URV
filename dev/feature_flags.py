@@ -4,9 +4,16 @@ from dataclasses import dataclass, fields
 
 from PySide6.QtCore import QSettings
 
+from user_config import get_bridge
+
 
 def read_boolean_setting(settings: QSettings, key: str, default: bool) -> bool:
-    return parse_boolean_setting(settings.value(key, default), key)
+    bridge = get_bridge(settings)
+    if bridge is not None:
+        value = bridge.value(key, default, validator=lambda stored: parse_boolean_setting(stored, key))
+    else:
+        value = settings.value(key, default)
+    return parse_boolean_setting(value, key)
 
 
 def parse_boolean_setting(value: object, key: str) -> bool:

@@ -102,6 +102,7 @@ from unindexed_classification import indexed_document_paths, prune_unindexed_pat
 from node_classification import NavigatorNode
 from node_icons import getDmsDocumentIcon, getNodeIcon
 from user_notes_editor import UserNotesEditor
+from user_config import attach_user_data_manager, get_bridge
 from user_data_manager import UserDataLocationConflict, UserDataManager
 from session_manager import SessionManager, SessionManagerError
 from restore_transaction import RestoreTransactionError
@@ -113,7 +114,7 @@ from study_tagging import Study, StudyCatalog, build_study_catalog, is_stf
 from study_ui import StfPreview, StudyInventoryDialog, StudyTask
 from record_links import RecordReference, TextLocation
 from record_link_ui import RecordLinkController
-from licensing import LicenseManager, LicenseRequiredError, LicenseTier
+from licensing import LicenseManager, LicenseRequiredError
 from licensing_ui import show_license_required
 from submission_model import is_ectd_folder
 from non_ectd_content import (
@@ -241,7 +242,7 @@ logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 configure_logging()
 
-URV_VERSION = "0.4.2"
+URV_VERSION = "0.5"
 COMBINED_PDF_ACTION_LABEL = "Create Combined PDF"
 
 from navigator_display import (
@@ -2258,6 +2259,7 @@ class EctdWindow(QMainWindow):
 
         configuration_started = time.perf_counter()
         self.settings = settings or QSettings("eCTD Viewer", "eCTD Viewer")
+        attach_user_data_manager(self.settings, user_data_manager)
         self.license_manager = LicenseManager(self.settings)
         self.license_manager.get_license_tier()
         if self.settings.property("urv_temporary_defaults"):
@@ -3056,17 +3058,21 @@ class EctdWindow(QMainWindow):
                     if state.scan_ectd_physical or state.model.sequences:
                         scans[key] = self._scan_unindexed_content(state.model, True)
             setting_key = "display/show_ectd_technical_files"
-            had_setting = self.settings.contains(setting_key)
-            old_setting = self.settings.value(setting_key)
-            self.settings.setValue(setting_key, enabled)
-            self.settings.sync()
-            if self.settings.status() != QSettings.Status.NoError:
-                if had_setting:
-                    self.settings.setValue(setting_key, old_setting)
-                else:
-                    self.settings.remove(setting_key)
+            bridge = get_bridge(self.settings)
+            if bridge is not None:
+                bridge.set_values({setting_key: enabled})
+            else:
+                had_setting = self.settings.contains(setting_key)
+                old_setting = self.settings.value(setting_key)
+                self.settings.setValue(setting_key, enabled)
                 self.settings.sync()
-                raise OSError("Unable to save the eCTD technical files setting.")
+                if self.settings.status() != QSettings.Status.NoError:
+                    if had_setting:
+                        self.settings.setValue(setting_key, old_setting)
+                    else:
+                        self.settings.remove(setting_key)
+                    self.settings.sync()
+                    raise OSError("Unable to save the eCTD technical files setting.")
         except (OSError, ValueError) as error:
             logger.exception("Unable to change eCTD technical files setting")
             QMessageBox.warning(self, "Unable to Change Technical Files", str(error))
@@ -4340,22 +4346,20 @@ class EctdWindow(QMainWindow):
                 )
             self._update_status_bar()
 
-    def _display_skin_changed(self, index: int) -> None:
-        skin_key = self.skin_combo.itemData(index)
+    def _skin_selected(self, skin_key: str) -> None:
         if not isinstance(skin_key, str) or skin_key == self._ui_zoom.skin.key:
             return
         previous = self._ui_zoom.skin
         if not self.preference_settings.set_values(
             {DISPLAY_SKIN_SETTING: skin_key}, rollback_on_failure=True
         ):
-            with QSignalBlocker(self.skin_combo):
-                self.skin_combo.setCurrentIndex(
-                    max(0, self.skin_combo.findData(previous.key))
-                )
-            logger.error("Unable to save Display skin.")
+            previous_action = self.skin_actions.get(previous.key)
+            if previous_action is not None:
+                previous_action.setChecked(True)
+            logger.error("Unable to save skin.")
             QMessageBox.warning(
                 self, "Unable to Save Skin",
-                "The display skin could not be saved. Check settings storage and try again.",
+                "The skin could not be saved. Check settings storage and try again.",
             )
             return
         self._ui_zoom.set_skin(skin_key)
@@ -4425,18 +4429,6 @@ class EctdWindow(QMainWindow):
         self.add_product_button.clicked.connect(self._new_product)
         display_layout.addWidget(self.navigator_view_mode, 2, 0)
         display_layout.addWidget(self.add_product_button, 2, 1)
-        skin_label = QLabel("Skin:")
-        self.skin_combo = QComboBox()
-        self.skin_combo.setAccessibleName("Display skin")
-        for skin in available_skins():
-            self.skin_combo.addItem(skin.label, skin.key)
-        self.skin_combo.setCurrentIndex(
-            max(0, self.skin_combo.findData(self._startup_skin.key))
-        )
-        skin_label.setBuddy(self.skin_combo)
-        self.skin_combo.currentIndexChanged.connect(self._display_skin_changed)
-        display_layout.addWidget(skin_label, 3, 0)
-        display_layout.addWidget(self.skin_combo, 3, 1)
         display_group_layout.addWidget(self.display_content)
         expanded = parse_boolean_setting(
             self.preference_settings.value("display/panel_expanded", True), "display/panel_expanded"
@@ -4618,7 +4610,7 @@ class EctdWindow(QMainWindow):
         dialog.exec()
 
     def _show_user_data_report(self) -> None:
-        from record_link_ui import PROJECT_SETTING
+        from record_link_ui import PROJECT_SETTING, _get_project_setting
         from record_links import DATABASE_NAME, LinkManager
         from user_data_report import build_user_data_report
         from user_data_report_ui import UserDataReportDialog
@@ -4631,7 +4623,7 @@ class EctdWindow(QMainWindow):
         try:
             roots = tuple(self.link_controller.protected_roots())
             link_manager = self.link_controller.manager
-            project = str(self.settings.value(PROJECT_SETTING, ""))
+            project = _get_project_setting(self.settings)
             if link_manager is None and project:
                 link_manager = LinkManager(Path(project), lambda: roots, require_existing=True)
             titles = {}
@@ -5057,6 +5049,21 @@ class EctdWindow(QMainWindow):
         self.show_technical_files_action.setChecked(self.show_ectd_technical_files)
         self.show_technical_files_action.toggled.connect(self._set_show_ectd_technical_files)
         view_menu.addAction(self.show_technical_files_action)
+        view_menu.addSeparator()
+        skin_menu = view_menu.addMenu("Skin")
+        self.skin_group = QActionGroup(self)
+        self.skin_group.setExclusive(True)
+        self.skin_actions: Dict[str, QAction] = {}
+        for skin in available_skins():
+            action = skin_menu.addAction(skin.label)
+            action.setCheckable(True)
+            action.setChecked(self._startup_skin.key == skin.key)
+            action.triggered.connect(
+                lambda _checked=False, key=skin.key: self._skin_selected(key)
+            )
+            self.skin_group.addAction(action)
+            self.skin_actions[skin.key] = action
+        self.skin_menu = skin_menu
 
         navigate_menu = menu_bar.addMenu("&Navigate")
         navigate_menu.addAction(self.back_action)
@@ -5078,16 +5085,6 @@ class EctdWindow(QMainWindow):
         published_check_action = tools_menu.addAction("eCTD Published Output Check")
         published_check_action.setToolTip("Read-only review of one published US FDA eCTD 3.2.2 sequence.")
         published_check_action.triggered.connect(self._published_output_check)
-        license_menu = tools_menu.addMenu("License Tier (Testing)")
-        license_group = QActionGroup(self)
-        license_group.setExclusive(True)
-        for tier, label in ((LicenseTier.FREE, "Free"), (LicenseTier.PROFESSIONAL, "Professional")):
-            action = license_menu.addAction(label)
-            action.setCheckable(True)
-            action.setChecked(self.license_manager.get_license_tier() == tier)
-            license_group.addAction(action)
-            action.triggered.connect(lambda _checked=False, value=tier: self._set_license_tier(value))
-        self._license_actions = license_group
         tools_menu.addAction(self.refresh_action)
         tools_menu.addAction(self.combined_pdf_action)
         self._metrics_dialog = PerformanceMetricsDialog(
@@ -5099,10 +5096,6 @@ class EctdWindow(QMainWindow):
         manage_hidden_action = tools_menu.addAction("Manage Hidden Records...")
         manage_hidden_action.triggered.connect(self._manage_hidden_records)
         tools_menu.addAction(self.edit_application_information_action)
-        self.snapshot_startup_action = tools_menu.addAction("Enable Snapshot Startup (Experimental)")
-        self.snapshot_startup_action.setCheckable(True)
-        self.snapshot_startup_action.setChecked(self.feature_flags.enable_snapshot_startup)
-        self.snapshot_startup_action.toggled.connect(self._set_snapshot_startup_enabled)
         if self.feature_flags.enable_leafy:
             leafy_menu = tools_menu.addMenu("Regulatory Assistant (Experimental)")
             self.leafy_enable_action = leafy_menu.addAction("Enable Leafy")
@@ -5163,17 +5156,6 @@ class EctdWindow(QMainWindow):
         help_menu.addAction(about_action)
         help_menu.addAction(third_party_action)
 
-    def _set_license_tier(self, tier: LicenseTier) -> None:
-        try:
-            self.license_manager.set_license_tier(tier)
-        except OSError as error:
-            logger.warning("Unable to save license tier: %s", error)
-            QMessageBox.warning(self, "Unable to Save License Tier", str(error))
-            for action, value in zip(self._license_actions.actions(), (LicenseTier.FREE, LicenseTier.PROFESSIONAL)):
-                action.setChecked(self.license_manager.get_license_tier() == value)
-            return
-        self.statusBar().showMessage("License tier: " + tier.value.capitalize(), 5000)
-
     def _metrics_gauges(self) -> dict:
         states = list(self._loaded_applications.values())
         return {
@@ -5204,30 +5186,14 @@ class EctdWindow(QMainWindow):
         self._metrics_dialog.raise_()
         self._metrics_dialog.activateWindow()
 
-    def _set_snapshot_startup_enabled(self, enabled: bool) -> None:
-        key = "features/enable_snapshot_startup"
-        existed = self.settings.contains(key)
-        previous = self.settings.value(key)
-        self.settings.setValue(key, enabled)
-        self.settings.sync()
-        if self.settings.status() != QSettings.Status.NoError:
-            if existed:
-                self.settings.setValue(key, previous)
-            else:
-                self.settings.remove(key)
-            self.settings.sync()
-            with QSignalBlocker(self.snapshot_startup_action):
-                self.snapshot_startup_action.setChecked(not enabled)
-            logger.error("Unable to save snapshot startup setting.")
-            QMessageBox.warning(self, "Unable to Save Setting", "Unable to save the snapshot startup setting.")
-            return
-        self.statusBar().showMessage(
-            "Snapshot startup changes take effect after restart. Cached sources are not validated automatically.", 12000
-        )
-
     def _create_status_bar(self) -> None:
         status = self.statusBar()
-        status.showMessage("Ready")
+        self.beta_status_label = QLabel("URV Beta " + URV_VERSION)
+        self.beta_status_label.setTextFormat(Qt.TextFormat.PlainText)
+        self.beta_status_label.setToolTip(
+            "Beta software. Features and behavior may change. Verify important information against the original source documents."
+        )
+        status.addWidget(self.beta_status_label)
         self.application_status = QLabel("Product ID: --")
         self.application_status.setTextFormat(Qt.TextFormat.PlainText)
         self.sequence_status = QLabel("Sequence: --")
@@ -5363,7 +5329,9 @@ class EctdWindow(QMainWindow):
         QMessageBox.about(
             self,
             "About URV",
-            "Universal Regulatory Viewer (URV)\nVersion Beta {}\n\n"
+            "Unified Regulatory Viewer (URV)\nVersion Beta {}\n\n"
+            "URV is beta software. Features and behavior may change. "
+            "Verify important information against the original source documents.\n\n"
             "Copyright © 2026 Michael Matthews\n\n"
             "URV is free software under the GNU General Public License v3.0 or later. The full licence text is in LICENSE. A separate commercial licence may be available from the copyright holder.\n\n"
             "Qt/PySide6/shiboken6 are used under the GNU Lesser General Public License v3.0 (LGPL-3.0). Qt is Copyright (C) The Qt Company Ltd. and other contributors. Copies of the LGPL-3.0 and GPL-3.0 licence texts, the Qt third-party notices, the written Qt source offer, and rebuild/relinking instructions are in THIRD-PARTY-NOTICES\\licenses\\Qt.\n\n"
@@ -5462,7 +5430,7 @@ class EctdWindow(QMainWindow):
             self.document_status.setToolTip(
                 str(document_path) if document_path is not None else ""
             )
-        self.statusBar().showMessage("Ready")
+        self.statusBar().clearMessage()
         page_text = "--"
         if (
             isinstance(pane, DocumentViewerPane)
@@ -7011,7 +6979,7 @@ class EctdWindow(QMainWindow):
             self._leafy_context_timer.stop()
             self.leafy.shutdown()
         self._cancel_summary_refresh()
-        if self.snapshot_startup_action.isChecked():
+        if self.feature_flags.enable_snapshot_startup:
             from snapshot_startup import save_startup_snapshot
             from workspace_snapshot import SnapshotError, SnapshotStorageError
             self.settings.setValue("snapshot/startup_invalid", True)
@@ -14691,7 +14659,7 @@ class StartupSplash(QWidget):
         names = QVBoxLayout()
         self.title = QLabel("URV")
         names.addWidget(self.title)
-        names.addWidget(QLabel("Universal Regulatory Viewer"))
+        names.addWidget(QLabel("Unified Regulatory Viewer"))
         names.addWidget(QLabel("Version " + URV_VERSION))
         heading.addLayout(names, 1)
         layout.addLayout(heading)
@@ -14777,8 +14745,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             temporary_files.callback(_release_user_data_session, user_data_manager.session_manager)
             splash.update_progress(20, "Loading settings...")
             with timing("configuration loading"), timing("settings loading"):
+                startup_settings = QSettings("eCTD Viewer", "eCTD Viewer")
+                attach_user_data_manager(startup_settings, user_data_manager)
                 settings = _prepare_startup_settings(
-                    QSettings("eCTD Viewer", "eCTD Viewer"), temporary_files,
+                    startup_settings, temporary_files,
                     user_data_manager=user_data_manager,
                 )
             if settings is None:
@@ -14815,15 +14785,16 @@ def _run_gui(
         QMessageBox.Icon.Information,
         "URV Beta " + URV_VERSION,
         "Welcome to URV Beta {}<br><br>"
+        "URV is beta software. Features and behavior may change.<br><br>"
+        "Verify important information against the original source documents.<br><br>"
         "Built by a regulatory professional, for regulatory professionals.<br><br>"
-        "URV (Universal Regulatory Viewer) helps users review regulatory records while preserving the original source content.<br><br>"
+        "URV (Unified Regulatory Viewer) helps users review regulatory records while preserving the original source content.<br><br>"
         "Key principles:<br><br>"
         "• Read-only review and navigation<br>"
         "• Local-first access to records<br>"
         "• Preservation of source files<br>"
         "• User-controlled analysis and search<br><br>"
         "URV does not create, modify, or validate submission content.<br><br>"
-        "For evaluation and testing purposes.<br><br>"
         '&quot;URV - Where you are valued.&quot;<br><br>'
         "<small>Copyright © 2026 Michael Matthews</small>".format(URV_VERSION),
         QMessageBox.StandardButton.Ok,

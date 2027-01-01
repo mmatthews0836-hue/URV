@@ -16,6 +16,7 @@ from file_security import local_path
 from input_limits import MAX_FILE_BYTES, MAX_PDF_PAGES, InputLimitError, checked_file
 from non_ectd_content import EXTRACTABLE_SUFFIXES, extract_non_pdf_text
 from icsr_reader import read_xml_source
+from user_config import get_bridge
 from user_entity_data import EntityDataBridge
 
 
@@ -101,7 +102,8 @@ class RelevanceSettings:
         self.product_path = product_path
 
     def load(self) -> dict:
-        raw = self.settings.value(self.key, "")
+        bridge = get_bridge(self.settings)
+        raw = bridge.value(self.key, "") if bridge is not None else self.settings.value(self.key, "")
         if not raw:
             data = {"aliases": [], "dismissed": []}
             if self.entity_data is not None and self.product_path is not None:
@@ -128,15 +130,22 @@ class RelevanceSettings:
         transaction = (self.entity_data.write("products", self.product_path, {"aliases": data["aliases"]})
                        if self.entity_data is not None and self.product_path is not None else nullcontext())
         with transaction:
-            self.settings.setValue(self.key, json.dumps(data, ensure_ascii=True))
-            self.settings.sync()
-            if self.settings.status() != QSettings.Status.NoError:
-                if existed:
-                    self.settings.setValue(self.key, previous)
-                else:
-                    self.settings.remove(self.key)
+            bridge = get_bridge(self.settings)
+            if bridge is not None:
+                try:
+                    bridge.set_values({self.key: json.dumps(data, ensure_ascii=True)})
+                except OSError as error:
+                    raise OSError("Unable to save product relevance settings.") from error
+            else:
+                self.settings.setValue(self.key, json.dumps(data, ensure_ascii=True))
                 self.settings.sync()
-                raise OSError("Unable to save product relevance settings.")
+                if self.settings.status() != QSettings.Status.NoError:
+                    if existed:
+                        self.settings.setValue(self.key, previous)
+                    else:
+                        self.settings.remove(self.key)
+                    self.settings.sync()
+                    raise OSError("Unable to save product relevance settings.")
 
 
 

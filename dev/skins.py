@@ -201,6 +201,14 @@ DARK_STYLESHEET = """
             QMenu {
                 border: 1px solid #3d444d;
             }
+            QMenu::item {
+                color: #e6edf3;
+                background: transparent;
+            }
+            QMenu::item:disabled, QMenu::item:disabled:selected {
+                color: #8b949e;
+                background: transparent;
+            }
             QToolBar {
                 border: none;
                 border-bottom: 1px solid #3d444d;
@@ -220,6 +228,11 @@ DARK_STYLESHEET = """
             QToolButton:pressed, QPushButton:pressed {
                 background-color: #444c56;
             }
+            QToolButton:disabled, QPushButton:disabled {
+                background-color: #262b31;
+                color: #8b949e;
+                border: 1px solid #333a42;
+            }
             QTreeWidget, QTreeView, QLineEdit, QPlainTextEdit, QTextEdit, QTextBrowser,
             QTableWidget, QComboBox {
                 background-color: #0d1117;
@@ -227,6 +240,20 @@ DARK_STYLESHEET = """
                 border: 1px solid #3d444d;
                 selection-background-color: #1f6feb;
                 selection-color: #ffffff;
+            }
+            QComboBox:disabled {
+                color: #8b949e;
+            }
+            QComboBox QAbstractItemView {
+                background-color: #0d1117;
+                color: #e6edf3;
+                border: 1px solid #3d444d;
+                selection-background-color: #1f6feb;
+                selection-color: #ffffff;
+                outline: 0;
+            }
+            QCheckBox:disabled, QRadioButton:disabled, QLabel:disabled, QGroupBox:disabled {
+                color: #8b949e;
             }
             QHeaderView::section {
                 background-color: #2d333b;

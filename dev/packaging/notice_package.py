@@ -18,7 +18,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = "urv-third-party-notices/1"
-APP_NAME = "Universal Regulatory Viewer"
+APP_NAME = "Unified Regulatory Viewer"
 URV_LICENSE_FILE = "LICENSE"
 REQUIRED_FILES = ("README.md", "THIRD-PARTY-LICENSES.md", URV_LICENSE_FILE, "manifest.json")
 MANIFEST_NAME = "manifest.json"
@@ -339,7 +339,7 @@ def parse_runtime_lock(path):
 def read_application_version(project_root):
     path = Path(project_root) / "desktop_app.py"
     if not path.is_file():
-        return "0.4.2"
+        return "0.5"
     tree = ast.parse(path.read_text(encoding="utf-8-sig"))
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(
@@ -348,7 +348,7 @@ def read_application_version(project_root):
         ):
             if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
                 return node.value.value
-    return "0.4.2"
+    return "0.5"
 
 
 def load_json(path):
@@ -466,7 +466,7 @@ def build_components(source_root, runtime_pins):
 def render_readme(version, components, runtime_pins, source_file_count):
     lines = []
     lines.append("# URV third-party notices\n")
-    lines.append("This folder (`THIRD-PARTY-NOTICES/`) contains URV's own licence (`LICENSE`) and the third-party license texts, copyright notices, attribution statements, component records, and SBOM copies for Universal Regulatory Viewer (URV) Beta {} for Windows x64.\n".format(version))
+    lines.append("This folder (`THIRD-PARTY-NOTICES/`) contains URV's own licence (`LICENSE`) and the third-party license texts, copyright notices, attribution statements, component records, and SBOM copies for Unified Regulatory Viewer (URV) Beta {} for Windows x64.\n".format(version))
     lines.append("## Contents\n")
     lines.append("- `README.md` - this file.")
     lines.append("- `LICENSE` - URV's own licence, GNU GPL v3 or later (SPDX `GPL-3.0-or-later`), an unchanged copy of the repository root `LICENSE` (Copyright (C) 2026 Michael Matthews). URV is also offered under a separate commercial licence option from the copyright holder; this package does not grant it.")

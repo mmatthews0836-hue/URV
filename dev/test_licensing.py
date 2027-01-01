@@ -52,6 +52,7 @@ class LicensingTests(unittest.TestCase):
         return window
 
     def test_free_first_submission_and_rejections_preserve_registry(self):
+        self.license.set_license_tier(LicenseTier.FREE)
         self.assertEqual(self.license.get_license_tier(), LicenseTier.FREE)
         self.store.add_ectd_source(self.product, self.first)
         before = self.settings.value(REGISTRY_KEY)
@@ -106,6 +107,7 @@ class LicensingTests(unittest.TestCase):
                     show_license_required(QWidget(), LicenseRequiredError(feature))
 
     def test_both_folder_pickers_classify_before_mutation(self):
+        self.license.set_license_tier(LicenseTier.FREE)
         window = self.window()
         with patch("desktop_app.QFileDialog.getExistingDirectory", return_value=str(self.first)):
             window._select_correspondence_folder(self.product)
@@ -125,8 +127,7 @@ class LicensingTests(unittest.TestCase):
         self.assertEqual(notice.call_args.args[1].feature, LicenseFeature.NON_ECTD_RECORDS)
         self.assertEqual(self.settings.value(REGISTRY_KEY), before)
 
-        professional = next(action for action in window._license_actions.actions() if action.text() == "Professional")
-        professional.trigger()
+        self.license.set_license_tier(LicenseTier.PROFESSIONAL)
         self.assertEqual(self.license.get_license_tier(), LicenseTier.PROFESSIONAL)
         with patch("desktop_app.QFileDialog.getExistingDirectory", return_value=str(self.second)):
             window._select_correspondence_folder(self.product)
@@ -136,6 +137,7 @@ class LicensingTests(unittest.TestCase):
         self.assertEqual(window.non_ectd_folders.get(self.product.folder_path)[0].path, self.other)
 
     def test_link_controls_and_guards_follow_tier_without_hiding_links(self):
+        self.license.set_license_tier(LicenseTier.FREE)
         window = self.window()
         controller = window.link_controller
         record = RecordReference.for_path(self.first, self.first / "0000" / "doc.txt", "Document")
@@ -178,6 +180,7 @@ class LicensingTests(unittest.TestCase):
         self.assertEqual(controller.manager.links(), [link])
 
     def test_open_with_ectd_display_disabled_cannot_add_non_ectd_product(self):
+        self.license.set_license_tier(LicenseTier.FREE)
         window = self.window()
         enabled = window.display_preferences.enabled
         before = set(window._loaded_applications)
@@ -188,6 +191,25 @@ class LicensingTests(unittest.TestCase):
             window._open_submission()
         self.assertEqual(notice.call_args.args[1].feature, LicenseFeature.NON_ECTD_RECORDS)
         self.assertEqual(set(window._loaded_applications), before)
+
+    def test_default_tier_is_professional_and_testing_menu_is_removed(self):
+        self.assertEqual(self.license.get_license_tier(), LicenseTier.PROFESSIONAL)
+        self.assertTrue(self.license.can_create_links())
+        window = self.window()
+        tools_menu = next(
+            action.menu() for action in window.menuBar().actions()
+            if action.text() == "&Tools"
+        )
+        self.assertNotIn(
+            "License Tier (Testing)",
+            [action.text() for action in tools_menu.actions()],
+        )
+        self.assertFalse(hasattr(window, "_license_actions"))
+        self.assertFalse(hasattr(window, "_set_license_tier"))
+        invalid = QSettings(str(self.root / "invalid.ini"), QSettings.Format.IniFormat)
+        invalid.setValue("license/tier", "gold")
+        with self.assertRaises(ValueError):
+            LicenseManager(invalid).get_license_tier()
 
     def test_ectd_picker_respects_non_ectd_feature_flag(self):
         self.license.set_license_tier(LicenseTier.PROFESSIONAL)

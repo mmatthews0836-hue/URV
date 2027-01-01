@@ -11,6 +11,7 @@ from licensing import LicenseManager
 from correspondence import CorrespondenceService, RegulatoryMetadataStore
 from feature_flags import read_boolean_setting
 from file_security import local_path
+from user_config import UserConfigBridge, get_bridge
 from workspace_applications import REGISTRY_KEY, parse_applications
 
 
@@ -70,28 +71,42 @@ class NonEctdExportRoots:
         self.filename = settings.fileName()
         self.format = settings.format()
         self.roots = roots
+        bridge = get_bridge(settings)
+        self.manager = bridge.manager if bridge is not None else None
 
     def __iter__(self):
         settings = QSettings(self.filename, self.format)
         settings.sync()
         if settings.status() != QSettings.Status.NoError:
             raise OSError("Unable to read Non-eCTD folder settings; exports are blocked.")
-        keys = settings.allKeys()
-        if any(key.startswith("non_ectd_folders/") and key.endswith("/recovery")
-               for key in keys):
+        bridge = UserConfigBridge(settings, self.manager) if self.manager is not None else None
+        if bridge is not None:
+            if self.manager._read_settings() is None:
+                raise OSError("Unable to read Non-eCTD folder settings; exports are blocked.")
+            values = bridge.items("non_ectd_folders/")
+        else:
+            values = {key: settings.value(key) for key in settings.allKeys()
+                      if key.startswith("non_ectd_folders/")}
+        if any(key.endswith("/recovery") for key in values):
             raise ValueError(
                 "Exports are blocked until the affected application's Non-eCTD folders "
                 "are reconfigured and confirmed complete in its Navigator menu."
             )
         roots = list(self.roots)
         try:
-            for key in keys:
-                if key.startswith("non_ectd_folders/") and key.endswith("/folders"):
-                    roots.extend(folder.path for folder in _parse_folders(settings.value(key)))
-                if key.startswith("non_ectd_folders/") and key.endswith("/files"):
-                    roots.extend(_parse_files(settings.value(key)))
-            if settings.contains(REGISTRY_KEY):
-                for application in parse_applications(settings.value(REGISTRY_KEY)):
+            for key, value in values.items():
+                if key.endswith("/folders"):
+                    roots.extend(folder.path for folder in _parse_folders(value))
+                if key.endswith("/files"):
+                    roots.extend(_parse_files(value))
+            if bridge is not None:
+                registered = bridge.contains(REGISTRY_KEY)
+                registry_value = bridge.value(REGISTRY_KEY) if registered else None
+            else:
+                registered = settings.contains(REGISTRY_KEY)
+                registry_value = settings.value(REGISTRY_KEY) if registered else None
+            if registered:
+                for application in parse_applications(registry_value):
                     roots.append(application.folder_path)
                     roots.extend(application.ectd_sources)
         except ValueError as error:
@@ -116,23 +131,60 @@ class NonEctdFolders:
     def _files_key(self, application: Path) -> str:
         return "non_ectd_folders/{}/files".format(self.metadata._identity(application))
 
+    def _contains(self, key: str) -> bool:
+        bridge = get_bridge(self.settings)
+        return bridge.contains(key) if bridge is not None else self.settings.contains(key)
+
+    def _value(self, key: str, default=None):
+        bridge = get_bridge(self.settings)
+        return bridge.value(key, default) if bridge is not None else self.settings.value(key, default)
+
+    def _save_values(self, values: dict[str, str], message: str) -> None:
+        bridge = get_bridge(self.settings)
+        if bridge is not None:
+            try:
+                bridge.set_values(values)
+            except OSError as error:
+                raise OSError(message) from error
+            return
+        previous = {key: (self.settings.contains(key), self.settings.value(key)) for key in values}
+        for key, value in values.items():
+            self.settings.setValue(key, value)
+        self.settings.sync()
+        if self.settings.status() != QSettings.Status.NoError:
+            for key, (existed, value) in previous.items():
+                if existed:
+                    self.settings.setValue(key, value)
+                else:
+                    self.settings.remove(key)
+            self.settings.sync()
+            raise OSError(message)
+
+    def _remove_value(self, key: str, message: str) -> None:
+        bridge = get_bridge(self.settings)
+        if bridge is not None:
+            try:
+                bridge.remove(key)
+            except OSError as error:
+                raise OSError(message) from error
+            return
+        existed = self.settings.contains(key)
+        previous = self.settings.value(key) if existed else None
+        self.settings.remove(key)
+        self.settings.sync()
+        if self.settings.status() != QSettings.Status.NoError:
+            if existed:
+                self.settings.setValue(key, previous)
+            self.settings.sync()
+            raise OSError(message)
+
     def files(self, application: Path) -> list[Path]:
         key = self._files_key(application)
-        return _parse_files(self.settings.value(key)) if self.settings.contains(key) else []
+        return _parse_files(self._value(key)) if self._contains(key) else []
 
     def _save_files(self, application: Path, paths: list[Path]) -> None:
         key = self._files_key(application)
-        had_value = self.settings.contains(key)
-        previous = self.settings.value(key)
-        self.settings.setValue(key, json.dumps([str(path) for path in paths]))
-        self.settings.sync()
-        if self.settings.status() != QSettings.Status.NoError:
-            if had_value:
-                self.settings.setValue(key, previous)
-            else:
-                self.settings.remove(key)
-            self.settings.sync()
-            raise OSError("Unable to save linked files.")
+        self._save_values({key: json.dumps([str(path) for path in paths])}, "Unable to save linked files.")
 
     def add_files(self, application: Path, paths: list[Path]) -> None:
         existing = self.files(application)
@@ -155,7 +207,7 @@ class NonEctdFolders:
         self._save_files(application, [item for item in files if item != path])
 
     def needs_recovery(self, application: Path) -> bool:
-        return self.settings.contains(self._recovery_key(application))
+        return self._contains(self._recovery_key(application))
 
     def export_roots(self, roots: tuple[Path, ...]) -> NonEctdExportRoots:
         return NonEctdExportRoots(self.settings, roots)
@@ -166,21 +218,11 @@ class NonEctdFolders:
             for folder in folders
         ]
         key = self._key(application)
-        existed = self.settings.contains(key)
-        previous = self.settings.value(key)
-        self.settings.setValue(key, json.dumps(value))
-        self.settings.sync()
-        if self.settings.status() != QSettings.Status.NoError:
-            if existed:
-                self.settings.setValue(key, previous)
-            else:
-                self.settings.remove(key)
-            self.settings.sync()
-            raise OSError("Unable to save Non-eCTD folders.")
+        self._save_values({key: json.dumps(value)}, "Unable to save Non-eCTD folders.")
 
     def get(self, application: Path) -> list[ContentFolder]:
         key = self._key(application)
-        if not self.settings.contains(key):
+        if not self._contains(key):
             folders = []
             for namespace in ("correspondence", "correspondence_content"):
                 old = CorrespondenceService(self.settings, namespace).get_application_settings(application)
@@ -194,38 +236,31 @@ class NonEctdFolders:
                 folders.append(ContentFolder(old.folder, enabled))
             self._save(application, folders)
             return folders
-        return _parse_folders(self.settings.value(key))
+        return _parse_folders(self._value(key))
 
     def reset(self, application: Path) -> None:
         key = self._key(application)
-        had_value = self.settings.contains(key)
-        previous = self.settings.value(key) if had_value else None
+        had_value = self._contains(key)
+        previous = self._value(key) if had_value else None
         recovery_key = self._recovery_key(application)
-        if not self.settings.contains(recovery_key):
-            self.settings.setValue(recovery_key, str(previous) if had_value else "")
-            self.settings.sync()
-            if self.settings.status() != QSettings.Status.NoError:
-                raise OSError("Unable to save Non-eCTD recovery state.")
+        if not self._contains(recovery_key):
+            self._save_values({recovery_key: str(previous) if had_value else ""},
+                              "Unable to save Non-eCTD recovery state.")
         try:
             self._save(application, [])
         except OSError:
             if had_value:
-                self.settings.setValue(key, previous)
+                self._save_values({key: previous}, "Unable to restore Non-eCTD folders.")
             else:
-                self.settings.remove(key)
+                self._remove_value(key, "Unable to restore Non-eCTD folders.")
             raise
 
     def confirm_recovery(self, application: Path) -> None:
         key = self._recovery_key(application)
-        if not self.settings.contains(key):
+        if not self._contains(key):
             raise ValueError("Non-eCTD folder recovery is not pending.")
         self.get(application)
-        previous = self.settings.value(key)
-        self.settings.remove(key)
-        self.settings.sync()
-        if self.settings.status() != QSettings.Status.NoError:
-            self.settings.setValue(key, previous)
-            raise OSError("Unable to save Non-eCTD recovery confirmation.")
+        self._remove_value(key, "Unable to save Non-eCTD recovery confirmation.")
 
     def add(self, application: Path, path: Path, *, role: str = "non_ectd") -> None:
         LicenseManager(self.settings).require_folder(is_ectd=False)

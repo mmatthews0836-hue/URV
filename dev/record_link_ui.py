@@ -31,6 +31,34 @@ logger = logging.getLogger(__name__)
 OVERLAY_ROLE = int(QTextFormat.Property.UserProperty) + 174
 FONT_ROLE = int(Qt.ItemDataRole.UserRole) + 174
 PROJECT_SETTING = "record_links/project_folder"
+
+
+def _get_project_setting(settings) -> str:
+    from user_config import get_bridge
+    bridge = get_bridge(settings)
+    return str(bridge.value(PROJECT_SETTING, "")) if bridge is not None else str(settings.value(PROJECT_SETTING, ""))
+
+
+def _save_project_setting(settings, folder: str) -> None:
+    from user_config import get_bridge
+    bridge = get_bridge(settings)
+    if bridge is not None:
+        try:
+            bridge.set_values({PROJECT_SETTING: folder})
+        except OSError as error:
+            raise OSError("Unable to remember the link project folder.") from error
+        return
+    previous = settings.value(PROJECT_SETTING)
+    existed = settings.contains(PROJECT_SETTING)
+    settings.setValue(PROJECT_SETTING, folder)
+    settings.sync()
+    if settings.status() != settings.Status.NoError:
+        if existed:
+            settings.setValue(PROJECT_SETTING, previous)
+        else:
+            settings.remove(PROJECT_SETTING)
+        settings.sync()
+        raise OSError("Unable to remember the link project folder.")
 TextWidget = QPlainTextEdit | QTextBrowser
 
 
@@ -205,21 +233,11 @@ class RecordLinkController(QObject):
     def choose_project(self) -> None:
         folder = QFileDialog.getExistingDirectory(
             self.window, "Choose URV Link Project Folder (outside source submissions)",
-            str(self.window.settings.value(PROJECT_SETTING, "")))
+            _get_project_setting(self.window.settings))
         if folder:
             manager = LinkManager(Path(folder), self.protected_roots, identity_registry=self.window.identity_registry)
             manager.links()
-            previous = self.window.settings.value(PROJECT_SETTING)
-            existed = self.window.settings.contains(PROJECT_SETTING)
-            self.window.settings.setValue(PROJECT_SETTING, str(manager.path.parent))
-            self.window.settings.sync()
-            if self.window.settings.status() != self.window.settings.Status.NoError:
-                if existed:
-                    self.window.settings.setValue(PROJECT_SETTING, previous)
-                else:
-                    self.window.settings.remove(PROJECT_SETTING)
-                self.window.settings.sync()
-                raise OSError("Unable to remember the link project folder.")
+            _save_project_setting(self.window.settings, str(manager.path.parent))
             self.manager = manager
             self.cancel()
             self.changed.emit()
@@ -227,7 +245,7 @@ class RecordLinkController(QObject):
 
     def ensure_project(self, prompt: bool = True) -> LinkManager | None:
         if self.manager is None:
-            saved = str(self.window.settings.value(PROJECT_SETTING, ""))
+            saved = _get_project_setting(self.window.settings)
             if saved:
                 while True:
                     try:

@@ -1,6 +1,6 @@
 # AI Development Rules for URV
 
-This document establishes standard operating instructions for AI agents working on the URV (Universal Regulatory Viewer) project.
+This document establishes standard operating instructions for AI agents working on the URV (Unified Regulatory Viewer) project.
 
 ## Project Context
 

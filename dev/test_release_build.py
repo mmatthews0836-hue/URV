@@ -73,7 +73,7 @@ class ReleaseBuildTests(unittest.TestCase):
             self.fail("URV_VERSION is missing from " + path)
 
         display_version = module_version("desktop_app.py")
-        self.assertEqual(display_version, "0.4.2")
+        self.assertEqual(display_version, "0.5")
         self.assertEqual(module_version("combined_pdf.py"), display_version)
         metadata = ast.parse((ROOT / "packaging" / "version_info.txt").read_text(encoding="utf-8"))
         root_call = metadata.body[0].value
@@ -81,35 +81,36 @@ class ReleaseBuildTests(unittest.TestCase):
         fixed_values = {
             keyword.arg: ast.literal_eval(keyword.value) for keyword in fixed.keywords
         }
-        self.assertEqual(fixed_values["filevers"], (0, 4, 2, 0))
-        self.assertEqual(fixed_values["prodvers"], (0, 4, 2, 0))
+        self.assertEqual(fixed_values["filevers"], (0, 5, 0, 0))
+        self.assertEqual(fixed_values["prodvers"], (0, 5, 0, 0))
         string_values = {}
         for node in ast.walk(root_call):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "StringStruct":
                 string_values[ast.literal_eval(node.args[0])] = ast.literal_eval(node.args[1])
-        self.assertEqual(string_values["FileVersion"], "0.4.2")
-        self.assertEqual(string_values["ProductVersion"], "0.4.2")
-        self.assertEqual(display_version.split(".")[0], str(fixed_values["filevers"][0]))
-        self.assertEqual(display_version.split(".")[1], str(fixed_values["filevers"][1]))
-        self.assertEqual(display_version.split(".")[2], str(fixed_values["filevers"][2]))
+        self.assertEqual(string_values["FileVersion"], "0.5.0")
+        self.assertEqual(string_values["ProductVersion"], "0.5.0")
+        version_parts = (display_version.split(".") + ["0", "0"])[:3]
+        self.assertEqual(version_parts[0], str(fixed_values["filevers"][0]))
+        self.assertEqual(version_parts[1], str(fixed_values["filevers"][1]))
+        self.assertEqual(version_parts[2], str(fixed_values["filevers"][2]))
 
     @unittest.skipUnless(HAS_PYINSTALLER, "PyInstaller build dependency is not installed")
     def test_windows_version_resource_matches_release_metadata(self):
         from PyInstaller.utils.win32.versioninfo import load_version_info_from_text_file
 
         info = load_version_info_from_text_file(str(ROOT / "packaging" / "version_info.txt"))
-        self.assertEqual((info.ffi.fileVersionMS, info.ffi.fileVersionLS), (4, 2 << 16))
-        self.assertEqual((info.ffi.productVersionMS, info.ffi.productVersionLS), (4, 2 << 16))
+        self.assertEqual((info.ffi.fileVersionMS, info.ffi.fileVersionLS), (5, 0))
+        self.assertEqual((info.ffi.productVersionMS, info.ffi.productVersionLS), (5, 0))
         values = {entry.name: entry.val for entry in info.kids[0].kids[0].kids}
         self.assertEqual({name: values[name] for name in (
             "CompanyName", "ProductName", "FileDescription", "ProductVersion",
             "FileVersion", "LegalCopyright",
         )}, {
             "CompanyName": "Michael Matthews",
-            "ProductName": "Universal Regulatory Viewer",
-            "FileDescription": "Universal Regulatory Viewer (URV)",
-            "ProductVersion": "0.4.2",
-            "FileVersion": "0.4.2",
+            "ProductName": "Unified Regulatory Viewer",
+            "FileDescription": "Unified Regulatory Viewer (URV)",
+            "ProductVersion": "0.5.0",
+            "FileVersion": "0.5.0",
             "LegalCopyright": "Copyright © 2026 Michael Matthews",
         })
 
@@ -766,7 +767,7 @@ class ReleaseBuildTests(unittest.TestCase):
             manifest = json.loads((dest / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["schema"], "urv-third-party-notices/1")
             self.assertEqual(manifest["application"]["executable"], "URV.exe")
-            self.assertEqual(manifest["application"]["version"], "0.4.2")
+            self.assertEqual(manifest["application"]["version"], "0.5")
             self.assertEqual(manifest["application"]["license"], "GPL-3.0-or-later")
             self.assertEqual(manifest["application"]["license_file"], "LICENSE")
             self.assertEqual(len(manifest["components"]), 259)

@@ -294,16 +294,20 @@ class PreferenceWindowTests(unittest.TestCase):
 
     def test_skin_selector_lists_skins_and_saves_choice(self):
         window = self.make_window(self.manager)
+        self.assertFalse(hasattr(window, "skin_combo"))
         self.assertEqual(
-            [window.skin_combo.itemText(index) for index in range(window.skin_combo.count())],
+            [action.text() for action in window.skin_group.actions()],
             ["Classic", "Light", "Dark"],
         )
-        self.assertEqual(window.skin_combo.currentData(), "classic")
+        self.assertEqual(window.skin_menu.title(), "Skin")
+        self.assertIs(window.skin_group.checkedAction(), window.skin_actions["classic"])
+        self.assertEqual(len([action for action in window.skin_actions.values() if action.isChecked()]), 1)
         self.assertEqual(window._ui_zoom.skin.key, "classic")
         self.assertIn("#d4d0c8", window.styleSheet())
-        window.skin_combo.setCurrentIndex(window.skin_combo.findData("dark"))
+        window.skin_actions["dark"].trigger()
         self.app.processEvents()
         self.assertEqual(window._ui_zoom.skin.key, "dark")
+        self.assertIs(window.skin_group.checkedAction(), window.skin_actions["dark"])
         self.assertIn("#1f2328", window.styleSheet())
         self.assertEqual(window.font().family(), "Segoe UI")
         self.assertEqual(self.settings.value(DISPLAY_SKIN_SETTING), "dark")
@@ -312,7 +316,7 @@ class PreferenceWindowTests(unittest.TestCase):
         self.settings.setValue(DISPLAY_SKIN_SETTING, "classic")
         reopened = self.make_window(self.manager)
         self.assertEqual(reopened._ui_zoom.skin.key, "dark")
-        self.assertEqual(reopened.skin_combo.currentData(), "dark")
+        self.assertIs(reopened.skin_group.checkedAction(), reopened.skin_actions["dark"])
         self.assertIn("#1f2328", reopened.styleSheet())
 
     def test_missing_or_unknown_saved_skin_uses_classic(self):
@@ -323,7 +327,7 @@ class PreferenceWindowTests(unittest.TestCase):
                     self.settings.setValue(DISPLAY_SKIN_SETTING, saved)
                 window = self.make_window()
                 self.assertEqual(window._ui_zoom.skin.key, "classic")
-                self.assertEqual(window.skin_combo.currentData(), "classic")
+                self.assertIs(window.skin_group.checkedAction(), window.skin_actions["classic"])
                 self.assertIn("#d4d0c8", window.styleSheet())
                 window.close()
         self.settings.setValue(DISPLAY_SKIN_SETTING, "sepia")
@@ -331,7 +335,7 @@ class PreferenceWindowTests(unittest.TestCase):
         self.manager.update_preferences({"display": {"skin": "sepia"}})
         window = self.make_window(self.manager)
         self.assertEqual(window._ui_zoom.skin.key, "classic")
-        self.assertEqual(window.skin_combo.currentData(), "classic")
+        self.assertIs(window.skin_group.checkedAction(), window.skin_actions["classic"])
 
     def test_skin_switch_preserves_zoom_and_reopen_restores_both(self):
         window = self.make_window(self.manager)
@@ -342,13 +346,13 @@ class PreferenceWindowTests(unittest.TestCase):
             QApplication.sendEvent(window.tree.viewport(), event)
         self.app.processEvents()
         self.assertEqual(window._ui_zoom.level, 125)
-        window.skin_combo.setCurrentIndex(window.skin_combo.findData("light"))
+        window.skin_actions["light"].trigger()
         self.app.processEvents()
         self.assertEqual(window._ui_zoom.level, 125)
         self.assertEqual(int(self.settings.value("display/ui_zoom")), 125)
         self.assertIn("font-size: 11.25pt;", window.styleSheet())
         self.assertAlmostEqual(window.font().pointSizeF(), 11.25, delta=0.05)
-        window.skin_combo.setCurrentIndex(window.skin_combo.findData("dark"))
+        window.skin_actions["dark"].trigger()
         self.app.processEvents()
         self.assertEqual(window._ui_zoom.level, 125)
         self.assertIn("#1f2328", window.styleSheet())
@@ -357,8 +361,26 @@ class PreferenceWindowTests(unittest.TestCase):
         reopened = self.make_window(self.manager)
         self.assertEqual(reopened._ui_zoom.level, 125)
         self.assertEqual(reopened._ui_zoom.skin.key, "dark")
-        self.assertEqual(reopened.skin_combo.currentData(), "dark")
+        self.assertIs(reopened.skin_group.checkedAction(), reopened.skin_actions["dark"])
         self.assertIn("font-size: 11.25pt;", reopened.styleSheet())
+
+    def test_dark_skin_styles_popup_lists_and_disabled_text(self):
+        window = self.make_window(self.manager)
+        window.skin_actions["dark"].trigger()
+        self.app.processEvents()
+        stylesheet = window.styleSheet()
+        self.assertRegex(
+            stylesheet,
+            r"QComboBox QAbstractItemView\s*\{[^}]*color:\s*#e6edf3",
+        )
+        self.assertRegex(
+            stylesheet,
+            r"QMenu::item:disabled,\s*QMenu::item:disabled:selected\s*\{[^}]*color:\s*#8b949e",
+        )
+        self.assertRegex(
+            stylesheet,
+            r"QToolButton:disabled,\s*QPushButton:disabled\s*\{[^}]*color:\s*#8b949e",
+        )
 
     def test_skin_rolls_back_when_settings_cannot_save(self):
         self.assertTrue(self.manager.update_preferences({"display": {"skin": "dark"}}))
@@ -367,9 +389,10 @@ class PreferenceWindowTests(unittest.TestCase):
         self.assertEqual(window._ui_zoom.skin.key, "dark")
         with patch.object(self.settings, "status", return_value=QSettings.Status.AccessError), \
              patch.object(QMessageBox, "warning") as warning:
-            window.skin_combo.setCurrentIndex(window.skin_combo.findData("light"))
+            window.skin_actions["light"].trigger()
             self.app.processEvents()
-        self.assertEqual(window.skin_combo.currentData(), "dark")
+        self.assertIs(window.skin_group.checkedAction(), window.skin_actions["dark"])
+        self.assertFalse(window.skin_actions["light"].isChecked())
         self.assertEqual(window._ui_zoom.skin.key, "dark")
         self.assertIn("#1f2328", window.styleSheet())
         self.assertEqual(self.settings.value(DISPLAY_SKIN_SETTING), "dark")

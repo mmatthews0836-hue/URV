@@ -4,6 +4,8 @@ from enum import Enum
 
 from PySide6.QtCore import QSettings
 
+from user_config import get_bridge
+
 
 LICENSE_TIER_KEY = "license/tier"
 
@@ -39,7 +41,14 @@ class LicenseManager:
         self.settings = settings
 
     def get_license_tier(self) -> LicenseTier:
-        value = self.settings.value(LICENSE_TIER_KEY, LicenseTier.FREE.value)
+        bridge = get_bridge(self.settings)
+        if bridge is not None:
+            value = bridge.value(
+                LICENSE_TIER_KEY, LicenseTier.PROFESSIONAL.value,
+                validator=lambda stored: LicenseTier(str(stored)),
+            )
+        else:
+            value = self.settings.value(LICENSE_TIER_KEY, LicenseTier.PROFESSIONAL.value)
         try:
             return LicenseTier(str(value))
         except ValueError as error:
@@ -48,6 +57,13 @@ class LicenseManager:
     def set_license_tier(self, tier: LicenseTier) -> None:
         if not isinstance(tier, LicenseTier):
             raise ValueError("Invalid license tier: {!r}".format(tier))
+        bridge = get_bridge(self.settings)
+        if bridge is not None:
+            try:
+                bridge.set_values({LICENSE_TIER_KEY: tier.value})
+            except OSError as error:
+                raise OSError("Unable to save the license tier.") from error
+            return
         existed = self.settings.contains(LICENSE_TIER_KEY)
         previous = self.settings.value(LICENSE_TIER_KEY)
         self.settings.setValue(LICENSE_TIER_KEY, tier.value)

@@ -11,6 +11,7 @@ from correspondence import RegulatoryMetadataStore
 from file_security import local_path
 from licensing import LicenseManager
 from submission_model import SubmissionModel, is_ectd_folder
+from user_config import get_bridge
 from user_entity_data import EntityDataBridge
 
 
@@ -32,6 +33,13 @@ def _serialize_applications(applications: list[SubmissionModel]) -> str:
 
 
 def _save_settings(settings: QSettings, values: dict[str, str]) -> None:
+    bridge = get_bridge(settings)
+    if bridge is not None:
+        try:
+            bridge.set_values(values)
+        except OSError as error:
+            raise OSError("Unable to save workspace settings.") from error
+        return
     previous = {key: (settings.contains(key), settings.value(key)) for key in values}
     for key, value in values.items():
         settings.setValue(key, value)
@@ -47,10 +55,17 @@ def _save_settings(settings: QSettings, values: dict[str, str]) -> None:
 
 
 def read_session(settings: QSettings) -> dict | None:
-    if not settings.contains(SESSION_KEY):
-        return None
+    bridge = get_bridge(settings)
+    if bridge is not None:
+        if not bridge.contains(SESSION_KEY):
+            return None
+        raw_session = bridge.value(SESSION_KEY)
+    else:
+        if not settings.contains(SESSION_KEY):
+            return None
+        raw_session = settings.value(SESSION_KEY)
     try:
-        value = json.loads(str(settings.value(SESSION_KEY)))
+        value = json.loads(str(raw_session))
         if not isinstance(value, dict):
             raise ValueError("Workspace must be an object.")
         paths = value.get("paths")
@@ -143,6 +158,11 @@ class WorkspaceApplications:
         self.entity_data = entity_data
 
     def _raw(self) -> list[SubmissionModel]:
+        bridge = get_bridge(self.settings)
+        if bridge is not None:
+            if not bridge.contains(REGISTRY_KEY):
+                return []
+            return parse_applications(bridge.value(REGISTRY_KEY))
         if not self.settings.contains(REGISTRY_KEY):
             return []
         return parse_applications(self.settings.value(REGISTRY_KEY))

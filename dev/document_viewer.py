@@ -29,9 +29,9 @@ from PySide6.QtPdf import (
 from PySide6.QtPdfWidgets import QPdfView
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QDialog, QDialogButtonBox, QGroupBox, QHBoxLayout,
-    QHeaderView, QLabel as QtLabel, QListWidget, QListWidgetItem, QMainWindow, QMenu,
+    QHeaderView, QLabel as QtLabel, QListWidget, QListWidgetItem, QMainWindow,
     QMessageBox, QPlainTextEdit, QPushButton, QScrollArea, QSplitter, QStackedWidget, QTabWidget,
-    QTableWidget, QTableWidgetItem, QTextBrowser, QTextEdit, QToolBar, QToolButton, QTreeView,
+    QTableWidget, QTableWidgetItem, QTextBrowser, QTextEdit, QToolBar, QTreeView,
     QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 from xml.parsers.expat import ExpatError
@@ -803,41 +803,27 @@ class DocumentViewerPane(QWidget):
         self.bookmarks_action.setEnabled(False)
         self.bookmarks_action.setToolTip("Show or hide document bookmarks.")
         self.bookmarks_action.triggered.connect(self._toggle_bookmarks)
-        self.actions_button = QToolButton(self.viewer_toolbar)
-        self.actions_button.setText("Actions")
-        self.actions_button.setToolTip("Show actions for the current document.")
-        self.actions_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        self.actions_menu = QMenu(self.actions_button)
-        self.actions_menu.setToolTipsVisible(True)
-        self.actions_button.setMenu(self.actions_menu)
-        self.reveal_action = self.actions_menu.addAction("Reveal in Submission Tree")
+        self.reveal_action = self.viewer_toolbar.addAction("Reveal in Submission Tree")
         self.reveal_action.setToolTip("Show this record in the submission tree.")
         self.reveal_action.setEnabled(False)
         self.reveal_action.triggered.connect(lambda: self.reveal_requested.emit(self))
-        self.separate_window_action = self.actions_menu.addAction("Open in Separate Window")
+        self.separate_window_action = self.viewer_toolbar.addAction("Open in Separate Window")
         self.separate_window_action.setToolTip("Open this record in a separate Viewer window.")
         self.separate_window_action.setEnabled(False)
         self.separate_window_action.triggered.connect(lambda: self.separate_window_requested.emit(self))
-        self.external_action = self.actions_menu.addAction("Open in Default Application")
+        self.external_action = self.viewer_toolbar.addAction("Open in Default Application")
         self.external_action.setToolTip("Open this file in its default application.")
         self.external_action.setEnabled(False)
         self.external_action.triggered.connect(self._open_document_externally)
-        self.user_links_action = self.actions_menu.addAction("View Linked Records")
+        self.user_links_action = self.viewer_toolbar.addAction("View Linked Records")
         self.user_links_action.setEnabled(False)
         self.user_links_action.setToolTip("View relationships stored in the URV project.")
-        self.remote_provenance_action = self.actions_menu.addAction(
+        self.remote_provenance_action = self.viewer_toolbar.addAction(
             "View DMS Metadata & Provenance"
         )
         self.remote_provenance_action.setVisible(False)
         self.remote_provenance_action.setEnabled(False)
         self.remote_provenance_action.triggered.connect(self._show_remote_provenance)
-        for action in (
-            self.reveal_action, self.separate_window_action, self.external_action,
-            self.user_links_action, self.remote_provenance_action,
-        ):
-            action.changed.connect(self._sync_document_actions_button)
-        self._sync_document_actions_button()
-        self.viewer_toolbar.addWidget(self.actions_button)
         self.extracted_form_action = self.viewer_toolbar.addAction("Form Viewer")
         self.extracted_form_action.triggered.connect(lambda: self.show_extracted_form())
         self.extracted_form_action.setVisible(False)
@@ -1168,15 +1154,6 @@ class DocumentViewerPane(QWidget):
         self.text_preview.ensureCursorVisible()
         self.text_preview.setFocus()
         self.reveal_requested.emit(self)
-
-    def _sync_document_actions_button(self) -> None:
-        self.actions_button.setEnabled(any(
-            action.isEnabled()
-            for action in (
-                self.reveal_action, self.separate_window_action, self.external_action,
-                self.user_links_action, self.remote_provenance_action,
-            )
-        ))
 
     def _show_remote_provenance(self) -> None:
         document = self.remote_dms_document

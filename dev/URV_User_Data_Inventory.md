@@ -8,8 +8,13 @@
 > are mirrored to QSettings. Product and application overlays use UUID-backed
 > stores with legacy fallback; record review data still uses its existing
 > identities. Link projects now also retain optional UUID endpoint mappings
-> alongside legacy IDs and unchanged anchors. See USER_DATA_STORAGE.txt for details and
-> exceptions. Other entries describe the legacy storage examined for this report.
+> alongside legacy IDs and unchanged anchors. Phase 8 (UDP-2) also consolidates
+> workspace registrations and session, library roots, linked folders and files,
+> license tier, DMS profiles and sources, feature flags, display content areas,
+> relevance settings, and the link-project folder into settings.json under
+> user_settings, with QSettings kept as fallback and mirror. QSettings is not
+> retired. See USER_DATA_STORAGE.txt for details and exceptions. Other entries
+> describe the legacy storage examined for this report.
 
 ## 1. Executive summary
 
@@ -140,7 +145,7 @@ Evidence: [record_links.py:22](../../../../Desktop/URV/dev/record_links.py#L22),
 | Search | Results, current hit, selection, progress | Model/list/index | M | Yes / derived | Derived data / session state | No | None / `cache` | Low | Re-run against current visible records. |
 | Display panel | eCTD / folders / eSTAR / planning selections | Booleans | Q `display/<area>` | Yes / availability-gated | User preferences | Required | `settings.json` | Medium | Folder subareas are coupled in `DisplayPreferences`; migration must preserve semantics and feature gating. |
 | Display panel | Panel expanded | Boolean | Q `display/panel_expanded` | Yes | User preference | Recommended | `layouts.json` | Low | |
-| Display panel | UI skin | String key (`classic`, `light`, `dark`) | Q `display/skin` and user store `display.skin` | Yes | User preference | Recommended | `settings.json` | Low | Classic is the default; missing, empty or unknown values use Classic. |
+| View > Skin menu | UI skin | String key (`classic`, `light`, `dark`) | Q `display/skin` and user store `display.skin` | Yes | User preference | Recommended | `settings.json` | Low | Classic is the default; missing, empty or unknown values use Classic. |
 | View menu | Show eCTD technical files | Boolean | Q `display/show_ectd_technical_files` | Yes | User preference | Recommended | `settings.json` | Medium | Impacts content visibility. |
 | View | UI zoom | Integer percent | Q `display/ui_zoom` | Yes | User preference | Recommended | `settings.json` | Low | Separate from PDF document zoom. |
 | Main window | Geometry | Qt byte array | Q `window/geometry` | Yes | User preference | Recommended | `layouts.json` | Low | Screen geometry should be validated on a different device. |
@@ -177,7 +182,7 @@ Evidence: [desktop_app.py:540](../../../../Desktop/URV/dev/desktop_app.py#L540),
 | Experimental assistant | Assistant position | Qt point | Q `leafy/position` | Yes | User preference | Optional | `layouts.json` | Low | Device/screen-dependent. |
 | Experimental assistant | Hide/show for session | Boolean | M `session_hidden` | Yes | Session state | No | None | Low | Explicitly session-only. |
 | Deployment/features | `enable_non_ectd`, `enable_submissions_planning`, `enable_leafy` | Booleans | Q `features/*` | Configuration, not all exposed in UI | Deployment configuration | Required to preserve separately | `settings.json` or admin policy | High | Do not silently convert admin-controlled feature availability into portable user preferences. |
-| Experimental startup | Snapshot enable | Boolean | Q `features/enable_snapshot_startup` | Yes | User preference / experimental feature | Optional | `settings.json` | Medium | Cache may contain user and source metadata and isn't source-validated on restore. |
+| Dormant startup option | Snapshot enable | Boolean | Q `features/enable_snapshot_startup` | Yes | User preference / experimental feature | Optional | `settings.json` | Medium | No menu item in Beta 0.5; off by default. Cache may contain user and source metadata and isn't source-validated on restore. |
 | Experimental startup | Snapshot validity flag | Boolean | Q `snapshot/startup_invalid` | No | Internal state | No | `cache` | Medium | Not user content; do not migrate as a user preference. |
 | Browser demo | Display checkboxes, search, tabs, expansion, tour | Browser in-memory state | JavaScript M | Yes | Demo session state | No | None | Low | Fictional, self-contained demo; README says no changes survive reload. Not the desktop store. |
 

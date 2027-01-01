@@ -19,7 +19,7 @@ from pdf_test_fixtures import text_pdf
 from PySide6.QtCore import QPoint, QSettings, Qt, QTimer
 from PySide6.QtGui import QContextMenuEvent, QTextCursor
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QDialog, QMenu, QMessageBox, QTableWidgetItem
+from PySide6.QtWidgets import QApplication, QDialog, QMenu, QMessageBox, QTableWidgetItem, QTreeWidgetItemIterator
 
 from desktop_app import ApplicationLibraryPanel, EctdWindow
 from identity_registry import IdentityRegistry
@@ -1013,7 +1013,14 @@ class LinkWorkflowTests(unittest.TestCase):
         before = index.read_bytes()
         self.window._load_library_application(load_submission(self.source))
         state = self.window._loaded_applications[self.window._application_key(self.window.application)]
-        item = state.tree_item.child(0).child(0).child(0)
+        iterator = QTreeWidgetItemIterator(state.tree_item)
+        item = None
+        while iterator.value() is not None:
+            if iterator.value().text(0) == "Unresolved record":
+                item = iterator.value()
+                break
+            iterator += 1
+        self.assertIsNotNone(item)
         reference = self.window._link_record_for_item(item)
         self.assertIsNotNone(reference)
         self.assertIsNone(reference.document_path)

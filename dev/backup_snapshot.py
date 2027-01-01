@@ -19,7 +19,8 @@ from file_security import local_path
 from hidden_records import HiddenRecordStore, SETTINGS_KEY as HIDDEN_KEY
 from identity_registry import IdentityRegistry
 from restore_transaction import FILES, RestoreTransactionError, _read_json
-from user_data_manager import PREFERENCE_SECTIONS, UserDataManager
+from user_config import _json_value, is_managed_key
+from user_data_manager import PREFERENCE_SECTIONS, USER_SETTINGS_SECTION, UserDataManager
 from user_preferences import NAVIGATOR_HEADERS, PREFERENCE_KEYS, _decode, _encode, parse_navigator_columns
 from user_review_data import _entries, _location
 from workspace_applications import REGISTRY_KEY, parse_applications, read_session
@@ -253,6 +254,23 @@ def _entities(documents: dict[str, dict[str, Any]], settings: QSettings, authori
             put("applications", identity, {"display_name": entry["name"]})
 
 
+def _user_config(documents: dict[str, dict[str, Any]], settings: QSettings, authoritative: bool) -> None:
+    stored = documents["settings.json"].get(USER_SETTINGS_SECTION, {})
+    if not isinstance(stored, dict):
+        raise SnapshotError("Invalid stored user configuration.")
+    stored = dict(stored)
+    if not authoritative:
+        for key in settings.allKeys():
+            if not is_managed_key(key) or key in stored:
+                continue
+            try:
+                stored[key] = _json_value(settings.value(key))
+            except (TypeError, ValueError) as error:
+                raise SnapshotError("Invalid legacy user configuration: " + key) from error
+    if stored:
+        documents["settings.json"][USER_SETTINGS_SECTION] = stored
+
+
 def materialize_snapshot(manager: UserDataManager, settings: QSettings) -> dict[str, bytes]:
     """Return registered files with effective legacy overlays, leaving both inputs unchanged.
 
@@ -282,6 +300,7 @@ def materialize_snapshot(manager: UserDataManager, settings: QSettings) -> dict[
         authority = {category: manager.restore_authority.is_category_authoritative(category)
                      for category in ("settings", "notes", "records", "products", "applications")}
         _preferences(documents, settings, authority["settings"])
+        _user_config(documents, settings, authority["settings"])
         _review(documents, settings, authority)
         _entities(documents, settings, authority)
         if settings.status() != QSettings.Status.NoError:

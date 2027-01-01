@@ -16,7 +16,7 @@ from PySide6.QtCore import QPoint, QPointF, QSettings, Qt, QTimer, QUrl
 from PySide6.QtGui import QContextMenuEvent, QKeySequence, QTextDocument, QWheelEvent
 from PySide6.QtGui import QAction
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QDialog, QDockWidget, QLabel, QMenu, QMessageBox, QTabBar, QTabWidget, QToolBar, QTreeWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QDialog, QDockWidget, QLabel, QMenu, QMessageBox, QTabBar, QTabWidget, QToolBar, QToolButton, QTreeWidgetItem, QVBoxLayout, QWidget
 
 from correspondence import LifecycleEvent
 from report_ui import RegulatorySubmissionsReportDialog
@@ -375,6 +375,12 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertIn(window.refresh_action, menus["&View"].actions())
         self.assertIn(window.refresh_action, menus["&Tools"].actions())
         self.assertIn(window.combined_pdf_action, menus["&Tools"].actions())
+        self.assertNotIn(
+            "Enable Snapshot Startup (Experimental)",
+            [action.text() for action in menus["&Tools"].actions()],
+        )
+        self.assertFalse(hasattr(window, "snapshot_startup_action"))
+        self.assertFalse(hasattr(window, "_set_snapshot_startup_enabled"))
         for action in (window.regulatory_report_action, window.study_inventory_action,
                        window.product_relevance_action):
             self.assertNotIn(action, menus["&Tools"].actions())
@@ -471,21 +477,22 @@ class DocumentViewerDockTests(unittest.TestCase):
             self.assertEqual(main(["example"]), 0)
             args = message_box.call_args.args
             self.assertEqual(args[0], message_box.Icon.Information)
-            self.assertEqual(args[1], "URV Beta 0.4.2")
+            self.assertEqual(args[1], "URV Beta 0.5")
             text = QTextDocument()
             text.setHtml(args[2])
             self.assertEqual(
                 text.toPlainText(),
-                "Welcome to URV Beta 0.4.2\n\n"
+                "Welcome to URV Beta 0.5\n\n"
+                "URV is beta software. Features and behavior may change.\n\n"
+                "Verify important information against the original source documents.\n\n"
                 "Built by a regulatory professional, for regulatory professionals.\n\n"
-                "URV (Universal Regulatory Viewer) helps users review regulatory records while preserving the original source content.\n\n"
+                "URV (Unified Regulatory Viewer) helps users review regulatory records while preserving the original source content.\n\n"
                 "Key principles:\n\n"
                 "• Read-only review and navigation\n"
                 "• Local-first access to records\n"
                 "• Preservation of source files\n"
                 "• User-controlled analysis and search\n\n"
                 "URV does not create, modify, or validate submission content.\n\n"
-                "For evaluation and testing purposes.\n\n"
                 '"URV - Where you are valued."\n\n'
                 "Copyright © 2026 Michael Matthews",
             )
@@ -622,7 +629,9 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertEqual(about.call_args.args[1], "About URV")
         self.assertEqual(
             about.call_args.args[2],
-            "Universal Regulatory Viewer (URV)\nVersion Beta 0.4.2\n\n"
+            "Unified Regulatory Viewer (URV)\nVersion Beta 0.5\n\n"
+            "URV is beta software. Features and behavior may change. "
+            "Verify important information against the original source documents.\n\n"
             "Copyright © 2026 Michael Matthews\n\n"
             "URV is free software under the GNU General Public License v3.0 or later. The full licence text is in LICENSE. A separate commercial licence may be available from the copyright holder.\n\n"
             "Qt/PySide6/shiboken6 are used under the GNU Lesser General Public License v3.0 (LGPL-3.0). Qt is Copyright (C) The Qt Company Ltd. and other contributors. Copies of the LGPL-3.0 and GPL-3.0 licence texts, the Qt third-party notices, the written Qt source offer, and rebuild/relinking instructions are in THIRD-PARTY-NOTICES\\licenses\\Qt.\n\n"
@@ -635,6 +644,24 @@ class DocumentViewerDockTests(unittest.TestCase):
         pane = window.document_tabs.currentWidget()
         window._toggle_separate_document_window(pane)
         self.assertEqual(window._separate_document_windows[pane].windowTitle(), "Record - URV")
+
+    def test_status_bar_shows_beta_indicator_beside_temporary_messages(self):
+        window = self.make_window()
+        label = window.beta_status_label
+        self.assertEqual(label.text(), "URV Beta 0.5")
+        self.assertFalse(label.pixmap() is not None and not label.pixmap().isNull())
+        self.assertTrue(label.isVisible())
+        self.assertTrue(window.statusBar().currentMessage() == "")
+        window.statusBar().showMessage("Temporary status", 50)
+        self.app.processEvents()
+        self.assertFalse(label.isVisible())
+        for _ in range(50):
+            QTest.qWait(20)
+            if not window.statusBar().currentMessage():
+                break
+        self.app.processEvents()
+        self.assertEqual(window.statusBar().currentMessage(), "")
+        self.assertTrue(label.isVisible())
 
     def test_help_menu_opens_third_party_disclosure(self):
         window = self.make_window()
@@ -685,43 +712,45 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertIs(pane.layout.itemAt(0).widget(), pane.viewer_toolbar)
         self.assertIs(pane.layout.itemAt(1).widget(), pane.remote_provenance_notice)
         self.assertIs(pane.layout.itemAt(2).widget(), pane.docx_notice)
-        self.assertEqual(len(pane.viewer_toolbar.actions()), 4)
+        self.assertEqual(len(pane.viewer_toolbar.actions()), 8)
         toolbar_actions = pane.viewer_toolbar.actions()
         self.assertIs(toolbar_actions[0], pane.bookmarks_action)
-        self.assertIs(
-            pane.viewer_toolbar.widgetForAction(toolbar_actions[1]),
-            pane.actions_button,
-        )
-        self.assertIs(toolbar_actions[2], pane.extracted_form_action)
-        self.assertIs(toolbar_actions[3], pane.original_pdf_action)
-        self.assertFalse(toolbar_actions[2].isVisible())
-        self.assertFalse(toolbar_actions[3].isVisible())
-        self.assertEqual(pane.actions_button.text(), "Actions")
-        self.assertEqual(pane.actions_menu.actions(), [
+        self.assertEqual(toolbar_actions[1:6], [
             pane.reveal_action, pane.separate_window_action, pane.external_action,
             pane.user_links_action, pane.remote_provenance_action,
         ])
-        self.assertEqual([action.text() for action in pane.actions_menu.actions()[:4]], [
+        self.assertIs(toolbar_actions[6], pane.extracted_form_action)
+        self.assertIs(toolbar_actions[7], pane.original_pdf_action)
+        self.assertFalse(toolbar_actions[5].isVisible())
+        self.assertFalse(toolbar_actions[6].isVisible())
+        self.assertFalse(toolbar_actions[7].isVisible())
+        self.assertEqual([action.text() for action in toolbar_actions[1:5]], [
             "Reveal in Submission Tree", "Open in Separate Window",
             "Open in Default Application", "View Linked Records",
         ])
-        self.assertFalse(pane.remote_provenance_action.isVisible())
+        self.assertEqual(pane.remote_provenance_action.text(), "View DMS Metadata & Provenance")
+        self.assertFalse(hasattr(pane, "actions_button"))
+        self.assertFalse(hasattr(pane, "actions_menu"))
+        self.assertFalse(hasattr(pane, "_sync_document_actions_button"))
         self.assertTrue(pane.bookmarks_action.toolTip())
-        self.assertTrue(pane.actions_button.toolTip())
-        self.assertTrue(all(action.toolTip() for action in pane.actions_menu.actions()))
-        self.assertTrue(all(action.icon().isNull() for action in pane.actions_menu.actions()))
+        self.assertTrue(all(action.toolTip() for action in toolbar_actions[1:5]))
+        self.assertTrue(all(action.icon().isNull() for action in toolbar_actions[1:5]))
         self.assertIs(pane.layout.itemAt(3).widget(), pane.viewer_splitter)
         pane.viewer_toolbar.setFixedWidth(320)
         self.app.processEvents()
-        buttons = [
+        extension = pane.viewer_toolbar.findChild(QToolButton, "qt_toolbar_ext_button")
+        self.assertIsNotNone(extension)
+        self.assertTrue(extension.isVisible())
+        action_buttons = [
             pane.viewer_toolbar.widgetForAction(action)
-            for action in toolbar_actions if action.isVisible()
+            for action in toolbar_actions[:6]
         ]
-        self.assertTrue(all(button.isVisible() for button in buttons))
-        self.assertTrue(all(button.geometry().right() < 320 for button in buttons))
-        self.assertTrue(all(button.width() >= button.sizeHint().width() for button in buttons))
-        self.assertEqual(len({button.geometry().center().y() for button in buttons}), 1)
-        self.assertEqual(buttons[0].text(), "Bookmarks")
+        visible_buttons = [button for button in action_buttons if button.isVisible()]
+        self.assertTrue(visible_buttons)
+        self.assertLess(len(visible_buttons), len(action_buttons))
+        self.assertTrue(all(button.geometry().right() < 320 for button in visible_buttons))
+        self.assertEqual(len({button.geometry().center().y() for button in visible_buttons}), 1)
+        self.assertEqual(visible_buttons[0].text(), "Bookmarks")
 
         pane.viewer_stack.setCurrentWidget(pane.pdf_view)
         pane.pdf_view.setFocus()
@@ -878,7 +907,6 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertGreaterEqual(window.document_tabs.indexOf(third), 0)
         self.assertFalse(first.separate_window_action.isEnabled())
         self.assertTrue(first.external_action.isEnabled())
-        self.assertTrue(first.actions_button.isEnabled())
         window.document_tabs.setCurrentWidget(second)
         second.separate_window_action.trigger()
         second_window = window._separate_document_windows[second]
@@ -909,30 +937,17 @@ class DocumentViewerDockTests(unittest.TestCase):
         )
         self.assertAlmostEqual(first.zoom_factor, 1.5)
 
-    def test_actions_dropdown_opens_selected_document_action(self):
+    def test_viewer_toolbar_opens_selected_document_action(self):
         window = self.make_window()
         window.workspace.setCurrentWidget(window.viewer_page)
         pane = self.open_text_record(window, "dropdown.txt")
-        observed = []
-        timeout = QTimer(pane.actions_menu)
-        timeout.setSingleShot(True)
-        timeout.timeout.connect(pane.actions_menu.close)
-        timeout.start(1000)
-
-        def select_external_action():
-            observed.append(pane.actions_menu.isVisible())
-            QTest.mouseClick(
-                pane.actions_menu, Qt.MouseButton.LeftButton,
-                pos=pane.actions_menu.actionGeometry(pane.external_action).center(),
-            )
-
+        button = pane.viewer_toolbar.widgetForAction(pane.external_action)
+        self.assertIsNotNone(button)
+        self.assertTrue(button.isEnabled())
         with patch("desktop_app.QDesktopServices.openUrl", return_value=True) as open_url, \
              patch("desktop_app.QMessageBox.question", return_value=QMessageBox.StandardButton.Open):
-            QTimer.singleShot(0, select_external_action)
-            QTest.mouseClick(pane.actions_button, Qt.MouseButton.LeftButton)
+            button.click()
             QTest.qWait(50)
-        timeout.stop()
-        self.assertEqual(observed, [True])
         open_url.assert_called_once_with(QUrl.fromLocalFile(str(pane.document_path.resolve())))
 
     def test_viewer_toolbar_launches_active_source_with_platform_association(self):
@@ -963,14 +978,14 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertFalse(pane.separate_window_action.isEnabled())
         self.assertFalse(pane.external_action.isEnabled())
         self.assertFalse(pane.reveal_action.isEnabled())
-        self.assertFalse(pane.actions_button.isEnabled())
+        self.assertFalse(pane.user_links_action.isEnabled())
+        self.assertFalse(pane.remote_provenance_action.isEnabled())
         self.assertTrue(actions["Close"].isEnabled())
         self.assertTrue(actions["Close All"].isEnabled())
         pane = self.open_text_record(window, "unmapped.txt")
         self.assertFalse(pane.reveal_action.isEnabled())
         self.assertTrue(pane.external_action.isEnabled())
         self.assertTrue(pane.separate_window_action.isEnabled())
-        self.assertTrue(pane.actions_button.isEnabled())
         pane.document_path.unlink()
         for _ in range(100):
             QTest.qWait(20)
@@ -979,7 +994,8 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertFalse(pane.external_action.isEnabled())
         self.assertFalse(pane.separate_window_action.isEnabled())
         self.assertFalse(pane.reveal_action.isEnabled())
-        self.assertFalse(pane.actions_button.isEnabled())
+        self.assertFalse(pane.user_links_action.isEnabled())
+        self.assertFalse(pane.remote_provenance_action.isEnabled())
         pane.document_path.write_text("Restored", encoding="utf-8")
         for _ in range(100):
             QTest.qWait(20)
@@ -988,7 +1004,6 @@ class DocumentViewerDockTests(unittest.TestCase):
         self.assertTrue(pane.external_action.isEnabled())
         self.assertTrue(pane.separate_window_action.isEnabled())
         self.assertFalse(pane.reveal_action.isEnabled())
-        self.assertTrue(pane.actions_button.isEnabled())
 
     def test_viewer_watches_parent_when_opened_file_is_missing(self):
         window = self.make_window()

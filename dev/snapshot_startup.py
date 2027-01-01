@@ -72,7 +72,10 @@ def _store(settings: QSettings, extra_roots: tuple[Path, ...] = ()) -> SnapshotS
     for model in WorkspaceApplications(settings).get():
         roots.append(model.folder_path)
         roots.extend(model.ectd_sources)
-    configured = settings.value("library/root_folders", [])
+    from user_config import get_bridge
+    bridge = get_bridge(settings)
+    configured = (bridge.value("library/root_folders", []) if bridge is not None
+                  else settings.value("library/root_folders", []))
     if isinstance(configured, str):
         configured = [configured]
     if not isinstance(configured, (list, tuple)) or any(not isinstance(path, str) for path in configured):
@@ -94,7 +97,10 @@ def load_startup_snapshot(settings: QSettings, extra_roots: tuple[Path, ...] = (
         return None
     if not snapshot.startup_settings or snapshot.startup_settings != _settings_fingerprint(settings, user_data_manager):
         raise SnapshotError("Snapshot settings or application version changed.")
-    configured = settings.value("library/root_folders", [])
+    from user_config import get_bridge
+    bridge = get_bridge(settings)
+    configured = (bridge.value("library/root_folders", []) if bridge is not None
+                  else settings.value("library/root_folders", []))
     if isinstance(configured, str):
         configured = [configured]
     roots = {str(Path(path).expanduser().absolute()).casefold() for path in configured}

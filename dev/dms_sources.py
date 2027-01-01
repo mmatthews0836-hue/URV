@@ -11,6 +11,7 @@ from PySide6.QtCore import QSettings
 
 from correspondence import RegulatoryMetadataStore
 from dms_connector import DocumentIdentity, DocumentMetadata
+from user_config import get_bridge
 from workspace_applications import _save_settings
 
 
@@ -201,10 +202,17 @@ class DmsSourceStore:
 
     def get(self, product: Path) -> list[DmsSource]:
         key = self._key(product)
-        if not self.settings.contains(key):
-            return []
+        bridge = get_bridge(self.settings)
+        if bridge is not None:
+            if not bridge.contains(key):
+                return []
+            stored = bridge.value(key)
+        else:
+            if not self.settings.contains(key):
+                return []
+            stored = self.settings.value(key)
         try:
-            raw = json.loads(str(self.settings.value(key)))
+            raw = json.loads(str(stored))
             if not isinstance(raw, list):
                 raise ValueError("Invalid DMS source list.")
             sources = [_decode(item) for item in raw]
