@@ -79,8 +79,14 @@ Source-side validation run on 2027-01-01:
 - Notice package assembly and verification tests pass with application version `0.5`.
 - UDP-2 focused tests (`test_user_config`, `test_user_data_manager`, `test_user_preferences`, `test_licensing`, `test_feature_flags`, `test_product_relevance`, `test_restored_workflows`, `test_user_entity_data`, `test_user_review_data`, `test_backup_snapshot`, `test_restore_*`, `test_session_manager`, `test_record_links`, `test_hidden_records`, `test_core_workflows_r5`, `test_dms_sources`): passed, except the pre-existing `test_record_links` tree-index test was corrected earlier and DMS mock-profile tests remain blocked by missing profile files in this checkout.
 
+Manual checking on 2027-01-02 (pre-exe build, tester-reported):
+- PASS: startup beta screen, product name "Unified Regulatory Viewer", progressive loading, View > Skin menu location, skin persistence, zoom kept after skin change, Viewer action buttons, narrow-window button access, removal of the two Tools items, About URV text, URV Beta 0.5 status-bar label, normal startup and close, and no visible "Universal Regulatory Viewer" text.
+- PARTIAL: dark skin contrast. Skin menu text is fixed. A few other dark-skin text cases remain unreadable and are deferred to the next revision.
+- NOT TESTED manually: workspace/stored data migration and the DMS path.
+- Full report: [MANUAL_TESTING_REPORT_BETA_0.5.md](MANUAL_TESTING_REPORT_BETA_0.5.md).
+
 Not yet done (see Phase 9 of the plan):
 - Isolated locked Windows build of `URV.exe`.
 - Executable verification, notice package verification against the built executable, and packaged metadata inspection.
-- Windows Sandbox smoke test and manual UI checks for all skins, the new toolbar and overflow, the beta notice, and the status-bar label.
+- Windows Sandbox smoke test and packaged-runtime manual checks.
 - Signing, timestamping, security scans, and release archive.
